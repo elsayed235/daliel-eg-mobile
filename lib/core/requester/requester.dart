@@ -22,8 +22,17 @@ abstract class Requester<T> extends Cubit<RequesterState<T>> {
     emit(RequesterState.success(data, isLoading));
   }
 
+  /// Stale-while-revalidate: every screen loads from cache first and then
+  /// refreshes from the network. If that refresh fails (offline, timeout…)
+  /// we keep showing the data we already have instead of replacing a full
+  /// screen of content with an error view.
   @protected
   void failedState(BaseError error, VoidCallback callback) {
+    final current = data;
+    if (current != null && !_isEmptyData(current)) {
+      emit(RequesterState.success(current, false));
+      return;
+    }
     emit(RequesterState.failure(error, callback));
   }
 
@@ -31,6 +40,8 @@ abstract class Requester<T> extends Cubit<RequesterState<T>> {
   void loadingState() {
     emit(const RequesterState.loading());
   }
+
+  bool _isEmptyData(T value) => value is Iterable && value.isEmpty;
 
   void clear() {
     emit(const RequesterState.init());

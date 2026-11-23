@@ -36,7 +36,10 @@ class GenericHttpImpl<T> extends GenericHttp<T> {
       isFormData: model.isFormData,
     );
 
-    await _checkInternetConnection();
+    // Cache reads must never wait on the network: offline users should still
+    // see their cached city data instantly. Remote calls only update the
+    // connectivity banner in the background instead of blocking.
+    if (model.refresh) _updateConnectionStatus();
 
     MyResult<Response> response;
     switch (model.requestMethod) {
@@ -65,17 +68,25 @@ class GenericHttpImpl<T> extends GenericHttp<T> {
     return customType;
   }
 
-  Future<void> _checkInternetConnection() async {
-    var context = getIt<GlobalContext>().context();
-    await getIt<NetworkInfoImpl>().isConnected.then((connected) async {
-      context.read<DeviceCubit>().setNetworkStatus(connected);
-      if (!connected) {
-        await Future.delayed(const Duration(seconds: 5), ()async {
-          await _checkInternetConnection();
-        });
-      }
-    });
+  static bool _checking = false;
 
+  /// Previously this blocked *every* request (including cache reads) on a
+  /// connectivity probe and, when offline, recursed every 5s forever, so the
+  /// app hung on loaders. Now it is fire-and-forget and de-duplicated.
+  Future<void> _updateConnectionStatus() async {
+    if (_checking) return;
+    _checking = true;
+    try {
+      final connected = await getIt<NetworkInfoImpl>().isConnected;
+      final context = getIt<GlobalContext>().maybeContext();
+      if (context != null && context.mounted) {
+        context.read<DeviceCubit>().setNetworkStatus(connected);
+      }
+    } catch (_) {
+      // ignore – connectivity banner is best-effort only
+    } finally {
+      _checking = false;
+    }
   }
 
 }

@@ -26,7 +26,7 @@ class TextShimmer extends StatelessWidget {
               width: 200 * lineWidthPercent,
               height: 14,
               decoration:  BoxDecoration(
-                  color: context.colors.white, borderRadius: const BorderRadius.all(Radius.circular(8))),
+                  color: Colors.white, borderRadius: const BorderRadius.all(Radius.circular(8))),
             ),
           ),
         ],

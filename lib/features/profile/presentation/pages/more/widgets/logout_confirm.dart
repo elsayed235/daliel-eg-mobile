@@ -12,9 +12,6 @@ class ConfirmDialog extends StatelessWidget {
     return Theme(
       data: ThemeData(
         dialogBackgroundColor: Colors.white,
-        dialogTheme: const DialogTheme(
-          backgroundColor: Colors.white,
-        ),
       ),
       child: CupertinoAlertDialog(
         title: Text(

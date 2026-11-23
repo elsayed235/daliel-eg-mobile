@@ -91,7 +91,7 @@ class _MapViewWidgetState extends State<MapViewWidget> {
 
   CameraPosition _buildCameraPosition(LocationData? locState) {
     return CameraPosition(
-      target: LatLng(locState?.latitude ?? 25.276987, locState?.longitude ?? 55.296249),
+      target: LatLng(locState?.latitude ?? 31.4175, locState?.longitude ?? 31.8144),
       zoom: 14,
     );
   }

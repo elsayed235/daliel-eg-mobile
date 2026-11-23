@@ -7,7 +7,7 @@ import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 class CustomInputDecoration extends InputDecoration {
   final String lang;
   final String? labelTxt;
-  final String? hint;
+  final String? hintTxt;
   final Widget? prefIcon;
   final Widget? sufIcon;
   final Color? enableColor;
@@ -19,7 +19,7 @@ class CustomInputDecoration extends InputDecoration {
 
   const CustomInputDecoration(
       {required this.lang,
-      this.hint,
+      String? hint,
       this.labelTxt,
       this.prefIcon,
       this.sufIcon,
@@ -29,7 +29,8 @@ class CustomInputDecoration extends InputDecoration {
       this.focsColor,
       this.borderRadius,
       this.padding})
-      : super();
+      : hintTxt = hint,
+        super();
 
   @override
   InputBorder get enabledBorder => OutlineInputBorder(
@@ -41,7 +42,7 @@ class CustomInputDecoration extends InputDecoration {
   @override
   InputBorder get focusedBorder => OutlineInputBorder(
       borderRadius: borderRadius ?? BorderRadius.circular( 10),
-      borderSide: BorderSide(color: focusColor ?? AppColors.noContextInstance.primary, width: 1));
+      borderSide: BorderSide(color: focsColor ?? AppColors.noContextInstance.primary, width: 1.4));
 
   @override
   InputBorder get errorBorder => OutlineInputBorder(
@@ -57,7 +58,7 @@ class CustomInputDecoration extends InputDecoration {
   TextStyle get errorStyle => const AppTextStyle.s12_w400(color: AppColors.snackBarRedError);
 
   @override
-  String? get hintText => hint;
+  String? get hintText => hintTxt;
 
   @override
   Widget? get label => labelTxt==null?super.label:Text(labelTxt??"",style: labelStyle,);

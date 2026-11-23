@@ -9,7 +9,8 @@ abstract class CurrentLocState extends Equatable {
 }
 
 class CurrentLocInitial extends CurrentLocState {
-  CurrentLocInitial() : super(lng: 0, lat: 0);
+  CurrentLocInitial()
+      : super(lng: CurrentLocCubit.defaultLng, lat: CurrentLocCubit.defaultLat);
 
   @override
   List<Object> get props => [lat, lng];

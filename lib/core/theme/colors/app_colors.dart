@@ -13,9 +13,9 @@ abstract class AppColors {
 
   static AppColors get fixedColors => _light;
 
-  static const Color snackBarGreenSuccess = Color(0xff03A89E);
-  static const Color snackBarRedError = Color(0xffBF1C00);
-  static const Color snackBarYellowAlert = Color(0xfffea632);
+  static const Color snackBarGreenSuccess = Color(0xFF16A34A);
+  static const Color snackBarRedError = Color(0xFFDC2626);
+  static const Color snackBarYellowAlert = Color(0xFFF59E0B);
 
   static AppColors get noContextInstance =>
       getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark
@@ -72,4 +72,31 @@ abstract class AppColors {
   Color get grey600;
 
   Color get borderColor;
+
+  // ---- Design-system tokens (orange redesign) ----
+
+  /// Orange for text / icons on white (meets 4.5:1).
+  Color get primaryDeep;
+
+  /// Very light orange tint for chips, selected states, soft surfaces.
+  Color get primarySoft;
+
+  /// Light orange for borders on tinted surfaces.
+  Color get primaryLight;
+
+  /// Cards, sheets, bars.
+  Color get surface;
+
+  /// Primary text colour (warm near-black).
+  Color get ink;
+
+  Color get star;
+
+  Color get success;
+
+  Color get error;
+
+  Color get shimmerBase;
+
+  Color get shimmerHighlight;
 }

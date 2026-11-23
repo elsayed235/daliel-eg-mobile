@@ -24,38 +24,73 @@ class MainScreenController {
 
   Future<void> getAds() async {
     adsRequester.setLoadingState();
-    adsRequester.request(fromRemote: false);
-    adsRequester.request(fromRemote: true);
+    // Sequential: running cache + remote in parallel let a slow cache read
+    // overwrite fresh remote data.
+    await adsRequester.request(fromRemote: false);
+    await adsRequester.request(fromRemote: true);
   }
 
-  void onFavourite(
-      BuildContext context, Requester<List<PlaceModel>> requester, int index, String lang) async {
-    bool isAuth = context.read<DeviceCubit>().state.model.auth == true;
-    if (isAuth) {
-      // requester.data![index].isFav = !requester.data![index].isFav;
-      // requester.successState(requester.data??[]);
-      await addToFavourites(
-          !requester.data![index].isFav, requester.data![index].id!, lang, context);
-      requester.data![index].isFav = !requester.data![index].isFav;
-      requester.successState(requester.data??[]);
-      requester.request(fromRemote: true);
-    } else {
+  /// Optimistic toggle: the heart flips instantly (with haptic feedback) and
+  /// is reverted only if the API call fails. Previously the UI waited for the
+  /// request, flipped even on failure, then re-downloaded the whole list.
+  void onFavourite(BuildContext context, Requester<List<PlaceModel>> requester, int index, String lang) async {
+    final isAuth = context.read<DeviceCubit>().state.model.auth == true;
+    if (!isAuth) {
       Utilities.showAuthDialog(context);
+      return;
+    }
+    final list = requester.data;
+    if (list == null || index >= list.length || list[index].id == null) return;
+    final place = list[index];
+    final wasFav = place.isFav;
+    HapticFeedback.lightImpact();
+    place.isFav = !wasFav;
+    requester.successState(List.of(list));
+    final ok = await addToFavourites(wasFav, place.id!, lang, context);
+    if (!ok) {
+      place.isFav = wasFav;
+      final current = requester.data;
+      if (current != null) requester.successState(List.of(current));
+    } else {
+      _syncFavAcrossSections(place.id!, !wasFav, except: requester);
     }
   }
 
-  Future<void> addToFavourites(bool isFav, int placeId, String lang, BuildContext context) async {
+  /// The same place often appears in several home sections (featured,
+  /// latest, top). Keep its heart state consistent everywhere.
+  void _syncFavAcrossSections(int placeId, bool isFav, {Requester<List<PlaceModel>>? except}) {
+    for (final r in [specialPlacesRequester, latestPlacesRequester, nearByPlacesRequester]) {
+      if (identical(r, except)) continue;
+      final items = r.data;
+      if (items == null) continue;
+      var changed = false;
+      for (final p in items) {
+        if (p.id == placeId && p.isFav != isFav) {
+          p.isFav = isFav;
+          changed = true;
+        }
+      }
+      if (changed) r.successState(List.of(items));
+    }
+  }
+
+  Future<bool> addToFavourites(bool isFav, int placeId, String lang, BuildContext context) async {
     var params = AddToFavParams(placeId: placeId);
     var data = await getIt<HomeRemoteDataSource>().favourite(params);
-    data.when(
-      isSuccess: (data) => AppSnackBar.showSimpleToast(
+    if (!context.mounted) return data.when(isSuccess: (_) => true, isError: (_) => false);
+    return data.when(
+      isSuccess: (data) {
+        AppSnackBar.showSimpleToast(
           msg: isFav
               ? Translate.of(context).itemDeletedFromFav
               : Translate.of(context).itemAddedToFav,
-          type: ToastType.success),
-      isError: (error) => AppSnackBar.showSimpleToast(
-        msg: error.message,
-      ),
+          type: ToastType.success);
+        return true;
+      },
+      isError: (error) {
+        AppSnackBar.showSimpleToast(msg: error.message);
+        return false;
+      },
     );
   }
 
@@ -75,7 +110,7 @@ class MainScreenController {
       return Marker(
         onTap: () => selectedMarkerOps.setValue(e),
         markerId: MarkerId(e.id.toString()),
-        position: LatLng(double.parse(e.lat ?? "0"), double.parse(e.lng ?? "0")),
+        position: LatLng(double.tryParse(e.lat ?? "") ?? 0, double.tryParse(e.lng ?? "") ?? 0),
         infoWindow: InfoWindow(title: e.name),
         icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
       );
@@ -99,8 +134,8 @@ class MainScreenController {
       markersList.add(
         Marker(
           // onTap: () => onMarkerClick(model),
-          markerId: MarkerId(model.distance.toString()),
-          position: LatLng(double.parse(model.lat ?? "0"), double.parse(model.lng ?? "0")),
+          markerId: MarkerId("${model.id ?? i}"),
+          position: LatLng(double.tryParse(model.lat ?? "") ?? 0, double.tryParse(model.lng ?? "") ?? 0),
           icon: BitmapDescriptor.fromBytes(bmp),
         ),
       );
@@ -116,11 +151,34 @@ class MainScreenController {
     return nearByPlacesRequester.data?.map((c) => _getMarkerWidget(c)).toList() ?? [];
   }
 
-  void reCallData() {
-    getCats(loading: false);
-    specialPlacesRequester.request();
-    latestPlacesRequester.request();
-    nearByPlacesRequester.request();
+  /// Pull-to-refresh: refreshes *every* home section (ads and offers were
+  /// skipped before) and completes only when they finish, so the refresh
+  /// spinner reflects real progress instead of disappearing instantly.
+  Future<void> reCallData() async {
+    await Future.wait([
+      catsRequester.request(),
+      adsRequester.request(),
+      offersRequester.request(),
+      specialPlacesRequester.request(),
+      latestPlacesRequester.request(),
+      nearByPlacesRequester.request(),
+    ]);
+  }
+
+  /// Only the location-dependent sections.
+  Future<void> refreshPlaces() async {
+    await Future.wait([
+      specialPlacesRequester.request(),
+      latestPlacesRequester.request(),
+      nearByPlacesRequester.request(),
+    ]);
+  }
+
+  void dispose() {
+    scrollController.removeListener(scrollListener);
+    scrollController.dispose();
+    searchByLocation.dispose();
+    pagingController.dispose();
   }
 
   Requester<List<PlaceModel>> getPlacesRequester(PlacesViewTypes type) {
@@ -180,8 +238,8 @@ class MainScreenController {
       CameraUpdate.newCameraPosition(
         CameraPosition(
           target: LatLng(
-            locBusinessesBloc.getValue()?.latitude ?? 25.276987,
-            locBusinessesBloc.getValue()?.longitude ?? 55.296249,
+            locBusinessesBloc.getValue()?.latitude ?? 31.4175,
+            locBusinessesBloc.getValue()?.longitude ?? 31.8144,
           ),
           zoom: 14,
           bearing: 30.0,
@@ -214,8 +272,8 @@ class MainScreenController {
       var loc = await getIt<Utilities>().getCurrentLocation(context);
       locationCubit.onLocationUpdated(
         LocationEntity(
-          lat: loc?.latitude ?? 24.774265,
-          lng: loc?.longitude ?? 46.738586,
+          lat: loc?.latitude ?? 31.4175,
+          lng: loc?.longitude ?? 31.8144,
           address: "",
         ),
       );

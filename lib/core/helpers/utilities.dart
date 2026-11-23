@@ -45,8 +45,8 @@ class Utilities {
     var loc = await getIt<Utilities>().getCurrentLocation(context);
     locationCubit.onLocationUpdated(
       LocationEntity(
-        lat: loc?.latitude ?? 24.774265,
-        lng: loc?.longitude ?? 46.738586,
+        lat: loc?.latitude ?? 31.4175,
+        lng: loc?.longitude ?? 31.8144,
         address: "",
       ),
     );

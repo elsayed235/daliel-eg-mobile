@@ -13,9 +13,6 @@ class BuildVisitor extends StatelessWidget {
     return Theme(
       data: ThemeData(
         dialogBackgroundColor: Colors.white,
-        dialogTheme: const DialogTheme(
-          backgroundColor: Colors.white,
-        ),
       ),
       child: CupertinoAlertDialog(
         title: Text(Translate.of(context).loginForContinue, style: TextStyle(color: context.colors.black)),

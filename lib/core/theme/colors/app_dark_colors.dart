@@ -1,78 +1,112 @@
-// ignore_for_file: use_full_hex_values_for_flutter_colors
-
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 
+/// Dark palette. Dark mode is not exposed in the app yet; this keeps the
+/// tokens coherent (the old file swapped white/black and had invalid
+/// 9-digit hex values) so it can be enabled later safely.
+///
+/// Note: many screens use `colors.white` as "surface" and `colors.black` as
+/// "text", so those are intentionally inverted here.
 class AppDarkColors extends AppColors {
   @override
-  Color get primary => const Color(0xFF005858);
+  Color get primary => const Color(0xFFF97316);
 
   @override
-  Color get secondary => const Color(0xff30e3a0);
+  Color get primaryDeep => const Color(0xFFFB923C);
 
   @override
-  Color get white => Colors.black;
+  Color get primarySoft => const Color(0xFF2A1A10);
 
   @override
-  Color get appBarColor => const Color(0xFFF9656B);
+  Color get primaryLight => const Color(0xFF4A2A16);
 
   @override
-  Color get black => Colors.white;
+  Color get secondary => const Color(0xFFFBBF24);
 
   @override
-  Color get background => Colors.black;
+  Color get ink => const Color(0xFFF5F5F4);
 
   @override
-  Color get blackOpacity => Colors.white70;
+  Color get surface => const Color(0xFF1C1917);
 
   @override
-  Color get greyWhite => Colors.grey.withOpacity(.2);
+  Color get white => const Color(0xFF1C1917);
 
   @override
-  Color get disableGray => Colors.black38;
+  Color get black => const Color(0xFFF5F5F4);
 
   @override
-  Color get green => Colors.green;
+  Color get background => const Color(0xFF0F0D0C);
 
   @override
-  Color get lightSecondry => const Color(0xffABC8C8);
+  Color get appBarColor => const Color(0xFF0F0D0C);
 
   @override
-  Color get lightGreen => const Color(0xFFABC8C8);
+  Color get blackOpacity => const Color(0xFFD6D3D1);
 
   @override
-  Color get textColor => const Color(0xFF2F3333A6);
+  Color get textColor => const Color(0xFFA8A29E);
 
   @override
-  Color get shadowColor => const Color(0xFF0000001A);
+  Color get grey600 => const Color(0xFFD6D3D1);
 
   @override
-  Color get gold => const Color(0xffe4aa69);
+  Color get grey => const Color(0xFF78716C);
 
   @override
-  Color get offWhite => const Color(0xffF2F2F0);
+  Color get slightDeepGray => const Color(0xFF78716C);
 
   @override
-  Color get selectedCard => const Color(0xffF6F9F9);
+  Color get greyWhite => const Color(0xFF292524);
 
   @override
-  Color get cardPrimary => const Color(0xffABC8C8);
+  Color get borderColor => const Color(0xFF292524);
 
   @override
-  Color get lightCyanTurquoise => const Color(0xffD4F1F1);
+  Color get disableGray => const Color(0xFF44403C);
 
   @override
-  Color get blueGrey => const Color(0xffF6F9F9);
+  Color get shadowColor => const Color(0x66000000);
 
   @override
-  Color get slightDeepGray => const Color(0xFFA5A5A5);
+  Color get offWhite => const Color(0xFF1C1917);
 
   @override
-  Color get grey => Colors.grey;
+  Color get selectedCard => const Color(0xFF231F1D);
 
   @override
-  Color get grey600 => const Color(0xff475467);
+  Color get blueGrey => const Color(0xFF231F1D);
 
   @override
-  Color get borderColor => const Color(0xffEAECF0);
+  Color get cardPrimary => const Color(0xFF4A2A16);
+
+  @override
+  Color get lightSecondry => const Color(0xFF4A2A16);
+
+  @override
+  Color get lightGreen => const Color(0xFF2A1A10);
+
+  @override
+  Color get lightCyanTurquoise => const Color(0xFF2A1A10);
+
+  @override
+  Color get green => const Color(0xFF22C55E);
+
+  @override
+  Color get success => const Color(0xFF22C55E);
+
+  @override
+  Color get error => const Color(0xFFF87171);
+
+  @override
+  Color get gold => const Color(0xFFFBBF24);
+
+  @override
+  Color get star => const Color(0xFFFBBF24);
+
+  @override
+  Color get shimmerBase => const Color(0xFF231F1D);
+
+  @override
+  Color get shimmerHighlight => const Color(0xFF2E2926);
 }

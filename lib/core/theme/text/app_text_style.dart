@@ -4,7 +4,9 @@ class AppTextStyle extends TextStyle {
   const AppTextStyle() : super();
 
   static const FontWeight weight500 = FontWeight.w600;
-  static const double fontHeight = 1.2;
+  // Arabic script needs more vertical room than Latin; 1.2 clipped
+  // diacritics and made paragraphs feel cramped.
+  static const double fontHeight = 1.35;
 
   // ignore: non_constant_identifier_names
   const AppTextStyle.s8_w400({required Color color})

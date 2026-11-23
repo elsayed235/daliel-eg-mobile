@@ -5,50 +5,61 @@ part of 'splash_imports.dart';
 class SplashController {
   static Location location = Location();
 
+  /// Short brand moment only. The splash used to block for 2s (guests) and
+  /// 4s (logged-in users) on top of app start-up – a big reason people
+  /// abandoned the app on first open.
+  static const Duration _minSplash = Duration(milliseconds: 900);
+
   void manipulateSaveData(BuildContext context) async {
+    final started = DateTime.now();
+    final locCubit = context.read<CurrentLocCubit>();
+
+    // Use the last known location immediately so home requests have real
+    // coordinates and a stable cache key, then refresh GPS in the background.
+    await locCubit.restoreLastKnown();
+    _refreshLocationInBackground(locCubit);
+
     SharedPreferences preferences = await SharedPreferences.getInstance();
     var cachedUserData = preferences.getString("user");
-    try {
-      location.requestPermission().then((_) {
-        var value = location.getLocation().then((value) {
-          context.read<CurrentLocCubit>().onUpdateLocation(
-                lat: value.latitude ?? 0,
-                lng: value.longitude ?? 0,
-              );
-        });
-      });
-    } catch (e) {
-      AppSnackBar.showSimpleToast(msg: "open location");
-    }
     if (cachedUserData != null) {
       try {
-        _setUserData(context, UserModel.fromJson(json.decode(cachedUserData)));
+        await _setUserData(context, UserModel.fromJson(json.decode(cachedUserData)));
       } catch (e) {
-        _handleCachedData(context);
+        context.read<DeviceCubit>().updateUserAuth(false);
       }
     } else {
-      _handleCachedData(context);
+      context.read<DeviceCubit>().updateUserAuth(false);
     }
+
+    final elapsed = DateTime.now().difference(started);
+    if (elapsed < _minSplash) await Future.delayed(_minSplash - elapsed);
+    if (!context.mounted) return;
+    // replace (not push) so the splash is not kept underneath home.
+    AutoRouter.of(context).replaceAll([Home(initialIndex: 0)]);
   }
 
-  void _handleCachedData(BuildContext context) async {
-    await Future.delayed(const Duration(seconds: 2));
-    context.read<DeviceCubit>().updateUserAuth(false);
-    AutoRouter.of(context).push( Home(initialIndex: 0));
+  void _refreshLocationInBackground(CurrentLocCubit locCubit) {
+    // Errors here are asynchronous; a sync try/catch never caught them.
+    location.requestPermission().then((status) async {
+      if (status == PermissionStatus.granted || status == PermissionStatus.grantedLimited) {
+        final value = await location.getLocation();
+        if (value.latitude != null && value.longitude != null) {
+          locCubit.onUpdateLocation(lat: value.latitude!, lng: value.longitude!);
+        }
+      }
+    }).catchError((_) {});
   }
 
   void updateLang(BuildContext context, String lang) {
     context.read<DeviceCubit>().updateLanguage(Locale(lang));
   }
 
-  void _setUserData(BuildContext context, UserModel? data) async {
+  Future<void> _setUserData(BuildContext context, UserModel? data) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     context.read<DeviceCubit>().updateUserAuth(true);
     context.read<UserCubit>().onUpdateUserData(data!);
     updateLang(context, data.lang);
-    prefs.setString("token", data.token);
+    await prefs.setString("token", data.token);
     GlobalState.instance.set('token', data.token);
-    await Future.delayed(const Duration(seconds: 4));
-    AutoRouter.of(context).push( Home(initialIndex: 0));
   }
 }

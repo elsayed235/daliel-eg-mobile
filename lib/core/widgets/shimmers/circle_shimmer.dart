@@ -14,7 +14,7 @@ class CircleShimmer extends StatelessWidget {
         width: radius,
         height: radius,
         decoration:  BoxDecoration(
-          color: context.colors.white,
+          color: Colors.white,
           shape: BoxShape.circle,
         ),
       ),

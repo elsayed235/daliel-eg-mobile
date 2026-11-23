@@ -11,6 +11,8 @@ import 'package:flutter_tdd/core/errors/not_found_error.dart';
 import 'package:flutter_tdd/core/errors/unauthorized_error.dart';
 import 'package:flutter_tdd/core/helpers/app_snack_bar_service.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/helpers/global_context.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/http/models/result.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,12 +20,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 @lazySingleton
 class HandleErrors {
+  static DateTime? _lastNetworkToast;
+
   void catchError(
       {Response? response,
       required Function(dynamic) errorFunc}) {
     if (response == null) {
-      log("failed response Check Server");
-      AppSnackBar.showSimpleToast(msg: "Check Server");
+      log("failed response: no response (offline / timeout)");
+      // Home fires ~6 requests at once; show a single friendly toast instead
+      // of a burst of "Check Server" messages.
+      final now = DateTime.now();
+      if (_lastNetworkToast == null || now.difference(_lastNetworkToast!) > const Duration(seconds: 6)) {
+        _lastNetworkToast = now;
+        AppSnackBar.showSimpleToast(msg: Translate.s.no_internet_connection);
+      }
     } else {
       log("failed response ${response.statusCode}");
       log("failed response ${response.data}");
@@ -68,7 +78,10 @@ class HandleErrors {
             break;
         }
       } catch (e) {
-        AppSnackBar.showErrorSnackBar(error: CustomError(msg:  data["msg"]));
+        // `data` may be a non-JSON string (e.g. an HTML error page); indexing
+        // it here used to throw a second, uncaught exception.
+        final msg = data is Map ? data["msg"]?.toString() : null;
+        AppSnackBar.showErrorSnackBar(error: CustomError(msg: msg ?? Translate.s.error_general));
       }
     }
   }
@@ -86,6 +99,8 @@ class HandleErrors {
   void _tokenExpired() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     prefs.remove("user");
-    Phoenix.rebirth(getIt<BuildContext>());
+    // getIt<BuildContext>() was never registered, so this used to crash on 401.
+    final context = getIt<GlobalContext>().maybeContext();
+    if (context != null && context.mounted) Phoenix.rebirth(context);
   }
 }
