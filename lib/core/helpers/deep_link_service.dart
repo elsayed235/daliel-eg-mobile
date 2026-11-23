@@ -56,15 +56,17 @@ class DeepLinkService {
   }
 
   Future<void> _handleReceivedLink(Uri? uri) async {
-    var id = uri?.queryParameters['id'];
-    if (id != null) {
-      var context = GetIt.I<GlobalContext>().context();
-      GetIt.I<LoadingHelper>().showLoadingDialog();
-      var requester = GetPlaceByIdRequester(GetPlaceByIdParams(id: int.parse(id)));
-      await requester.request();
-      GetIt.I<LoadingHelper>().dismissDialog();
-      AutoRouter.of(context).push(PlaceDetailsRoute(id: requester.data!.id!, isMyPlace: false));
+    // The details screen loads (and shows skeleton / error states for) the
+    // place itself. Pre-fetching here crashed on `requester.data!` whenever
+    // the request failed or the id was not a number.
+    final id = int.tryParse(uri?.queryParameters['id'] ?? '');
+    if (id == null) return;
+    final context = GetIt.I<GlobalContext>().maybeContext();
+    if (context == null || !context.mounted) {
+      _linkToHandle = uri.toString();
+      return;
     }
+    AutoRouter.of(context).push(PlaceDetailsRoute(id: id, isMyPlace: false));
   }
 
 }

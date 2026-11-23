@@ -2679,6 +2679,166 @@ class S {
       args: [],
     );
   }
+
+  /// `Call`
+  String get call {
+    return Intl.message(
+      'Call',
+      name: 'call',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call now`
+  String get call_now {
+    return Intl.message(
+      'Call now',
+      name: 'call_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `WhatsApp`
+  String get whatsapp {
+    return Intl.message(
+      'WhatsApp',
+      name: 'whatsapp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Directions`
+  String get directions {
+    return Intl.message(
+      'Directions',
+      name: 'directions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get share {
+    return Intl.message(
+      'Share',
+      name: 'share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Place details`
+  String get place_details_title {
+    return Intl.message(
+      'Place details',
+      name: 'place_details_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About`
+  String get about_place {
+    return Intl.message(
+      'About',
+      name: 'about_place',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Working hours`
+  String get working_hours {
+    return Intl.message(
+      'Working hours',
+      name: 'working_hours',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact numbers`
+  String get phone_numbers {
+    return Intl.message(
+      'Contact numbers',
+      name: 'phone_numbers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Follow them on`
+  String get social_links {
+    return Intl.message(
+      'Follow them on',
+      name: 'social_links',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order now`
+  String get order_now {
+    return Intl.message(
+      'Order now',
+      name: 'order_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show more`
+  String get show_more {
+    return Intl.message(
+      'Show more',
+      name: 'show_more',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show less`
+  String get show_less {
+    return Intl.message(
+      'Show less',
+      name: 'show_less',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copied`
+  String get copied {
+    return Intl.message(
+      'Copied',
+      name: 'copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load this place`
+  String get place_load_error {
+    return Intl.message(
+      'Couldn\'t load this place',
+      name: 'place_load_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check out this place on the city guide`
+  String get share_place_text {
+    return Intl.message(
+      'Check out this place on the city guide',
+      name: 'share_place_text',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

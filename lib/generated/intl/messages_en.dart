@@ -34,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "Job_updated_successfully":
             MessageLookupByLibrary.simpleMessage("Job_updated_successfully"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+        "about_place": MessageLookupByLibrary.simpleMessage("About"),
         "access_denied": MessageLookupByLibrary.simpleMessage("Access denied"),
         "add": MessageLookupByLibrary.simpleMessage("Add"),
         "addNewPlace": MessageLookupByLibrary.simpleMessage("Add New Place"),
@@ -75,6 +76,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Browse categories"),
         "businessHours": MessageLookupByLibrary.simpleMessage("Business Hours"),
         "buy_and_sell": MessageLookupByLibrary.simpleMessage("Buy and Sell"),
+        "call": MessageLookupByLibrary.simpleMessage("Call"),
+        "call_now": MessageLookupByLibrary.simpleMessage("Call now"),
         "camera": MessageLookupByLibrary.simpleMessage("Camera"),
         "can_not_remove_job":
             MessageLookupByLibrary.simpleMessage("can not remove job"),
@@ -93,6 +96,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueWith":
             MessageLookupByLibrary.simpleMessage("Continue with Facebook"),
         "continue_to": MessageLookupByLibrary.simpleMessage("Continue"),
+        "copied": MessageLookupByLibrary.simpleMessage("Copied"),
         "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
         "dataUpdatedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Data Updated Successfully"),
@@ -105,6 +109,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("forget my password ?"),
+        "directions": MessageLookupByLibrary.simpleMessage("Directions"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
         "dontHaveAcc":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account Yet"),
@@ -285,6 +290,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
             "Turn on your device location to continue"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
+        "order_now": MessageLookupByLibrary.simpleMessage("Order now"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
         "passChanged": MessageLookupByLibrary.simpleMessage(
             "Password changed successfully"),
@@ -293,6 +299,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "phone": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "phoneValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid mobile phone"),
+        "phone_numbers":
+            MessageLookupByLibrary.simpleMessage("Contact numbers"),
         "pick": MessageLookupByLibrary.simpleMessage("Pick"),
         "placeAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Place added successfully"),
@@ -300,6 +308,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Place edited successfully"),
         "placeImage": MessageLookupByLibrary.simpleMessage("PLace image"),
         "placeName": MessageLookupByLibrary.simpleMessage("Place Name"),
+        "place_details_title":
+            MessageLookupByLibrary.simpleMessage("Place details"),
+        "place_load_error":
+            MessageLookupByLibrary.simpleMessage("Couldn\'t load this place"),
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "Please add real estate image"),
         "popularCats": MessageLookupByLibrary.simpleMessage("Categories"),
@@ -355,7 +367,13 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Sent Successfully"),
         "setPassword": MessageLookupByLibrary.simpleMessage("Set Password"),
         "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+        "share": MessageLookupByLibrary.simpleMessage("Share"),
+        "share_place_text": MessageLookupByLibrary.simpleMessage(
+            "Check out this place on the city guide"),
+        "show_less": MessageLookupByLibrary.simpleMessage("Show less"),
+        "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
         "size_more_than_mg_error": m0,
+        "social_links": MessageLookupByLibrary.simpleMessage("Follow them on"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
         "special": MessageLookupByLibrary.simpleMessage("Special Places"),
@@ -394,11 +412,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),
         "welcome":
             MessageLookupByLibrary.simpleMessage("Welcome to Your city guide "),
+        "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
+        "working_hours": MessageLookupByLibrary.simpleMessage("Working hours"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes"),
         "your_city": MessageLookupByLibrary.simpleMessage("Your city"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("Your Jobs")

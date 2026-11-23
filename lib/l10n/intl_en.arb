@@ -262,5 +262,21 @@
   "your_city": "Your city",
   "meter_short": "m",
   "back_online": "Back online",
-  "no_offers_now": "No offers right now. Pull to refresh or check back later."
+  "no_offers_now": "No offers right now. Pull to refresh or check back later.",
+  "call": "Call",
+  "call_now": "Call now",
+  "whatsapp": "WhatsApp",
+  "directions": "Directions",
+  "share": "Share",
+  "place_details_title": "Place details",
+  "about_place": "About",
+  "working_hours": "Working hours",
+  "phone_numbers": "Contact numbers",
+  "social_links": "Follow them on",
+  "order_now": "Order now",
+  "show_more": "Show more",
+  "show_less": "Show less",
+  "copied": "Copied",
+  "place_load_error": "Couldn't load this place",
+  "share_place_text": "Check out this place on the city guide"
 }

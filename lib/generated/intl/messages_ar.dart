@@ -34,6 +34,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "Job_updated_successfully":
             MessageLookupByLibrary.simpleMessage("تم تحديث الوظيفه"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("معلومات عنا"),
+        "about_place": MessageLookupByLibrary.simpleMessage("عن المكان"),
         "access_denied": MessageLookupByLibrary.simpleMessage("تم رفض الوصول"),
         "add": MessageLookupByLibrary.simpleMessage("إضافة"),
         "addNewPlace": MessageLookupByLibrary.simpleMessage("إضافة مكان جديد"),
@@ -67,7 +68,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("هل تريد مسح العرض ؟"),
         "areYouSureDeletePlace":
             MessageLookupByLibrary.simpleMessage("هل تريد مسح المكان ؟"),
-        "back": MessageLookupByLibrary.simpleMessage("الرجوع"),
+        "back": MessageLookupByLibrary.simpleMessage("رجوع"),
         "back_online":
             MessageLookupByLibrary.simpleMessage("تم استعادة الاتصال"),
         "bigSalary":
@@ -76,6 +77,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تصفّح الأقسام"),
         "businessHours": MessageLookupByLibrary.simpleMessage("ساعات العمل"),
         "buy_and_sell": MessageLookupByLibrary.simpleMessage("بيع و اشترى"),
+        "call": MessageLookupByLibrary.simpleMessage("اتصال"),
+        "call_now": MessageLookupByLibrary.simpleMessage("اتصل الآن"),
         "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
         "can_not_remove_job":
             MessageLookupByLibrary.simpleMessage("لايمكن مسح الوظيفة"),
@@ -94,6 +97,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "continueWith":
             MessageLookupByLibrary.simpleMessage("استمرار بإستخدام الفيسبوك"),
         "continue_to": MessageLookupByLibrary.simpleMessage("إستمرار"),
+        "copied": MessageLookupByLibrary.simpleMessage("تم النسخ"),
         "createAccount": MessageLookupByLibrary.simpleMessage("انشاء حساب"),
         "dataUpdatedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تم تحديث البيانات بنجاح"),
@@ -106,6 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
+        "directions": MessageLookupByLibrary.simpleMessage("الاتجاهات"),
         "done": MessageLookupByLibrary.simpleMessage("تم"),
         "dontHaveAcc": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
         "duration": MessageLookupByLibrary.simpleMessage("المدة"),
@@ -279,6 +284,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "openLocationToContinue":
             MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
+        "order_now": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("تمليك"),
         "passChanged":
             MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور بنجاح"),
@@ -287,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "phoneValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
+        "phone_numbers": MessageLookupByLibrary.simpleMessage("أرقام التواصل"),
         "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
         "placeAddedSuccessfully":
             MessageLookupByLibrary.simpleMessage("تمت إضافة المكان بنجاح"),
@@ -294,6 +301,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم تعديل المكان بنجاح"),
         "placeImage": MessageLookupByLibrary.simpleMessage("صورة المكان"),
         "placeName": MessageLookupByLibrary.simpleMessage("اسم المكان"),
+        "place_details_title":
+            MessageLookupByLibrary.simpleMessage("تفاصيل المكان"),
+        "place_load_error":
+            MessageLookupByLibrary.simpleMessage("تعذّر تحميل بيانات المكان"),
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "من فضلك قم بإضافة صور للعقار"),
         "popularCats": MessageLookupByLibrary.simpleMessage("الاقسام"),
@@ -346,7 +357,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "setPassword":
             MessageLookupByLibrary.simpleMessage("تعيين كلمة المرور"),
         "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+        "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
+        "share_place_text": MessageLookupByLibrary.simpleMessage(
+            "اكتشف هذا المكان على دليل مدينتك"),
+        "show_less": MessageLookupByLibrary.simpleMessage("عرض أقل"),
+        "show_more": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
         "size_more_than_mg_error": m0,
+        "social_links": MessageLookupByLibrary.simpleMessage("تابعهم على"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
         "special": MessageLookupByLibrary.simpleMessage("المميز"),
@@ -386,10 +403,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "visit": MessageLookupByLibrary.simpleMessage("زيارة"),
         "welcome":
             MessageLookupByLibrary.simpleMessage("مرحبا بك في دليل مدينتك"),
+        "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
         "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
+        "working_hours": MessageLookupByLibrary.simpleMessage("مواعيد العمل"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم"),
         "your_city": MessageLookupByLibrary.simpleMessage("مدينتك"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("وظائفك")

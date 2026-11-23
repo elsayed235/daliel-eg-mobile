@@ -91,7 +91,8 @@ class PlaceDetailsController {
     var result = await getIt<PlacesRepository>().getOffers(placeId);
     result.when(
       isSuccess: (data) {
-        offersBloc.successState(data! + data);
+        // Was `data! + data`, which showed every offer twice.
+        offersBloc.successState(data ?? []);
         offersLoaded++;
       },
       isError: (error) {},
@@ -104,7 +105,8 @@ class PlaceDetailsController {
     getImages(id);
     getListComment(id);
     getOffers(id);
-    syncModelToObservables(getPlacesByIdRequester.data!);
+    final place = getPlacesByIdRequester.data;
+    if (place != null) syncModelToObservables(place);
   }
 
   void syncModelToObservables(PlaceModel model) {
@@ -172,7 +174,7 @@ class PlaceDetailsController {
 
   Future<void> getPlaceById(int placeId) async {
     await getPlacesByIdRequester.request();
-    rateValObs.setValue(getPlacesByIdRequester.data!.rate ?? 0);
+    rateValObs.setValue(getPlacesByIdRequester.data?.rate ?? 0);
     rateValObs.refresh();
   }
 
@@ -251,6 +253,7 @@ class PlaceDetailsController {
             }
           },
           isError: (error) {
+            loadingObs.setValue(false);
             AppSnackBar.showSimpleToast(msg: error.message);
             Navigator.pop(context);
           },
@@ -269,10 +272,17 @@ class PlaceDetailsController {
       //   Navigator.pop(context);
       //   return;
       // } else {
+      // Validate before calling the API (a 0-star rate used to be sent and
+      // then silently ignored, leaving the loader spinning).
+      if (rateObs.getValue() == 0) {
+        AppSnackBar.showSimpleToast(msg: Translate.of(context).rate);
+        return;
+      }
       var params = _addRateParams(placeId);
       loadingObs.setValue(true);
       var result = await getIt<PlacesRepository>().addRate(params);
-      if (rateObs.getValue() != 0) {
+      if (!context.mounted) return;
+      {
         result.when(
           isSuccess: (data) async {
             if (commentController.text.isNotEmpty) {
@@ -286,6 +296,8 @@ class PlaceDetailsController {
             }
           },
           isError: (error) {
+            loadingObs.setValue(false);
+            AppSnackBar.showSimpleToast(msg: error.message);
             Navigator.pop(context);
           },
         );
@@ -298,8 +310,9 @@ class PlaceDetailsController {
 
   void scrollOffsetListener() {
     scrollController.addListener(() {
-      var updateValue = scrollController.position.pixels > 180;
-      appBarBgObs.setValue(updateValue);
+      final updateValue = scrollController.position.pixels > 180;
+      // Only notify on change (it used to emit on every scroll frame).
+      if (updateValue != appBarBgObs.getValue()) appBarBgObs.setValue(updateValue);
     });
   }
 
@@ -310,7 +323,7 @@ class PlaceDetailsController {
       showModalBottomSheet(
         context: context,
         builder: (context) => RateDialog(
-          isRate: getPlacesByIdRequester.data!.isRate!,
+          isRate: getPlacesByIdRequester.data!.isRate ?? false,
           rate: getPlacesByIdRequester.data!.rate?.toDouble(),
           placeId: getPlacesByIdRequester.data!.id!,
           controller: this,
