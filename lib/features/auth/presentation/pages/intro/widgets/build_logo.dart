@@ -13,7 +13,7 @@ class BuildLogo extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surface,
           shape: BoxShape.circle,
-          boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.18), blurRadius: 30, offset: const Offset(0, 12))],
+          boxShadow: [BoxShadow(color: colors.primary.withOpacity(0.10), blurRadius: 24, offset: const Offset(0, 6))],
         ),
         child: Hero(tag: Res.logo, child: Image.asset(Res.logo, height: 88, width: 88)),
       ),
