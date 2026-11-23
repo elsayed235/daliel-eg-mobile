@@ -181,6 +181,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "filter": MessageLookupByLibrary.simpleMessage("بحث"),
         "findFavoritePlaceAroundLocation":
             MessageLookupByLibrary.simpleMessage("ابحث عن مكان معين ..."),
+        "follow": MessageLookupByLibrary.simpleMessage("متابعة"),
+        "follow_hint":
+            MessageLookupByLibrary.simpleMessage("تابع القسم ليصلك كل جديد"),
+        "following": MessageLookupByLibrary.simpleMessage("متابَع"),
         "forgetPass": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
         "from": MessageLookupByLibrary.simpleMessage("من"),
         "furnished": MessageLookupByLibrary.simpleMessage("مفروش"),
@@ -380,6 +384,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
         "started_date": MessageLookupByLibrary.simpleMessage("بدات"),
         "subCat": MessageLookupByLibrary.simpleMessage("القسم الفرعي"),
+        "sub_categories":
+            MessageLookupByLibrary.simpleMessage("الأقسام الفرعية"),
         "subscribe": MessageLookupByLibrary.simpleMessage("متابعة"),
         "subscribeDone":
             MessageLookupByLibrary.simpleMessage("تمت المتابعة بنجاح"),

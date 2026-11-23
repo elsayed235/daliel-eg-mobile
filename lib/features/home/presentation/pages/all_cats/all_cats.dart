@@ -11,114 +11,65 @@ class AllCats extends StatefulWidget {
 }
 
 class _AllCatsState extends State<AllCats> {
-  final AllCatsController controller = AllCatsController();
+  late final AllCatsController controller = AllCatsController(widget.cats);
+
+  static const _grid = SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 4,
+    mainAxisExtent: 108,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: InkWell(
-          onTap: () => AutoRouter.of(context).maybePop(true),
-          child: Icon(
-            Icons.arrow_back,
-            size: 22,
-            color: context.colors.primary,
-          ),
+        centerTitle: false,
+        leading: IconButton(
+          tooltip: Translate.of(context).back,
+          onPressed: () => AutoRouter.of(context).maybePop(true),
+          icon: const Icon(Icons.arrow_back_rounded),
         ),
-        backgroundColor: Colors.transparent,
-        title: Text(
-          Translate.of(context).popularCats,
-          style: const AppTextStyle.s14_w500(color: Colors.black),
-        ),
+        title: Text(Translate.of(context).browse_categories),
       ),
-      body: RequesterConsumer(
-        requester: controller.catsRequester,
-        failureBuilder: (context, error, callback) {
-          return Center(
-            child: InkWell(
-              onTap: () => callback.call(),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10).r,
-                ),
-                width: 100,
-                height: 100,
-                child: Text(
-                  Translate.of(context).tryAgain,
-                ),
-              ),
-            ),
-          );
-        },
-        successBuilder: (context, data, isLoading) => GridView.builder(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3,
-            childAspectRatio: 1.1,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
+      body: RefreshIndicator(
+        color: colors.primary,
+        onRefresh: () => controller.catsRequester.request(),
+        child: RequesterConsumer<List<CatModel>>(
+          requester: controller.catsRequester,
+          failureBuilder: (context, error, callback) => ListView(
+            children: [const SizedBox(height: 24), SectionErrorView(onRetry: callback)],
           ),
-          itemCount: widget.cats.length,
-          itemBuilder: (context, index) {
-            return CatItemWidget(
-              cat: widget.cats[index],
-              onTap: () => controller.onTabOnCategory(
-                data[index].type??1,
-                data,
-                context,
-                index,
-              ),
-            );
-          },
-        ),
-        loadingBuilder: (BuildContext context) {
-          return GridView.builder(
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              childAspectRatio: 1,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
+          // Uses the requester's data for both display and taps; the grid used
+          // to render `widget.cats` while taps read a different list.
+          successBuilder: (context, data, isLoading) => GridView.builder(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+            gridDelegate: _grid,
+            itemCount: data.length,
+            itemBuilder: (context, index) => CatItemWidget(
+              cat: data[index],
+              onTap: () => controller.onTabOnCategory(data[index].type ?? 0, data, context, index),
             ),
-            itemCount: 15,
-            itemBuilder: (context, index) {
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 5),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: context.colors.greyWhite,
-                  ),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                width: 90,
-                margin: const EdgeInsets.only(right: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    BaseShimmerWidget(
-                      child: Container(
-                        height: 40,
-                        width: 55,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10).r,
-                          color: context.colors.greyWhite,
-                        ),
-                      ),
-                    ),
-                    Gaps.vGap10,
-                    const Center(
-                      child: TextShimmer(
-                        lineWidthPercent: .1,
-                      ),
-                    )
-                  ],
-                ),
-              );
-            },
-          );
-        },
+          ),
+          loadingBuilder: (BuildContext context) => BaseShimmerWidget(
+            child: GridView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 32),
+              gridDelegate: _grid,
+              itemCount: 16,
+              itemBuilder: (_, __) => const Column(
+                children: [
+                  SizedBox(height: 4),
+                  SkeletonBox(width: 64, height: 64, radius: 18),
+                  SizedBox(height: 8),
+                  SkeletonBox(width: 52, height: 10),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

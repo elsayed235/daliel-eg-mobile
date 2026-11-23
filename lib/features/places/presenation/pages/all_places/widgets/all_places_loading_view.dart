@@ -5,11 +5,12 @@ class AllPlacesLoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: List.generate(
-          4,
-          (context) => const PlaceItemShimmer(allWidth: true),
+    return Column(
+      children: List.generate(
+        3,
+        (_) => const Padding(
+          padding: EdgeInsets.only(bottom: 14),
+          child: PlaceItemShimmer(allWidth: true),
         ),
       ),
     );

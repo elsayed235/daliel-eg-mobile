@@ -27,160 +27,83 @@ class _CatsPlacesState extends State<CatsPlaces> {
   }
 
   @override
+  void dispose() {
+    controller.pagingController.dispose();
+    super.dispose();
+  }
+
+  void _pop() => AutoRouter.of(context).maybePop(controller.isSubscribedObs.getValue());
+
+  @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
       appBar: AppBar(
-        leading: InkWell(
-          onTap: () => AutoRouter.of(context).maybePop(
-            controller.isSubscribedObs.getValue(),
-          ),
-          child: Icon(
-            Icons.arrow_back,
-            size: 22,
-            color: context.colors.primary,
-          ),
+        centerTitle: false,
+        leading: IconButton(
+          tooltip: Translate.of(context).back,
+          onPressed: _pop,
+          icon: const Icon(Icons.arrow_back_rounded),
         ),
-        backgroundColor: Colors.transparent,
-        title: Text(
-          widget.name,
-          style: AppTextStyle.s16_w800(color: context.colors.black),
-        ),
+        title: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
-          Padding(
-            padding: const EdgeInsets.only(top: 5.0),
-            child: ObsValueConsumer<bool>(
-                observable: controller.isSubscribedObs,
-                builder: (context, isSubscribed) {
-                  return InkWell(
-                    onTap: () => controller.onSubscribe(widget.id, context, isSubscribed),
-                    child: Text(
-                      isSubscribed
-                          ? Translate.of(context).unsubscribe
-                          : Translate.of(context).subscribe,
-                      style: AppTextStyle.s12_w600(color: context.colors.black),
-                    ),
-                  );
-                }),
-          ),
-          Gaps.hGap22
-        ],
-      ),
-      body: PagedListView<int, PlaceModel>(
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-        pagingController: controller.pagingController,
-        builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
-          noItemsFoundIndicatorBuilder: (context) => Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  Res.noPlaces,
-                  color: context.colors.primary,
-                  height: 100,
-                  width: 100,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  Translate.of(context).noPlaces,
-                  style: AppTextStyle.s16_w700(color: context.colors.primary),
-                )
-              ],
+          ObsValueConsumer<bool>(
+            observable: controller.isSubscribedObs,
+            builder: (context, isSubscribed) => FollowButton(
+              following: isSubscribed,
+              onTap: () => controller.onSubscribe(widget.id, context, isSubscribed),
             ),
           ),
-          firstPageProgressIndicatorBuilder: (context) {
-            return ObsValueConsumer<bool>(
-              observable: controller.isRefreshingObs,
-              builder: (context, value) => Visibility(
-                visible: value == false,
-                replacement: Center(
-                  child: CircularProgressIndicator(color: context.colors.primary),
-                ),
-                child: SizedBox(
-                  height: MediaQuery.of(context).size.height,
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 3,
-                    itemBuilder: (context, index) => const PlaceItemShimmer(allWidth: true),
-                    separatorBuilder: (BuildContext context, int index) {
-                      return const SizedBox(height: 16);
-                    },
-                  ),
+          const SizedBox(width: 12),
+        ],
+      ),
+      body: RefreshIndicator(
+        color: colors.primary,
+        onRefresh: () async => controller.pagingController.refresh(),
+        child: PagedListView<int, PlaceModel>.separated(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+          pagingController: controller.pagingController,
+          separatorBuilder: (_, __) => const SizedBox(height: 14),
+          builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
+            animateTransitions: true,
+            noItemsFoundIndicatorBuilder: (context) => EmptyStateView(
+              icon: Icons.storefront_outlined,
+              title: Translate.of(context).noPlaces,
+              message: Translate.of(context).follow_hint,
+            ),
+            firstPageErrorIndicatorBuilder: (context) => Padding(
+              padding: const EdgeInsets.only(top: 24),
+              child: SectionErrorView(onRetry: controller.pagingController.refresh),
+            ),
+            newPageErrorIndicatorBuilder: (context) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: SectionErrorView(onRetry: controller.pagingController.retryLastFailedRequest, height: 80),
+            ),
+            firstPageProgressIndicatorBuilder: (context) => Column(
+              children: List.generate(
+                3,
+                (_) => const Padding(
+                  padding: EdgeInsets.only(bottom: 14),
+                  child: PlaceItemShimmer(allWidth: true),
                 ),
               ),
-            );
-          },
-          itemBuilder: (context, item, index) {
-            return PlaceItemWidget(
-              onRecallData: () {
-                controller.pagingController.refresh();
-              },
-              cardMargin: const EdgeInsets.only(bottom: 10),
+            ),
+            newPageProgressIndicatorBuilder: (context) => const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(
+                child: SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2.6)),
+              ),
+            ),
+            itemBuilder: (context, item, index) => PlaceItemWidget(
+              // No refresh on return: it reset the list to page 1 and jumped
+              // the user back to the top after every place visit.
+              onRecallData: () {},
               isMyPlace: false,
               model: item,
-            );
-          },
+            ),
+          ),
         ),
       ),
-      // body: ObsValueConsumer<List<PlaceModel>>(
-      //   observable: controller.placesObs,
-      //   builder: (context, data) {
-      //     return Visibility(
-      //       visible: data.isNotEmpty,
-      //       replacement: Center(
-      //         child: Column(
-      //           mainAxisSize: MainAxisSize.min,
-      //           children: [
-      //             Image.asset(
-      //               Res.emptyFolder,
-      //               height: 100.h,
-      //               width: 100.w,
-      //               color: context.colors.primary,
-      //             ),
-      //             Gaps.vGap10,
-      //             Text(
-      //               Translate.of(context).noPlaces,
-      //               style: AppTextStyle.s14_w500(
-      //                 color: context.colors.primary,
-      //               ),
-      //             )
-      //           ],
-      //         ),
-      //       ),
-      //       child: ObsValueConsumer<bool>(
-      //         observable: controller.isLoadingObs,
-      //         builder:(context, value) =>  ListView.separated(
-      //           controller: controller.scrollController,
-      //           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      //           itemCount: data.length + (value ? 1 : 0),
-      //           itemBuilder: (context, index) => Visibility(
-      //             visible: index == data.length -1  ? false : true,
-      //             replacement: const Center(
-      //               child: CircularProgressIndicator(),
-      //             ),
-      //             child: PlaceItemWidget(
-      //                 onTap: () => controller.onChangeFav(
-      //                   data[index].isFav,
-      //                   data[index].id!,
-      //                   context,
-      //                 ),
-      //                 model: data[index],
-      //                 isMyPlace: false,
-      //                 refresh: () => controller.getCatPlace(widget.id, true),
-      //                 onRecallData: () => controller.getCatPlace(widget.id, true).then((value){
-      //                   setState(() {});
-      //                 })
-      //             ),
-      //           ),
-      //           separatorBuilder: (context, index) {
-      //             return const SizedBox(height: 16);
-      //           },
-      //         ),
-      //       ),
-      //     );
-      //   },
-      // ),
     );
   }
 }

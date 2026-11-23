@@ -28,5 +28,9 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../../core/helpers/utilities.dart';
 import '../../widgets/place_item_widget.dart';
 
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/follow_button.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+
 part 'cats_places.dart';
 part 'cats_places_controller.dart';

@@ -29,5 +29,9 @@ import 'package:flutter_tdd/features/profile/data/models/ad-model/ad_model.dart'
 import 'package:get/get.dart';
 import 'package:injectable/injectable.dart';
 
+import 'package:flutter_tdd/core/widgets/sections/follow_button.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+
 part 'sub_cats.dart';
 part 'sub_cats_controller.dart';

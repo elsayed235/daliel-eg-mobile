@@ -184,6 +184,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
         "findFavoritePlaceAroundLocation": MessageLookupByLibrary.simpleMessage(
             "Find your favorite place around your location"),
+        "follow": MessageLookupByLibrary.simpleMessage("Follow"),
+        "follow_hint": MessageLookupByLibrary.simpleMessage(
+            "Follow to get notified about new places"),
+        "following": MessageLookupByLibrary.simpleMessage("Following"),
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("Forget your password ?"),
         "from": MessageLookupByLibrary.simpleMessage("from"),
@@ -390,6 +394,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
         "started_date": MessageLookupByLibrary.simpleMessage("started"),
         "subCat": MessageLookupByLibrary.simpleMessage("Sub Category"),
+        "sub_categories":
+            MessageLookupByLibrary.simpleMessage("Sub-categories"),
         "subscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
         "subscribeDone": MessageLookupByLibrary.simpleMessage("Subscribe done"),
         "successAddPlace": MessageLookupByLibrary.simpleMessage(

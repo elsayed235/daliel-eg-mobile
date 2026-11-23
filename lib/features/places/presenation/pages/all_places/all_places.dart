@@ -21,38 +21,29 @@ class _AllPLacesState extends State<AllPLaces> {
 
   @override
   Widget build(BuildContext context) {
-    return RefreshIndicator(
-      onRefresh: () async => controller.pagingController.refresh(),
-      child: Scaffold(
+    return Scaffold(
         appBar: AppBar(
-          automaticallyImplyLeading: false,
-          leading: InkWell(
-            onTap: () => AutoRouter.of(context).maybePop(true),
-            child: Icon(
-              Icons.arrow_back,
-              size: 22,
-              color: context.colors.primary,
-            ),
+          centerTitle: false,
+          leading: IconButton(
+            tooltip: Translate.of(context).back,
+            onPressed: () => AutoRouter.of(context).maybePop(true),
+            icon: const Icon(Icons.arrow_back_rounded),
           ),
-          backgroundColor: Colors.transparent,
-          title: Text(
-            Translate.of(context).all_places,
-            style: const AppTextStyle.s14_w500(color: Colors.black),
-          ),
+          title: Text(Translate.of(context).all_places),
         ),
-        body: PagedListView<int, PlaceModel>(
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+        body: RefreshIndicator(
+          color: context.colors.primary,
+          onRefresh: () async => controller.pagingController.refresh(),
+          child: PagedListView<int, PlaceModel>(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           pagingController: controller.pagingController,
           builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
             itemBuilder: (context, item, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.only(bottom: 14),
                 child: PlaceItemWidget(
-                  onRecallData: () {
-                    controller.isRefreshingObs.setValue(true);
-                    controller.pagingController.refresh();
-                  },
-                  cardMargin: const EdgeInsets.only(bottom: 10),
+                  // No refresh on return (it reset the list and jumped to top).
+                  onRecallData: () {},
                   isMyPlace: false,
                   model: item,
                 ),

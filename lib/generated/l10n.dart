@@ -2909,6 +2909,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Follow`
+  String get follow {
+    return Intl.message(
+      'Follow',
+      name: 'follow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Following`
+  String get following {
+    return Intl.message(
+      'Following',
+      name: 'following',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Follow to get notified about new places`
+  String get follow_hint {
+    return Intl.message(
+      'Follow to get notified about new places',
+      name: 'follow_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sub-categories`
+  String get sub_categories {
+    return Intl.message(
+      'Sub-categories',
+      name: 'sub_categories',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

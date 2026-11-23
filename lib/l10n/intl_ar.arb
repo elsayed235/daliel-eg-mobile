@@ -285,5 +285,9 @@
   "no_results_for": "لا توجد نتائج لـ",
   "try_other_words": "جرّب كلمة أخرى أو تصفّح الأقسام",
   "clear": "مسح",
-  "search_type_more": "اكتب حرفين على الأقل للبحث"
+  "search_type_more": "اكتب حرفين على الأقل للبحث",
+  "follow": "متابعة",
+  "following": "متابَع",
+  "follow_hint": "تابع القسم ليصلك كل جديد",
+  "sub_categories": "الأقسام الفرعية"
 }

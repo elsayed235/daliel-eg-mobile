@@ -1,25 +1,32 @@
+// ignore_for_file: invalid_use_of_protected_member
+
 part of 'all_cats_imports.dart';
+
 class AllCatsController {
   final GetCatsRequester catsRequester = GetCatsRequester();
 
-  AllCatsController() {
-    getCats();
+  /// Shows the categories passed from home immediately (no skeleton flash),
+  /// then refreshes silently in the background.
+  AllCatsController(List<CatModel> initial) {
+    if (initial.isNotEmpty) {
+      catsRequester.successState(initial);
+      catsRequester.request();
+    } else {
+      getCats();
+    }
   }
 
   Future<void> getCats({bool loading = true}) async {
-    catsRequester.setLoadingState();
+    if (loading) catsRequester.setLoadingState();
     await catsRequester.request(fromRemote: false);
     await catsRequester.request();
   }
-  void onTabOnCategory(
-      int type, List<CatModel> data, BuildContext context, int index) async {
+
+  void onTabOnCategory(int type, List<CatModel> data, BuildContext context, int index) async {
+    final cat = data[index];
     if (type == 0) {
       AutoRouter.of(context).push(
-        SubCatsRoute(
-          id: data[index].id,
-          name: data[index].name ?? "",
-          isSubscribed: data[index].isFollow!,
-        ),
+        SubCatsRoute(id: cat.id, name: cat.name ?? "", isSubscribed: cat.isFollow ?? false),
       );
     } else if (type == 1) {
       AutoRouter.of(context).push(const RealStatesRoute());
@@ -27,6 +34,4 @@ class AllCatsController {
       AutoRouter.of(context).push(JobPageRoute(isUserJob: false));
     }
   }
-
-
 }

@@ -19,5 +19,10 @@ import 'package:flutter_tdd/res.dart';
 
 import '../../../../../core/helpers/di.dart';
 
+import 'package:flutter/services.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+
 part 'fav_places.dart';
 part 'fav_places_controller.dart';

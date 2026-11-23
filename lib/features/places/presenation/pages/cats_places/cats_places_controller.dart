@@ -24,15 +24,23 @@ class CatPLacesController {
     try {
       final newItems = await getCatPlaces(currentPage: pageKey, id: catId, true);
       loadTimesObs.setValue(loadTimesObs.getValue() + 1);
-      final isLastPage = newItems.data!.length < _pageSize;
+      final items = newItems.data;
+      if (items == null) {
+        // Error result: surface it to the list (retry UI) instead of
+        // crashing on `data!`.
+        pagingController.error = newItems;
+        return;
+      }
+      final isLastPage = items.length < _pageSize;
       if (isLastPage) {
-        pagingController.appendLastPage(newItems.data!.reversed.toList());
+        pagingController.appendLastPage(items.reversed.toList());
       } else {
-        final nextPageKey = pageKey +1;
-        pagingController.appendPage(newItems.data!.reversed.toList(), nextPageKey);
+        pagingController.appendPage(items.reversed.toList(), pageKey + 1);
       }
     } catch (error) {
-      rethrow ;
+      // Was `rethrow`: the paging controller never learned about the failure
+      // and the loader spun forever.
+      pagingController.error = error;
     }
   }
 

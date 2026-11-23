@@ -19,69 +19,55 @@ class _FavPlacesState extends State<FavPlaces> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        title: Text(
-          Translate.of(context).favourites,
-          style: AppTextStyle.s20_w600(color: context.colors.black),
-        ),
-      ),
-      body: RequesterConsumer<List<PlaceModel>>(
-        requester: controller.getFavPlacesRequester,
-        failureBuilder: (context, error, callback) => SizedBox(
-          child: Text(
-            error.toString(),
-            style: AppTextStyle.s20_w600(color: context.colors.black),
+      appBar: AppBar(centerTitle: false, title: Text(Translate.of(context).favourites)),
+      body: RefreshIndicator(
+        color: colors.primary,
+        onRefresh: controller.getFavouritePlaces,
+        child: RequesterConsumer<List<PlaceModel>>(
+          requester: controller.getFavPlacesRequester,
+          // Used to print the raw exception text to users.
+          failureBuilder: (context, error, callback) => ListView(
+            children: [const SizedBox(height: 24), SectionErrorView(onRetry: callback)],
           ),
-        ),
-        loadingBuilder: (context) => ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-          itemCount: 3,
-          itemBuilder: (context, index) => const PlaceItemShimmer(),
-        ),
-        successBuilder: (context, data, isLoading) {
-          return Visibility(
-            visible: data.isNotEmpty,
-            replacement: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
+          loadingBuilder: (context) => ListView.separated(
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            itemCount: 3,
+            separatorBuilder: (_, __) => const SizedBox(height: 14),
+            itemBuilder: (context, index) => const PlaceItemShimmer(allWidth: true),
+          ),
+          successBuilder: (context, data, isLoading) {
+            if (data.isEmpty) {
+              return ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 children: [
-                  Image.asset(
-                    Res.noPlaces,
-                    color: context.colors.primary,
-                    height: 100,
-                    width: 100,
+                  SizedBox(height: MediaQuery.sizeOf(context).height * 0.15),
+                  EmptyStateView(
+                    icon: Icons.favorite_border_rounded,
+                    title: Translate.of(context).noFavouritePlaces,
+                    actionLabel: Translate.of(context).browse_categories,
+                    onAction: () => AutoRouter.of(context).maybePop(),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    Translate.of(context).noFavouritePlaces,
-                    style: AppTextStyle.s16_w700(color: context.colors.primary),
-                  )
                 ],
-              ),
-            ),
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+              );
+            }
+            return ListView.separated(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               itemCount: data.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 14),
               itemBuilder: (context, index) => PlaceItemWidget(
+                key: ValueKey(data[index].id),
                 model: data[index],
                 isMyPlace: false,
-                onTap: () async {
-                  await controller.onChangeFav(data[index].id!, context);
-                  data.removeAt(index);
-                  setState(() {});
-                },
-                onRecallData: () => controller.getFavouritePlaces().then(
-                  (value) {
-                    setState(() {});
-                  },
-                ),
+                onTap: () => controller.removeFavourite(data[index], context),
+                onRecallData: controller.getFavouritePlaces,
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

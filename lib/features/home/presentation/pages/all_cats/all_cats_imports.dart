@@ -14,5 +14,7 @@ import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
 import 'package:flutter_tdd/features/home/domain/requesters/get_cats_requester.dart';
 import 'package:flutter_tdd/features/home/presentation/widgets/cat_item_widget.dart';
 
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+
 part 'all_cats.dart';
 part 'all_cats_controller.dart';

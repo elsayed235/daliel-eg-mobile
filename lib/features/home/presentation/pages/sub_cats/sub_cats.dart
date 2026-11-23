@@ -15,6 +15,13 @@ class SubCats extends StatefulWidget {
 class _SubCatsState extends State<SubCats> {
   late SubCatsController controller;
 
+  static const _grid = SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 4,
+    mainAxisExtent: 108,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  );
+
   @override
   void initState() {
     controller = SubCatsController(widget.id, widget.isSubscribed);
@@ -23,185 +30,143 @@ class _SubCatsState extends State<SubCats> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final bannerW = MediaQuery.sizeOf(context).width - 32;
+    final bannerH = bannerW / 2.3;
+
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: InkWell(
-          onTap: () => AutoRouter.of(context).maybePop(true),
-          child: Icon(
-            Icons.arrow_back,
-            size: 22,
-            color: context.colors.primary,
+        centerTitle: false,
+        leading: IconButton(
+          tooltip: Translate.of(context).back,
+          onPressed: () => AutoRouter.of(context).maybePop(true),
+          icon: const Icon(Icons.arrow_back_rounded),
+        ),
+        title: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [
+          ObsValueConsumer<bool>(
+            observable: controller.isSubscribedObs,
+            builder: (context, isSubscribed) => FollowButton(
+              following: isSubscribed,
+              onTap: () => controller.onSubscribe(widget.id, context, isSubscribed),
+            ),
           ),
-        ),
-        backgroundColor: Colors.transparent,
-        title: Text(
-          widget.name,
-          style: const AppTextStyle.s14_w500(color: Colors.black),
-        ),
+          const SizedBox(width: 12),
+        ],
       ),
-      body: Column(
-        children: [
-          RequesterConsumer<List<AdModel>>(
-            requester: controller.adsRequester,
-            successBuilder: (context, data, isLoading) {
-              return Visibility(
-                visible: data.isNotEmpty,
-                child: SizedBox(
-                  height: 160,
-                  child: Swiper(
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: InkWell(
-                          onTap: () {
-                            if (data[index].url != null) {
-                              Utilities.lunchUrl(data[index].url!);
-                            } else if (data[index].place != null) {
-                              AutoRouter.of(context).push(PlaceDetailsRoute(id: data[index].place!.id!, isMyPlace: false));
-                            } else {
-                              AutoRouter.of(context).push(ImageZoomRoute(images: [data[index].img??''], position: index));
-                            }
-                          },
-                          child: CachedImage(
-                            zoomImage: false,
-                            haveRadius: true,
-                            borderRadius: BorderRadius.circular(10).r,
-                            fit: BoxFit.fill,
-                            url: data[index].img??'',
-                          ),
-                        ),
-                      );
-                    },
-                    autoplay: true,
-                    duration: 800,
-                    itemCount: data.length,
-                  ),
-                ),
-              );
-            },
-            failureBuilder: (context, error, callback) {
-              return const Text(
-                "Some thing went wrong please try again",
-                style: AppTextStyle.s12_w600(
-                  color: Colors.black,
-                ),
-              );
-            },
-            loadingBuilder: (context) {
-              return BaseShimmerWidget(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 16),
-                  height: 160,
-                  width: MediaQuery.of(context).size.width,
-                  decoration: BoxDecoration(
-                    color: context.colors.greyWhite,
-                    borderRadius: BorderRadius.circular(10).r,
-                    border: Border.all(color: context.colors.greyWhite)
-                  ),
-                ),
-              );
-            },
-          ),
-          Gaps.vGap14,
-          RequesterConsumer(
-            failureBuilder: (context, error, callback) {
-              return Center(
-                child: InkWell(
-                  onTap: () => callback.call(),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10).r,
-                    ),
-                    width: 100,
-                    height: 100,
-                    child: Text(
-                      Translate.of(context).tryAgain,
-                    ),
-                  ),
-                ),
-              );
-            },
-            requester: controller.subCatsRequester,
-            successBuilder: (context, data, isLoading) {
-              return Expanded(
-                child: GridView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    childAspectRatio: 1.1,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                  ),
-                  itemCount: data.length,
-                  itemBuilder: (context, index) {
-                    return CatItemWidget(
-                      cat: data[index],
-                      onTap: () async {
-                        bool? result = await AutoRouter.of(context).push(
-                          CatsPlacesRoute(
-                            id: data[index].id,
-                            name: data[index].name ?? "",
-                            isSubscribed: data[index].isFollow!,
-                          ),
-                        ) as bool?;
-                        if (result != null) {
-                          controller.getSubCats();
-                        }
-                      },
-                    );
-                  },
-                ),
-              );
-            },
-            loadingBuilder: (BuildContext context) {
-              return Expanded(
-                child: GridView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                    childAspectRatio: 1,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                  ),
-                  itemCount: 9,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: context.colors.greyWhite,
-                        ),
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      width: 90,
-                      margin: const EdgeInsets.only(right: 10),
-                      child: Column(
-                        children: [
-                          BaseShimmerWidget(
-                            child: Container(
-                              height: 40,
-                              width: 55,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10).r,
-                                color: context.colors.greyWhite,
+      body: RefreshIndicator(
+        color: colors.primary,
+        onRefresh: () => controller.getSubCats(loading: false),
+        child: CustomScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            // Sponsored banner for this category (collapses when none/failed).
+            SliverToBoxAdapter(
+              child: RequesterConsumer<List<AdModel>>(
+                requester: controller.adsRequester,
+                successBuilder: (context, data, isLoading) {
+                  if (data.isEmpty) return const SizedBox.shrink();
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: SizedBox(
+                      height: bannerH,
+                      child: Swiper(
+                        itemCount: data.length,
+                        autoplay: data.length > 1,
+                        autoplayDelay: 4500,
+                        loop: data.length > 1,
+                        itemBuilder: (context, index) {
+                          final ad = data[index];
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Material(
+                              color: colors.shimmerBase,
+                              borderRadius: BorderRadius.circular(18),
+                              clipBehavior: Clip.antiAlias,
+                              child: InkWell(
+                                onTap: () {
+                                  if ((ad.url ?? '').isNotEmpty) {
+                                    Utilities.lunchUrl(ad.url!);
+                                  } else if (ad.place?.id != null) {
+                                    AutoRouter.of(context).push(PlaceDetailsRoute(id: ad.place!.id!, isMyPlace: false));
+                                  } else if ((ad.img ?? '').isNotEmpty) {
+                                    AutoRouter.of(context).push(ImageZoomRoute(images: [ad.img!], position: 0));
+                                  }
+                                },
+                                child: CachedImage(
+                                  zoomImage: false,
+                                  haveRadius: false,
+                                  fit: BoxFit.cover,
+                                  width: bannerW,
+                                  height: bannerH,
+                                  url: ad.img ?? '',
+                                ),
                               ),
                             ),
-                          ),
-                          Gaps.vGap10,
-                          const TextShimmer(
-                            lineWidthPercent: .1,
-                          )
-                        ],
+                          );
+                        },
                       ),
-                    );
-                  },
+                    ),
+                  );
+                },
+                failureBuilder: (context, error, callback) => const SizedBox.shrink(),
+                loadingBuilder: (context) => Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: BaseShimmerWidget(child: SkeletonBox(width: bannerW, height: bannerH, radius: 18)),
                 ),
-              );
-            },
-          ),
-        ],
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 20, 16, 8),
+                child: Text(
+                  Translate.of(context).sub_categories,
+                  style: AppTextStyle.s18_w700(color: colors.ink),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: RequesterConsumer<List<CatModel>>(
+                requester: controller.subCatsRequester,
+                failureBuilder: (context, error, callback) => SectionErrorView(onRetry: callback),
+                successBuilder: (context, data, isLoading) {
+                  if (data.isEmpty) {
+                    return EmptyStateView(icon: Icons.category_outlined, title: Translate.of(context).no_data);
+                  }
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
+                    gridDelegate: _grid,
+                    itemCount: data.length,
+                    itemBuilder: (context, index) => CatItemWidget(
+                      cat: data[index],
+                      onTap: () => controller.onTabOnCategory(0, data, context, index),
+                    ),
+                  );
+                },
+                // Same grid as the loaded state so nothing jumps (was 4 → 3 cols).
+                loadingBuilder: (BuildContext context) => GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 32),
+                  gridDelegate: _grid,
+                  itemCount: 12,
+                  itemBuilder: (_, __) => const BaseShimmerWidget(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 4),
+                        SkeletonBox(width: 64, height: 64, radius: 18),
+                        SizedBox(height: 8),
+                        SkeletonBox(width: 52, height: 10),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

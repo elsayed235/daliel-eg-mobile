@@ -13,10 +13,10 @@ class SubCatsController {
     isSubscribedObs.setValue(isSubscribed);
     isSubscribedObs.refresh();
   }
-  Future<void> getAds ()async{
+  Future<void> getAds() async {
     adsRequester.setLoadingState();
-    adsRequester.request();
-    adsRequester.request(fromRemote: true);
+    await adsRequester.request(fromRemote: false);
+    await adsRequester.request(fromRemote: true);
   }
   void onTabOnCategory(
       int type, List<CatModel> data, BuildContext context, int index) async {
@@ -25,7 +25,7 @@ class SubCatsController {
         CatsPlacesRoute(
           id: data[index].id,
           name: data[index].name ?? "",
-          isSubscribed: data[index].isFollow!,
+          isSubscribed: data[index].isFollow ?? false,
         ),
       ) as bool?;
       if (result != null) {
@@ -46,7 +46,7 @@ class SubCatsController {
     } else {
       subscribe(params, context);
     }
-    getSubCats();
+    getSubCats(loading: false);
   }
 
   void subscribe(
@@ -85,9 +85,10 @@ class SubCatsController {
     );
   }
 
-  void getSubCats() {
-    subCatsRequester.setLoadingState();
-    subCatsRequester.request(fromRemote: true);
-    subCatsRequester.request();
+  Future<void> getSubCats({bool loading = true}) async {
+    if (loading) subCatsRequester.setLoadingState();
+    // Cache first, then network (it fired two network calls in parallel).
+    await subCatsRequester.request(fromRemote: false);
+    await subCatsRequester.request();
   }
 }
