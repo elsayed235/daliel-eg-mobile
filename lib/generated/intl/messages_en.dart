@@ -363,6 +363,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "Search restaurants, pharmacies, doctors…"),
+        "search_prefix": MessageLookupByLibrary.simpleMessage("Search for"),
+        "search_rotating_hints": MessageLookupByLibrary.simpleMessage(
+            "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"),
         "search_type_more": MessageLookupByLibrary.simpleMessage(
             "Type at least 2 characters to search"),
         "section_error":

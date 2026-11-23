@@ -2949,6 +2949,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Search for`
+  String get search_prefix {
+    return Intl.message(
+      'Search for',
+      name: 'search_prefix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `restaurants،pharmacies،doctors،cafés،supermarkets،repair shops`
+  String get search_rotating_hints {
+    return Intl.message(
+      'restaurants،pharmacies،doctors،cafés،supermarkets،repair shops',
+      name: 'search_rotating_hints',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

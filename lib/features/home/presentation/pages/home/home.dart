@@ -31,9 +31,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             builder: (context, value) {
               return Scaffold(
                 extendBody: true,
-                body: TabBarView(
-                  controller: controller.tabController,
-                  physics: const NeverScrollableScrollPhysics(),
+                // Fade-through between tabs. TabBarView.animateTo slid through
+                // every tab in between (e.g. Home → Profile passed 2 screens).
+                body: FadeIndexedStack(
+                  index: value,
                   children: controller.buildScreens(context),
                 ),
                 floatingActionButton: value == 0 ? const AddLocationButton() : null,

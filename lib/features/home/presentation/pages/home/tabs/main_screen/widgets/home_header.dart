@@ -9,49 +9,66 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final hour = DateTime.now().hour;
-    final greeting = (hour >= 4 && hour < 12)
-        ? Translate.of(context).greeting_morning
-        : Translate.of(context).greeting_evening;
+    final greeting =
+        (hour >= 4 && hour < 12) ? Translate.of(context).greeting_morning : Translate.of(context).greeting_evening;
 
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [colors.primarySoft, colors.background],
-        ),
-      ),
-      padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 12, 16, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: BlocBuilder<UserCubit, UserState>(
-                  builder: (context, state) {
-                    final name = state.model?.userName.trim().split(' ').first ?? '';
-                    return Text(
-                      name.isEmpty
-                          ? greeting
-                          : "$greeting${Localizations.localeOf(context).languageCode == "ar" ? "، " : ", "}$name",
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.s14_w500(color: colors.textColor),
-                    );
-                  },
-                ),
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [colors.primarySoft, colors.background],
               ),
-              const _CityChip(),
+            ),
+          ),
+        ),
+        // Quiet ambient motion behind the greeting.
+        Positioned.fill(
+          child: AmbientOrbs(
+            colors: [
+              colors.primary.withOpacity(0.16),
+              colors.secondary.withOpacity(0.14),
+              colors.primaryLight.withOpacity(0.5),
             ],
           ),
-          const SizedBox(height: 6),
-          Text(
-            Translate.of(context).home_headline,
-            style: AppTextStyle.s24_w700(color: colors.ink).copyWith(height: 1.35),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 12, 16, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: BlocBuilder<UserCubit, UserState>(
+                      builder: (context, state) {
+                        final name = state.model?.userName.trim().split(' ').first ?? '';
+                        return Text(
+                          name.isEmpty
+                              ? greeting
+                              : "$greeting${Localizations.localeOf(context).languageCode == "ar" ? "، " : ", "}$name",
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyle.s14_w500(color: colors.textColor),
+                        );
+                      },
+                    ),
+                  ),
+                  const _CityChip(),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                Translate.of(context).home_headline,
+                style: AppTextStyle.s24_w700(color: colors.ink).copyWith(height: 1.35),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -72,8 +89,8 @@ class _CityChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.location_on_rounded, size: 16, color: colors.primary),
-          const SizedBox(width: 4),
+          PulseDot(color: colors.primary, size: 7),
+          const SizedBox(width: 2),
           Text(
             Translate.of(context).your_city,
             style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.2),
@@ -138,10 +155,14 @@ class HomeSearchBar extends StatelessWidget {
             Icon(Icons.search_rounded, color: colors.primary, size: 22),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                Translate.of(context).search_hint_home,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              child: RotatingHintText(
+                prefix: Translate.of(context).search_prefix,
+                words: Translate.of(context)
+                    .search_rotating_hints
+                    .split(RegExp(r'[،,]'))
+                    .map((e) => e.trim())
+                    .where((e) => e.isNotEmpty)
+                    .toList(),
                 style: AppTextStyle.s14_w400(color: colors.grey),
               ),
             ),

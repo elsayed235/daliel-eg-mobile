@@ -289,5 +289,7 @@
   "follow": "Follow",
   "following": "Following",
   "follow_hint": "Follow to get notified about new places",
-  "sub_categories": "Sub-categories"
+  "sub_categories": "Sub-categories",
+  "search_prefix": "Search for",
+  "search_rotating_hints": "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"
 }

@@ -289,5 +289,7 @@
   "follow": "متابعة",
   "following": "متابَع",
   "follow_hint": "تابع القسم ليصلك كل جديد",
-  "sub_categories": "الأقسام الفرعية"
+  "sub_categories": "الأقسام الفرعية",
+  "search_prefix": "ابحث عن",
+  "search_rotating_hints": "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"
 }

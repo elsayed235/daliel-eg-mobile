@@ -353,6 +353,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "ابحث عن مطعم، صيدلية، طبيب..."),
+        "search_prefix": MessageLookupByLibrary.simpleMessage("ابحث عن"),
+        "search_rotating_hints": MessageLookupByLibrary.simpleMessage(
+            "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"),
         "search_type_more":
             MessageLookupByLibrary.simpleMessage("اكتب حرفين على الأقل للبحث"),
         "section_error":

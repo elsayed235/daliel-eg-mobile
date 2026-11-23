@@ -3,22 +3,16 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 
-List<CustomRoute> jobRoutes = [
+List<AutoRoute> jobRoutes = [
 
-  CustomRoute(
+  AutoRoute(
     page: JobPageRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: UserJobsPageRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: AddAndEditJobPageRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
 
 ];

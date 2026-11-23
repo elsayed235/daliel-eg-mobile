@@ -3,24 +3,16 @@ import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 
 
 var realStatesRoutes = [
-  CustomRoute(
+  AutoRoute(
     page: AddRealStateRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: RealEstateDetailsRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: EditRealStateRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: MyRealEStateRouter.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
 ];

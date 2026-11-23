@@ -2,14 +2,13 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 
 var generalRoutes = [
-  CustomRoute(
+  AutoRoute(
     page: Terms.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
+  // Full-screen image viewer fades in over the current page.
   CustomRoute(
     page: ImageZoomRoute.page,
     transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
+    durationInMilliseconds: 220,
   ),
 ];

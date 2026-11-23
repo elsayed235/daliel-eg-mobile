@@ -2,34 +2,22 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 
 var profileRoutes = [
-  CustomRoute(
+  AutoRoute(
     page: ProfileRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: EditProfileRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: SettingsRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: ContactUsRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: FAQRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: SubscriptionsRouter.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
 ];

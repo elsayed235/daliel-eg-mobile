@@ -2,30 +2,23 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 
 var baseRoute = [
+  // Splash → home: quick cross-fade (a slide would feel odd here).
   CustomRoute(
     page: Home.page,
     path: '/',
     transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
+    durationInMilliseconds: 280,
   ),
-  CustomRoute(
+  AutoRoute(
     page: SubCatsRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: FilterRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: AllCatsRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
-  CustomRoute(
+  AutoRoute(
     page: RealStatesRoute.page,
-    transitionsBuilder: TransitionsBuilders.fadeIn,
-    durationInMilliseconds: 500,
   ),
 ];

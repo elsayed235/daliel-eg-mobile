@@ -30,5 +30,7 @@ import 'package:new_version_plus/new_version_plus.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 
+import 'package:flutter_tdd/core/widgets/motion/fade_indexed_stack.dart';
+
 part 'home.dart';
 part 'home_controller.dart';
