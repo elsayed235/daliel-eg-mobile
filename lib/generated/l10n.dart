@@ -2969,6 +2969,56 @@ class S {
       args: [],
     );
   }
+
+  /// `My account`
+  String get account_section {
+    return Intl.message(
+      'My account',
+      name: 'account_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support & security`
+  String get support_section {
+    return Intl.message(
+      'Support & security',
+      name: 'support_section',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guest`
+  String get guest {
+    return Intl.message(
+      'Guest',
+      name: 'guest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to get new offers and updates from categories you follow`
+  String get notifications_guest_msg {
+    return Intl.message(
+      'Sign in to get new offers and updates from categories you follow',
+      name: 'notifications_guest_msg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Follow the categories you care about and updates will show up here`
+  String get notifications_empty_msg {
+    return Intl.message(
+      'Follow the categories you care about and updates will show up here',
+      name: 'notifications_empty_msg',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

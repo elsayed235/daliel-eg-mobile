@@ -12,7 +12,8 @@ import 'package:flutter_tdd/core/widgets/CachedImage.dart';
 import 'package:flutter_tdd/features/auth/presentation/manager/user_cubit/user_cubit.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/more/more_imports.dart';
 import 'package:flutter_tdd/res.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 
 
 part './edit_profile_button.dart';

@@ -36,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "aboutUs": MessageLookupByLibrary.simpleMessage("معلومات عنا"),
         "about_place": MessageLookupByLibrary.simpleMessage("عن المكان"),
         "access_denied": MessageLookupByLibrary.simpleMessage("تم رفض الوصول"),
+        "account_section": MessageLookupByLibrary.simpleMessage("حسابي"),
         "add": MessageLookupByLibrary.simpleMessage("إضافة"),
         "addNewPlace": MessageLookupByLibrary.simpleMessage("إضافة مكان جديد"),
         "addNewRealEState":
@@ -191,6 +192,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
         "greeting_evening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
         "greeting_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
+        "guest": MessageLookupByLibrary.simpleMessage("زائر"),
         "hi": MessageLookupByLibrary.simpleMessage("مرحبا"),
         "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
         "home_headline":
@@ -283,6 +285,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
+        "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
+            "تابع الأقسام التي تهمك ليصلك كل جديد هنا"),
+        "notifications_guest_msg": MessageLookupByLibrary.simpleMessage(
+            "سجّل الدخول لتصلك العروض الجديدة وتحديثات الأقسام التي تتابعها"),
         "offerName": MessageLookupByLibrary.simpleMessage("اسم العرض"),
         "offers": MessageLookupByLibrary.simpleMessage("العروض"),
         "officialTiming": MessageLookupByLibrary.simpleMessage("الوقت الأساسي"),
@@ -397,6 +403,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "successfully_Logged_in":
             MessageLookupByLibrary.simpleMessage("تم تسجيل الدخول بنجاح"),
         "support": MessageLookupByLibrary.simpleMessage("الدعم"),
+        "support_section":
+            MessageLookupByLibrary.simpleMessage("الدعم والأمان"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("إضغط مره أخري للخروج"),
         "to": MessageLookupByLibrary.simpleMessage("الى"),

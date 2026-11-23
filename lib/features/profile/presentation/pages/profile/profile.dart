@@ -29,17 +29,19 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      child: ObsValueConsumer(
-        observable: controller.introPageBloc,
-        builder: (context, data) {
-          return AnimatedSwitcher(
-            duration: const Duration(seconds: 1),
-            child: controller.introScreens()[data.index],
-          );
-        },
-      ),
-      onWillPop: () async => await SystemNavigator.pop().then((value) => true),
+    // No WillPopScope here: this tab lives inside Home, which already handles
+    // back ("tap again to exit"). The old SystemNavigator.pop() exited the app
+    // on the first back press from anywhere once this tab had been opened.
+    return ObsValueConsumer(
+      observable: controller.introPageBloc,
+      builder: (context, data) {
+        return AnimatedSwitcher(
+          duration: AppMotion.slow,
+          switchInCurve: AppMotion.enter,
+          switchOutCurve: AppMotion.exit,
+          child: KeyedSubtree(key: ValueKey(data), child: controller.introScreens()[data.index]),
+        );
+      },
     );
   }
 }

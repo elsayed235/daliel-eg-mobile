@@ -5,38 +5,32 @@ class MoreAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String userImage = context.watch<UserCubit>().state.model?.imgProfile??"" ;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Visibility(
-          visible: userImage != "",
-          replacement: Container(
-            alignment: Alignment.bottomRight,
-            width: 72,
-            height: 72,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              image: DecorationImage(
+    final colors = context.colors;
+    final userImage = context.watch<UserCubit>().state.model?.imgProfile ?? "";
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(colors: [colors.primary, colors.secondary]),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(2),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface),
+        child: userImage.isEmpty
+            ? CircleAvatar(
+                radius: 32,
+                backgroundColor: colors.primarySoft,
+                child: Icon(Icons.person_rounded, size: 34, color: colors.primary),
+              )
+            : CachedImage(
+                width: 64,
+                height: 64,
+                boxShape: BoxShape.circle,
+                haveRadius: false,
                 fit: BoxFit.cover,
-                image: AssetImage(
-                  Res.icon,
-                ),
+                url: userImage,
               ),
-            ),
-          ),
-          child: CachedImage(
-            width: 100,
-            height: 80,
-            boxShape: BoxShape.circle,
-            haveRadius: false,
-            fit: BoxFit.cover,
-            url: context.watch<UserCubit>().state.model?.imgProfile??"",
-          ),
-        ),
-        const SizedBox(width: 15),
-        const MoreGreeting(),
-      ],
+      ),
     );
   }
 }

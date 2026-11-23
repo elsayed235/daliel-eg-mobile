@@ -291,5 +291,10 @@
   "follow_hint": "تابع القسم ليصلك كل جديد",
   "sub_categories": "الأقسام الفرعية",
   "search_prefix": "ابحث عن",
-  "search_rotating_hints": "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"
+  "search_rotating_hints": "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة",
+  "account_section": "حسابي",
+  "support_section": "الدعم والأمان",
+  "guest": "زائر",
+  "notifications_guest_msg": "سجّل الدخول لتصلك العروض الجديدة وتحديثات الأقسام التي تتابعها",
+  "notifications_empty_msg": "تابع الأقسام التي تهمك ليصلك كل جديد هنا"
 }

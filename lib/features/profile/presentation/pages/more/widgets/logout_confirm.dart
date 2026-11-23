@@ -20,7 +20,7 @@ class ConfirmDialog extends StatelessWidget {
             color: context.colors.black,
             fontSize: 16,
             fontWeight: FontWeight.w600,
-            fontFamily: GoogleFonts.cairo().fontFamily,
+
           ),
         ),
         actions: [
@@ -30,7 +30,7 @@ class ConfirmDialog extends StatelessWidget {
               style:  TextStyle(
                 fontSize: 14,
                 color: Colors.black,
-                fontFamily: GoogleFonts.cairo().fontFamily,
+
               ),
             ),
             onPressed: () => Navigator.pop(context),
@@ -41,7 +41,7 @@ class ConfirmDialog extends StatelessWidget {
               style:  TextStyle(
                 fontSize: 14,
                 color: Colors.black,
-                fontFamily: GoogleFonts.cairo().fontFamily,
+
 
               ),
             ),

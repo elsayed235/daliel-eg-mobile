@@ -5,36 +5,34 @@ class LoadingNotifyItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5).r,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: context.colors.white,
-        borderRadius: BorderRadius.circular(8).r,
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.borderColor),
       ),
-      child: Row(
-        children: [
-          BaseShimmerWidget(
-            child: Container(
-              width: 40,
-              height: 40,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(6),
-                ),
+      child: const BaseShimmerWidget(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SkeletonBox(width: 42, height: 42, radius: 14),
+            SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SkeletonBox(height: 12),
+                  SizedBox(height: 8),
+                  SkeletonBox(height: 12, width: 160),
+                  SizedBox(height: 10),
+                  SkeletonBox(height: 10, width: 70),
+                ],
               ),
             ),
-          ),                Gaps.hGap10,
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextShimmer(),
-                TextShimmer(lineWidthPercent: 1,),
-              ],
-            ),
-          )
-        ],
+          ],
+        ),
       ),
     );
   }

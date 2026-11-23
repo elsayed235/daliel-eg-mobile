@@ -291,5 +291,10 @@
   "follow_hint": "Follow to get notified about new places",
   "sub_categories": "Sub-categories",
   "search_prefix": "Search for",
-  "search_rotating_hints": "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"
+  "search_rotating_hints": "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops",
+  "account_section": "My account",
+  "support_section": "Support & security",
+  "guest": "Guest",
+  "notifications_guest_msg": "Sign in to get new offers and updates from categories you follow",
+  "notifications_empty_msg": "Follow the categories you care about and updates will show up here"
 }

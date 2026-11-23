@@ -36,6 +36,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
         "about_place": MessageLookupByLibrary.simpleMessage("About"),
         "access_denied": MessageLookupByLibrary.simpleMessage("Access denied"),
+        "account_section": MessageLookupByLibrary.simpleMessage("My account"),
         "add": MessageLookupByLibrary.simpleMessage("Add"),
         "addNewPlace": MessageLookupByLibrary.simpleMessage("Add New Place"),
         "addNewRealEState":
@@ -197,6 +198,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Good evening"),
         "greeting_morning":
             MessageLookupByLibrary.simpleMessage("Good morning"),
+        "guest": MessageLookupByLibrary.simpleMessage("Guest"),
         "hi": MessageLookupByLibrary.simpleMessage("Hi"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "home_headline": MessageLookupByLibrary.simpleMessage(
@@ -289,6 +291,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("No results for"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+        "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
+            "Follow the categories you care about and updates will show up here"),
+        "notifications_guest_msg": MessageLookupByLibrary.simpleMessage(
+            "Sign in to get new offers and updates from categories you follow"),
         "offerName": MessageLookupByLibrary.simpleMessage("Offer Name"),
         "offers": MessageLookupByLibrary.simpleMessage("Offers"),
         "officialTiming":
@@ -406,6 +412,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "successfully_Logged_in":
             MessageLookupByLibrary.simpleMessage("Successfully Logged in"),
         "support": MessageLookupByLibrary.simpleMessage("Support"),
+        "support_section":
+            MessageLookupByLibrary.simpleMessage("Support & security"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("Tap again to exit"),
         "to": MessageLookupByLibrary.simpleMessage("to"),

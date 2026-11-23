@@ -7,109 +7,55 @@ class MoreItemList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = Translate.of(context);
     return Expanded(
       child: ListView(
-        padding: const EdgeInsets.only(right: 36, left: 36),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 140),
         children: [
-          MoreItemWidget(
-            assetName: Res.voucher,
-            title: Translate.of(context).favourites,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.fav,
-          ),
-          MoreItemWidget(
-            assetName: Res.voucher,
-            title: Translate.of(context).myPlaces,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.myPlaces,
-          ),
-          MoreItemWidget(
-            assetName: Res.passwordMore,
-            title: Translate.of(context).change_password,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.changePassword,
-            width: 35, height: 35,
-          ),
-          // MoreItemWidget(
-          //   assetName: Res.settings,
-          //   title: Translate.of(context).settings,
-          //   shadowColor: context.colors.primary,
-          //   controller: controller,
-          //   tab: MoreTabs.settings,
-          // ),
-          // MoreItemWidget(
-          //   assetName: Res.jobIcon,
-          //   title: Translate.of(context).jobs,
-          //   width: 25, height: 25,
-          //   shadowColor: context.colors.primary,
-          //   controller: controller,
-          //   tab: MoreTabs.jobs,
-          // ),
-          MoreItemWidget(
-            assetName: Res.userJobIcon,
-            title: Translate.of(context).my_jobs,
-            width: 25, height: 25,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.userJob,
-          ),
-          MoreItemWidget(
-            assetName: Res.subscription,
-            title: Translate.of(context).mySubscriptions,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.subscriptions,
-            isSvg: false,
-          ),
-          MoreItemWidget(
-            assetName: Res.building,
-            isSvg: false,
-            title: Translate.of(context).myRealEstate,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.myRealEstate,
-          ),
-          MoreItemWidget(
-            assetName: Res.contact,
-            title: Translate.of(context).contact,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.contact,
-          ),
-          MoreItemWidget(
-            assetName: Res.logout,
-            title: Translate.of(context).logout,
-            shadowColor: context.colors.primary,
-            controller: controller,
-            tab: MoreTabs.logout,
-          ),
-          InkWell(
-            onTap: () => controller.getMoreItemRoot(context, MoreTabs.deleteAccount),
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 20),
-              child: Row(
-                children: [
-                  Row(
-                    children: [
-                      const Icon(
-                        Icons.delete,
-                        color: Colors.red,
-                      ),
-                      const SizedBox(width: 11),
-                      Text(
-                        Translate.of(context).deleteAccount,
-                        style:
-                            AppTextStyle.s14_w400(color: context.colors.black),
-                      ),
-                    ],
-                  ),
-                  const Spacer(),
-                ],
+          MoreGroup(
+            title: t.account_section,
+            children: [
+              MoreItemWidget(icon: Icons.favorite_rounded, title: t.favourites, controller: controller, tab: MoreTabs.fav),
+              MoreItemWidget(icon: Icons.storefront_rounded, title: t.myPlaces, controller: controller, tab: MoreTabs.myPlaces),
+              MoreItemWidget(
+                icon: Icons.notifications_active_rounded,
+                title: t.mySubscriptions,
+                controller: controller,
+                tab: MoreTabs.subscriptions,
               ),
-            ),
+              MoreItemWidget(
+                icon: Icons.apartment_rounded,
+                title: t.myRealEstate,
+                controller: controller,
+                tab: MoreTabs.myRealEstate,
+              ),
+              MoreItemWidget(icon: Icons.work_rounded, title: t.my_jobs, controller: controller, tab: MoreTabs.userJob),
+            ],
+          ),
+          MoreGroup(
+            title: t.support_section,
+            children: [
+              MoreItemWidget(
+                icon: Icons.lock_rounded,
+                title: t.change_password,
+                controller: controller,
+                tab: MoreTabs.changePassword,
+              ),
+              MoreItemWidget(icon: Icons.support_agent_rounded, title: t.contact, controller: controller, tab: MoreTabs.contact),
+            ],
+          ),
+          const SizedBox(height: 20),
+          MoreGroup(
+            children: [
+              MoreItemWidget(icon: Icons.logout_rounded, title: t.logout, controller: controller, tab: MoreTabs.logout, danger: true),
+              MoreItemWidget(
+                icon: Icons.delete_outline_rounded,
+                title: t.deleteAccount,
+                controller: controller,
+                tab: MoreTabs.deleteAccount,
+                danger: true,
+              ),
+            ],
           ),
         ],
       ),

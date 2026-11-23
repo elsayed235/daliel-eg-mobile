@@ -19,6 +19,10 @@ import 'package:flutter_tdd/features/places/presenation/pages/my_places/widgets/
 
 import '../../../../../core/theme/text/app_text_style.dart';
 
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+
 part 'notifications.dart';
 
 part 'notifications_controller.dart';

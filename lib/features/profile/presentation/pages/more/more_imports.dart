@@ -22,5 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../../core/localization/translate.dart';
 
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+
 part 'more.dart';
 part 'more_controller.dart';

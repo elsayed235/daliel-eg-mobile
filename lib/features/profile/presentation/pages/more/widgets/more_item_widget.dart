@@ -1,60 +1,89 @@
 part of './more_w_imports.dart';
 
+/// Settings row: tinted icon tile, label, direction-aware chevron.
 class MoreItemWidget extends StatelessWidget {
-  final String assetName;
+  final IconData icon;
   final String title;
-  final Color shadowColor;
   final MoreController controller;
-  final bool? isSvg ;
   final MoreTabs tab;
-  final double? width;
-  final double? height;
+  final bool danger;
 
   const MoreItemWidget({
     super.key,
-    required this.assetName,
+    required this.icon,
     required this.title,
-    required this.shadowColor,
     required this.controller,
     required this.tab,
-     this.isSvg = true,
-    this.width = 30,
-    this.height=30,
+    this.danger = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final fg = danger ? colors.error : colors.ink;
     return InkWell(
-      onTap: () => controller.getMoreItemRoot(context, tab),
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 20),
+      onTap: () {
+        HapticFeedback.selectionClick();
+        controller.getMoreItemRoot(context, tab);
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
           children: [
-            Row(
-              children: [
-               if(isSvg?? true) Container(
-                 width: width, height: height,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(25.0),
-                  ),
-                  child: SvgPicture.asset(assetName),
-                )else Image.asset(assetName, width: 30, height: 22, color: context.colors.black,),
-                const SizedBox(width: 11),
-                Text(
-                  title,
-                  style: AppTextStyle.s14_w400(color: context.colors.black),
-                ),
-              ],
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: danger ? colors.error.withOpacity(0.08) : colors.primarySoft,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 20, color: danger ? colors.error : colors.primaryDeep),
             ),
-            const Spacer(),
-            Icon(
-              Icons.arrow_forward_outlined,
-              color: context.colors.primary,
-              size: 18.0,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(title, style: AppTextStyle.s15_w500(color: fg).copyWith(height: 1.3)),
             ),
+            if (!danger) Icon(Icons.chevron_right_rounded, color: colors.grey, size: 22),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Rounded card grouping rows with hairline dividers.
+class MoreGroup extends StatelessWidget {
+  final String? title;
+  final List<Widget> children;
+
+  const MoreGroup({super.key, this.title, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) items.add(Divider(height: 1, indent: 64, color: colors.borderColor));
+      items.add(children[i]);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+            child: Text(title!, style: AppTextStyle.s13_w500(color: colors.textColor)),
+          ),
+        Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: colors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: colors.borderColor),
+          ),
+          child: Column(children: items),
+        ),
+      ],
     );
   }
 }

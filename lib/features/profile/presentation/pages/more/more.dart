@@ -21,11 +21,13 @@ class _MoreState extends State<More> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colors.background,
       body: SafeArea(
+        bottom: false,
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             MoreHeader(controller: controller),
-            const SizedBox(height: 20),
             MoreItemList(controller: controller),
           ],
         ),

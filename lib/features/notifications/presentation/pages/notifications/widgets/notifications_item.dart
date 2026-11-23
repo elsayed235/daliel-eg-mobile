@@ -8,40 +8,50 @@ class NotificationsItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10).r,
-        decoration: BoxDecoration(
-          color: context.colors.white,
-          borderRadius: BorderRadius.circular(8).r,
-        ),
-        child: Row(
-          children: [
-            Image.asset(Res.logo, height: 40, width: 40),
-            Gaps.hGap10,
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        model.date,
-                        style: AppTextStyle.s11_w400(color: context.colors.blackOpacity),
-                      ),
-                    ],
-                  ),
-                  Gaps.vGap4,
-                  Text(
-                    model.text,
-                    textAlign: TextAlign.start,
-                    style: AppTextStyle.s14_w400(color: context.colors.textColor).copyWith(height: 1.3),
-                  ),
-                ],
+    final colors = context.colors;
+    return Material(
+      color: colors.surface,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: colors.borderColor),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(14)),
+                child: Icon(Icons.notifications_rounded, color: colors.primary, size: 22),
               ),
-            )
-          ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      model.text,
+                      style: AppTextStyle.s14_w500(color: colors.ink).copyWith(height: 1.5),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(Icons.schedule_rounded, size: 13, color: colors.grey),
+                        const SizedBox(width: 4),
+                        Text(model.date, style: AppTextStyle.s12_w400(color: colors.textColor)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

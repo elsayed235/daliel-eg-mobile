@@ -27,5 +27,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../auth/data/models/user_model/user_model.dart';
 
+import 'package:flutter_tdd/core/theme/motion.dart';
+
 part 'profile.dart';
 part 'profile_controller.dart';
