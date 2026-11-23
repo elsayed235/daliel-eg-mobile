@@ -28,6 +28,8 @@ class AppLightTheme extends AppTheme {
         onSecondary: _c.ink,
         error: _c.error,
         onError: Colors.white,
+        background: _c.background,
+        onBackground: _c.ink,
         surface: _c.surface,
         onSurface: _c.ink,
         onSurfaceVariant: _c.textColor,

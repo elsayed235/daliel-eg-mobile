@@ -25,9 +25,14 @@ class PlaceLocationNameWidget extends StatelessWidget {
       children: [
         Icon(Icons.location_on_outlined, size: 15, color: colors.textColor),
         const SizedBox(width: 3),
+        // Distance first and never truncated; the address takes what is left.
+        if (showDistance) ...[
+          Text(distanceText, style: muted.copyWith(color: colors.ink, fontWeight: FontWeight.w600)),
+          if (address.isNotEmpty) Text("  ·  ", style: muted),
+        ],
         Expanded(
           child: Text(
-            [if (address.isNotEmpty) address, if (showDistance) distanceText].join("  ·  "),
+            address,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: muted,

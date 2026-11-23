@@ -25,6 +25,8 @@ class AppDarkTheme extends AppTheme {
         onSecondary: Colors.black,
         error: _c.error,
         onError: Colors.black,
+        background: _c.background,
+        onBackground: _c.ink,
         surface: _c.surface,
         onSurface: _c.ink,
         onSurfaceVariant: _c.textColor,

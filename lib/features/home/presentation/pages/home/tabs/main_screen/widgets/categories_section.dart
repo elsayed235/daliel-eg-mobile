@@ -27,7 +27,7 @@ class CategoriesSectionWidget extends StatelessWidget {
       children: [
         SectionHeader(
           title: Translate.of(context).browse_categories,
-          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 8),
           onSeeAll: () => _openAll(context),
         ),
         RequesterConsumer<List<CatModel>>(

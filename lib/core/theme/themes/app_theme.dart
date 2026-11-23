@@ -42,7 +42,7 @@ abstract class AppTheme {
       brightness: colorScheme.brightness,
       scaffoldBackgroundColor: c.background,
       canvasColor: c.background,
-      splashFactory: InkSparkle.splashFactory,
+      splashFactory: InkRipple.splashFactory,
       highlightColor: c.primary.withOpacity(0.04),
       splashColor: c.primary.withOpacity(0.08),
       dividerColor: c.borderColor,
@@ -71,24 +71,24 @@ abstract class AppTheme {
         ),
       ),
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.primary : c.grey,
+        fillColor: MaterialStateProperty.resolveWith(
+          (s) => s.contains(MaterialState.selected) ? c.primary : c.grey,
         ),
       ),
       checkboxTheme: CheckboxThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         side: BorderSide(color: c.grey, width: 1.4),
-        fillColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.primary : Colors.transparent,
+        fillColor: MaterialStateProperty.resolveWith(
+          (s) => s.contains(MaterialState.selected) ? c.primary : Colors.transparent,
         ),
-        checkColor: WidgetStateProperty.all(Colors.white),
+        checkColor: MaterialStateProperty.all(Colors.white),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.all(Colors.white),
-        trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.primary : c.disableGray,
+        thumbColor: MaterialStateProperty.all(Colors.white),
+        trackColor: MaterialStateProperty.resolveWith(
+          (s) => s.contains(MaterialState.selected) ? c.primary : c.disableGray,
         ),
-        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+        trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: c.primary,
@@ -154,16 +154,16 @@ abstract class AppTheme {
       // as their primary filled button with white text.
       textButtonTheme: TextButtonThemeData(
         style: ButtonStyle(
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.disabled) ? c.grey : Colors.white,
+          foregroundColor: MaterialStateProperty.resolveWith(
+            (s) => s.contains(MaterialState.disabled) ? c.grey : Colors.white,
           ),
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.disabled) ? c.disableGray : c.primary,
+          backgroundColor: MaterialStateProperty.resolveWith(
+            (s) => s.contains(MaterialState.disabled) ? c.disableGray : c.primary,
           ),
-          overlayColor: WidgetStateProperty.all(Colors.white.withOpacity(0.12)),
-          padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 16, vertical: 12)),
-          shape: WidgetStateProperty.all(shape),
-          textStyle: WidgetStateProperty.all(buttonText),
+          overlayColor: MaterialStateProperty.all(Colors.white.withOpacity(0.12)),
+          padding: MaterialStateProperty.all(const EdgeInsets.symmetric(horizontal: 16, vertical: 12)),
+          shape: MaterialStateProperty.all(shape),
+          textStyle: MaterialStateProperty.all(buttonText),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -171,16 +171,6 @@ abstract class AppTheme {
         foregroundColor: Colors.white,
         elevation: 4,
         shape: const CircleBorder(),
-      ),
-      cardTheme: CardThemeData(
-        color: c.surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.lg),
-          side: BorderSide(color: c.borderColor),
-        ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: c.surface,
@@ -191,27 +181,16 @@ abstract class AppTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl + 4)),
         ),
       ),
-      dialogTheme: DialogThemeData(
-        backgroundColor: c.surface,
-        surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
-        titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 17, fontWeight: FontWeight.w700, color: c.ink),
-        contentTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, color: c.textColor, height: 1.5),
-      ),
+      // Dialog / card / tab-bar themes are intentionally not set: their
+      // ThemeData types changed between Flutter 3.19 (used by this project)
+      // and 3.27+, so setting them would break one or the other.
+      dialogBackgroundColor: c.surface,
       chipTheme: ChipThemeData(
         backgroundColor: c.surface,
         selectedColor: c.primarySoft,
         side: BorderSide(color: c.borderColor),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
         labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 13, color: c.ink),
-      ),
-      tabBarTheme: TabBarThemeData(
-        labelColor: c.primaryDeep,
-        unselectedLabelColor: c.textColor,
-        indicatorColor: c.primary,
-        dividerColor: Colors.transparent,
-        labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w600),
-        unselectedLabelStyle: TextStyle(fontFamily: fontFamily, fontSize: 14, fontWeight: FontWeight.w500),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: c.ink,

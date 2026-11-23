@@ -33,15 +33,15 @@ class AddBusinessBanner extends StatelessWidget {
               colors: [colors.primary, colors.primaryDeep],
             ),
             boxShadow: [
-              BoxShadow(color: colors.primary.withOpacity(0.28), blurRadius: 18, offset: const Offset(0, 8)),
+              BoxShadow(color: colors.primary.withOpacity(0.18), blurRadius: 16, offset: const Offset(0, 6)),
             ],
           ),
           child: Stack(
             children: [
               PositionedDirectional(
-                end: -18,
-                bottom: -22,
-                child: Icon(Icons.storefront_rounded, size: 120, color: Colors.white.withOpacity(0.12)),
+                end: -10,
+                bottom: -14,
+                child: Icon(Icons.storefront_rounded, size: 96, color: Colors.white.withOpacity(0.10)),
               ),
               Padding(
                 padding: const EdgeInsets.all(18),

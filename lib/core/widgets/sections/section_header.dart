@@ -17,7 +17,7 @@ class SectionHeader extends StatelessWidget {
     this.subtitle,
     this.onSeeAll,
     this.leading,
-    this.padding = const EdgeInsets.fromLTRB(16, 24, 8, 12),
+    this.padding = const EdgeInsetsDirectional.fromSTEB(16, 24, 8, 12),
   });
 
   @override
