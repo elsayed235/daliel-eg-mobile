@@ -2839,6 +2839,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Recent searches`
+  String get recent_searches {
+    return Intl.message(
+      'Recent searches',
+      name: 'recent_searches',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear all`
+  String get clear_all {
+    return Intl.message(
+      'Clear all',
+      name: 'clear_all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `results`
+  String get results_label {
+    return Intl.message(
+      'results',
+      name: 'results_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No results for`
+  String get no_results_for {
+    return Intl.message(
+      'No results for',
+      name: 'no_results_for',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try another word or browse categories`
+  String get try_other_words {
+    return Intl.message(
+      'Try another word or browse categories',
+      name: 'try_other_words',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear`
+  String get clear {
+    return Intl.message(
+      'Clear',
+      name: 'clear',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Type at least 2 characters to search`
+  String get search_type_more {
+    return Intl.message(
+      'Type at least 2 characters to search',
+      name: 'search_type_more',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

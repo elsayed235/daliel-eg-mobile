@@ -85,6 +85,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cat": MessageLookupByLibrary.simpleMessage("category"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("Change password"),
+        "clear": MessageLookupByLibrary.simpleMessage("Clear"),
+        "clear_all": MessageLookupByLibrary.simpleMessage("Clear all"),
         "comment": MessageLookupByLibrary.simpleMessage("Comment"),
         "commentAdded":
             MessageLookupByLibrary.simpleMessage("Comment added successfully"),
@@ -280,6 +282,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("No internet connection"),
         "no_offers_now": MessageLookupByLibrary.simpleMessage(
             "No offers right now. Pull to refresh or check back later."),
+        "no_results_for":
+            MessageLookupByLibrary.simpleMessage("No results for"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "offerName": MessageLookupByLibrary.simpleMessage("Offer Name"),
         "offers": MessageLookupByLibrary.simpleMessage("Offers"),
@@ -334,6 +338,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Real Estate image"),
         "realEstateName":
             MessageLookupByLibrary.simpleMessage("Real Estate name"),
+        "recent_searches":
+            MessageLookupByLibrary.simpleMessage("Recent searches"),
         "recently_added":
             MessageLookupByLibrary.simpleMessage("Recently Added"),
         "registerSuccessful":
@@ -343,6 +349,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("Reset your password"),
+        "results_label": MessageLookupByLibrary.simpleMessage("results"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
         "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
         "salary": MessageLookupByLibrary.simpleMessage("salary"),
@@ -352,6 +359,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "Search restaurants, pharmacies, doctors…"),
+        "search_type_more": MessageLookupByLibrary.simpleMessage(
+            "Type at least 2 characters to search"),
         "section_error":
             MessageLookupByLibrary.simpleMessage("Couldn\'t load this section"),
         "seeAll": MessageLookupByLibrary.simpleMessage("See All"),
@@ -393,6 +402,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "to": MessageLookupByLibrary.simpleMessage("to"),
         "top_rating": MessageLookupByLibrary.simpleMessage("Top 20 Places"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
+        "try_other_words": MessageLookupByLibrary.simpleMessage(
+            "Try another word or browse categories"),
         "twitterLink": MessageLookupByLibrary.simpleMessage("Twitter Link"),
         "unsubscribe": MessageLookupByLibrary.simpleMessage("Un subscribe"),
         "unsubscribeDone":

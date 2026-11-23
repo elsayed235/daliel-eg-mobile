@@ -278,5 +278,12 @@
   "show_less": "عرض أقل",
   "copied": "تم النسخ",
   "place_load_error": "تعذّر تحميل بيانات المكان",
-  "share_place_text": "اكتشف هذا المكان على دليل مدينتك"
+  "share_place_text": "اكتشف هذا المكان على دليل مدينتك",
+  "recent_searches": "عمليات البحث الأخيرة",
+  "clear_all": "مسح الكل",
+  "results_label": "نتيجة",
+  "no_results_for": "لا توجد نتائج لـ",
+  "try_other_words": "جرّب كلمة أخرى أو تصفّح الأقسام",
+  "clear": "مسح",
+  "search_type_more": "اكتب حرفين على الأقل للبحث"
 }

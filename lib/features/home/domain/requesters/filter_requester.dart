@@ -7,25 +7,32 @@ import 'package:flutter_tdd/features/home/domain/entities/search_params.dart';
 class FilterRequester extends Requester<List<PlaceModel>> {
   late SearchParams params;
 
-  FilterRequester({required this.params}) {
-    request(fromRemote: false);
-    request();
-  }
+  /// Incremented per request so a slow, older response can't overwrite the
+  /// results of a newer query while the user is typing.
+  int _token = 0;
+
+  // The constructor used to fire two searches with an empty query as soon as
+  // the screen opened. Searching now starts only when the user types.
+  FilterRequester({required this.params});
 
   @override
   Future<void> request({bool fromRemote = true, SearchParams? params}) async {
+    if (params != null) this.params = params;
+    final token = ++_token;
+    final current = this.params;
     loadingState();
-    var result = await getIt<HomeRemoteDataSource>().search(params ?? this.params);
+    var result = await getIt<HomeRemoteDataSource>().search(current);
+    if (token != _token || isClosed) return;
     result.when(
-      isSuccess: (data) {
-        successState(data!);
-      },
-      isError: (error) {
-        failedState(
-          error,
-          () => request(fromRemote: fromRemote),
-        );
-      },
+      isSuccess: (data) => successState(data ?? []),
+      // Retry re-runs the same query (it used to fall back to the empty one).
+      isError: (error) => failedState(error, () => request(params: current)),
     );
+  }
+
+  /// Cancels any in-flight request result and clears the list.
+  void reset() {
+    _token++;
+    successState(const []);
   }
 }

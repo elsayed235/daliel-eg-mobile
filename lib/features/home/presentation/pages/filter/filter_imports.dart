@@ -27,9 +27,16 @@ import 'package:flutter_tdd/features/home/domain/requesters/filter_requester.dar
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_shimmer.dart';
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_widget.dart';
 import 'package:flutter_tdd/res.dart';
-import 'package:get/get.dart';
 
 import '../../../domain/models/debouncer.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
+import 'package:flutter_tdd/features/home/domain/requesters/get_cats_requester.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 part 'filter.dart';
 part 'filter_controller.dart';

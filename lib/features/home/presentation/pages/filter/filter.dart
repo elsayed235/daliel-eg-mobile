@@ -1,5 +1,7 @@
 part of 'filter_imports.dart';
 
+/// Search: focused field on open, discovery (recent searches + categories)
+/// before typing, live results with skeletons, friendly no-results state.
 @RoutePage(name: 'FilterRoute')
 class Filter extends StatefulWidget {
   const Filter({super.key});
@@ -14,126 +16,280 @@ class _FilterState extends State<Filter> {
   @override
   void initState() {
     controller = FilterController();
-
     super.initState();
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
-      appBar: DefaultAppBar(
-        title: Translate.of(context).filter,
-      ),
-      body: Column(
-        children: [
-          GenericTextField(
-            controller: controller.filter,
-            hint: Translate.of(context).search,
-            prefixIcon: Transform.scale(
-              scale: 0.5,
-              child: SvgPicture.asset(Res.search),
+      backgroundColor: colors.background,
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            _SearchHeader(controller: controller),
+            Expanded(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: controller.focusNode.unfocus,
+                child: ObsValueConsumer<String>(
+                  observable: controller.queryObs,
+                  builder: (context, query) {
+                    if (query.isEmpty) return _Discovery(controller: controller);
+                    if (query.length < FilterController.minChars) {
+                      return _Hint(text: Translate.of(context).search_type_more);
+                    }
+                    return _Results(controller: controller, query: query);
+                  },
+                ),
+              ),
             ),
-            fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(
-              vertical: 9,
-              horizontal: 10,
-            ).r,
-            onSubmit: () => controller.searchRequest(context),
-            onChange: (value) {
-              if(controller.filter.text.length >=3){
-                controller.debouncer.run(() {
-                  controller.searchRequest(context);
-                });
-              }
-            },
-            margin:
-                const EdgeInsets.only(top: 7, left: 10, right: 10, bottom: 10)
-                    .r,
-            fieldTypes: FieldTypes.normal,
-            type: TextInputType.name,
-            action: TextInputAction.search,
-            validate: (value) => value!.noValidate(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SearchHeader extends StatelessWidget {
+  final FilterController controller;
+
+  const _SearchHeader({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 16, 8),
+      child: Row(
+        children: [
+          IconButton(
+            tooltip: Translate.of(context).back,
+            onPressed: () => AutoRouter.of(context).maybePop(),
+            icon: Icon(Icons.arrow_back_rounded, color: colors.ink),
           ),
           Expanded(
-            child: RequesterConsumer<List<PlaceModel>>(
-                loadingBuilder: (context) => ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      itemCount: 8,
-                      itemBuilder: (BuildContext context, int index) =>
-                          const PlaceItemShimmer(),
-                      separatorBuilder: (BuildContext context, int index) =>
-                          const SizedBox(height: 10),
-                    ),
-                requester: controller.filterRequester,
-                failureBuilder: (context, error, callback) => SizedBox(
-                      height: 200,
-                      child: Center(
-                          child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            Translate.of(context).error_general,
-                            style:
-                                const AppTextStyle.s16_w400(color: Colors.red),
-                          ),
-                          const SizedBox(height: 10),
-                          InkWell(
-                            onTap: () => callback.call(),
-                            child: Text(
-                              Translate.of(context).tryAgain,
-                              style: AppTextStyle.s16_w800(
-                                  color: context.colors.primary),
-                            ),
-                          )
-                        ],
-                      )),
-                    ),
-                successBuilder: (context, data, isLoading) {
-                  return Visibility(
-                    visible: data.isNotEmpty,
-                    replacement: Padding(
-                      padding: const EdgeInsets.only(top: 200).r,
-                      child: Center(
-                        child: Column(
-                          children: [
-                            Image.asset(
-                              Res.pageNotFound,
-                              width: 50.w,
-                              height: 50.h,
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Text(
-                              Translate.of(context).noResults,
-                              style: AppTextStyle.s12_w600(
-                                color: context.colors.black,
-                              ),
-                            ),
-                          ],
+            child: TextField(
+              controller: controller.filter,
+              focusNode: controller.focusNode,
+              autofocus: true,
+              textInputAction: TextInputAction.search,
+              onChanged: controller.onChanged,
+              onSubmitted: (_) => controller.submit(context),
+              style: AppTextStyle.s15_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w400),
+              decoration: InputDecoration(
+                hintText: Translate.of(context).search_hint_home,
+                filled: true,
+                fillColor: colors.surface,
+                isDense: true,
+                contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                prefixIcon: Icon(Icons.search_rounded, color: colors.primary),
+                suffixIcon: ObsValueConsumer<String>(
+                  observable: controller.queryObs,
+                  builder: (context, q) => q.isEmpty
+                      ? const SizedBox.shrink()
+                      : IconButton(
+                          tooltip: Translate.of(context).clear,
+                          onPressed: controller.clear,
+                          icon: Icon(Icons.cancel_rounded, color: colors.grey, size: 20),
                         ),
-                      ),
-                    ),
-                    child: Expanded(
-                      child: ListView.separated(
-                        padding: const EdgeInsets.symmetric(
-                                horizontal: 10, vertical: 10)
-                            .r,
-                        itemBuilder: (context, index) => PlaceItemWidget(
-                          isMyPlace: false,
-                          onRecallData: () => controller.searchRequest(context),
-                          onTap: () => controller.onFavourite(context, index),
-                          model: data[index],
-                        ),
-                        itemCount: data.length,
-                        separatorBuilder: (context, index) =>
-                            const SizedBox(height: 10),
-                      ),
-                    ),
-                  );
-                }),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide(color: colors.borderColor),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: BorderSide(color: colors.primary, width: 1.4),
+                ),
+              ),
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _Discovery extends StatelessWidget {
+  final FilterController controller;
+
+  const _Discovery({required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        ObsValueConsumer<List<String>>(
+          observable: controller.recentObs,
+          builder: (context, recent) {
+            if (recent.isEmpty) return const SizedBox.shrink();
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        Translate.of(context).recent_searches,
+                        style: AppTextStyle.s16_w700(color: colors.ink),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: controller.clearRecent,
+                      style: TextButton.styleFrom(
+                        backgroundColor: Colors.transparent,
+                        foregroundColor: colors.primaryDeep,
+                        minimumSize: const Size(44, 40),
+                      ),
+                      child: Text(Translate.of(context).clear_all, style: AppTextStyle.s13_w500(color: colors.primaryDeep)),
+                    ),
+                  ],
+                ),
+                for (final q in recent)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    leading: Icon(Icons.history_rounded, color: colors.grey),
+                    title: Text(q, style: AppTextStyle.s14_w400(color: colors.ink)),
+                    trailing: IconButton(
+                      tooltip: Translate.of(context).clear,
+                      onPressed: () => controller.removeRecent(q),
+                      icon: Icon(Icons.close_rounded, size: 18, color: colors.grey),
+                    ),
+                    onTap: () => controller.searchFor(q),
+                  ),
+                const SizedBox(height: 16),
+              ],
+            );
+          },
+        ),
+        RequesterConsumer<List<CatModel>>(
+          requester: controller.catsRequester,
+          loadingBuilder: (_) => const SizedBox.shrink(),
+          failureBuilder: (_, __, ___) => const SizedBox.shrink(),
+          successBuilder: (context, cats, _) {
+            if (cats.isEmpty) return const SizedBox.shrink();
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(Translate.of(context).browse_categories, style: AppTextStyle.s16_w700(color: colors.ink)),
+                ),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final cat in cats)
+                      ActionChip(
+                        avatar: Icon(Icons.storefront_outlined, size: 16, color: colors.primary),
+                        label: Text(cat.name ?? ''),
+                        labelStyle: AppTextStyle.s13_w500(color: colors.ink),
+                        backgroundColor: colors.surface,
+                        side: BorderSide(color: colors.borderColor),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+                        onPressed: () => AutoRouter.of(context).push(
+                          SubCatsRoute(id: cat.id, name: cat.name ?? '', isSubscribed: cat.isFollow ?? false),
+                        ),
+                      ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _Results extends StatelessWidget {
+  final FilterController controller;
+  final String query;
+
+  const _Results({required this.controller, required this.query});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return RequesterConsumer<List<PlaceModel>>(
+      requester: controller.filterRequester,
+      loadingBuilder: (context) => ListView.separated(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        itemCount: 3,
+        itemBuilder: (_, __) => const PlaceItemShimmer(allWidth: true),
+        separatorBuilder: (_, __) => const SizedBox(height: 14),
+      ),
+      failureBuilder: (context, error, callback) => Padding(
+        padding: const EdgeInsets.only(top: 24),
+        child: Align(alignment: Alignment.topCenter, child: SectionErrorView(onRetry: callback)),
+      ),
+      successBuilder: (context, data, isLoading) {
+        if (data.isEmpty) {
+          return ListView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            children: [
+              const SizedBox(height: 60),
+              EmptyStateView(
+                icon: Icons.search_off_rounded,
+                title: "${Translate.of(context).no_results_for} \"$query\"",
+                message: Translate.of(context).try_other_words,
+              ),
+            ],
+          );
+        }
+        return ListView.separated(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+          itemCount: data.length + 1,
+          separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 8 : 14),
+          itemBuilder: (context, index) {
+            if (index == 0) {
+              return Text(
+                "${data.length} ${Translate.of(context).results_label}",
+                style: AppTextStyle.s13_w500(color: colors.textColor),
+              );
+            }
+            final i = index - 1;
+            return PlaceItemWidget(
+              key: ValueKey(data[i].id),
+              isMyPlace: false,
+              onRecallData: () => controller.searchRequest(context),
+              onTap: () => controller.onFavourite(context, i),
+              model: data[i],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _Hint extends StatelessWidget {
+  final String text;
+
+  const _Hint({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 40),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: Text(text, style: AppTextStyle.s14_w400(color: context.colors.textColor)),
       ),
     );
   }

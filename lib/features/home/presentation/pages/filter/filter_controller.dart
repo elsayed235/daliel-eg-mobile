@@ -3,54 +3,135 @@
 part of 'filter_imports.dart';
 
 class FilterController {
-  TextEditingController filter = TextEditingController();
-  late FilterRequester filterRequester;
-  final ObsValue<List<PlaceModel>> filteredPlacesObs = ObsValue.withInit([]);
-  final debouncer = Debouncer(milliseconds: 500);
+  final TextEditingController filter = TextEditingController();
+  final FocusNode focusNode = FocusNode();
+  late final FilterRequester filterRequester = FilterRequester(params: getParams());
+  final GetCatsRequester catsRequester = GetCatsRequester();
+  final ObsValue<List<String>> recentObs = ObsValue.withInit(const []);
+
+  /// Current query text, used to switch between discovery and results.
+  final ObsValue<String> queryObs = ObsValue.withInit('');
+  final debouncer = Debouncer(milliseconds: 400);
+
+  static const _kRecent = 'recent_searches';
+  static const _maxRecent = 8;
+  static const minChars = 2;
 
   FilterController() {
-    filterRequester = FilterRequester(params: getParams());
+    _loadRecent();
+    catsRequester.request(fromRemote: false);
   }
 
-  void onFavourite(BuildContext context, int index) async {
-    String lang = context.read<DeviceCubit>().state.model.locale.languageCode;
-    bool isAuth = context.read<DeviceCubit>().state.model.auth == true;
-    final filterData = filterRequester.data ?? [];
-    if (isAuth) {
-      await addToFavourites(filterData[index].isFav, filterData[index].id!, lang, context);
-      var value = filteredPlacesObs.getValue();
-      value[index].isFav = !value[index].isFav;
-      filterRequester.successState(filterData);
-    } else {
-      Utilities.showAuthDialog(context);
+  void dispose() {
+    filter.dispose();
+    focusNode.dispose();
+  }
+
+  void onChanged(String value) {
+    final q = value.trim();
+    queryObs.setValue(q);
+    if (q.isEmpty) {
+      filterRequester.reset();
+      return;
     }
+    // Was 3 chars and never cleared old results when the text was erased.
+    if (q.length >= minChars) debouncer.run(() => _search(q));
   }
 
-  Future<void> addToFavourites(bool isFav, int placeId, String lang, BuildContext context) async {
-    var params = AddToFavParams(placeId: placeId);
-    var data = await getIt<HomeRemoteDataSource>().favourite(params);
-    data.when(
-      isSuccess: (data) => AppSnackBar.showSimpleToast(
-          msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
-          type: ToastType.success),
-      isError: (error) => AppSnackBar.showSimpleToast(
-        msg: error.message,
-      ),
-    );
+  void submit(BuildContext context) {
+    final q = filter.text.trim();
+    if (q.length < minChars) return;
+    _search(q);
+    _saveRecent(q);
+    focusNode.unfocus();
+  }
+
+  void searchFor(String q) {
+    filter.text = q;
+    filter.selection = TextSelection.collapsed(offset: q.length);
+    queryObs.setValue(q);
+    _search(q);
+    _saveRecent(q);
+    focusNode.unfocus();
+  }
+
+  void clear() {
+    filter.clear();
+    onChanged('');
+    focusNode.requestFocus();
   }
 
   Future<void> searchRequest(BuildContext context) async {
-    if (filter.text != "") {
-      filterRequester.request(params: getParams());
-    } else {
-      filterRequester.successState([]);
+    final q = filter.text.trim();
+    if (q.length >= minChars) await filterRequester.request(params: getParams());
+  }
+
+  void _search(String q) => filterRequester.request(params: SearchParams(showLoader: false, search: q));
+
+  /// Optimistic favourite toggle. The old version indexed an always-empty
+  /// list (`filteredPlacesObs`) and crashed with a RangeError.
+  void onFavourite(BuildContext context, int index) async {
+    final isAuth = context.read<DeviceCubit>().state.model.auth == true;
+    if (!isAuth) {
+      Utilities.showAuthDialog(context);
+      return;
+    }
+    final list = filterRequester.data;
+    if (list == null || index >= list.length || list[index].id == null) return;
+    final place = list[index];
+    final wasFav = place.isFav;
+    HapticFeedback.lightImpact();
+    place.isFav = !wasFav;
+    filterRequester.successState(List.of(list));
+    final ok = await addToFavourites(wasFav, place.id!, context);
+    if (!ok) {
+      place.isFav = wasFav;
+      final current = filterRequester.data;
+      if (current != null) filterRequester.successState(List.of(current));
     }
   }
 
-  SearchParams getParams() {
-    return SearchParams(
-      showLoader: false,
-      search: filter.text,
+  Future<bool> addToFavourites(bool isFav, int placeId, BuildContext context) async {
+    var data = await getIt<HomeRemoteDataSource>().favourite(AddToFavParams(placeId: placeId));
+    return data.when(
+      isSuccess: (_) {
+        AppSnackBar.showSimpleToast(
+          msg: isFav ? Translate.s.itemDeletedFromFav : Translate.s.itemAddedToFav,
+          type: ToastType.success,
+        );
+        return true;
+      },
+      isError: (error) {
+        AppSnackBar.showSimpleToast(msg: error.message);
+        return false;
+      },
     );
   }
+
+  Future<void> _loadRecent() async {
+    final prefs = await SharedPreferences.getInstance();
+    recentObs.setValue(prefs.getStringList(_kRecent) ?? const []);
+  }
+
+  Future<void> _saveRecent(String q) async {
+    final list = [q, ...recentObs.getValue().where((e) => e != q)].take(_maxRecent).toList();
+    recentObs.setValue(list);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_kRecent, list);
+  }
+
+  Future<void> removeRecent(String q) async {
+    final list = recentObs.getValue().where((e) => e != q).toList();
+    recentObs.setValue(list);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_kRecent, list);
+  }
+
+  Future<void> clearRecent() async {
+    recentObs.setValue(const []);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_kRecent);
+  }
+
+  SearchParams getParams() => SearchParams(showLoader: false, search: filter.text.trim());
 }

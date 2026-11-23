@@ -278,5 +278,12 @@
   "show_less": "Show less",
   "copied": "Copied",
   "place_load_error": "Couldn't load this place",
-  "share_place_text": "Check out this place on the city guide"
+  "share_place_text": "Check out this place on the city guide",
+  "recent_searches": "Recent searches",
+  "clear_all": "Clear all",
+  "results_label": "results",
+  "no_results_for": "No results for",
+  "try_other_words": "Try another word or browse categories",
+  "clear": "Clear",
+  "search_type_more": "Type at least 2 characters to search"
 }

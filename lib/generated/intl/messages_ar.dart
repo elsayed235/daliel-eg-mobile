@@ -86,6 +86,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "cat": MessageLookupByLibrary.simpleMessage("القسم"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
+        "clear": MessageLookupByLibrary.simpleMessage("مسح"),
+        "clear_all": MessageLookupByLibrary.simpleMessage("مسح الكل"),
         "comment": MessageLookupByLibrary.simpleMessage("أكتب تعليق"),
         "commentAdded":
             MessageLookupByLibrary.simpleMessage("تم اضافة التعليق بنجاح"),
@@ -274,6 +276,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
         "no_offers_now": MessageLookupByLibrary.simpleMessage(
             "لا توجد عروض حالياً، اسحب للتحديث أو عد لاحقاً"),
+        "no_results_for":
+            MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
         "offerName": MessageLookupByLibrary.simpleMessage("اسم العرض"),
         "offers": MessageLookupByLibrary.simpleMessage("العروض"),
@@ -325,6 +329,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم تعديل العقار بنجاح"),
         "realEstateImage": MessageLookupByLibrary.simpleMessage("صورة العقار"),
         "realEstateName": MessageLookupByLibrary.simpleMessage("إسم العقار"),
+        "recent_searches":
+            MessageLookupByLibrary.simpleMessage("عمليات البحث الأخيرة"),
         "recently_added": MessageLookupByLibrary.simpleMessage("اخر الاضافات"),
         "registerSuccessful":
             MessageLookupByLibrary.simpleMessage("تم التسجيل بنجاح"),
@@ -333,6 +339,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("اعادة تعيين كلمة المرور"),
+        "results_label": MessageLookupByLibrary.simpleMessage("نتيجة"),
         "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
         "reviews": MessageLookupByLibrary.simpleMessage("التعليقات"),
         "salary": MessageLookupByLibrary.simpleMessage("المرتب"),
@@ -342,6 +349,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "ابحث عن مطعم، صيدلية، طبيب..."),
+        "search_type_more":
+            MessageLookupByLibrary.simpleMessage("اكتب حرفين على الأقل للبحث"),
         "section_error":
             MessageLookupByLibrary.simpleMessage("تعذّر تحميل هذا القسم"),
         "seeAll": MessageLookupByLibrary.simpleMessage("إظهار الكل"),
@@ -384,6 +393,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "to": MessageLookupByLibrary.simpleMessage("الى"),
         "top_rating": MessageLookupByLibrary.simpleMessage("أعلى 20 مكان"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
+        "try_other_words": MessageLookupByLibrary.simpleMessage(
+            "جرّب كلمة أخرى أو تصفّح الأقسام"),
         "twitterLink": MessageLookupByLibrary.simpleMessage("رابط تويتر"),
         "unsubscribe": MessageLookupByLibrary.simpleMessage("إلغاء المتابعة"),
         "unsubscribeDone":
