@@ -15,20 +15,27 @@ class RegisterController {
   final ObsValue<bool> confirmPassObs = ObsValue.withInit(true);
 
 
-  void register(BuildContext context) async {
-    if (validateForm()) {
-      var params = await _registerParams(context);
-      getIt<AuthRepository>().register(params).then((value) {
-        _handleRegisterResponse(context, value);
-      });
-    }
+  /// [onSuccess] switches the profile tab to the login form. It used to push
+  /// a second Profile screen on top of the stack.
+  void register(BuildContext context, {VoidCallback? onSuccess}) async {
+    FocusScope.of(context).unfocus();
+    if (!validateForm()) return;
+    btnKey.currentState?.animateForward();
+    var params = await _registerParams(context);
+    final value = await getIt<AuthRepository>().register(params);
+    btnKey.currentState?.animateReverse();
+    if (!context.mounted) return;
+    _handleRegisterResponse(context, value, onSuccess);
   }
 
-  void _handleRegisterResponse(
-      BuildContext context, MyResult<UserModel> response) {
+  void _handleRegisterResponse(BuildContext context, MyResult<UserModel> response, VoidCallback? onSuccess) {
     response.when(
       isSuccess: (userModel) {
-        AutoRouter.of(context).push(ProfileRoute(forLogin: true));
+        if (onSuccess != null) {
+          onSuccess();
+        } else {
+          AutoRouter.of(context).push(ProfileRoute(forLogin: true));
+        }
       },
       isError: (error) {
      
@@ -47,7 +54,8 @@ class RegisterController {
         password: password.text.trim(),
         email: "${phoneNumber.text.trim()}@gmail.com",
         deviceId: await getIt<GetDeviceId>().deviceId,
-        deviceType: "android",
+        // Was hard-coded "android", so iOS users were recorded as Android.
+        deviceType: Platform.isIOS ? "ios" : "android",
         lang: context.read<DeviceCubit>().state.model.locale.languageCode,
         projectName: "demo",
       );

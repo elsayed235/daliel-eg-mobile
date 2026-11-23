@@ -17,5 +17,7 @@ import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_
 
 
 
+import 'dart:io' show Platform;
+
 part 'register.dart';
 part 'register_controller.dart';

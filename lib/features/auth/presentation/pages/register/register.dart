@@ -1,7 +1,8 @@
 part of 'register_imports.dart';
 
 class Register extends StatefulWidget {
-  final ProfileController controller ;
+  final ProfileController controller;
+
   const Register({Key? key, required this.controller}) : super(key: key);
 
   @override
@@ -14,11 +15,15 @@ class _RegisterState extends State<Register> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: ()=> FocusScope.of(context).requestFocus(FocusNode()),
+      onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        backgroundColor: context.colors.white,
-        appBar:  BuildAppBar(controller: widget.controller),
-        body: BuildRegisterForm(controller: controller),
+        backgroundColor: context.colors.background,
+        appBar: BuildAppBar(controller: widget.controller),
+        body: BuildRegisterForm(
+          controller: controller,
+          onRegistered: () => widget.controller.introPageBloc.setValue(IntroScreens.login),
+          onLogin: () => widget.controller.introPageBloc.setValue(IntroScreens.login),
+        ),
       ),
     );
   }

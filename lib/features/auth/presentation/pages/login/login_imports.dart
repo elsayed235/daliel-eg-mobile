@@ -18,5 +18,8 @@ import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_
 import 'package:flutter_tdd/res.dart';
 import 'widgets/login_widgets_imports.dart';
 
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/sections/auth_header.dart';
+
 part 'login.dart';
 part 'login_controller.dart';

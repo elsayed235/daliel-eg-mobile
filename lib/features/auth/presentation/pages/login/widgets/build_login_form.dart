@@ -7,58 +7,46 @@ class BuildLoginForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Form(
       key: loginController.formKey,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text(
-              Translate.of(context).label_phone,
-              style: AppTextStyle.s12_w700(
-                color: context.colors.black,
-              ),
-            ),
-          ),
+          FieldLabel(Translate.of(context).label_phone),
           GenericTextField(
             fieldTypes: FieldTypes.normal,
             type: TextInputType.phone,
             action: TextInputAction.next,
             controller: loginController.phone,
             validate: (value) => value?.validatePhone(),
-            hint: Translate.of(context).label_phone,
-            margin: const EdgeInsets.only(bottom: 10),
+            hint: "01xxxxxxxxx",
+            fillColor: colors.surface,
+            prefixIcon: Icon(Icons.phone_iphone_rounded, color: colors.grey, size: 20),
+            margin: const EdgeInsets.only(bottom: 16),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text(
-              Translate.of(context).label_password,
-              style: AppTextStyle.s12_w700(
-                color: context.colors.black,
-              ),
-            ),
-          ),
+          FieldLabel(Translate.of(context).label_password),
           ObsValueConsumer(
             observable: loginController.passObs,
             builder: (context, value) => GenericTextField(
-              fieldTypes:
-                  value == true ? FieldTypes.password : FieldTypes.normal,
-              type: value == true
-                  ? TextInputType.visiblePassword
-                  : TextInputType.text,
+              fieldTypes: value == true ? FieldTypes.password : FieldTypes.normal,
+              type: value == true ? TextInputType.visiblePassword : TextInputType.text,
               action: TextInputAction.done,
               validate: (value) => value?.validatePassword(),
               hint: Translate.of(context).label_password,
               controller: loginController.password,
-              suffixIcon: InkWell(
-                onTap: () {
+              fillColor: colors.surface,
+              prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.grey, size: 20),
+              onSubmit: () => loginController.login(context),
+              suffixIcon: IconButton(
+                onPressed: () {
                   loginController.passObs.setValue(!value);
                   loginController.passObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility_off : Icons.visibility,
-                  color: context.colors.blackOpacity,
+                icon: Icon(
+                  value == true ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                  color: colors.grey,
+                  size: 20,
                 ),
               ),
             ),

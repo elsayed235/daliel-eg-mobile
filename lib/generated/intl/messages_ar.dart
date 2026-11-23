@@ -72,6 +72,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "back": MessageLookupByLibrary.simpleMessage("رجوع"),
         "back_online":
             MessageLookupByLibrary.simpleMessage("تم استعادة الاتصال"),
+        "benefit_add":
+            MessageLookupByLibrary.simpleMessage("أضف نشاطك التجاري مجاناً"),
+        "benefit_fav": MessageLookupByLibrary.simpleMessage(
+            "احفظ أماكنك المفضلة وارجع لها بسرعة"),
+        "benefit_offers": MessageLookupByLibrary.simpleMessage(
+            "تابع الأقسام ويصلك كل عرض جديد"),
         "bigSalary":
             MessageLookupByLibrary.simpleMessage("قيمة المرتب كبيرة جدا"),
         "browse_categories":
@@ -193,6 +199,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "greeting_evening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
         "greeting_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
         "guest": MessageLookupByLibrary.simpleMessage("زائر"),
+        "have_account":
+            MessageLookupByLibrary.simpleMessage("لديك حساب بالفعل؟"),
         "hi": MessageLookupByLibrary.simpleMessage("مرحبا"),
         "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
         "home_headline":
@@ -204,6 +212,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "instagramLink": MessageLookupByLibrary.simpleMessage("رابط انستجرام"),
         "internet_connected":
             MessageLookupByLibrary.simpleMessage("تم الاتصال بالانترنت"),
+        "intro_subtitle": MessageLookupByLibrary.simpleMessage(
+            "كل أماكن مدينتك وأرقامها في مكان واحد"),
         "itemAdded": MessageLookupByLibrary.simpleMessage("تمت الاضافة بنجاح"),
         "itemAddedToFav":
             MessageLookupByLibrary.simpleMessage("تم الإضافه الي المفضله"),
@@ -240,6 +250,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تسجيل الدخول للإستمرار"),
         "loginSuccess":
             MessageLookupByLibrary.simpleMessage("تم تسجيل الدخول بنجاح"),
+        "login_subtitle": MessageLookupByLibrary.simpleMessage(
+            "سجّل الدخول برقم موبايلك للمتابعة"),
         "login_with_phone":
             MessageLookupByLibrary.simpleMessage("تسجيل الدخول برقم الهاتف"),
         "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
@@ -258,6 +270,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("الاسم"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "name_required":
+            MessageLookupByLibrary.simpleMessage("من فضلك أدخل الاسم"),
         "new_badge": MessageLookupByLibrary.simpleMessage("جديد"),
         "new_job": MessageLookupByLibrary.simpleMessage("الوظيفه الجديدة"),
         "new_password":
@@ -304,6 +318,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور بنجاح"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل على الاقل 6 حروف او ارقام"),
+        "passwords_not_match":
+            MessageLookupByLibrary.simpleMessage("كلمتا المرور غير متطابقتين"),
         "phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "phoneValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
@@ -344,6 +360,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recently_added": MessageLookupByLibrary.simpleMessage("اخر الاضافات"),
         "registerSuccessful":
             MessageLookupByLibrary.simpleMessage("تم التسجيل بنجاح"),
+        "register_subtitle":
+            MessageLookupByLibrary.simpleMessage("دقيقة واحدة وتبدأ"),
         "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
@@ -431,6 +449,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "visit": MessageLookupByLibrary.simpleMessage("زيارة"),
         "welcome":
             MessageLookupByLibrary.simpleMessage("مرحبا بك في دليل مدينتك"),
+        "welcome_back": MessageLookupByLibrary.simpleMessage("أهلاً بعودتك"),
         "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
         "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),

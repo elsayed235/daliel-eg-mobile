@@ -1,22 +1,23 @@
 part of 'login_widgets_imports.dart';
 
 class BuildForgetPasswordView extends StatelessWidget {
-  final ProfileController controller ;
+  final ProfileController controller;
+
   const BuildForgetPasswordView({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: (){
-        controller.introPageBloc.setValue(IntroScreens.forget);
-      },
-      child: Container(
-        alignment: Alignment.center,
-        padding: const  EdgeInsets.symmetric(vertical: 25),
-        child: Text(
-           Translate.of(context).forgetPass,
-          style: AppTextStyle.s14_w500(color: context.colors.primary),
+    final colors = context.colors;
+    return Align(
+      alignment: AlignmentDirectional.centerEnd,
+      child: TextButton(
+        onPressed: () => controller.introPageBloc.setValue(IntroScreens.forget),
+        style: TextButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          foregroundColor: colors.primaryDeep,
+          minimumSize: const Size(44, 44),
         ),
+        child: Text(Translate.of(context).forgetPass, style: AppTextStyle.s13_w500(color: colors.primaryDeep)),
       ),
     );
   }

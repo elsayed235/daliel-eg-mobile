@@ -12,6 +12,8 @@ import 'package:flutter_tdd/res.dart';
 import '../login_imports.dart';
 
 
+import 'package:flutter_tdd/core/widgets/sections/auth_header.dart';
+
 part 'build_login_form.dart';
 part 'build_login_button.dart';
 part 'build_forget_password_view.dart';

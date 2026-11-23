@@ -10,11 +10,16 @@ class LoginController {
   final ObsValue<bool> passObs = ObsValue.withInit(true);
 
   Future<void> login(BuildContext context) async {
-    if (validateForm()) {
-      var params = await _loginParams();
-      var data = await getIt.get<AuthRepository>().login(params);
-      _handleLoginResponse(context, data);
-    }
+    FocusScope.of(context).unfocus();
+    if (!validateForm()) return;
+    // The button never showed its loader before (btnKey was unused), so taps
+    // felt ignored and users pressed again.
+    btnKey.currentState?.animateForward();
+    var params = await _loginParams();
+    var data = await getIt.get<AuthRepository>().login(params);
+    btnKey.currentState?.animateReverse();
+    if (!context.mounted) return;
+    _handleLoginResponse(context, data);
   }
 
   void _handleLoginResponse(

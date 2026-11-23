@@ -13,7 +13,9 @@ import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/features/general/presentation/widgets/disable_widget.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/contact_us/contact_us_imports.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart';
- import 'package:flutter_tdd/res.dart';
+import 'package:flutter_tdd/res.dart';
+import 'package:flutter_tdd/core/theme/motion.dart';
+import 'package:flutter_tdd/core/widgets/motion/ambient_orbs.dart';
 
 part 'build_back_ground_image.dart';
 part 'build_social_login_body.dart';

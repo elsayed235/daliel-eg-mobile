@@ -72,6 +72,12 @@ class MessageLookup extends MessageLookupByLibrary {
             "Are you want to delete your place ?"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
         "back_online": MessageLookupByLibrary.simpleMessage("Back online"),
+        "benefit_add":
+            MessageLookupByLibrary.simpleMessage("List your business for free"),
+        "benefit_fav": MessageLookupByLibrary.simpleMessage(
+            "Save your favourite places for quick access"),
+        "benefit_offers": MessageLookupByLibrary.simpleMessage(
+            "Follow categories and never miss an offer"),
         "bigSalary": MessageLookupByLibrary.simpleMessage("Very Big Salary"),
         "browse_categories":
             MessageLookupByLibrary.simpleMessage("Browse categories"),
@@ -199,6 +205,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "greeting_morning":
             MessageLookupByLibrary.simpleMessage("Good morning"),
         "guest": MessageLookupByLibrary.simpleMessage("Guest"),
+        "have_account":
+            MessageLookupByLibrary.simpleMessage("Already have an account?"),
         "hi": MessageLookupByLibrary.simpleMessage("Hi"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
         "home_headline": MessageLookupByLibrary.simpleMessage(
@@ -210,6 +218,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "instagramLink": MessageLookupByLibrary.simpleMessage("Instagram Link"),
         "internet_connected":
             MessageLookupByLibrary.simpleMessage("Internet connected"),
+        "intro_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Every place in your city and its number, in one app"),
         "itemAdded":
             MessageLookupByLibrary.simpleMessage("Item added successfully"),
         "itemAddedToFav":
@@ -246,6 +256,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Login for continue"),
         "loginSuccess":
             MessageLookupByLibrary.simpleMessage("Login Successful"),
+        "login_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Sign in with your mobile number to continue"),
         "login_with_phone":
             MessageLookupByLibrary.simpleMessage("Login with Phone"),
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
@@ -265,6 +277,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "Should be more than 8 and less than 30"),
+        "name_required":
+            MessageLookupByLibrary.simpleMessage("Please enter your name"),
         "new_badge": MessageLookupByLibrary.simpleMessage("New"),
         "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
         "new_password": MessageLookupByLibrary.simpleMessage("New password"),
@@ -310,6 +324,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password changed successfully"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter at least 6 letters or numbers"),
+        "passwords_not_match":
+            MessageLookupByLibrary.simpleMessage("Passwords do not match"),
         "phone": MessageLookupByLibrary.simpleMessage("Phone Number"),
         "phoneValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid mobile phone"),
@@ -354,6 +370,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Recently Added"),
         "registerSuccessful":
             MessageLookupByLibrary.simpleMessage("Register Successful"),
+        "register_subtitle":
+            MessageLookupByLibrary.simpleMessage("It only takes a minute"),
         "rent": MessageLookupByLibrary.simpleMessage("Rent"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
@@ -440,6 +458,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),
         "welcome":
             MessageLookupByLibrary.simpleMessage("Welcome to Your city guide "),
+        "welcome_back": MessageLookupByLibrary.simpleMessage("Welcome back"),
         "whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),

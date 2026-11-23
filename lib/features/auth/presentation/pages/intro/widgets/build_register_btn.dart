@@ -7,32 +7,26 @@ class BuildRegisterBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onRegisterTab,
-      child: Container(
-        width: MediaQuery.of(context).size.width,
-        height: 50,
-        margin: const EdgeInsets.symmetric( vertical: 10),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6),
-          color: context.colors.offWhite,
-          border: Border.all(
-            color: Colors.grey.withOpacity(.4),
-          ),
+    final colors = context.colors;
+    return SizedBox(
+      height: 54,
+      child: OutlinedButton(
+        onPressed: onRegisterTab,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: colors.surface,
+          side: BorderSide(color: colors.borderColor),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              Translate.of(context).dontHaveAcc,
-              style: const AppTextStyle.s12_w700(color: Colors.grey),
-            ),
-            Gaps.vGap8,
-            Text(
-              Translate.of(context).label_register,
-              style: AppTextStyle.s12_w700(color: context.colors.black),
-            )
-          ],
+        child: Text.rich(
+          TextSpan(
+            text: '${Translate.of(context).dontHaveAcc} ',
+            style: AppTextStyle.s14_w400(color: colors.textColor),
+            children: [
+              TextSpan(
+                text: Translate.of(context).createAccount,
+                style: AppTextStyle.s14_w700(color: colors.primaryDeep),
+              ),
+            ],
+          ),
         ),
       ),
     );

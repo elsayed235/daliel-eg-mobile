@@ -296,5 +296,15 @@
   "support_section": "Support & security",
   "guest": "Guest",
   "notifications_guest_msg": "Sign in to get new offers and updates from categories you follow",
-  "notifications_empty_msg": "Follow the categories you care about and updates will show up here"
+  "notifications_empty_msg": "Follow the categories you care about and updates will show up here",
+  "intro_subtitle": "Every place in your city and its number, in one app",
+  "benefit_fav": "Save your favourite places for quick access",
+  "benefit_add": "List your business for free",
+  "benefit_offers": "Follow categories and never miss an offer",
+  "welcome_back": "Welcome back",
+  "login_subtitle": "Sign in with your mobile number to continue",
+  "register_subtitle": "It only takes a minute",
+  "have_account": "Already have an account?",
+  "name_required": "Please enter your name",
+  "passwords_not_match": "Passwords do not match"
 }

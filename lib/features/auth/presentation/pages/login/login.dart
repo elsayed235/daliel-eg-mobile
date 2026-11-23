@@ -15,35 +15,48 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
+      backgroundColor: colors.background,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
         leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_sharp,
-            color: context.colors.primary,
-            size: 20,
-          ),
-          onPressed: () {
-            widget.controller.introPageBloc.setValue(IntroScreens.intro);
-          },
+          tooltip: Translate.of(context).back,
+          icon: const Icon(Icons.arrow_back_rounded),
+          onPressed: () => widget.controller.introPageBloc.setValue(IntroScreens.intro),
         ),
       ),
       body: GestureDetector(
         onTap: FocusScope.of(context).unfocus,
         child: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 140),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
-            Gaps.vGap32,
-            Image.asset(
-              Res.logo,
-              height: 100,
+            AuthHeader(
+              title: Translate.of(context).welcome_back,
+              subtitle: Translate.of(context).login_subtitle,
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 28),
             BuildLoginForm(loginController: controller),
+            BuildForgetPasswordView(controller: widget.controller),
             BuildLoginButton(controller: controller),
-            BuildForgetPasswordView(
-              controller: widget.controller,
+            const SizedBox(height: 16),
+            Center(
+              child: TextButton(
+                onPressed: () => widget.controller.introPageBloc.setValue(IntroScreens.register),
+                style: TextButton.styleFrom(backgroundColor: Colors.transparent, minimumSize: const Size(44, 44)),
+                child: Text.rich(
+                  TextSpan(
+                    text: '${Translate.of(context).dontHaveAcc} ',
+                    style: AppTextStyle.s14_w400(color: colors.textColor),
+                    children: [
+                      TextSpan(
+                        text: Translate.of(context).createAccount,
+                        style: AppTextStyle.s14_w700(color: colors.primaryDeep),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ],
         ),

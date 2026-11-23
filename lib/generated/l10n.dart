@@ -3019,6 +3019,106 @@ class S {
       args: [],
     );
   }
+
+  /// `Every place in your city and its number, in one app`
+  String get intro_subtitle {
+    return Intl.message(
+      'Every place in your city and its number, in one app',
+      name: 'intro_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save your favourite places for quick access`
+  String get benefit_fav {
+    return Intl.message(
+      'Save your favourite places for quick access',
+      name: 'benefit_fav',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `List your business for free`
+  String get benefit_add {
+    return Intl.message(
+      'List your business for free',
+      name: 'benefit_add',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Follow categories and never miss an offer`
+  String get benefit_offers {
+    return Intl.message(
+      'Follow categories and never miss an offer',
+      name: 'benefit_offers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome back`
+  String get welcome_back {
+    return Intl.message(
+      'Welcome back',
+      name: 'welcome_back',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in with your mobile number to continue`
+  String get login_subtitle {
+    return Intl.message(
+      'Sign in with your mobile number to continue',
+      name: 'login_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It only takes a minute`
+  String get register_subtitle {
+    return Intl.message(
+      'It only takes a minute',
+      name: 'register_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already have an account?`
+  String get have_account {
+    return Intl.message(
+      'Already have an account?',
+      name: 'have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your name`
+  String get name_required {
+    return Intl.message(
+      'Please enter your name',
+      name: 'name_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords do not match`
+  String get passwords_not_match {
+    return Intl.message(
+      'Passwords do not match',
+      name: 'passwords_not_match',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

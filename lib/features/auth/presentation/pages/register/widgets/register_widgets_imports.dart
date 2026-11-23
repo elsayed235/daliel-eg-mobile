@@ -9,6 +9,9 @@ import 'package:flutter_tdd/features/auth/presentation/pages/register/register_i
 import 'package:flutter_tdd/features/auth/presentation/pages/register/widgets/input_header_widget.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart';
 
+import 'package:flutter_tdd/core/widgets/sections/auth_header.dart';
+import 'package:flutter_tdd/core/widgets/LoadingButton.dart';
+
 part 'build_app_bar.dart';
 part 'build_register_form.dart';
 part 'build_gender_select.dart';
