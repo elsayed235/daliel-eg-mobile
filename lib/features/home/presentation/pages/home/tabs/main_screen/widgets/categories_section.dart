@@ -1,146 +1,114 @@
 part of 'main_screen_w_imports.dart';
 
+/// Categories are the core of a city directory, so they come right after
+/// search: 7 most relevant categories + "All" in a 4-column grid.
 class CategoriesSectionWidget extends StatelessWidget {
   final MainScreenController controller;
 
   const CategoriesSectionWidget({super.key, required this.controller});
 
-  @override
-  Widget build(BuildContext context) {
-    return RequesterConsumer<List<CatModel>>(
-      requester: controller.catsRequester,
-      successBuilder: (BuildContext context, data, isLoading) {
-        return GridView(
-          padding: const EdgeInsets.fromLTRB(16,16,16,10),
-          physics: const NeverScrollableScrollPhysics(),
-          shrinkWrap: true,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            childAspectRatio: .87,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-          ),
-          children: [
-            CatItemWidget(
-              cat: const CatModel(
-                id: 0,
-                name: "بيع واشتري",
-                img: Res.buySell,
-              ),
-              isLocalImg: true,
-              onTap: () => AppSnackBar.showSimpleToast(msg: "قريباً", color: context.colors.primary),
-            ),
-            ...List.generate(data.take(6).length, (index) {
-              return CatItemWidget(
-                cat: data[index],
-                onTap: () async {
-                  var result = await AutoRouter.of(context).push(
-                    SubCatsRoute(
-                        id: data[index].id, name: data[index].name ?? "", isSubscribed: data[index].isFollow!),
-                  );
-                  if (result == true) {
-                    controller.reCallData();
-                  }
-                },
-              );
-            }),
-            _buildMoreItem(context)
-          ],
-        );
-      },
-      failureBuilder: (BuildContext context, BaseError error, void Function() callback) {
-        return SizedBox(
-          height: 90.h,
-          child: Center(
-            child: InkWell(
-              onTap: () => callback.call(),
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10).r,
-                ),
-                height: 40,
-                width: 55,
-                child: Text(
-                  Translate.of(context).tryAgain,
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-      loadingBuilder: (BuildContext context) {
-        return SizedBox(
-          height: 80,
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (BuildContext context, int index) {
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: context.colors.greyWhite,
-                  ),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                width: 90,
-                margin: const EdgeInsets.only(right: 10),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    BaseShimmerWidget(
-                      child: Container(
-                        height: 40,
-                        width: 55,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10).r,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    Gaps.vGap10,
-                    const FittedBox(
-                      child: TextShimmer(
-                        lineWidthPercent: .15,
-                      ),
-                    )
-                  ],
-                ),
-              );
-            },
-            itemCount: 4,
-          ),
-        );
-      },
-    );
+  static const int _visible = 7;
+  static const _grid = SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 4,
+    mainAxisExtent: 104,
+    mainAxisSpacing: 8,
+    crossAxisSpacing: 8,
+  );
+
+  void _openAll(BuildContext context) {
+    AutoRouter.of(context).push(AllCatsRoute(cats: controller.catsRequester.data ?? []));
   }
 
-  InkWell _buildMoreItem(BuildContext context) {
-    return InkWell(
-      onTap: () => AutoRouter.of(context).push(
-        AllCatsRoute(cats: controller.catsRequester.state.asSuccess?.data ?? []),
-      ),
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SectionHeader(
+          title: Translate.of(context).browse_categories,
+          padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+          onSeeAll: () => _openAll(context),
+        ),
+        RequesterConsumer<List<CatModel>>(
+          requester: controller.catsRequester,
+          successBuilder: (context, data, isLoading) {
+            if (data.isEmpty) return const SizedBox.shrink();
+            final shown = data.take(_visible).toList();
+            return GridView(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              gridDelegate: _grid,
+              children: [
+                for (final cat in shown)
+                  CatItemWidget(
+                    cat: cat,
+                    onTap: () async {
+                      final result = await AutoRouter.of(context).push(
+                        SubCatsRoute(id: cat.id, name: cat.name ?? "", isSubscribed: cat.isFollow ?? false),
+                      );
+                      // true = follow state changed, so categories (isFollow) must refresh too.
+                      if (result == true) controller.reCallData();
+                    },
+                  ),
+                _AllCategoriesTile(onTap: () => _openAll(context)),
+              ],
+            );
+          },
+          failureBuilder: (context, error, callback) => SectionErrorView(onRetry: callback, height: 96),
+          loadingBuilder: (context) => BaseShimmerWidget(
+            child: GridView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              gridDelegate: _grid,
+              itemCount: 8,
+              itemBuilder: (_, __) => const Column(
+                children: [
+                  SizedBox(height: 4),
+                  SkeletonBox(width: 64, height: 64, radius: 18),
+                  SizedBox(height: 8),
+                  SkeletonBox(width: 52, height: 10),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AllCategoriesTile extends StatelessWidget {
+  final VoidCallback onTap;
+
+  const _AllCategoriesTile({required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return PressableScale(
+      onTap: onTap,
+      semanticLabel: Translate.of(context).all_categories,
       child: Column(
         children: [
+          const SizedBox(height: 4),
           Container(
-            alignment: Alignment.center,
+            width: 64,
+            height: 64,
             decoration: BoxDecoration(
-              color: const Color(0xffF9FAFB),
-              borderRadius: BorderRadius.circular(10),
+              color: colors.primary,
+              borderRadius: BorderRadius.circular(18),
             ),
-            width: 90,
-            height: 70,
-            child: Icon(Icons.more_horiz_outlined, color: context.colors.textColor, size: 22),
+            child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 26),
           ),
-          Gaps.vGap5,
+          const SizedBox(height: 6),
           Text(
-            "المزيد",
-            style: AppTextStyle.s12_w500(
-              color: context.colors.black,
-            ),
-          )
+            Translate.of(context).all_categories,
+            maxLines: 1,
+            style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.3),
+          ),
         ],
       ),
     );

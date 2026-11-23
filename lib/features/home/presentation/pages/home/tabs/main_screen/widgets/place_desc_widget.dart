@@ -5,6 +5,7 @@ class PlaceDescWidget extends StatelessWidget {
   final String placeRate;
   final String countViews;
   final double rate;
+  final String? category;
 
   const PlaceDescWidget({
     super.key,
@@ -12,40 +13,31 @@ class PlaceDescWidget extends StatelessWidget {
     required this.placeRate,
     required this.countViews,
     required this.rate,
+    this.category,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final colors = context.colors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-          child: Text(
-            placeName,
-            style: AppTextStyle.s16_w600(color: context.colors.black)
-                .copyWith(overflow: TextOverflow.ellipsis, height: 1.5),
-          ),
+        Text(
+          placeName,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: AppTextStyle.s15_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700, height: 1.35),
         ),
-        Gaps.hGap8,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Gaps.vGap8,
-            Row(
-              children: [
-                Text(
-                  countViews.toString(),
-                  style: AppTextStyle.s12_w500(color: context.colors.black),
-                ),
-                Gaps.hGap4,
-                 SvgPicture.asset(
-                  Res.visible,
-                  height: 8,
-                  color: Colors.grey,
-                ),
-              ],
-            ),
-          ],
-        )
+        if ((category ?? '').isNotEmpty) ...[
+          const SizedBox(height: 2),
+          Text(
+            category!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: AppTextStyle.s12_w500(color: colors.primaryDeep).copyWith(height: 1.3),
+          ),
+        ],
       ],
     );
   }

@@ -45,57 +45,47 @@ class _OffersState extends State<Offers> {
       // ),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
+        centerTitle: false,
         title: Text(
           Translate.of(context).offers,
-          style: AppTextStyle.s20_w600(
-            color: context.colors.black,
-          ),
+          style: AppTextStyle.s24_w700(color: context.colors.ink),
         ),
       ),
       body: RefreshIndicator(
+        color: context.colors.primary,
         onRefresh: () => controller.getOffers(),
         child: RequesterConsumer<List<OfferModel>>(
           requester: controller._offersRequester,
           loadingBuilder: (context) => ListView.separated(
-            padding: const EdgeInsets.only(right: 15, left: 15, bottom: 30),
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 10);
-            },
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
+            separatorBuilder: (context, index) => const SizedBox(height: 14),
             physics: const BouncingScrollPhysics(),
             itemCount: 5,
             itemBuilder: (context, index) => const OfferShimmer(),
           ),
-          successBuilder: (context, data, isLoading) => ListView.separated(
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.only(right: 15, left: 15, bottom: 30),
+          successBuilder: (context, data, isLoading) => data.isEmpty
+              ? ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    SizedBox(height: MediaQuery.sizeOf(context).height * 0.18),
+                    EmptyStateView(
+                      icon: Icons.local_offer_outlined,
+                      title: Translate.of(context).offers,
+                      message: Translate.of(context).no_offers_now,
+                    ),
+                  ],
+                )
+              : ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 120),
             itemBuilder: (context, index) {
               return OfferWidget(model: data[index]);
             },
             itemCount: data.length,
-            separatorBuilder: (context, index) {
-              return const SizedBox(height: 10);
-            },
+            separatorBuilder: (context, index) => const SizedBox(height: 14),
           ),
-          failureBuilder: (BuildContext context, BaseError error,
-              void Function() callback) {
-            return Center(
-                child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  Translate.of(context).error_general,
-                  style: const AppTextStyle.s16_w400(color: Colors.red),
-                ),
-                const SizedBox(height: 10),
-                InkWell(
-                  onTap: () => callback.call(),
-                  child: Text(
-                    Translate.of(context).tryAgain,
-                    style: AppTextStyle.s16_w800(color: context.colors.primary),
-                  ),
-                )
-              ],
-            ));
+          failureBuilder: (BuildContext context, BaseError error, void Function() callback) {
+            return Center(child: SectionErrorView(onRetry: callback));
           },
         ),
       ),

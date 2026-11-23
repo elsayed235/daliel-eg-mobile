@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_tdd/core/constants/CustomButtonAnimation.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -51,25 +50,27 @@ class LoadingButton extends StatelessWidget {
             key: btnKey,
             onTap: onTap,
             width: width ?? MediaQuery.of(context).size.width,
-            minWidth: 45,
-            height: height ?? 45,
+            minWidth: height ?? 50,
+            height: height ?? 50,
             color: color ?? context.colors.primary,
-            borderRadius: borderRadius ?? 10,
+            borderRadius: borderRadius ?? 12,
             borderSide: BorderSide(color: borderColor ?? border, width: 1),
-            loader: Container(
-              padding: const EdgeInsets.all(10),
-              child: const SpinKitRotatingCircle(
-                color: Colors.white,
-                size: 20,
+            loader: SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.4,
+                strokeCap: StrokeCap.round,
+                color: textColor ?? Colors.white,
               ),
             ),
             child: child ??
                 Text(
                   title,
                   style: titleTextStyle ??
-                      AppTextStyle.s12_w500(color: textColor ?? Colors.white).copyWith(
+                      AppTextStyle.s15_w500(color: textColor ?? Colors.white).copyWith(
                         fontFamily: fontFamily,
-                        fontWeight: fontWeight,
+                        fontWeight: fontWeight ?? FontWeight.w600,
                         fontSize: fontSize,
                       ),
                 ),

@@ -163,7 +163,9 @@ class CustomButtonState extends State<CustomButtonAnimation>
             // key: _buttonKey,
           style: ElevatedButton.styleFrom(
             backgroundColor: widget.color,
-            elevation: widget.elevation,
+            // Keep the same colour while busy (onPressed is null then).
+            disabledBackgroundColor: widget.color,
+            elevation: widget.elevation ?? 0,
             padding: widget.padding,
             shape: RoundedRectangleBorder(
               side: widget.borderSide,
@@ -175,7 +177,9 @@ class CustomButtonState extends State<CustomButtonAnimation>
           ),
             clipBehavior: widget.clipBehavior,
             focusNode: widget.focusNode,
-            onPressed: widget.onTap,
+            // Ignore taps while busy: previously a second tap during loading
+            // fired the request again (duplicate submissions).
+            onPressed: btn == ButtonState.Busy ? null : widget.onTap,
             child: btn == ButtonState.Idle ? widget.child : widget.loader),
       ),
     );

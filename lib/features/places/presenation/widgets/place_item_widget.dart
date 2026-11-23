@@ -2,11 +2,16 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 import 'package:flutter_tdd/features/home/data/models/place_model/place_model.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/main_screen_w_imports.dart';
 
-import '../../../../core/constants/gaps.dart';
-
+/// Place card used across home, category lists, favourites, search and
+/// "my places".
+///
+/// Layout: image (rating / favourite / featured badges) → name → category ·
+/// distance → address · views. Taps open the place; [onTap] toggles favourite
+/// (name kept for backwards compatibility with existing call sites).
 class PlaceItemWidget extends StatelessWidget {
   final PlaceModel? model;
   final VoidCallback? onTap;
@@ -20,6 +25,9 @@ class PlaceItemWidget extends StatelessWidget {
 
   final VoidCallback onRecallData;
 
+  /// Image height; horizontal home carousels use a slightly shorter image.
+  final double imageHeight;
+
   const PlaceItemWidget({
     super.key,
     this.model,
@@ -28,42 +36,77 @@ class PlaceItemWidget extends StatelessWidget {
     this.refresh,
     this.cardMargin,
     this.deletePlace,
+    this.imageHeight = 150,
     required this.isMyPlace,
     required this.onRecallData,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: () async {
-        await AutoRouter.of(context).push<bool>(
-          PlaceDetailsRoute(id: model!.id!, isMyPlace: isMyPlace),
-        );
-        onRecallData.call();
-      },
+    final place = model;
+    if (place == null) return const SizedBox.shrink();
+    final colors = context.colors;
+    final radius = BorderRadius.circular(AppRadius.lg);
+
+    return Padding(
+      padding: isMyPlace ? EdgeInsets.zero : (margin ?? EdgeInsets.zero),
       child: Container(
         margin: cardMargin,
-        padding: isMyPlace ? const EdgeInsets.only(bottom: 0) : margin,
-        width: MediaQuery.of(context).size.width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            PlaceItemImgWidget(
-              model: model,
-              onTap: onTap,
-              isMyPlace: isMyPlace,
-              refresh: refresh ?? () {},
-              deletePlace: deletePlace ?? () {},
-            ),
-            PlaceDescWidget(
-              placeName: model?.name ?? "",
-              placeRate: model?.totalRatings.toString() ?? "",
-              countViews: model!.countView.toString(),
-              rate: model?.rate?.toDouble() ?? 0.0,
-            ),
-            PlaceLocationNameWidget(model: model),
-            Gaps.vGap10,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: radius,
+          border: Border.all(color: colors.borderColor),
+          boxShadow: [
+            BoxShadow(color: colors.shadowColor, blurRadius: 14, offset: const Offset(0, 4)),
           ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: radius,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () async {
+              if (place.id == null) return;
+              await AutoRouter.of(context).push<bool>(
+                PlaceDetailsRoute(id: place.id!, isMyPlace: isMyPlace),
+              );
+              // Silent refresh (no skeleton) so favourite / rating changes made
+              // inside the details screen are reflected here.
+              onRecallData.call();
+            },
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PlaceItemImgWidget(
+                  model: place,
+                  onTap: onTap,
+                  isMyPlace: isMyPlace,
+                  height: imageHeight,
+                  refresh: refresh ?? () {},
+                  deletePlace: deletePlace ?? () {},
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      PlaceDescWidget(
+                        placeName: place.name,
+                        placeRate: place.totalRatings.toString(),
+                        countViews: place.countView.toString(),
+                        rate: place.rate?.toDouble() ?? 0.0,
+                        category: place.subCatName ?? place.catName,
+                      ),
+                      const SizedBox(height: 6),
+                      PlaceLocationNameWidget(model: place),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

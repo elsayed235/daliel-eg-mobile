@@ -2519,6 +2519,166 @@ class S {
       args: [],
     );
   }
+
+  /// `Good morning`
+  String get greeting_morning {
+    return Intl.message(
+      'Good morning',
+      name: 'greeting_morning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Good evening`
+  String get greeting_evening {
+    return Intl.message(
+      'Good evening',
+      name: 'greeting_evening',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `What are you looking for today?`
+  String get home_headline {
+    return Intl.message(
+      'What are you looking for today?',
+      name: 'home_headline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search restaurants, pharmacies, doctors…`
+  String get search_hint_home {
+    return Intl.message(
+      'Search restaurants, pharmacies, doctors…',
+      name: 'search_hint_home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse categories`
+  String get browse_categories {
+    return Intl.message(
+      'Browse categories',
+      name: 'browse_categories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get all_categories {
+    return Intl.message(
+      'All',
+      name: 'all_categories',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Featured places`
+  String get featured_places {
+    return Intl.message(
+      'Featured places',
+      name: 'featured_places',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get new_badge {
+    return Intl.message(
+      'New',
+      name: 'new_badge',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Own a business?`
+  String get add_business_title {
+    return Intl.message(
+      'Own a business?',
+      name: 'add_business_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `List it for free and get found by everyone in the city`
+  String get add_business_desc {
+    return Intl.message(
+      'List it for free and get found by everyone in the city',
+      name: 'add_business_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your place`
+  String get add_business_cta {
+    return Intl.message(
+      'Add your place',
+      name: 'add_business_cta',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load this section`
+  String get section_error {
+    return Intl.message(
+      'Couldn\'t load this section',
+      name: 'section_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your city`
+  String get your_city {
+    return Intl.message(
+      'Your city',
+      name: 'your_city',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `m`
+  String get meter_short {
+    return Intl.message(
+      'm',
+      name: 'meter_short',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Back online`
+  String get back_online {
+    return Intl.message(
+      'Back online',
+      name: 'back_online',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No offers right now. Pull to refresh or check back later.`
+  String get no_offers_now {
+    return Intl.message(
+      'No offers right now. Pull to refresh or check back later.',
+      name: 'no_offers_now',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

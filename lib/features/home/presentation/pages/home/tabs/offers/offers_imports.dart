@@ -15,5 +15,8 @@ import 'package:flutter_tdd/features/home/domain/requesters/get_offers_requester
 import 'package:flutter_tdd/features/home/presentation/widgets/offer_shimmer.dart';
 import 'package:flutter_tdd/features/home/presentation/widgets/offer_widget.dart';
 
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+
 part 'offers.dart';
 part 'offers_controller.dart';

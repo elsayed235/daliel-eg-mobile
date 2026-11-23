@@ -5,131 +5,174 @@ class PlaceItemImgWidget extends StatelessWidget {
   final VoidCallback? onTap;
   final bool isMyPlace;
   final VoidCallback refresh;
+  final double height;
 
   final VoidCallback deletePlace;
 
-  const PlaceItemImgWidget(
-      {super.key,
-      required this.model,
-      this.onTap,
-      required this.isMyPlace,
-      required this.refresh,
-      required this.deletePlace});
+  const PlaceItemImgWidget({
+    super.key,
+    required this.model,
+    this.onTap,
+    required this.isMyPlace,
+    required this.refresh,
+    required this.deletePlace,
+    this.height = 150,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final place = model!;
+    final colors = context.colors;
+    final hasRating = (place.rate ?? 0) > 0 && place.totalRatings > 0;
+
+    return SizedBox(
+      height: height,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CachedImage(
+            zoomImage: false,
+            haveRadius: false,
+            width: double.infinity,
+            height: height,
+            url: place.img ?? '',
+            fit: BoxFit.cover,
+          ),
+          // Soft top scrim so white badges stay legible on bright photos.
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.center,
+                colors: [Color(0x33000000), Color(0x00000000)],
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            top: 10,
+            start: 10,
+            child: hasRating
+                ? _Badge(
+                    background: colors.surface,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star_rounded, size: 15, color: colors.star),
+                        const SizedBox(width: 3),
+                        Text(
+                          (place.rate ?? 0).toStringAsFixed(1),
+                          style: AppTextStyle.s12_w700(color: colors.ink).copyWith(height: 1.2),
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          "(${place.totalRatings})",
+                          style: AppTextStyle.s11_w400(color: colors.textColor).copyWith(height: 1.2),
+                        ),
+                      ],
+                    ),
+                  )
+                : _Badge(
+                    background: colors.surface,
+                    child: Text(
+                      Translate.of(context).new_badge,
+                      style: AppTextStyle.s11_w700(color: colors.primaryDeep).copyWith(height: 1.2),
+                    ),
+                  ),
+          ),
+          if (onTap != null)
+            PositionedDirectional(
+              top: 6,
+              end: 6,
+              child: _FavButton(isFav: place.isFav, onTap: onTap!),
+            ),
+          if (place.isSpecial)
+            PositionedDirectional(
+              bottom: 10,
+              start: 10,
+              child: _Badge(
+                background: colors.primary,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.workspace_premium_rounded, size: 14, color: Colors.white),
+                    const SizedBox(width: 3),
+                    Text(
+                      Translate.of(context).special,
+                      style: const AppTextStyle.s11_w700(color: Colors.white).copyWith(height: 1.2),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  final Widget child;
+  final Color background;
+
+  const _Badge({required this.child, required this.background});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: Stack(
-        children: [
-          CachedImage(
-            zoomImage: false,
-            alignment: Alignment.bottomRight,
-            borderWidth: 0,
-            width: MediaQuery.of(context).size.width,
-            height: 155,
-            url: model?.img ?? '',
-            fit: BoxFit.cover,
-            borderRadius: BorderRadius.circular(15),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(100),
+        boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))],
+      ),
+      child: child,
+    );
+  }
+}
+
+/// 44x44 touch target with a 34px visual, animated heart.
+class _FavButton extends StatelessWidget {
+  final bool isFav;
+  final VoidCallback onTap;
+
+  const _FavButton({required this.isFav, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Center(
             child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(15),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [context.colors.black.withOpacity(.08), context.colors.black.withOpacity(.03)],
+              width: 34,
+              height: 34,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+                boxShadow: [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))],
+              ),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                transitionBuilder: (child, anim) => ScaleTransition(
+                  scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+                  child: child,
+                ),
+                child: Icon(
+                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  key: ValueKey(isFav),
+                  size: 19,
+                  color: isFav ? const Color(0xFFE11D48) : context.colors.ink,
                 ),
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Container(
-                  height: 34,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: context.colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        "(${model?.totalRatings.toStringAsFixed(0)})",
-                        style: const AppTextStyle.s10_w400(color: Color(0xff98A2B3)).copyWith(height: 1.5),
-                      ),
-                      Gaps.hGap2,
-                      Text(
-                        model?.rate?.toStringAsFixed(1) ?? "New",
-                        style: AppTextStyle.s12_w500(color: context.colors.black).copyWith(height: 1.5),
-                      ),
-                      Gaps.hGap4,
-                      SvgPicture.asset(
-                        Res.starIcon,
-                        height: 12,
-                      ),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                InkWell(
-                  onTap: onTap,
-                  child: Container(
-                    padding: const EdgeInsets.all(8).r,
-                    decoration: BoxDecoration(
-                      color: context.colors.white,
-                      shape: BoxShape.circle,
-                    ),
-                    child: SvgPicture.asset(
-                      model!.isFav ? Res.heartFill : Res.heartRounded,
-                      // model!.isFav ? Icons.favorite_outlined : Icons.favorite_border_outlined,
-                      color: model!.isFav ? Colors.red : context.colors.textColor,
-                    ),
-                  ),
-                ),
-                // if (isMyPlace)
-                //   InkWell(
-                //     onTap: () => deletePlace.call(),
-                //     child: Container(
-                //       padding: const EdgeInsets.all(10).r,
-                //       decoration: BoxDecoration(
-                //         color: context.colors.primary.withOpacity(0.1),
-                //         shape: BoxShape.circle,
-                //       ),
-                //       child: const Icon(
-                //         Icons.delete,
-                //         color: Colors.red,
-                //       ),
-                //     ),
-                //   ),
-                // if (isMyPlace)
-                //   InkWell(
-                //     onTap: () async {
-                //       var result = await AutoRouter.of(context).push(
-                //         EditPlaceRoute(place: model!),
-                //       );
-                //       if (result == true) {
-                //         refresh.call();
-                //       }
-                //     },
-                //     child: Container(
-                //       padding: const EdgeInsets.all(10).r,
-                //       decoration: BoxDecoration(
-                //         border: Border.all(color: context.colors.white),
-                //         color: context.colors.primary.withOpacity(0.1),
-                //         shape: BoxShape.circle,
-                //       ),
-                //       child: Icon(
-                //         Icons.edit,
-                //         color: context.colors.white,
-                //       ),
-                //     ),
-                //   ),
-              ],
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

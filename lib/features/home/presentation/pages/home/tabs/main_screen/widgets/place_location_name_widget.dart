@@ -7,91 +7,43 @@ class PlaceLocationNameWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    final colors = context.colors;
+    final place = model;
+    if (place == null) return const SizedBox.shrink();
+    final muted = AppTextStyle.s12_w400(color: colors.textColor).copyWith(height: 1.3);
+    // Distance comes from the API relative to the user's position. Hide it
+    // when it is clearly not meaningful instead of showing "0 km" or the
+    // thousands of km produced by the old (0,0) default location.
+    final d = place.distance.toDouble();
+    final showDistance = d > 0 && d < 300;
+    final distanceText = d < 1
+        ? "${(d * 1000).round()} ${Translate.of(context).meter_short}"
+        : "${d.toStringAsFixed(d < 10 ? 1 : 0)} ${Translate.of(context).km}";
+    final address = (place.address ?? place.governorateName ?? '').trim();
+
+    return Row(
       children: [
-        // Row(
-        //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //   children: [
-        // Text(
-        //   model?.catName ?? "",
-        //   style: AppTextStyle.s12_w400(
-        //     color: context.colors.black,
-        //   ).copyWith(height: 1.2),
-        // ),
-        // Column(
-        //   crossAxisAlignment: CrossAxisAlignment.end,
-        //   mainAxisAlignment: MainAxisAlignment.end,
-        //   children: [
-        //     Row(
-        //       crossAxisAlignment: CrossAxisAlignment.start,
-        //       mainAxisAlignment: MainAxisAlignment.end,
-        //       children: [
-        //         Text(
-        //           "(${model?.totalRatings.toString()})",
-        //           style: AppTextStyle.s13_w500(color: context.colors.primary),
-        //         ),
-        //         Gaps.hGap5,
-        //         RatingBarIndicator(
-        //           itemSize: 15,
-        //           itemCount: 5,
-        //           rating: model?.rate?.toDouble() ?? 0.0,
-        //           unratedColor: context.colors.greyWhite,
-        //           itemPadding: const EdgeInsets.symmetric(horizontal: 1.2),
-        //           itemBuilder: (context, _) {
-        //             return Icon(
-        //               Icons.star,
-        //               color: context.colors.gold,
-        //               size: 20,
-        //             );
-        //           },
-        //         ),
-        //       ],
-        //     ),
-        //     Gaps.vGap5,
-        //     Text(
-        //       " ${model?.distance.floor() ?? 2} ${Translate.of(context).km} ",
-        //       style: AppTextStyle.s12_w700(
-        //         color: context.colors.black,
-        //       ),
-        //     ),
-        //   ],
-        // ),
-        //   ],
-        // ),
-        Gaps.vGap4,
-        Row(
-          children: [
-            SvgPicture.asset(Res.locationMark),
-            Gaps.hGap4,
-            Flexible(
-              child: Text(
-                model!.address ?? "دمياط الجديدة",
-                style: AppTextStyle.s14_w400(color: context.colors.textColor).copyWith(
-                  overflow: TextOverflow.ellipsis,
-                  height: 1.4,
-                ),
-              ),
-            ),
-            Row(
-              children: [
-                Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  height: 3,
-                  width: 3,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: context.colors.textColor),
-                ),
-                Text(
-                  "${model?.distance.floor() ?? 2} ${Translate.of(context).km}",
-                  style: AppTextStyle.s14_w400(color: context.colors.textColor).copyWith(
-                    overflow: TextOverflow.ellipsis,
-                    height: 1.4,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        )
+        Icon(Icons.location_on_outlined, size: 15, color: colors.textColor),
+        const SizedBox(width: 3),
+        Expanded(
+          child: Text(
+            [if (address.isNotEmpty) address, if (showDistance) distanceText].join("  ·  "),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: muted,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Icon(Icons.visibility_outlined, size: 14, color: colors.grey),
+        const SizedBox(width: 3),
+        Text(_compact(place.countView), style: muted),
       ],
     );
+  }
+
+  static String _compact(int n) {
+    if (n >= 1000000) return "${(n / 1000000).toStringAsFixed(1)}M";
+    if (n >= 1000) return "${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}K";
+    return "$n";
   }
 }

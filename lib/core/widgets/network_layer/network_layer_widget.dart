@@ -46,17 +46,28 @@ class _NetworkLayerWidgetState extends State<NetworkLayerWidget> {
               builder: (context, visible) {
                 return Visibility(
                   visible: visible,
-                  child: Container(
-                    height: Platform.isIOS? 35 : 30,
-                    width: MediaQuery.of(context).size.width,
-                    padding: const EdgeInsets.only(top: 6),
-                    color: widget.isNetworkConnected? context.colors.green : context.colors.black,
-                    child: Text(
-                      Translate.of(context).no_internet_connection,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyle.s12_w400(
-                        color: context.colors.white,
-                      ),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    width: MediaQuery.sizeOf(context).width,
+                    padding: EdgeInsets.only(top: 6, bottom: 6 + (Platform.isIOS ? 4 : 0)),
+                    color: widget.isNetworkConnected ? context.colors.success : const Color(0xFF1C1917),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          widget.isNetworkConnected ? Icons.wifi_rounded : Icons.wifi_off_rounded,
+                          size: 15,
+                          color: Colors.white,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          // Was always "no internet", even on the green "reconnected" bar.
+                          widget.isNetworkConnected
+                              ? Translate.of(context).back_online
+                              : Translate.of(context).no_internet_connection,
+                          style: const AppTextStyle.s12_w500(color: Colors.white),
+                        ),
+                      ],
                     ),
                   ),
                 );

@@ -46,5 +46,6 @@ import 'package:location/location.dart';
 import '../../../../../../../core/constants/gaps.dart';
 import '../../../../../../../res.dart';
 import '../../../../../../general/domain/entities/location_entity.dart';
+import 'package:flutter_tdd/features/auth/presentation/manager/current_loc_cubit/current_loc_cubit.dart';
 part 'main_screen.dart';
 part 'main_screen_controller.dart';

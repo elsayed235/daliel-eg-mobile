@@ -26,6 +26,11 @@ import 'package:flutter_tdd/core/widgets/CachedImage.dart';
 import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
 import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
 import 'package:flutter_tdd/core/widgets/shimmers/text_shimmer.dart';
+import 'package:flutter_tdd/core/widgets/sections/pressable_scale.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_error_view.dart';
+import 'package:flutter_tdd/core/widgets/sections/section_header.dart';
+import 'package:flutter_tdd/features/auth/presentation/manager/user_cubit/user_cubit.dart';
+import 'package:flutter_tdd/features/home/data/models/offer_model/offer_model.dart';
 import 'package:flutter_tdd/features/auth/presentation/manager/current_loc_cubit/current_loc_cubit.dart';
 import 'package:flutter_tdd/features/general/domain/entities/location_entity.dart';
 import 'package:flutter_tdd/features/general/presentation/pages/location_address/location_cubit/location_cubit.dart';
@@ -68,6 +73,10 @@ part 'hot_deals_section.dart';
 part 'search_fields_widget.dart';
 
 part 'my_custom_marker.dart';
+
+part 'home_header.dart';
+
+part 'add_business_banner.dart';
 
 part 'selected_marker_widget.dart';
 

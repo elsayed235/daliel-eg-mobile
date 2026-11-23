@@ -95,7 +95,8 @@ class MainScreenController {
   }
 
   MainScreenController() {
-    scrollController.addListener(scrollListener);
+    // The scroll listener used to push a state update on every scroll frame
+    // although nothing listened to it; removed to keep scrolling smooth.
     getCats();
     getAds();
     getOffers();
@@ -175,7 +176,6 @@ class MainScreenController {
   }
 
   void dispose() {
-    scrollController.removeListener(scrollListener);
     scrollController.dispose();
     searchByLocation.dispose();
     pagingController.dispose();

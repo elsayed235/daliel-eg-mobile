@@ -9,111 +9,105 @@ class MainScreen extends StatefulWidget {
   State<MainScreen> createState() => _MainScreenState();
 }
 
-class _MainScreenState extends State<MainScreen> {
+class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMixin {
   late MainScreenController controller;
+
+  /// Location the place sections were last loaded for.
+  CurrentLocState? _loadedFor;
 
   @override
   void initState() {
     controller = MainScreenController();
+    _loadedFor = context.read<CurrentLocCubit>().state;
     super.initState();
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  // Keep home alive when switching bottom tabs (no reload / scroll reset).
+  @override
+  bool get wantKeepAlive => true;
+
+  /// GPS usually resolves after home has already loaded from the last known
+  /// location. Refresh place sections only when the user really moved.
+  void _onLocationChanged(BuildContext context, CurrentLocState state) {
+    final previous = _loadedFor;
+    if (previous == null || CurrentLocCubit.distanceKm(previous, state) > 0.5) {
+      _loadedFor = state;
+      controller.refreshPlaces();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ObsValueConsumer<MainScreenViews>(
-      observable: widget.controller.mainScreenView,
-      builder: (context, data) {
-        return Scaffold(
-          appBar: _buildAppBar(context, data),
-          body: RefreshIndicator(
-            onRefresh: () async => controller.reCallData(),
-            child: ObsValueConsumer(
-              observable: widget.controller.mainScreenView,
-              builder: (context, value) {
-                return Visibility(
-                  visible: value == MainScreenViews.main,
-                  replacement: MapViewWidget(controller: controller),
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    controller: controller.scrollController,
-                    children: [
-                      AdsSliderWidget(controller: controller),
-                      CategoriesSectionWidget(controller: controller),
-                      const BuyAndSellHomeButton(),
-                      HotDealsSection(
+    super.build(context);
+    final colors = context.colors;
+    return BlocListener<CurrentLocCubit, CurrentLocState>(
+      listener: _onLocationChanged,
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+        child: Scaffold(
+          backgroundColor: colors.background,
+          body: ObsValueConsumer<MainScreenViews>(
+            observable: widget.controller.mainScreenView,
+            builder: (context, view) {
+              if (view == MainScreenViews.maps) {
+                return SafeArea(child: MapViewWidget(controller: controller));
+              }
+              return RefreshIndicator(
+                color: colors.primary,
+                backgroundColor: colors.surface,
+                edgeOffset: MediaQuery.paddingOf(context).top + HomeSearchBarDelegate.height,
+                onRefresh: controller.reCallData,
+                child: CustomScrollView(
+                  controller: controller.scrollController,
+                  physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                  slivers: [
+                    // 1. Value proposition + greeting
+                    const SliverToBoxAdapter(child: HomeHeader()),
+                    // 2. Search is the #1 intent in a directory → always visible
+                    SliverPersistentHeader(pinned: true, delegate: HomeSearchBarDelegate()),
+                    // 3. Categories: fastest path to value on first open
+                    SliverToBoxAdapter(child: CategoriesSectionWidget(controller: controller)),
+                    // 4. Sponsored banners (marketing)
+                    SliverToBoxAdapter(child: AdsSliderWidget(controller: controller)),
+                    // 5. Offers (urgency / marketing)
+                    SliverToBoxAdapter(
+                      child: HotDealsSection(
                         controller: controller,
                         onSeaAllPressed: () => widget.controller.animateTabsPages(2),
                       ),
-                      HomeSectionWidget(type: PlacesViewTypes.special, controller: controller),
-                      Gaps.vGap8,
-                      HomeSectionWidget(
+                    ),
+                    // 6. Featured places (paid placement)
+                    SliverToBoxAdapter(
+                      child: HomeSectionWidget(type: PlacesViewTypes.special, controller: controller),
+                    ),
+                    // 7. Top places around you
+                    SliverToBoxAdapter(
+                      child: HomeSectionWidget(
                         haveSeeAll: false,
                         type: PlacesViewTypes.nearby,
                         controller: controller,
                       ),
-                      Gaps.vGap8,
-                      HomeSectionWidget(type: PlacesViewTypes.latest, controller: controller),
-                      const SizedBox(height: 100)
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  AppBar _buildAppBar(BuildContext context, MainScreenViews data) {
-    return AppBar(
-      toolbarHeight: 110,
-      elevation: 0,
-      leadingWidth: 0,
-      leading: Gaps.empty,
-      title: Padding(
-        padding: const EdgeInsets.only(top: 16, bottom: 0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    Translate.s.home,
-                    style: AppTextStyle.s18_w600(color: context.colors.black),
-                  ),
+                    ),
+                    // 8. Supply-side growth: invite businesses to list
+                    const SliverToBoxAdapter(child: AddBusinessBanner()),
+                    // 9. Freshness: newest places
+                    SliverToBoxAdapter(
+                      child: HomeSectionWidget(type: PlacesViewTypes.latest, controller: controller),
+                    ),
+                    // Room for the floating bottom bar + FAB.
+                    SliverToBoxAdapter(child: SizedBox(height: 120 + MediaQuery.paddingOf(context).bottom)),
+                  ],
                 ),
-                // Badge(
-                //   backgroundColor: Colors.red[600],
-                //   label: const Text("2"),
-                //   alignment: AlignmentDirectional.topStart,
-                //   offset: const Offset(-8, 5),
-                //   child: IconButton(
-                //     onPressed: () {
-                //       auto_route.AutoRouter.of(context).push(const NotificationsRoute());
-                //     },
-                //     icon: SvgPicture.asset(Res.notification, height: 23,)
-                //   ),
-                // ),
-              ],
-            ),
-            Gaps.vGap8,
-            SearchFieldsWidget(controller: controller, mainScreenView: data),
-          ],
+              );
+            },
+          ),
         ),
-      ),
-      flexibleSpace: Container(
-        decoration: const BoxDecoration(
-            gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xffDFF4F4),
-            Color(0xffFFFFFF),
-          ],
-        )),
       ),
     );
   }

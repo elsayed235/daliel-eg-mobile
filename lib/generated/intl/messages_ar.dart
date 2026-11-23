@@ -41,12 +41,18 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إضافة عقار جديد"),
         "addOffer": MessageLookupByLibrary.simpleMessage("إضافة عرض"),
         "addReview": MessageLookupByLibrary.simpleMessage("اضافة تعليق"),
+        "add_business_cta": MessageLookupByLibrary.simpleMessage("أضف مكانك"),
+        "add_business_desc": MessageLookupByLibrary.simpleMessage(
+            "أضف مكانك مجاناً ليصل إليك كل سكان المدينة"),
+        "add_business_title":
+            MessageLookupByLibrary.simpleMessage("عندك نشاط تجاري؟"),
         "add_job": MessageLookupByLibrary.simpleMessage("اضافه وظيفه"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("إضافة عنصر جديد"),
         "added_failed": MessageLookupByLibrary.simpleMessage("فشل الاضافه"),
         "added_successfully":
             MessageLookupByLibrary.simpleMessage("تمت الاضافه بنجاح"),
         "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+        "all_categories": MessageLookupByLibrary.simpleMessage("الكل"),
         "all_offers": MessageLookupByLibrary.simpleMessage("كل العروض"),
         "all_places": MessageLookupByLibrary.simpleMessage("جميع الأماكن"),
         "appSort": MessageLookupByLibrary.simpleMessage("الرئيسيه"),
@@ -62,8 +68,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureDeletePlace":
             MessageLookupByLibrary.simpleMessage("هل تريد مسح المكان ؟"),
         "back": MessageLookupByLibrary.simpleMessage("الرجوع"),
+        "back_online":
+            MessageLookupByLibrary.simpleMessage("تم استعادة الاتصال"),
         "bigSalary":
             MessageLookupByLibrary.simpleMessage("قيمة المرتب كبيرة جدا"),
+        "browse_categories":
+            MessageLookupByLibrary.simpleMessage("تصفّح الأقسام"),
         "businessHours": MessageLookupByLibrary.simpleMessage("ساعات العمل"),
         "buy_and_sell": MessageLookupByLibrary.simpleMessage("بيع و اشترى"),
         "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
@@ -159,6 +169,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebookLink": MessageLookupByLibrary.simpleMessage("رابط الفيسبوك"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
         "favourites": MessageLookupByLibrary.simpleMessage("الأماكن المفضلة"),
+        "featured_places": MessageLookupByLibrary.simpleMessage("أماكن مميزة"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
         "filter": MessageLookupByLibrary.simpleMessage("بحث"),
         "findFavoritePlaceAroundLocation":
@@ -167,8 +178,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("من"),
         "furnished": MessageLookupByLibrary.simpleMessage("مفروش"),
         "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
+        "greeting_evening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
+        "greeting_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
         "hi": MessageLookupByLibrary.simpleMessage("مرحبا"),
         "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+        "home_headline":
+            MessageLookupByLibrary.simpleMessage("عن ماذا تبحث اليوم؟"),
         "hotDeals": MessageLookupByLibrary.simpleMessage("العروض"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("من فضلك قم بادخال صورة"),
@@ -218,6 +233,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
         "map": MessageLookupByLibrary.simpleMessage("الخريطة"),
+        "meter_short": MessageLookupByLibrary.simpleMessage("م"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "msg": MessageLookupByLibrary.simpleMessage("رسالتك"),
         "myPlaces": MessageLookupByLibrary.simpleMessage("الأماكن الخاصه بي"),
@@ -229,6 +245,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("الاسم"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "new_badge": MessageLookupByLibrary.simpleMessage("جديد"),
         "new_job": MessageLookupByLibrary.simpleMessage("الوظيفه الجديدة"),
         "new_password":
             MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
@@ -250,6 +267,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_data": MessageLookupByLibrary.simpleMessage("لا يوجد بيانات"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
+        "no_offers_now": MessageLookupByLibrary.simpleMessage(
+            "لا توجد عروض حالياً، اسحب للتحديث أو عد لاحقاً"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
         "offerName": MessageLookupByLibrary.simpleMessage("اسم العرض"),
         "offers": MessageLookupByLibrary.simpleMessage("العروض"),
@@ -310,6 +329,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("حفظ"),
         "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
+        "search_hint_home": MessageLookupByLibrary.simpleMessage(
+            "ابحث عن مطعم، صيدلية، طبيب..."),
+        "section_error":
+            MessageLookupByLibrary.simpleMessage("تعذّر تحميل هذا القسم"),
         "seeAll": MessageLookupByLibrary.simpleMessage("إظهار الكل"),
         "see_details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
         "selSubCat":
@@ -368,6 +391,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم"),
+        "your_city": MessageLookupByLibrary.simpleMessage("مدينتك"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("وظائفك")
       };
 }

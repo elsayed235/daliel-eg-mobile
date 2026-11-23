@@ -1,13 +1,10 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/widgets/sections/pressable_scale.dart';
 import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
 import 'package:flutter_tdd/res.dart';
 
-import '../../../../core/constants/gaps.dart';
 import '../../../../core/theme/text/app_text_style.dart';
 import '../../../../core/widgets/CachedImage.dart';
 
@@ -20,48 +17,47 @@ class CatItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    final colors = context.colors;
+    return PressableScale(
       onTap: onTap,
+      semanticLabel: cat.name,
       child: Column(
         children: [
+          const SizedBox(height: 4),
           Container(
+            width: 64,
+            height: 64,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xffF9FAFB),
-              borderRadius: BorderRadius.circular(10),
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: colors.borderColor),
+              boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 8, offset: const Offset(0, 2))],
             ),
-            width: 90,
-            height: 70,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Visibility(
-                  visible: isLocalImg,
-                  replacement: CachedImage(
-                    width: 55,
+            child: isLocalImg
+                ? SvgPicture.asset(cat.img ?? Res.logo, width: 36, height: 36)
+                : CachedImage(
+                    width: 38,
+                    height: 38,
                     zoomImage: false,
-                    height: 40,
+                    haveRadius: false,
+                    fit: BoxFit.contain,
+                    bgColor: Colors.transparent,
                     url: cat.img ?? '',
-                    borderRadius: BorderRadius.circular(10).r,
-                    placeHolder: Image.asset(Res.logo),
+                    placeHolder: Icon(Icons.category_rounded, color: colors.primary, size: 24),
                   ),
-                  child: SvgPicture.asset(
-                    cat.img ?? Res.logo,
-                    width: 55,
-                    height: 40,
-                  ),
-                ),
-              ],
-            ),
           ),
-          Gaps.vGap5,
-          FittedBox(
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 2),
             child: Text(
               cat.name ?? "",
-              style: AppTextStyle.s12_w500(color: context.colors.black),
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.s12_w500(color: colors.ink).copyWith(height: 1.25),
             ),
-          )
+          ),
         ],
       ),
     );

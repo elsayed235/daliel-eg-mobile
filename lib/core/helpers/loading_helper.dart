@@ -21,10 +21,14 @@ class LoadingHelper {
 
   void showLoadingDialog({bool dismissOnTap = false}) {
     if (!EasyLoading.isShow) {
-      EasyLoading().indicatorWidget = const LoadingDialogOverly();
-      EasyLoading().contentPadding = EdgeInsets.zero;
+      EasyLoading.instance
+        ..indicatorWidget = const LoadingDialogOverly()
+        ..contentPadding = EdgeInsets.zero
+        // Light dim so users can see the screen is busy (the old clear mask
+        // blocked taps with no visual cue).
+        ..maskColor = Colors.black.withOpacity(0.18);
       EasyLoading.show(
-        maskType: EasyLoadingMaskType.clear,
+        maskType: EasyLoadingMaskType.custom,
         dismissOnTap: dismissOnTap,
       );
     }

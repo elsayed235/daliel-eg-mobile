@@ -1,5 +1,6 @@
 part of 'main_screen_w_imports.dart';
 
+/// Horizontal carousel of places (featured / top / latest).
 class HomeSectionWidget extends StatelessWidget {
   final PlacesViewTypes type;
   final MainScreenController controller;
@@ -7,146 +8,91 @@ class HomeSectionWidget extends StatelessWidget {
 
   const HomeSectionWidget({super.key, required this.type, required this.controller, this.haveSeeAll});
 
+  static const double _imageHeight = 128;
+
+  /// Fixed list height = card height (+ room for the card shadow), so the
+  /// skeleton and the real cards occupy exactly the same space.
+  static const double _listHeight = 236;
+
+  double _cardWidth(BuildContext context) {
+    final w = MediaQuery.sizeOf(context).width * 0.64;
+    return w > 300 ? 300 : w;
+  }
+
+  SectionHeader _header(BuildContext context) => SectionHeader(
+        title: controller.getPlacesTitle(type, context),
+        onSeeAll: haveSeeAll == false ? null : () => AutoRouter.of(context).push(AllPlacesRoute(type: type)),
+      );
+
   @override
   Widget build(BuildContext context) {
-    const double itemHeight = 225;
-    var lang = context.read<DeviceCubit>().state.model.locale.languageCode;
+    final lang = context.read<DeviceCubit>().state.model.locale.languageCode;
+    final requester = controller.getPlacesRequester(type);
+    final cardWidth = _cardWidth(context);
+
     return RequesterConsumer<List<PlaceModel>>(
-      requester: controller.getPlacesRequester(type),
+      requester: requester,
       successBuilder: (context, data, isLoading) {
-        final list = (haveSeeAll != true && type != PlacesViewTypes.nearby) ? data.take(5).toList() : data;
-        return Visibility(
-          visible: data.isNotEmpty,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      controller.getPlacesTitle(type, context),
-                      style: AppTextStyle.s16_w700(
-                        color: context.colors.black,
-                      ),
+        if (data.isEmpty) return const SizedBox.shrink();
+        final list = data.take(10).toList();
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _header(context),
+            SizedBox(
+              height: _listHeight,
+              child: ListView.separated(
+                itemCount: list.length,
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                scrollDirection: Axis.horizontal,
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                itemBuilder: (context, index) {
+                  return SizedBox(
+                    width: cardWidth,
+                    child: PlaceItemWidget(
+                      key: ValueKey(list[index].id),
+                      imageHeight: _imageHeight,
+                      onTap: () => controller.onFavourite(context, requester, index, lang),
+                      onRecallData: () => controller.refreshPlaces(),
+                      model: list[index],
+                      isMyPlace: false,
                     ),
-                    if (haveSeeAll != false)
-                      InkWell(
-                        onTap: () => AutoRouter.of(context).push(AllPlacesRoute(type: type)),
-                        child: Row(
-                          children: [
-                            Text(
-                              Translate.of(context).seeAll,
-                              style: AppTextStyle.s13_w500(color: context.colors.primary),
-                            ),
-                            Gaps.hGap4,
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 15,
-                              color: context.colors.primary,
-                            )
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
+                  );
+                },
               ),
-              SizedBox(
-                height: itemHeight,
-                child: ListView.builder(
-                  itemCount: list.length,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return Container(
-                      width: MediaQuery.of(context).size.width * 0.6,
-                      margin: EdgeInsetsDirectional.only(end: index != list.length - 1 ? 15 : 0),
-                      child: PlaceItemWidget(
-                        onTap: () => controller.onFavourite(context, controller.getPlacesRequester(type), index, lang),
-                        onRecallData: () => controller.reCallData(),
-                        model: list[index],
-                        isMyPlace: false,
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         );
       },
       loadingBuilder: (context) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  controller.getPlacesTitle(type, context),
-                  style: AppTextStyle.s16_w700(
-                    color: context.colors.black,
-                  ),
-                ),
-                if (haveSeeAll != false)
-                  InkWell(
-                    onTap: () => AutoRouter.of(context).push(AllPlacesRoute(type: type)),
-                    child: Row(
-                      children: [
-                        Text(
-                          Translate.of(context).seeAll,
-                          style: AppTextStyle.s13_w500(color: context.colors.primary),
-                        ),
-                        Gaps.hGap4,
-                        Icon(
-                          Icons.arrow_forward_ios_rounded,
-                          size: 15,
-                          color: context.colors.primary,
-                        )
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          _header(context),
           SizedBox(
-            height: itemHeight,
+            height: _listHeight,
             child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
               scrollDirection: Axis.horizontal,
-              itemBuilder: (BuildContext context, int index) => const PlaceItemShimmer(),
               itemCount: 3,
-              separatorBuilder: (BuildContext context, int index) {
-                return const SizedBox(width: 10);
-              },
+              separatorBuilder: (_, __) => const SizedBox(width: 12),
+              itemBuilder: (_, __) => SizedBox(
+                width: cardWidth,
+                child: const PlaceItemShimmer(allWidth: true, imageHeight: _imageHeight),
+              ),
             ),
           ),
         ],
       ),
-      failureBuilder: (context, error, callback) => SizedBox(
-        height: itemHeight,
-        child: Center(
-            child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              Translate.of(context).error_general,
-              style: const AppTextStyle.s16_w400(color: Colors.red),
-            ),
-            const SizedBox(height: 10),
-            InkWell(
-              onTap: () => callback.call(),
-              child: Text(
-                Translate.of(context).tryAgain,
-                style: AppTextStyle.s16_w800(color: context.colors.primary),
-              ),
-            )
-          ],
-        )),
+      failureBuilder: (context, error, callback) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _header(context),
+          SectionErrorView(onRetry: callback, height: 96),
+        ],
       ),
     );
   }

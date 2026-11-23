@@ -41,12 +41,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Add New Real Estate"),
         "addOffer": MessageLookupByLibrary.simpleMessage("Add Offer"),
         "addReview": MessageLookupByLibrary.simpleMessage("Add Review"),
+        "add_business_cta":
+            MessageLookupByLibrary.simpleMessage("Add your place"),
+        "add_business_desc": MessageLookupByLibrary.simpleMessage(
+            "List it for free and get found by everyone in the city"),
+        "add_business_title":
+            MessageLookupByLibrary.simpleMessage("Own a business?"),
         "add_job": MessageLookupByLibrary.simpleMessage("Add Job"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("Add new item"),
         "added_failed": MessageLookupByLibrary.simpleMessage("Added failed"),
         "added_successfully":
             MessageLookupByLibrary.simpleMessage(" Added successfully"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "all_categories": MessageLookupByLibrary.simpleMessage("All"),
         "all_offers": MessageLookupByLibrary.simpleMessage("All Offers"),
         "all_places": MessageLookupByLibrary.simpleMessage("All Places"),
         "appSort": MessageLookupByLibrary.simpleMessage("List"),
@@ -62,7 +69,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "areYouSureDeletePlace": MessageLookupByLibrary.simpleMessage(
             "Are you want to delete your place ?"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
+        "back_online": MessageLookupByLibrary.simpleMessage("Back online"),
         "bigSalary": MessageLookupByLibrary.simpleMessage("Very Big Salary"),
+        "browse_categories":
+            MessageLookupByLibrary.simpleMessage("Browse categories"),
         "businessHours": MessageLookupByLibrary.simpleMessage("Business Hours"),
         "buy_and_sell": MessageLookupByLibrary.simpleMessage("Buy and Sell"),
         "camera": MessageLookupByLibrary.simpleMessage("Camera"),
@@ -160,6 +170,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "failureActions":
             MessageLookupByLibrary.simpleMessage("Failure Actions"),
         "favourites": MessageLookupByLibrary.simpleMessage("Favourites"),
+        "featured_places":
+            MessageLookupByLibrary.simpleMessage("Featured places"),
         "fillField":
             MessageLookupByLibrary.simpleMessage("Please enter this field"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
@@ -170,8 +182,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("from"),
         "furnished": MessageLookupByLibrary.simpleMessage("Furnished"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+        "greeting_evening":
+            MessageLookupByLibrary.simpleMessage("Good evening"),
+        "greeting_morning":
+            MessageLookupByLibrary.simpleMessage("Good morning"),
         "hi": MessageLookupByLibrary.simpleMessage("Hi"),
         "home": MessageLookupByLibrary.simpleMessage("Home"),
+        "home_headline": MessageLookupByLibrary.simpleMessage(
+            "What are you looking for today?"),
         "hotDeals": MessageLookupByLibrary.simpleMessage("Hot Deals"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("Offer image is required"),
@@ -221,6 +239,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
         "map": MessageLookupByLibrary.simpleMessage("Map"),
+        "meter_short": MessageLookupByLibrary.simpleMessage("m"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("Mobile Number"),
         "msg": MessageLookupByLibrary.simpleMessage("Message"),
         "myFavouritePlaces":
@@ -233,6 +252,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "name": MessageLookupByLibrary.simpleMessage("Name"),
         "nameValidation": MessageLookupByLibrary.simpleMessage(
             "Should be more than 8 and less than 30"),
+        "new_badge": MessageLookupByLibrary.simpleMessage("New"),
         "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
         "new_password": MessageLookupByLibrary.simpleMessage("New password"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
@@ -253,6 +273,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_data": MessageLookupByLibrary.simpleMessage("No Data"),
         "no_internet_connection":
             MessageLookupByLibrary.simpleMessage("No internet connection"),
+        "no_offers_now": MessageLookupByLibrary.simpleMessage(
+            "No offers right now. Pull to refresh or check back later."),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "offerName": MessageLookupByLibrary.simpleMessage("Offer Name"),
         "offers": MessageLookupByLibrary.simpleMessage("Offers"),
@@ -316,6 +338,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
+        "search_hint_home": MessageLookupByLibrary.simpleMessage(
+            "Search restaurants, pharmacies, doctors…"),
+        "section_error":
+            MessageLookupByLibrary.simpleMessage("Couldn\'t load this section"),
         "seeAll": MessageLookupByLibrary.simpleMessage("See All"),
         "see_details": MessageLookupByLibrary.simpleMessage("Details"),
         "selSubCat":
@@ -374,6 +400,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes"),
+        "your_city": MessageLookupByLibrary.simpleMessage("Your city"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("Your Jobs")
       };
 }
