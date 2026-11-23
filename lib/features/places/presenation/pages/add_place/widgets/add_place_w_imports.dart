@@ -1,0 +1,29 @@
+import 'dart:io';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
+import 'package:flutter_tdd/core/helpers/validator.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
+import 'package:flutter_tdd/core/widgets/base_form_option/base_form_option.dart';
+import 'package:flutter_tdd/core/widgets/base_form_option/options_listview/selectable_option_item_widget.dart';
+import 'package:flutter_tdd/core/widgets/base_form_option/options_requester/base_options_display_widget.dart';
+import 'package:flutter_tdd/core/widgets/base_form_option/options_requester/base_options_requester.dart';
+import 'package:flutter_tdd/core/widgets/base_form_option/options_requester/option_matchers/string_option_matcher.dart';
+import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
+import 'package:flutter_tdd/features/general/presentation/pages/location_address/location_cubit/location_cubit.dart';
+import 'package:flutter_tdd/features/places/presenation/pages/add_place/add_place_imports.dart';
+
+part 'add_place_app_bar.dart';
+part 'add_place_form.dart';
+part '../../../widgets/places_header_widgets.dart';
+part 'place_phone_numbers_view.dart';
+part 'place_image_view.dart';
+part 'phone_num_decrement_widget.dart';
+part 'phone_num_increment_widget.dart';
+part 'place_addition_btn.dart';
+part 'options_widget.dart';

@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "321597031790",
+    "project_id": "dalel-eg",
+    "storage_bucket": "dalel-eg.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:321597031790:android:2c0e0417404986e63c6d7f",
+        "android_client_info": {
+          "package_name": "ta.daleel.masr.eg"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "321597031790-7hlsr0lr9ou9kkefr0v83g66g53urn28.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6SUlA7qhmtyb-6VkEpfm1WtxdrSfIkUQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "321597031790-7hlsr0lr9ou9kkefr0v83g66g53urn28.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "321597031790-53564aig2nphef8qfafoqts64h63245b.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "ta.daleel.masr.eg"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

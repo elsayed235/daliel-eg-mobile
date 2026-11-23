@@ -1,0 +1,373 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a ar locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'ar';
+
+  static String m0(MB, files) =>
+      "يجب أن تكون حجم الملفات التالية أقل من ${MB} ميحابيت, ${files}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "AddressValidation":
+            MessageLookupByLibrary.simpleMessage("من فضلك ادخل العنوان"),
+        "Cancel": MessageLookupByLibrary.simpleMessage("اغلاق"),
+        "FAQ": MessageLookupByLibrary.simpleMessage("الأسئله المتكرره"),
+        "Invalid_login_data": MessageLookupByLibrary.simpleMessage(
+            "من فضلك تاكد من بيانات تسجيل الدخول"),
+        "Job_updated_successfully":
+            MessageLookupByLibrary.simpleMessage("تم تحديث الوظيفه"),
+        "aboutUs": MessageLookupByLibrary.simpleMessage("معلومات عنا"),
+        "access_denied": MessageLookupByLibrary.simpleMessage("تم رفض الوصول"),
+        "add": MessageLookupByLibrary.simpleMessage("إضافة"),
+        "addNewPlace": MessageLookupByLibrary.simpleMessage("إضافة مكان جديد"),
+        "addNewRealEState":
+            MessageLookupByLibrary.simpleMessage("إضافة عقار جديد"),
+        "addOffer": MessageLookupByLibrary.simpleMessage("إضافة عرض"),
+        "addReview": MessageLookupByLibrary.simpleMessage("اضافة تعليق"),
+        "add_job": MessageLookupByLibrary.simpleMessage("اضافه وظيفه"),
+        "add_new_item": MessageLookupByLibrary.simpleMessage("إضافة عنصر جديد"),
+        "added_failed": MessageLookupByLibrary.simpleMessage("فشل الاضافه"),
+        "added_successfully":
+            MessageLookupByLibrary.simpleMessage("تمت الاضافه بنجاح"),
+        "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+        "all_offers": MessageLookupByLibrary.simpleMessage("كل العروض"),
+        "all_places": MessageLookupByLibrary.simpleMessage("جميع الأماكن"),
+        "appSort": MessageLookupByLibrary.simpleMessage("الرئيسيه"),
+        "app_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+        "app_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "apply_filter": MessageLookupByLibrary.simpleMessage("تطبيق"),
+        "ar": MessageLookupByLibrary.simpleMessage("العربية"),
+        "areYouSure": MessageLookupByLibrary.simpleMessage("هل انت متاكد ؟"),
+        "areYouSureDeleteImage":
+            MessageLookupByLibrary.simpleMessage("هل تريد مسح الصورة ؟"),
+        "areYouSureDeleteOffer":
+            MessageLookupByLibrary.simpleMessage("هل تريد مسح العرض ؟"),
+        "areYouSureDeletePlace":
+            MessageLookupByLibrary.simpleMessage("هل تريد مسح المكان ؟"),
+        "back": MessageLookupByLibrary.simpleMessage("الرجوع"),
+        "bigSalary":
+            MessageLookupByLibrary.simpleMessage("قيمة المرتب كبيرة جدا"),
+        "businessHours": MessageLookupByLibrary.simpleMessage("ساعات العمل"),
+        "buy_and_sell": MessageLookupByLibrary.simpleMessage("بيع و اشترى"),
+        "camera": MessageLookupByLibrary.simpleMessage("الكاميرا"),
+        "can_not_remove_job":
+            MessageLookupByLibrary.simpleMessage("لايمكن مسح الوظيفة"),
+        "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+        "cat": MessageLookupByLibrary.simpleMessage("القسم"),
+        "change_password":
+            MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
+        "comment": MessageLookupByLibrary.simpleMessage("أكتب تعليق"),
+        "commentAdded":
+            MessageLookupByLibrary.simpleMessage("تم اضافة التعليق بنجاح"),
+        "confirmValidation": MessageLookupByLibrary.simpleMessage(
+            "من فضلك ادخل كلمة المرورمتطابق"),
+        "confirm_new_password":
+            MessageLookupByLibrary.simpleMessage("تاكيد كلمة المرور الجديدة"),
+        "contact": MessageLookupByLibrary.simpleMessage("اتصل بنا"),
+        "continueWith":
+            MessageLookupByLibrary.simpleMessage("استمرار بإستخدام الفيسبوك"),
+        "continue_to": MessageLookupByLibrary.simpleMessage("إستمرار"),
+        "createAccount": MessageLookupByLibrary.simpleMessage("انشاء حساب"),
+        "dataUpdatedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تم تحديث البيانات بنجاح"),
+        "deleteAccount": MessageLookupByLibrary.simpleMessage("حذف الحساب"),
+        "deleteAccountDesc": MessageLookupByLibrary.simpleMessage(
+            "هل  أنت متأكد من حذف حسابك ؟"),
+        "deletedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تم الحذف بنجاح"),
+        "description": MessageLookupByLibrary.simpleMessage("التفاصيل"),
+        "details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
+        "didUForgetPass":
+            MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
+        "done": MessageLookupByLibrary.simpleMessage("تم"),
+        "dontHaveAcc": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
+        "duration": MessageLookupByLibrary.simpleMessage("المدة"),
+        "easy_buy_sell":
+            MessageLookupByLibrary.simpleMessage("بيع وشراء بكل سهولة !"),
+        "easy_buy_sell_desc": MessageLookupByLibrary.simpleMessage(
+            "يمكنك بيع وشراء كل ما تحتاجه بسهولة."),
+        "editData": MessageLookupByLibrary.simpleMessage("تعديل البيانات"),
+        "editImages": MessageLookupByLibrary.simpleMessage("تعديل الصور"),
+        "editMyProfile":
+            MessageLookupByLibrary.simpleMessage("تعديل الملف الشخصي"),
+        "editOffers": MessageLookupByLibrary.simpleMessage("تعديل العروض"),
+        "editPlace": MessageLookupByLibrary.simpleMessage("تعديل المكان"),
+        "editProfile":
+            MessageLookupByLibrary.simpleMessage("تعديل الملف الشخصي"),
+        "editRealEstate": MessageLookupByLibrary.simpleMessage("تعديل العقار"),
+        "email": MessageLookupByLibrary.simpleMessage("البريد الالكتروني"),
+        "en": MessageLookupByLibrary.simpleMessage("الانجليزية"),
+        "end_date": MessageLookupByLibrary.simpleMessage("انتهت"),
+        "enterSecurityCode":
+            MessageLookupByLibrary.simpleMessage("ادخل الكود السري"),
+        "errorLunchFacebook":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بفيسبوك"),
+        "errorLunchInstagram":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بالانستجرام"),
+        "errorLunchPhone":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بالهاتف"),
+        "errorLunchSnapChat":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بسناب شات"),
+        "errorLunchTwitter":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بتويتر"),
+        "errorLunchWhatsapp":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بواتساب"),
+        "errorLunchYoutube":
+            MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بيوتيوب"),
+        "error_BadRequest_Error":
+            MessageLookupByLibrary.simpleMessage("طلب غير صالح"),
+        "error_NotFound_Error":
+            MessageLookupByLibrary.simpleMessage("لم يتم العثور على نتائج"),
+        "error_Timeout_Error":
+            MessageLookupByLibrary.simpleMessage("انتهت المدة"),
+        "error_Unauthorized_Error":
+            MessageLookupByLibrary.simpleMessage("غير مصرح"),
+        "error_cancel_token":
+            MessageLookupByLibrary.simpleMessage("تم مقاطعة الاتصال"),
+        "error_confirm_password":
+            MessageLookupByLibrary.simpleMessage("كلمة المرور غير مطابقة"),
+        "error_conflict": MessageLookupByLibrary.simpleMessage("خطأ تعارض"),
+        "error_connection": MessageLookupByLibrary.simpleMessage(
+            "حصل خطأ اثناء اتصالك بالشبكة"),
+        "error_connection_lost":
+            MessageLookupByLibrary.simpleMessage("تم فقد الاتصال"),
+        "error_forbidden_error":
+            MessageLookupByLibrary.simpleMessage("ليس لديك الصلاحية"),
+        "error_general":
+            MessageLookupByLibrary.simpleMessage("حدث خطأ غير متوقع"),
+        "error_internal_server":
+            MessageLookupByLibrary.simpleMessage("حدث خطأ في السيرفر"),
+        "error_socket":
+            MessageLookupByLibrary.simpleMessage("تأكد من إتصالك بالانترنيت"),
+        "facebookLink": MessageLookupByLibrary.simpleMessage("رابط الفيسبوك"),
+        "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
+        "favourites": MessageLookupByLibrary.simpleMessage("الأماكن المفضلة"),
+        "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
+        "filter": MessageLookupByLibrary.simpleMessage("بحث"),
+        "findFavoritePlaceAroundLocation":
+            MessageLookupByLibrary.simpleMessage("ابحث عن مكان معين ..."),
+        "forgetPass": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور"),
+        "from": MessageLookupByLibrary.simpleMessage("من"),
+        "furnished": MessageLookupByLibrary.simpleMessage("مفروش"),
+        "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
+        "hi": MessageLookupByLibrary.simpleMessage("مرحبا"),
+        "home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+        "hotDeals": MessageLookupByLibrary.simpleMessage("العروض"),
+        "imageRequired":
+            MessageLookupByLibrary.simpleMessage("من فضلك قم بادخال صورة"),
+        "images": MessageLookupByLibrary.simpleMessage("الصور"),
+        "instagramLink": MessageLookupByLibrary.simpleMessage("رابط انستجرام"),
+        "internet_connected":
+            MessageLookupByLibrary.simpleMessage("تم الاتصال بالانترنت"),
+        "itemAdded": MessageLookupByLibrary.simpleMessage("تمت الاضافة بنجاح"),
+        "itemAddedToFav":
+            MessageLookupByLibrary.simpleMessage("تم الإضافه الي المفضله"),
+        "itemDeletedFromFav": MessageLookupByLibrary.simpleMessage(
+            " تم الإزالة من المفضله بنجاح"),
+        "job": MessageLookupByLibrary.simpleMessage("الوظيفة"),
+        "job_expire_date":
+            MessageLookupByLibrary.simpleMessage("تاريخ انتهاء الوظيفه"),
+        "job_removed": MessageLookupByLibrary.simpleMessage("تم مسح الوظيفه"),
+        "jobs": MessageLookupByLibrary.simpleMessage("الوظائف"),
+        "km": MessageLookupByLibrary.simpleMessage("كم"),
+        "label_Login": MessageLookupByLibrary.simpleMessage("تسجيل دخول"),
+        "label_app_language": MessageLookupByLibrary.simpleMessage("اللغة"),
+        "label_change_language":
+            MessageLookupByLibrary.simpleMessage("تغيير اللغة"),
+        "label_choose_language":
+            MessageLookupByLibrary.simpleMessage("اختيار اللغة"),
+        "label_confirm_password":
+            MessageLookupByLibrary.simpleMessage("تأكيد كلمة المرور"),
+        "label_email": MessageLookupByLibrary.simpleMessage("البريد الاكتروني"),
+        "label_forget_pass":
+            MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور؟"),
+        "label_full_name": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
+        "label_logout": MessageLookupByLibrary.simpleMessage("تسجيل خروج"),
+        "label_password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
+        "label_phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+        "label_register":
+            MessageLookupByLibrary.simpleMessage("تسجيل حساب جديد"),
+        "loadingText": MessageLookupByLibrary.simpleMessage("تحميل…"),
+        "location": MessageLookupByLibrary.simpleMessage("الموقع"),
+        "location_on_map":
+            MessageLookupByLibrary.simpleMessage("الموقع على الخريطة"),
+        "loginForContinue":
+            MessageLookupByLibrary.simpleMessage("تسجيل الدخول للإستمرار"),
+        "loginSuccess":
+            MessageLookupByLibrary.simpleMessage("تم تسجيل الدخول بنجاح"),
+        "login_with_phone":
+            MessageLookupByLibrary.simpleMessage("تسجيل الدخول برقم الهاتف"),
+        "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
+        "mailValidation":
+            MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
+        "map": MessageLookupByLibrary.simpleMessage("الخريطة"),
+        "mobile_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+        "msg": MessageLookupByLibrary.simpleMessage("رسالتك"),
+        "myPlaces": MessageLookupByLibrary.simpleMessage("الأماكن الخاصه بي"),
+        "myRealEstate":
+            MessageLookupByLibrary.simpleMessage("العقارات الخاصه بي"),
+        "mySubscriptions":
+            MessageLookupByLibrary.simpleMessage("الاقسام المتابعه"),
+        "my_jobs": MessageLookupByLibrary.simpleMessage("وظائفى"),
+        "name": MessageLookupByLibrary.simpleMessage("الاسم"),
+        "nameValidation": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
+        "new_job": MessageLookupByLibrary.simpleMessage("الوظيفه الجديدة"),
+        "new_password":
+            MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
+        "no": MessageLookupByLibrary.simpleMessage("لا"),
+        "noFavouritePlaces":
+            MessageLookupByLibrary.simpleMessage("لا يوجد مكانات مفضله"),
+        "noImages": MessageLookupByLibrary.simpleMessage("لا توجد صور"),
+        "noNotifications":
+            MessageLookupByLibrary.simpleMessage("لا يوجد اشعارات"),
+        "noOffers": MessageLookupByLibrary.simpleMessage("لا توجد عروض"),
+        "noPlaces": MessageLookupByLibrary.simpleMessage("لا يوجد أماكن"),
+        "noResults": MessageLookupByLibrary.simpleMessage("لا يوجد نتائج"),
+        "noReviews": MessageLookupByLibrary.simpleMessage("لا توجد تعليقات"),
+        "noSubscriptions":
+            MessageLookupByLibrary.simpleMessage("لا يوجد اشتراكات"),
+        "no_Jobs": MessageLookupByLibrary.simpleMessage("لايوجد وظائف"),
+        "no_Jobs_found":
+            MessageLookupByLibrary.simpleMessage("لا توجد وظائف\n"),
+        "no_data": MessageLookupByLibrary.simpleMessage("لا يوجد بيانات"),
+        "no_internet_connection":
+            MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
+        "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
+        "offerName": MessageLookupByLibrary.simpleMessage("اسم العرض"),
+        "offers": MessageLookupByLibrary.simpleMessage("العروض"),
+        "officialTiming": MessageLookupByLibrary.simpleMessage("الوقت الأساسي"),
+        "old_password":
+            MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
+        "open": MessageLookupByLibrary.simpleMessage("مفتوح"),
+        "openLocationToContinue":
+            MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),
+        "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
+        "ownerShip": MessageLookupByLibrary.simpleMessage("تمليك"),
+        "passChanged":
+            MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور بنجاح"),
+        "passValidation": MessageLookupByLibrary.simpleMessage(
+            "من فضلك ادخل على الاقل 6 حروف او ارقام"),
+        "phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+        "phoneValidation":
+            MessageLookupByLibrary.simpleMessage("من فضلك ادخل الجوال صحيحا"),
+        "pick": MessageLookupByLibrary.simpleMessage("اختيار"),
+        "placeAddedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تمت إضافة المكان بنجاح"),
+        "placeEditedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تم تعديل المكان بنجاح"),
+        "placeImage": MessageLookupByLibrary.simpleMessage("صورة المكان"),
+        "placeName": MessageLookupByLibrary.simpleMessage("اسم المكان"),
+        "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
+            "من فضلك قم بإضافة صور للعقار"),
+        "popularCats": MessageLookupByLibrary.simpleMessage("الاقسام"),
+        "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
+        "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+        "quit_app": MessageLookupByLibrary.simpleMessage(
+            " هل أنت متأكد من الخروج من التطبيق ؟"),
+        "rate": MessageLookupByLibrary.simpleMessage("أضف تقييم"),
+        "rateAdded":
+            MessageLookupByLibrary.simpleMessage("تم اضافة التقييم بنجاح"),
+        "ratePreviously":
+            MessageLookupByLibrary.simpleMessage("لقد قمت بالتقييم من قبل"),
+        "rates": MessageLookupByLibrary.simpleMessage("تقييم"),
+        "realEstate": MessageLookupByLibrary.simpleMessage("العقارات"),
+        "realEstateAdded":
+            MessageLookupByLibrary.simpleMessage("تم إضافة العقار بنجاح"),
+        "realEstateEdited":
+            MessageLookupByLibrary.simpleMessage("تم تعديل العقار بنجاح"),
+        "realEstateImage": MessageLookupByLibrary.simpleMessage("صورة العقار"),
+        "realEstateName": MessageLookupByLibrary.simpleMessage("إسم العقار"),
+        "recently_added": MessageLookupByLibrary.simpleMessage("اخر الاضافات"),
+        "registerSuccessful":
+            MessageLookupByLibrary.simpleMessage("تم التسجيل بنجاح"),
+        "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
+        "repeatNewPass":
+            MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
+        "reset_pass":
+            MessageLookupByLibrary.simpleMessage("اعادة تعيين كلمة المرور"),
+        "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
+        "reviews": MessageLookupByLibrary.simpleMessage("التعليقات"),
+        "salary": MessageLookupByLibrary.simpleMessage("المرتب"),
+        "salary_values": MessageLookupByLibrary.simpleMessage("حدود المرتب"),
+        "save": MessageLookupByLibrary.simpleMessage("حفظ"),
+        "saveChanges": MessageLookupByLibrary.simpleMessage("حفظ التغييرات"),
+        "search": MessageLookupByLibrary.simpleMessage("بحث"),
+        "seeAll": MessageLookupByLibrary.simpleMessage("إظهار الكل"),
+        "see_details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
+        "selSubCat":
+            MessageLookupByLibrary.simpleMessage("يجب إختيار القسم الفرعي"),
+        "selectLocOnMap": MessageLookupByLibrary.simpleMessage(
+            "من فضلك قم باختيار الموقع علي الخريطه"),
+        "selectLocation": MessageLookupByLibrary.simpleMessage("إختر مكان"),
+        "send": MessageLookupByLibrary.simpleMessage("إرسال"),
+        "sentSuccessfully":
+            MessageLookupByLibrary.simpleMessage("تم الارسال بنجاح"),
+        "setPassword":
+            MessageLookupByLibrary.simpleMessage("تعيين كلمة المرور"),
+        "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
+        "size_more_than_mg_error": m0,
+        "something_went_wrong":
+            MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+        "special": MessageLookupByLibrary.simpleMessage("المميز"),
+        "stars": MessageLookupByLibrary.simpleMessage("نجوم"),
+        "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
+        "started_date": MessageLookupByLibrary.simpleMessage("بدات"),
+        "subCat": MessageLookupByLibrary.simpleMessage("القسم الفرعي"),
+        "subscribe": MessageLookupByLibrary.simpleMessage("متابعة"),
+        "subscribeDone":
+            MessageLookupByLibrary.simpleMessage("تمت المتابعة بنجاح"),
+        "successAddPlace": MessageLookupByLibrary.simpleMessage(
+            "سيتم التواصل معك من قبل الاداره لدفع رسوم الاشتراك"),
+        "successfully_Logged_in":
+            MessageLookupByLibrary.simpleMessage("تم تسجيل الدخول بنجاح"),
+        "support": MessageLookupByLibrary.simpleMessage("الدعم"),
+        "tapAgainToExit":
+            MessageLookupByLibrary.simpleMessage("إضغط مره أخري للخروج"),
+        "to": MessageLookupByLibrary.simpleMessage("الى"),
+        "top_rating": MessageLookupByLibrary.simpleMessage("أعلى 20 مكان"),
+        "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),
+        "twitterLink": MessageLookupByLibrary.simpleMessage("رابط تويتر"),
+        "unsubscribe": MessageLookupByLibrary.simpleMessage("إلغاء المتابعة"),
+        "unsubscribeDone":
+            MessageLookupByLibrary.simpleMessage("تمت إالغاء المتابعة"),
+        "update": MessageLookupByLibrary.simpleMessage("تحديث"),
+        "updateAvailable":
+            MessageLookupByLibrary.simpleMessage("تحديث التطبيق متاح"),
+        "updateAvailableDesc": MessageLookupByLibrary.simpleMessage(
+            "نسخة جديدة متاحة برجاء التحديث ."),
+        "updateNow": MessageLookupByLibrary.simpleMessage("تحديث الان"),
+        "update_failed": MessageLookupByLibrary.simpleMessage("فشل التحديث"),
+        "update_job": MessageLookupByLibrary.simpleMessage("تحديث الوظيفه"),
+        "useOneOfTheFollowing":
+            MessageLookupByLibrary.simpleMessage("استخدم واحدة من التالي"),
+        "views": MessageLookupByLibrary.simpleMessage("مشاهدة"),
+        "visLogin": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "visit": MessageLookupByLibrary.simpleMessage("زيارة"),
+        "welcome":
+            MessageLookupByLibrary.simpleMessage("مرحبا بك في دليل مدينتك"),
+        "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
+        "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),
+        "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
+        "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
+        "yes": MessageLookupByLibrary.simpleMessage("نعم"),
+        "your_jobs": MessageLookupByLibrary.simpleMessage("وظائفك")
+      };
+}

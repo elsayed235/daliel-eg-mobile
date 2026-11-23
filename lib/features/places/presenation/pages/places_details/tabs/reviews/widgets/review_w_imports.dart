@@ -1,0 +1,35 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:flutter_tdd/core/bloc/base_bloc/base_bloc_builder.dart';
+import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
+import 'package:flutter_tdd/core/constants/dimens.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/CachedImage.dart';
+import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
+import 'package:flutter_tdd/core/widgets/shimmers/text_shimmer.dart';
+import 'package:flutter_tdd/features/home/data/models/comment_model/comment_model.dart';
+import 'package:flutter_tdd/features/home/data/models/place_rating_model/place_rating_model.dart';
+import 'package:flutter_tdd/features/places/presenation/pages/places_details/place_details_imports.dart';
+import 'package:flutter_tdd/res.dart';
+import 'package:intl/intl.dart';
+
+import '../../../../../../../../core/constants/gaps.dart';
+
+part 'build_reviews_card.dart';
+part 'build_review_indicator.dart';
+part 'build_coment.dart';
+part 'build_review_details.dart';
+part 'build_review_indicators.dart';
+part 'build_comments_view.dart';
+part 'build_comment_owner.dart';
+part 'build_comment_text.dart';
+part 'build_service_card.dart';
+part 'rating_view_item_widget.dart';
+part 'rating_details_widget.dart';

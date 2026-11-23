@@ -1,0 +1,171 @@
+part of 'home_imports.dart';
+
+enum MainScreenViews { main, maps }
+
+class HomeController {
+  final ObsValue<bool> termsObs = ObsValue<bool>.withInit(false);
+  final ObsValue<int> homeTabsObs = ObsValue<int>.withInit(0);
+  final ObsValue<MainScreenViews> mainScreenView = ObsValue<MainScreenViews>.withInit(MainScreenViews.main);
+
+  final BaseBloc<String> bloc = BaseBloc<String>();
+  late bool hideNavBar;
+  late TabController tabController;
+  DateTime? conTime;
+  String release = "";
+
+  void checkForUpdate() async {
+    final newVersion = NewVersionPlus(
+      androidId: "ta.daleel.masr.eg",
+      iOSId: 'daliel.masr.eg',
+      iOSAppStoreCountry: "eg",
+      androidPlayStoreCountry: 'eg', // Set the country code to 'eg' for Egypt
+    );
+    final status = await newVersion.getVersionStatus();
+    if (status != null && status.canUpdate) {
+      // showCustomUpdateDialog(
+      //   persistentTabController.index,
+      //   context,
+      //   status,
+      //   newVersion,
+      // );
+    }
+  }
+
+  void initBottomNav(BuildContext context, TickerProvider ticker, int index) {
+    tabController = TabController(
+      length: 4,
+      vsync: ticker,
+      initialIndex: index,
+    );
+  }
+
+  void animateTabsPages(int index) {
+    if (index != homeTabsObs.getValue()) {
+      homeTabsObs.setValue(index);
+      tabController.animateTo(index, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
+    }
+  }
+
+  void showCustomUpdateDialog(int homeIndex, BuildContext context, VersionStatus status, NewVersionPlus newVersion) {
+    if (homeIndex != 0) return;
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (context) {
+        return UpdateAppDialog(
+          newVersion: newVersion,
+          status: status,
+        );
+      },
+    );
+  }
+
+  HomeController(int initialIndex) {
+    hideNavBar = false;
+    checkForUpdate();
+    Future.delayed(
+      const Duration(milliseconds: 200),
+      () => DeepLinkService.instance.initUniLinks(),
+    );
+  }
+
+  List<Widget> buildScreens(BuildContext context) {
+    return [
+      MainScreen(controller: this),
+      // Container(),
+      const Notifications(),
+      const Offers(),
+      const Profile(),
+    ];
+  }
+
+  Future<bool> onBackPressed(BuildContext context) async {
+    DateTime now = DateTime.now();
+    if (conTime == null || now.difference(conTime!) > const Duration(seconds: 2)) {
+      conTime = now;
+      AppSnackBar.showSnakeBar(
+        Translate.of(context).tapAgainToExit,
+        color: Colors.black.withOpacity(.85),
+        textColor: Colors.white,
+      );
+      return Future.value(false);
+    }
+    conTime = null;
+    SystemNavigator.pop();
+    return Future.value(true);
+  }
+
+  Future<bool> confirmQuitApp(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(
+          Translate.of(context).quit_app,
+          style: AppTextStyle.s14_w500(color: context.colors.black),
+        ),
+        alignment: Alignment.center,
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () async => await SystemNavigator.pop(),
+            child: Text(
+              Translate.of(context).yes,
+              style: AppTextStyle.s12_w300(color: context.colors.white),
+            ),
+          ),
+          TextButton(
+            child: Text(
+              Translate.of(context).no,
+              style: AppTextStyle.s12_w300(color: context.colors.white),
+            ),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+    );
+    return true;
+  }
+
+  Future<bool> showExitConfirmationDialog(BuildContext context) async {
+    return (await showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(Translate.of(context).quit_app),
+            actions: [
+              TextButton(
+                onPressed: () async => await SystemNavigator.pop(),
+                child: Text(Translate.of(context).yes),
+              ),
+              TextButton(
+                child: Text(Translate.of(context).no),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        )) ??
+        false;
+  }
+
+  List<Map<String, dynamic>> tabsData(bool auth) => [
+        {
+          "icon": Res.home,
+          "title": "الرئيسية",
+        },
+        {
+          "icon": Res.notification,
+          "title": "الإشعارات",
+        },
+          // {
+          //   "icon": Res.shop,
+          //   "title": "إعلاناتي",
+          // },
+        {
+          "icon": Res.discount,
+          "title": "العروض",
+        },
+        {
+          "icon": Res.profile,
+          "title": auth ? "حسابي" : "تسجيل الدخول",
+        }
+      ];
+}

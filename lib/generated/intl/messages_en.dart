@@ -1,0 +1,379 @@
+// DO NOT EDIT. This is code generated via package:intl/generate_localized.dart
+// This is a library that provides messages for a en locale. All the
+// messages from the main program should be duplicated here with the same
+// function name.
+
+// Ignore issues from commonly used lints in this file.
+// ignore_for_file:unnecessary_brace_in_string_interps, unnecessary_new
+// ignore_for_file:prefer_single_quotes,comment_references, directives_ordering
+// ignore_for_file:annotate_overrides,prefer_generic_function_type_aliases
+// ignore_for_file:unused_import, file_names, avoid_escaping_inner_quotes
+// ignore_for_file:unnecessary_string_interpolations, unnecessary_string_escapes
+
+import 'package:intl/intl.dart';
+import 'package:intl/message_lookup_by_library.dart';
+
+final messages = new MessageLookup();
+
+typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
+
+class MessageLookup extends MessageLookupByLibrary {
+  String get localeName => 'en';
+
+  static String m0(MB, files) =>
+      "Files size must be less than ${MB} MB, ${files}";
+
+  final messages = _notInlinedMessages(_notInlinedMessages);
+  static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
+        "AddressValidation":
+            MessageLookupByLibrary.simpleMessage("Please enter the address"),
+        "Cancel": MessageLookupByLibrary.simpleMessage("cancel"),
+        "FAQ": MessageLookupByLibrary.simpleMessage("FAQ"),
+        "Invalid_login_data": MessageLookupByLibrary.simpleMessage(
+            "Please verify your login information"),
+        "Job_updated_successfully":
+            MessageLookupByLibrary.simpleMessage("Job_updated_successfully"),
+        "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
+        "access_denied": MessageLookupByLibrary.simpleMessage("Access denied"),
+        "add": MessageLookupByLibrary.simpleMessage("Add"),
+        "addNewPlace": MessageLookupByLibrary.simpleMessage("Add New Place"),
+        "addNewRealEState":
+            MessageLookupByLibrary.simpleMessage("Add New Real Estate"),
+        "addOffer": MessageLookupByLibrary.simpleMessage("Add Offer"),
+        "addReview": MessageLookupByLibrary.simpleMessage("Add Review"),
+        "add_job": MessageLookupByLibrary.simpleMessage("Add Job"),
+        "add_new_item": MessageLookupByLibrary.simpleMessage("Add new item"),
+        "added_failed": MessageLookupByLibrary.simpleMessage("Added failed"),
+        "added_successfully":
+            MessageLookupByLibrary.simpleMessage(" Added successfully"),
+        "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "all_offers": MessageLookupByLibrary.simpleMessage("All Offers"),
+        "all_places": MessageLookupByLibrary.simpleMessage("All Places"),
+        "appSort": MessageLookupByLibrary.simpleMessage("List"),
+        "app_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "apply_filter": MessageLookupByLibrary.simpleMessage("Apply Filter"),
+        "ar": MessageLookupByLibrary.simpleMessage("Arabic"),
+        "areYouSure": MessageLookupByLibrary.simpleMessage("Are you sure ?"),
+        "areYouSureDeleteImage": MessageLookupByLibrary.simpleMessage(
+            "Are you want to delete your Image ?"),
+        "areYouSureDeleteOffer": MessageLookupByLibrary.simpleMessage(
+            "Are you want to delete your Offer ?"),
+        "areYouSureDeletePlace": MessageLookupByLibrary.simpleMessage(
+            "Are you want to delete your place ?"),
+        "back": MessageLookupByLibrary.simpleMessage("Back"),
+        "bigSalary": MessageLookupByLibrary.simpleMessage("Very Big Salary"),
+        "businessHours": MessageLookupByLibrary.simpleMessage("Business Hours"),
+        "buy_and_sell": MessageLookupByLibrary.simpleMessage("Buy and Sell"),
+        "camera": MessageLookupByLibrary.simpleMessage("Camera"),
+        "can_not_remove_job":
+            MessageLookupByLibrary.simpleMessage("can not remove job"),
+        "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "cat": MessageLookupByLibrary.simpleMessage("category"),
+        "change_password":
+            MessageLookupByLibrary.simpleMessage("Change password"),
+        "comment": MessageLookupByLibrary.simpleMessage("Comment"),
+        "commentAdded":
+            MessageLookupByLibrary.simpleMessage("Comment added successfully"),
+        "confirmValidation": MessageLookupByLibrary.simpleMessage(
+            "Please enter the password identical"),
+        "confirm_new_password":
+            MessageLookupByLibrary.simpleMessage("Confirm new password"),
+        "contact": MessageLookupByLibrary.simpleMessage("Contact"),
+        "continueWith":
+            MessageLookupByLibrary.simpleMessage("Continue with Facebook"),
+        "continue_to": MessageLookupByLibrary.simpleMessage("Continue"),
+        "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
+        "dataUpdatedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Data Updated Successfully"),
+        "deleteAccount": MessageLookupByLibrary.simpleMessage("Delete Account"),
+        "deleteAccountDesc": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to delete your account ?"),
+        "deletedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Deleted Successfully"),
+        "description": MessageLookupByLibrary.simpleMessage("Description"),
+        "details": MessageLookupByLibrary.simpleMessage("Details"),
+        "didUForgetPass":
+            MessageLookupByLibrary.simpleMessage("forget my password ?"),
+        "done": MessageLookupByLibrary.simpleMessage("Done"),
+        "dontHaveAcc":
+            MessageLookupByLibrary.simpleMessage("Don\'t have an account Yet"),
+        "duration": MessageLookupByLibrary.simpleMessage("Duration"),
+        "easy_buy_sell":
+            MessageLookupByLibrary.simpleMessage("Buy & Sell Easily !"),
+        "easy_buy_sell_desc": MessageLookupByLibrary.simpleMessage(
+            "You can easily buy and sell everything you need."),
+        "editData": MessageLookupByLibrary.simpleMessage("Edit Data"),
+        "editImages": MessageLookupByLibrary.simpleMessage("Edit Images"),
+        "editMyProfile":
+            MessageLookupByLibrary.simpleMessage("Edit My Profile"),
+        "editOffers": MessageLookupByLibrary.simpleMessage("Edit Offers"),
+        "editPlace": MessageLookupByLibrary.simpleMessage("Edit Place"),
+        "editProfile": MessageLookupByLibrary.simpleMessage("Edit Profile"),
+        "editRealEstate":
+            MessageLookupByLibrary.simpleMessage("Edit Real Estate"),
+        "email": MessageLookupByLibrary.simpleMessage("Email Address"),
+        "en": MessageLookupByLibrary.simpleMessage("English"),
+        "end_date": MessageLookupByLibrary.simpleMessage("end"),
+        "enterSecurityCode":
+            MessageLookupByLibrary.simpleMessage("Enter your security code"),
+        "errorLunchFacebook":
+            MessageLookupByLibrary.simpleMessage("Cannot connect to Facebook"),
+        "errorLunchInstagram":
+            MessageLookupByLibrary.simpleMessage("Cannot connect to Instagram"),
+        "errorLunchPhone":
+            MessageLookupByLibrary.simpleMessage("Cannot connect to phone"),
+        "errorLunchSnapChat": MessageLookupByLibrary.simpleMessage(
+            "Cannot connect to SnapChat Channel"),
+        "errorLunchTwitter":
+            MessageLookupByLibrary.simpleMessage("Cannot connect to Twitter"),
+        "errorLunchWhatsapp": MessageLookupByLibrary.simpleMessage(
+            "Cannot connect to whatsApp Channel"),
+        "errorLunchYoutube": MessageLookupByLibrary.simpleMessage(
+            "Cannot connect to YouTube Channel"),
+        "error_BadRequest_Error":
+            MessageLookupByLibrary.simpleMessage("BAD REQUEST"),
+        "error_NotFound_Error":
+            MessageLookupByLibrary.simpleMessage("No result found"),
+        "error_Timeout_Error": MessageLookupByLibrary.simpleMessage("TIME OUT"),
+        "error_Unauthorized_Error":
+            MessageLookupByLibrary.simpleMessage("UNAUTHORIZED"),
+        "error_cancel_token": MessageLookupByLibrary.simpleMessage(
+            "The connection is interrupted"),
+        "error_confirm_password":
+            MessageLookupByLibrary.simpleMessage("Passwords do not match"),
+        "error_conflict":
+            MessageLookupByLibrary.simpleMessage("Conflict error"),
+        "error_connection": MessageLookupByLibrary.simpleMessage(
+            "An error occurred during the connection"),
+        "error_connection_lost":
+            MessageLookupByLibrary.simpleMessage("Connection error"),
+        "error_forbidden_error":
+            MessageLookupByLibrary.simpleMessage("YOU DO NOT HAVE PRIVILEGE"),
+        "error_general": MessageLookupByLibrary.simpleMessage(
+            "AN UNEXPECTED ERROR OCCURRED"),
+        "error_internal_server":
+            MessageLookupByLibrary.simpleMessage("INTERNAL SERVER ERROR"),
+        "error_socket":
+            MessageLookupByLibrary.simpleMessage("No internet connection"),
+        "facebookLink": MessageLookupByLibrary.simpleMessage("Facebook Link"),
+        "failureActions":
+            MessageLookupByLibrary.simpleMessage("Failure Actions"),
+        "favourites": MessageLookupByLibrary.simpleMessage("Favourites"),
+        "fillField":
+            MessageLookupByLibrary.simpleMessage("Please enter this field"),
+        "filter": MessageLookupByLibrary.simpleMessage("Filter"),
+        "findFavoritePlaceAroundLocation": MessageLookupByLibrary.simpleMessage(
+            "Find your favorite place around your location"),
+        "forgetPass":
+            MessageLookupByLibrary.simpleMessage("Forget your password ?"),
+        "from": MessageLookupByLibrary.simpleMessage("from"),
+        "furnished": MessageLookupByLibrary.simpleMessage("Furnished"),
+        "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+        "hi": MessageLookupByLibrary.simpleMessage("Hi"),
+        "home": MessageLookupByLibrary.simpleMessage("Home"),
+        "hotDeals": MessageLookupByLibrary.simpleMessage("Hot Deals"),
+        "imageRequired":
+            MessageLookupByLibrary.simpleMessage("Offer image is required"),
+        "images": MessageLookupByLibrary.simpleMessage("Images"),
+        "instagramLink": MessageLookupByLibrary.simpleMessage("Instagram Link"),
+        "internet_connected":
+            MessageLookupByLibrary.simpleMessage("Internet connected"),
+        "itemAdded":
+            MessageLookupByLibrary.simpleMessage("Item added successfully"),
+        "itemAddedToFav":
+            MessageLookupByLibrary.simpleMessage("Item added to favourites"),
+        "itemDeletedFromFav":
+            MessageLookupByLibrary.simpleMessage("Item deleted from favourite"),
+        "job": MessageLookupByLibrary.simpleMessage("Job"),
+        "job_expire_date":
+            MessageLookupByLibrary.simpleMessage("job Expire Date"),
+        "job_removed": MessageLookupByLibrary.simpleMessage("Job Removed"),
+        "jobs": MessageLookupByLibrary.simpleMessage("Jobs"),
+        "km": MessageLookupByLibrary.simpleMessage("km"),
+        "label_Login": MessageLookupByLibrary.simpleMessage("Login"),
+        "label_app_language": MessageLookupByLibrary.simpleMessage("Language"),
+        "label_change_language":
+            MessageLookupByLibrary.simpleMessage("Change language"),
+        "label_choose_language":
+            MessageLookupByLibrary.simpleMessage("Choose language"),
+        "label_confirm_password":
+            MessageLookupByLibrary.simpleMessage("Confirm password"),
+        "label_email": MessageLookupByLibrary.simpleMessage("Email"),
+        "label_forget_pass":
+            MessageLookupByLibrary.simpleMessage("Forget password?"),
+        "label_full_name": MessageLookupByLibrary.simpleMessage("Full name"),
+        "label_logout": MessageLookupByLibrary.simpleMessage("Logout"),
+        "label_password": MessageLookupByLibrary.simpleMessage("Password"),
+        "label_phone": MessageLookupByLibrary.simpleMessage("Phone"),
+        "label_register": MessageLookupByLibrary.simpleMessage("Register"),
+        "loadingText": MessageLookupByLibrary.simpleMessage("Loading…"),
+        "location": MessageLookupByLibrary.simpleMessage("location"),
+        "location_on_map":
+            MessageLookupByLibrary.simpleMessage("Location on map"),
+        "loginForContinue":
+            MessageLookupByLibrary.simpleMessage("Login for continue"),
+        "loginSuccess":
+            MessageLookupByLibrary.simpleMessage("Login Successful"),
+        "login_with_phone":
+            MessageLookupByLibrary.simpleMessage("Login with Phone"),
+        "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+        "mailValidation":
+            MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
+        "map": MessageLookupByLibrary.simpleMessage("Map"),
+        "mobile_number": MessageLookupByLibrary.simpleMessage("Mobile Number"),
+        "msg": MessageLookupByLibrary.simpleMessage("Message"),
+        "myFavouritePlaces":
+            MessageLookupByLibrary.simpleMessage("My Favourite Places"),
+        "myPlaces": MessageLookupByLibrary.simpleMessage("My Places"),
+        "myRealEstate": MessageLookupByLibrary.simpleMessage("My Real Estate"),
+        "mySubscriptions":
+            MessageLookupByLibrary.simpleMessage("My Subscriptions"),
+        "my_jobs": MessageLookupByLibrary.simpleMessage("My Jobs"),
+        "name": MessageLookupByLibrary.simpleMessage("Name"),
+        "nameValidation": MessageLookupByLibrary.simpleMessage(
+            "Should be more than 8 and less than 30"),
+        "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
+        "new_password": MessageLookupByLibrary.simpleMessage("New password"),
+        "no": MessageLookupByLibrary.simpleMessage("No"),
+        "noFavouritePlaces":
+            MessageLookupByLibrary.simpleMessage("No Favourite Places"),
+        "noImages": MessageLookupByLibrary.simpleMessage("No Images"),
+        "noNotifications":
+            MessageLookupByLibrary.simpleMessage("No Notifications"),
+        "noOffers": MessageLookupByLibrary.simpleMessage("No Offers"),
+        "noPlaces": MessageLookupByLibrary.simpleMessage("No Places"),
+        "noResults": MessageLookupByLibrary.simpleMessage("No Results"),
+        "noReviews": MessageLookupByLibrary.simpleMessage("No Reviews"),
+        "noSubscriptions":
+            MessageLookupByLibrary.simpleMessage("No Subscriptions"),
+        "no_Jobs": MessageLookupByLibrary.simpleMessage("No Jobs Found"),
+        "no_Jobs_found":
+            MessageLookupByLibrary.simpleMessage("There are no jobs"),
+        "no_data": MessageLookupByLibrary.simpleMessage("No Data"),
+        "no_internet_connection":
+            MessageLookupByLibrary.simpleMessage("No internet connection"),
+        "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
+        "offerName": MessageLookupByLibrary.simpleMessage("Offer Name"),
+        "offers": MessageLookupByLibrary.simpleMessage("Offers"),
+        "officialTiming":
+            MessageLookupByLibrary.simpleMessage("Official Timing"),
+        "old_password": MessageLookupByLibrary.simpleMessage("Old password"),
+        "open": MessageLookupByLibrary.simpleMessage("open : "),
+        "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
+            "Turn on your device location to continue"),
+        "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
+        "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
+        "passChanged": MessageLookupByLibrary.simpleMessage(
+            "Password changed successfully"),
+        "passValidation": MessageLookupByLibrary.simpleMessage(
+            "Please enter at least 6 letters or numbers"),
+        "phone": MessageLookupByLibrary.simpleMessage("Phone Number"),
+        "phoneValidation": MessageLookupByLibrary.simpleMessage(
+            "Please enter a valid mobile phone"),
+        "pick": MessageLookupByLibrary.simpleMessage("Pick"),
+        "placeAddedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Place added successfully"),
+        "placeEditedSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Place edited successfully"),
+        "placeImage": MessageLookupByLibrary.simpleMessage("PLace image"),
+        "placeName": MessageLookupByLibrary.simpleMessage("Place Name"),
+        "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
+            "Please add real estate image"),
+        "popularCats": MessageLookupByLibrary.simpleMessage("Categories"),
+        "products": MessageLookupByLibrary.simpleMessage("Products"),
+        "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+        "quit_app": MessageLookupByLibrary.simpleMessage(
+            "Are you sure you want to exit ?"),
+        "rate": MessageLookupByLibrary.simpleMessage("Add Rate"),
+        "rateAdded":
+            MessageLookupByLibrary.simpleMessage("Rate added successfully"),
+        "ratePreviously": MessageLookupByLibrary.simpleMessage(
+            "You have already added Rate previously"),
+        "rates": MessageLookupByLibrary.simpleMessage("Rates"),
+        "realEstate": MessageLookupByLibrary.simpleMessage("Real Estate"),
+        "realEstateAdded": MessageLookupByLibrary.simpleMessage(
+            "Real Estate Added successfully"),
+        "realEstateEdited": MessageLookupByLibrary.simpleMessage(
+            "Real Estate Edited successfully"),
+        "realEstateImage":
+            MessageLookupByLibrary.simpleMessage("Real Estate image"),
+        "realEstateName":
+            MessageLookupByLibrary.simpleMessage("Real Estate name"),
+        "recently_added":
+            MessageLookupByLibrary.simpleMessage("Recently Added"),
+        "registerSuccessful":
+            MessageLookupByLibrary.simpleMessage("Register Successful"),
+        "rent": MessageLookupByLibrary.simpleMessage("Rent"),
+        "repeatNewPass":
+            MessageLookupByLibrary.simpleMessage("Repeat new password"),
+        "reset_pass":
+            MessageLookupByLibrary.simpleMessage("Reset your password"),
+        "retry": MessageLookupByLibrary.simpleMessage("Retry"),
+        "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
+        "salary": MessageLookupByLibrary.simpleMessage("salary"),
+        "salary_values": MessageLookupByLibrary.simpleMessage("salary Range"),
+        "save": MessageLookupByLibrary.simpleMessage("Save"),
+        "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
+        "search": MessageLookupByLibrary.simpleMessage("Search"),
+        "seeAll": MessageLookupByLibrary.simpleMessage("See All"),
+        "see_details": MessageLookupByLibrary.simpleMessage("Details"),
+        "selSubCat":
+            MessageLookupByLibrary.simpleMessage("Please Select Sub Category"),
+        "selectLocOnMap": MessageLookupByLibrary.simpleMessage(
+            "Please Select location on map"),
+        "selectLocation":
+            MessageLookupByLibrary.simpleMessage("Select location"),
+        "send": MessageLookupByLibrary.simpleMessage("Send"),
+        "sentSuccessfully":
+            MessageLookupByLibrary.simpleMessage("Sent Successfully"),
+        "setPassword": MessageLookupByLibrary.simpleMessage("Set Password"),
+        "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+        "size_more_than_mg_error": m0,
+        "something_went_wrong":
+            MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "special": MessageLookupByLibrary.simpleMessage("Special Places"),
+        "stars": MessageLookupByLibrary.simpleMessage("Stars"),
+        "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
+        "started_date": MessageLookupByLibrary.simpleMessage("started"),
+        "subCat": MessageLookupByLibrary.simpleMessage("Sub Category"),
+        "subscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
+        "subscribeDone": MessageLookupByLibrary.simpleMessage("Subscribe done"),
+        "successAddPlace": MessageLookupByLibrary.simpleMessage(
+            "You will be contacted by the administration to pay the subscription fee"),
+        "successfully_Logged_in":
+            MessageLookupByLibrary.simpleMessage("Successfully Logged in"),
+        "support": MessageLookupByLibrary.simpleMessage("Support"),
+        "tapAgainToExit":
+            MessageLookupByLibrary.simpleMessage("Tap again to exit"),
+        "to": MessageLookupByLibrary.simpleMessage("to"),
+        "top_rating": MessageLookupByLibrary.simpleMessage("Top 20 Places"),
+        "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
+        "twitterLink": MessageLookupByLibrary.simpleMessage("Twitter Link"),
+        "unsubscribe": MessageLookupByLibrary.simpleMessage("Un subscribe"),
+        "unsubscribeDone":
+            MessageLookupByLibrary.simpleMessage("Un subscribe done"),
+        "update": MessageLookupByLibrary.simpleMessage("UpDate"),
+        "updateAvailable":
+            MessageLookupByLibrary.simpleMessage("Update Available"),
+        "updateAvailableDesc": MessageLookupByLibrary.simpleMessage(
+            "A new version is available. Please update to the latest version."),
+        "updateNow": MessageLookupByLibrary.simpleMessage("Update Now"),
+        "update_failed": MessageLookupByLibrary.simpleMessage("update failed"),
+        "update_job": MessageLookupByLibrary.simpleMessage("UpDate Job"),
+        "useOneOfTheFollowing":
+            MessageLookupByLibrary.simpleMessage("Or use one of the following"),
+        "views": MessageLookupByLibrary.simpleMessage("Views"),
+        "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
+        "visit": MessageLookupByLibrary.simpleMessage("Visit"),
+        "welcome":
+            MessageLookupByLibrary.simpleMessage("Welcome to Your city guide "),
+        "whatsappNumber":
+            MessageLookupByLibrary.simpleMessage("Whatsapp number"),
+        "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
+        "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
+        "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
+        "yes": MessageLookupByLibrary.simpleMessage("Yes"),
+        "your_jobs": MessageLookupByLibrary.simpleMessage("Your Jobs")
+      };
+}

@@ -1,0 +1,34 @@
+import 'dart:convert';
+import 'dart:developer';
+import 'dart:io';
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
+import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
+import 'package:flutter_tdd/core/constants/CustomButtonAnimation.dart';
+import 'package:flutter_tdd/core/helpers/app_snack_bar_service.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/helpers/global_context.dart';
+import 'package:flutter_tdd/core/helpers/utilities.dart';
+import 'package:flutter_tdd/core/helpers/validator.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/CachedImage.dart';
+import 'package:flutter_tdd/core/widgets/GenericTextField.dart';
+import 'package:flutter_tdd/core/widgets/LoadingButton.dart';
+import 'package:flutter_tdd/features/auth/data/models/user_model/user_model.dart';
+import 'package:flutter_tdd/features/auth/presentation/manager/user_cubit/user_cubit.dart';
+import 'package:flutter_tdd/features/auth/presentation/pages/register/widgets/input_header_widget.dart';
+import 'package:flutter_tdd/features/profile/domain/entities/update_profile_params.dart';
+import 'package:flutter_tdd/features/profile/domain/repository/profile_repository.dart';
+import 'package:flutter_tdd/res.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../places/presenation/widgets/build_app_bar_icon.dart';
+part 'edit_profile.dart';
+part 'edit_profile_controller.dart';

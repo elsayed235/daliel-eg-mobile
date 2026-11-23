@@ -1,0 +1,25 @@
+import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_tdd/core/constants/gaps.dart';
+import 'package:flutter_tdd/core/helpers/app_snack_bar_service.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/requester/consumer/requester_consumer.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/widgets/default_app_bar.dart';
+import 'package:flutter_tdd/features/places/presenation/widgets/place_item_shimmer.dart';
+import 'package:flutter_tdd/features/profile/presentation/pages/more/widgets/more_w_imports.dart';
+import 'package:flutter_tdd/features/real_states/domain/entities/get_real_e_states_params.dart';
+import 'package:flutter_tdd/features/real_states/domain/repository/real_states_repositrory.dart';
+import 'package:flutter_tdd/features/real_states/domain/requesters/get_my_real_estates.dart';
+import 'package:flutter_tdd/features/real_states/presentation/widgets/real_e_state_item.dart';
+import 'package:flutter_tdd/res.dart';
+import 'package:injectable/injectable.dart';
+
+part 'my_real_estates.dart';
+part 'my_real_estates_controller.dart';

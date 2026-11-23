@@ -1,0 +1,66 @@
+import 'package:flutter_tdd/features/home/data/models/comment_model/comment_model.dart';
+import 'package:flutter_tdd/features/home/data/models/img_model/img_model.dart';
+import 'package:flutter_tdd/features/home/data/models/offer_model/offer_model.dart';
+import 'package:flutter_tdd/features/home/data/models/place_rating_model/place_rating_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'place_model.freezed.dart';
+
+part 'place_model.g.dart';
+
+@unfreezed
+@immutable
+class PlaceModel with _$PlaceModel {
+  PlaceModel._();
+
+  @JsonSerializable(explicitToJson: true)
+  factory PlaceModel(
+      {int? id,
+      int? subCatId,
+      String? subCatName,
+      int? catId,
+      String? catName,
+      String? shapChat,
+      String? youtupe,
+      int? governorateId,
+      String? governorateName,
+      @JsonKey(defaultValue: "") required String name,
+      String? phone,
+      String? img,
+      String? lat,
+      String? lng,
+      String? location,
+      String? address,
+      String? time,
+      bool? isRate,
+      String? whatsUp,
+      String? email,
+      String? facebook,
+      int? rate,
+      String? twitter,
+      String? instagram,
+      String? description,
+      List<String>? phoneNumbers,
+      required bool isFav,
+      required int countView,
+      required int totalRatings,
+      PlaceRatingModel? starCounts,
+      required num distance,
+      required bool isSpecial,
+      required int price,
+      List<ImgModel>? listImg,
+      List<CommentModel>? listComment,
+      @Default(false) bool hasOrder,
+      List<OfferModel>? listOffer}) = _PlaceModel;
+
+  factory PlaceModel.fromJson(Map<String, dynamic> json) => _$PlaceModelFromJson(json);
+
+  double ratingSummaryPresent(int normalValue) {
+    if (normalValue != 0) {
+      var value = normalValue / 100;
+      return value;
+    } else {
+      return 0.0;
+    }
+  }
+}

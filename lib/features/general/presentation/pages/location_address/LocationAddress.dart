@@ -1,0 +1,53 @@
+part of 'LocationAddressImports.dart';
+
+@RoutePage(name: "LocationAddressRoute")
+class LocationAddress extends StatefulWidget {
+  const LocationAddress({super.key});
+
+  @override
+  State<StatefulWidget> createState() => _LocationAddress();
+}
+
+class _LocationAddress extends State<LocationAddress> {
+  final LocationAddressData locationAddressData = LocationAddressData();
+
+  @override
+  void initState() {
+    var loc = context.read<LocationCubit>().state.model;
+    double lat = loc?.lat??	24.774265;
+    double lng = loc?.lng??	46.738586;
+    locationAddressData.locationModel=LocationEntity(lat: lat, lng: lng);
+    locationAddressData.getLocationAddress(context);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      key: locationAddressData._scaffold,
+      appBar: AppBar(
+        title: BlocBuilder<LocationCubit,LocationState>(
+          builder: (context,state){
+            return Text(
+              state.model!.address,
+              style: AppTextStyle.s12_w500(color: context.colors.black),
+            );
+          },
+        ),
+        backgroundColor: context.colors.primary,
+        automaticallyImplyLeading: false,
+        centerTitle: true,
+        flexibleSpace: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 5),
+        ),
+      ),
+      body: BuildGoogleMapView(
+        locationAddressData: locationAddressData,
+      ),
+      floatingActionButton: BuildSaveButton(
+        locationAddressData: locationAddressData,
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+    );
+  }
+}

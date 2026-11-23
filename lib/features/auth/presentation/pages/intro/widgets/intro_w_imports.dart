@@ -1,0 +1,25 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
+import 'package:flutter_tdd/core/constants/gaps.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/features/general/presentation/widgets/disable_widget.dart';
+import 'package:flutter_tdd/features/profile/presentation/pages/contact_us/contact_us_imports.dart';
+import 'package:flutter_tdd/features/profile/presentation/pages/profile/profile_imports.dart';
+ import 'package:flutter_tdd/res.dart';
+
+part 'build_back_ground_image.dart';
+part 'build_social_login_body.dart';
+part 'build_logo.dart';
+part 'build_app_discription.dart';
+part 'build_support.dart';
+part 'build_login_button.dart';
+part 'build_buttons_list.dart';
+part 'build_register_btn.dart';
