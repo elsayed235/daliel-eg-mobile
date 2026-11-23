@@ -35,6 +35,10 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 
 import '../../../../../../core/helpers/app_snack_bar_service.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/helpers/contact_actions.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/widgets/sections/pressable_scale.dart';
 import '../../../../../../core/requester/consumer/requester_consumer.dart';
 import '../../../../../../res.dart';
 import '../place_details_imports.dart';

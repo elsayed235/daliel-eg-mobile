@@ -21,63 +21,52 @@ class _PlaceDetailsState extends State<PlaceDetails> {
   }
 
   @override
+  void dispose() {
+    controller.scrollController.dispose();
+    controller.commentController.dispose();
+    controller.rateController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: 4,
-      child: RequesterConsumer<PlaceModel>(
-        requester: controller.getPlacesByIdRequester,
-        failureBuilder: (context, error, callback) => _buildFailView(callback, context),
-        loadingBuilder: (BuildContext context) => const PlaceDetailsLoadingW(),
-        successBuilder: (context, PlaceModel data, isLoading) => Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Stack(
-            children: [
-              _buildImageView(context, data),
-              PlaceDetailsSuccessStateView(
-                model: data,
-                isMyPlace: widget.isMyPlace,
-                controller: controller,
-                id: widget.id,
-              ),
-            ],
+    return RequesterConsumer<PlaceModel>(
+      requester: controller.getPlacesByIdRequester,
+      failureBuilder: (context, error, callback) => _FailView(onRetry: callback),
+      loadingBuilder: (BuildContext context) => const PlaceDetailsLoadingW(),
+      successBuilder: (context, PlaceModel data, isLoading) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent),
+        child: Scaffold(
+          backgroundColor: context.colors.background,
+          body: PlaceDetailsSuccessStateView(
+            model: data,
+            isMyPlace: widget.isMyPlace,
+            controller: controller,
+            id: widget.id,
           ),
           bottomNavigationBar: PlaceDetailsBottom(controller: controller),
         ),
       ),
     );
   }
+}
 
-  Widget _buildImageView(BuildContext context, PlaceModel data) {
-    return SizedBox(
-      height: 290,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          CachedImage(url: data.img??'', fit: BoxFit.cover),
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  context.colors.black.withOpacity(0.5),
-                  Colors.transparent,
-                  context.colors.black.withOpacity(0.5),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+/// Was a bare English "Try Again" text with no app bar (no way back).
+class _FailView extends StatelessWidget {
+  final VoidCallback onRetry;
 
-  InkWell _buildFailView(VoidCallback callback, BuildContext context) {
-    return InkWell(
-      onTap: () => callback.call(),
-      child: Text(
-        "Try Again",
-        style: AppTextStyle.s12_w600(color: context.colors.black),
+  const _FailView({required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(Translate.of(context).place_details_title)),
+      body: EmptyStateView(
+        icon: Icons.wifi_off_rounded,
+        title: Translate.of(context).place_load_error,
+        message: Translate.of(context).no_internet_connection,
+        actionLabel: Translate.of(context).tryAgain,
+        onAction: onRetry,
       ),
     );
   }

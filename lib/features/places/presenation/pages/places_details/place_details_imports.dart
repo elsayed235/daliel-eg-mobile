@@ -3,6 +3,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -79,6 +80,7 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../../../home/data/data_sources/home_remote_data_source.dart';
 import '../../../../home/data/models/offer_model/offer_model.dart';
 import 'tabs/reviews/widgets/review_w_imports.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
 
 
 part 'place_details.dart';

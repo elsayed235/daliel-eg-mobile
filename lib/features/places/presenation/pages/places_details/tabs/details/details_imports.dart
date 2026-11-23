@@ -19,4 +19,9 @@ import 'package:flutter_tdd/res.dart';
 import '../../../../../../../core/constants/gaps.dart';
 import '../../../../../../home/data/models/place_model/place_model.dart';
 
+import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/helpers/contact_actions.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+
 part 'details.dart';

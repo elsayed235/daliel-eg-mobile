@@ -310,7 +310,7 @@ class PlaceDetailsController {
 
   void scrollOffsetListener() {
     scrollController.addListener(() {
-      final updateValue = scrollController.position.pixels > 180;
+      final updateValue = scrollController.position.pixels > 220;
       // Only notify on change (it used to emit on every scroll frame).
       if (updateValue != appBarBgObs.getValue()) appBarBgObs.setValue(updateValue);
     });

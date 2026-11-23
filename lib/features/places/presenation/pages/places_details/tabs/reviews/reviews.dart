@@ -26,9 +26,9 @@ class _ReviewsState extends State<Reviews> {
       child: Column(
         children: [
           RatingDetailsWidget(
-            ratingModel: widget.model.starCounts!,
+            ratingModel: widget.model.starCounts ?? PlaceRatingModel(one: 0, two: 0, three: 0, four: 0, five: 0),
             totalRating: widget.model.totalRatings,
-            rate: widget.model.rate!,
+            rate: widget.model.rate ?? 0,
           ),
           BuildCommentView(
             controller: widget.controller,

@@ -6,214 +6,163 @@ class Details extends StatelessWidget {
 
   const Details({super.key, required this.model, required this.controller});
 
+  double? get _lat => double.tryParse(model.lat ?? '');
+
+  double? get _lng => double.tryParse(model.lng ?? '');
+
+  bool get _hasLocation => _lat != null && _lng != null && !(_lat == 0 && _lng == 0);
+
+  /// All distinct, valid phone numbers (the extra `phoneNumbers` list was
+  /// never shown before – only `phone`).
+  List<String> get _phones {
+    final seen = <String>{};
+    final out = <String>[];
+    for (final p in [model.phone, ...?model.phoneNumbers]) {
+      final v = (p ?? '').trim();
+      if (ContactActions.isValidPhone(v) && seen.add(v.replaceAll(RegExp(r'[^0-9]'), ''))) out.add(v);
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Visibility(
-      visible: placeHasDetails(context),
-      replacement: Container(
-        alignment: Alignment.center,
-        margin: const EdgeInsets.only(top: 150.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Image.asset(
-              Res.emptyFolder,
-              color: context.colors.primary,
-              height: 100,
-              width: 100,
-            ),
-            Gaps.vGap10,
-            Text(
-              Translate.of(context).no_data,
-              style: AppTextStyle.s14_w400(color: context.colors.primary),
-            ),
-          ],
-        ),
-      ),
+    final socialItems = socials(context);
+    final description = (model.description ?? '').trim();
+    final time = (model.time ?? '').trim();
+    final phones = _phones;
+
+    // The old check was always true (`description != null || description != ''`)
+    // and crashed when phoneNumbers was null.
+    final hasAnything = description.isNotEmpty || time.isNotEmpty || phones.isNotEmpty || socialItems.isNotEmpty || _hasLocation;
+
+    if (!hasAnything) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 40),
+        child: EmptyStateView(icon: Icons.info_outline_rounded, title: Translate.of(context).no_data),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          if (description.isNotEmpty) ...[
+            _SectionTitle(Translate.of(context).about_place),
+            _ExpandableText(text: description),
+            const SizedBox(height: 20),
+          ],
+          if (time.isNotEmpty || phones.isNotEmpty) ...[
+            _Card(
               children: [
-                if (model.description != null)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            "تفاصيل المكان",
-                            style: AppTextStyle.s14_w500(color: context.colors.black),
-                          ),
-                          Gaps.hGap8,
-                          Text(
-                            model.catName != null ? "(${model.catName})" : "",
-                            style: AppTextStyle.s14_w400(color: context.colors.textColor).copyWith(height: 1.5),
-                          ),
-                        ],
-                      ),
-                      Gaps.vGap8,
-                      Text(
-                        model.description ?? "",
-                        style: AppTextStyle.s14_w400(color: context.colors.textColor).copyWith(height: 1.5),
-                      ),
-                    ],
+                if (time.isNotEmpty)
+                  _InfoTile(
+                    icon: Icons.schedule_rounded,
+                    title: Translate.of(context).working_hours,
+                    value: time,
                   ),
-                Gaps.vGap16,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    if (model.time != null)
-                      _buildInfoItem(
-                        icon: Res.clock,
-                        value: model.time ?? "",
-                        title: "المواعيد",
-                        context: context,
-                      ),
-                    _buildInfoItem(
-                      icon: Res.visible,
-                      value: model.countView.toString(),
-                      title: "عدد المشاهدات",
-                      context: context,
-                    ),
-                  ],
-                ),
-                Gaps.vGap12,
-                Row(
-                  children: [
-                    if (model.phone != null)
-                      _buildInfoItem(
-                        onTap: () => getIt<Utilities>().launchPhoneCall(model.phone ?? "", context),
-                        icon: Res.callIcon,
-                        title: "رقم الموبايل",
-                        value: model.phone ?? "",
-                        context: context,
-                      ),
-                  ],
-                ),
-                if (socials(context).isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 10, top: 20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "روابط التواصل",
-                                style: AppTextStyle.s16_w600(color: context.colors.black),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Wrap(
-                          spacing: 12,
-                          runSpacing: 12,
-                          children: List.generate(socials(context).length, (index) {
-                            final item = socials(context)[index];
-                            return GestureDetector(
-                              onTap: item.onTap,
-                              child: Container(
-                                padding: const EdgeInsets.all(10),
-                                height: 40,
-                                width: 40,
-                                decoration: BoxDecoration(
-                                  color: context.colors.white,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: const Color(0xffF2F4F7)),
-                                ),
-                                child: Visibility(
-                                  visible: item.icon.contains("svg"),
-                                  replacement: Image.asset(item.icon),
-                                  child: SvgPicture.asset(item.icon),
-                                ),
-                              ),
-                            );
-                          }),
-                        ),
-                      ],
-                    ),
+                for (final p in phones)
+                  _InfoTile(
+                    icon: Icons.call_rounded,
+                    title: Translate.of(context).phone,
+                    value: p,
+                    ltrValue: true,
+                    onTap: () => ContactActions.call(p),
+                    onLongPress: () => ContactActions.copy(p),
+                    trailing: Icons.call_made_rounded,
                   ),
-                Gaps.vGap20,
-                Text(
-                  "العنوان على الخريطة",
-                  style: AppTextStyle.s16_w600(color: context.colors.black),
-                ),
-                Gaps.vGap10,
-                ImageMapView(
-                  height: 160,
-                  longitude: double.parse(model.lng ?? "0"),
-                  latitude: double.parse(model.lat ?? "0"),
-                ),
-                // const SizedBox(height: 8),
-                // Row(
-                //   children: [
-                //     Icon(Icons.location_on, color: context.colors.textColor, size: 18),
-                //     const SizedBox(width: 4),
-                //     Expanded(
-                //       child: Text(
-                //         "التنويه، أمام برج هاوس، دمياط الجديدة",
-                //         style: AppTextStyle.s14_w400(color: context.colors.textColor),
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                Gaps.vGap20,
               ],
             ),
-          ),
+            const SizedBox(height: 20),
+          ],
+          if (socialItems.isNotEmpty) ...[
+            _SectionTitle(Translate.of(context).social_links),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                for (final item in socialItems)
+                  Semantics(
+                    button: true,
+                    child: Material(
+                      color: context.colors.surface,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: context.colors.borderColor),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: item.onTap,
+                        child: SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: item.icon.contains("svg") ? SvgPicture.asset(item.icon) : Image.asset(item.icon),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 20),
+          ],
+          if (_hasLocation) ...[
+            _SectionTitle(Translate.of(context).location_on_map),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              child: Stack(
+                children: [
+                  ImageMapView(height: 170, longitude: _lng!, latitude: _lat!, borderRadius: AppRadius.lg),
+                  PositionedDirectional(
+                    bottom: 10,
+                    end: 10,
+                    child: ElevatedButton.icon(
+                      onPressed: () => ContactActions.directions(lat: model.lat, lng: model.lng),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(0, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                      ),
+                      icon: const Icon(Icons.directions_rounded, size: 18),
+                      label: Text(Translate.of(context).directions),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
           BaseBlocBuilder<List<ImgModel>>(
             bloc: controller.imagesBloc,
             onLoadingWidget: (context) => Gaps.empty,
             onSuccessWidget: (images) {
-              return Visibility(
-                visible: images.isNotEmpty,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "الصور",
-                            style: AppTextStyle.s16_w600(color: context.colors.black),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Gaps.vGap10,
-                    SizedBox(
-                      height: 90,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: images.length,
-                        itemBuilder: (context, index) => InkWell(
-                          onTap: () => AutoRouter.of(context).push(
-                            ImageZoomRoute(images: images.map((e) => e.img).toList(), position: index),
-                          ),
-                          child: CachedImage(
-                            url: images[index].img,
-                            height: 90,
-                            width: 90,
-                            fit: BoxFit.cover,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
+              if (images.isEmpty) return Gaps.empty;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _SectionTitle(Translate.of(context).images),
+                  SizedBox(
+                    height: 104,
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: images.length,
+                      separatorBuilder: (_, __) => Gaps.hGap8,
+                      itemBuilder: (context, index) => GestureDetector(
+                        onTap: () => AutoRouter.of(context).push(
+                          ImageZoomRoute(images: images.map((e) => e.img).toList(), position: index),
                         ),
-                        separatorBuilder: (BuildContext context, int index) => Gaps.hGap8,
+                        child: CachedImage(
+                          url: images[index].img,
+                          height: 104,
+                          width: 104,
+                          fit: BoxFit.cover,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               );
             },
           ),
@@ -223,97 +172,195 @@ class Details extends StatelessWidget {
   }
 
   List<SocialMediaModel> socials(BuildContext context) => [
-        if (model.facebook != null && model.facebook!.isNotEmpty)
+        if ((model.facebook ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.facebook,
             value: model.facebook,
             onTap: () => getIt<Utilities>().launchFacebook(model.facebook!, context),
           ),
-        if (model.instagram != null && model.instagram!.isNotEmpty)
+        if ((model.instagram ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.instagram,
             value: model.instagram,
             onTap: () => getIt<Utilities>().launchInstagram(model.instagram ?? "", context),
           ),
-        if (model.shapChat != null && model.shapChat!.isNotEmpty)
+        if ((model.shapChat ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.snapChat,
             value: model.shapChat,
             onTap: () => getIt<Utilities>().launchSnapchat(model.shapChat ?? "", context),
           ),
-        if (model.youtupe != null && model.youtupe!.isNotEmpty)
+        if ((model.youtupe ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.youtube,
             value: model.youtupe,
             onTap: () => getIt<Utilities>().launchYouTube(model.youtupe ?? "", context),
           ),
-        if (model.whatsUp != null && model.whatsUp!.isNotEmpty)
+        if ((model.whatsUp ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.whatsapp,
             value: model.whatsUp,
-            onTap: () => getIt<Utilities>().launchWhatsApp(
-              phone: model.whatsUp ?? "",
-            ),
+            onTap: () => ContactActions.whatsApp(model.whatsUp!),
           ),
-        if (model.twitter != null && model.twitter!.isNotEmpty)
+        if ((model.twitter ?? '').isNotEmpty)
           SocialMediaModel(
             icon: Res.twitter,
             value: model.twitter,
             onTap: () => getIt<Utilities>().launchTwitter(model.twitter ?? "", context),
           ),
       ];
+}
 
-  Widget _buildInfoItem({
-    required String icon,
-    required String title,
-    required String value,
-    void Function()? onTap,
-    required BuildContext context,
-  }) {
+class _SectionTitle extends StatelessWidget {
+  final String text;
+
+  const _SectionTitle(this.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Text(text, style: AppTextStyle.s16_w700(color: context.colors.ink).copyWith(height: 1.3)),
+    );
+  }
+}
+
+class _Card extends StatelessWidget {
+  final List<Widget> children;
+
+  const _Card({required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) items.add(Divider(height: 1, indent: 64, color: colors.borderColor));
+      items.add(children[i]);
+    }
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: colors.borderColor),
+      ),
+      child: Column(children: items),
+    );
+  }
+}
+
+class _InfoTile extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String value;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final IconData? trailing;
+  final bool ltrValue;
+
+  const _InfoTile({
+    required this.icon,
+    required this.title,
+    required this.value,
+    this.onTap,
+    this.onLongPress,
+    this.trailing,
+    this.ltrValue = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
     return InkWell(
       onTap: onTap,
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          Container(
-            height: 32,
-            width: 32,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              border: Border.all(color: context.colors.grey.withOpacity(0.3)),
-              borderRadius: BorderRadius.circular(12),
+      onLongPress: onLongPress,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(12)),
+              child: Icon(icon, size: 20, color: colors.primaryDeep),
             ),
-            child: SvgPicture.asset(icon, color: context.colors.textColor),
-          ),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: AppTextStyle.s12_w400(color: context.colors.grey).copyWith(height: 1.5),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTextStyle.s12_w400(color: colors.textColor).copyWith(height: 1.3)),
+                  const SizedBox(height: 2),
+                  Text(
+                    value,
+                    // Phone numbers must read left-to-right inside Arabic UI.
+                    textDirection: ltrValue ? TextDirection.ltr : null,
+                    style: AppTextStyle.s14_w600(color: colors.ink).copyWith(height: 1.4),
+                  ),
+                ],
               ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: AppTextStyle.s14_w600(color: context.colors.black).copyWith(height: 1.5),
-              ),
-            ],
-          ),
-        ],
+            ),
+            if (trailing != null) Icon(trailing, size: 20, color: colors.primary),
+          ],
+        ),
       ),
     );
   }
+}
 
-  bool placeHasDetails(BuildContext context) {
-    if (controller.socials(model, context).where((e) => e.value != null).isNotEmpty ||
-        model.phoneNumbers!.isNotEmpty ||
-        model.phone != null ||
-        model.description != null ||
-        model.description != '') {
-      return true;
-    } else {
-      return false;
-    }
+class _ExpandableText extends StatefulWidget {
+  final String text;
+
+  const _ExpandableText({required this.text});
+
+  @override
+  State<_ExpandableText> createState() => _ExpandableTextState();
+}
+
+class _ExpandableTextState extends State<_ExpandableText> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final style = AppTextStyle.s14_w400(color: colors.grey600).copyWith(height: 1.7);
+    return LayoutBuilder(builder: (context, c) {
+      final painter = TextPainter(
+        text: TextSpan(text: widget.text, style: style),
+        maxLines: 4,
+        textDirection: Directionality.of(context),
+      )..layout(maxWidth: c.maxWidth);
+      final overflow = painter.didExceedMaxLines;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            alignment: AlignmentDirectional.topStart,
+            child: Text(
+              widget.text,
+              style: style,
+              maxLines: _expanded ? null : 4,
+              overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+            ),
+          ),
+          if (overflow)
+            TextButton(
+              onPressed: () => setState(() => _expanded = !_expanded),
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.transparent,
+                foregroundColor: colors.primaryDeep,
+                padding: EdgeInsets.zero,
+                minimumSize: const Size(44, 36),
+              ),
+              child: Text(
+                _expanded ? Translate.of(context).show_less : Translate.of(context).show_more,
+                style: AppTextStyle.s13_w500(color: colors.primaryDeep),
+              ),
+            ),
+        ],
+      );
+    });
   }
 }
