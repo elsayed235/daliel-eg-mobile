@@ -597,6 +597,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "verify_code": MessageLookupByLibrary.simpleMessage("تأكيد الكود"),
         "verify_code_subtitle": MessageLookupByLibrary.simpleMessage(
             "اكتب الكود اللي وصلك في رسالة"),
+        "view_as_list": MessageLookupByLibrary.simpleMessage("عرض كقائمة"),
+        "view_as_map": MessageLookupByLibrary.simpleMessage("عرض الخريطة"),
         "views": MessageLookupByLibrary.simpleMessage("مشاهدة"),
         "visLogin": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "visit": MessageLookupByLibrary.simpleMessage("زيارة"),

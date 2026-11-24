@@ -604,6 +604,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "verify_code": MessageLookupByLibrary.simpleMessage("Verify code"),
         "verify_code_subtitle": MessageLookupByLibrary.simpleMessage(
             "Enter the code we just sent you"),
+        "view_as_list": MessageLookupByLibrary.simpleMessage("List view"),
+        "view_as_map": MessageLookupByLibrary.simpleMessage("Map view"),
         "views": MessageLookupByLibrary.simpleMessage("views"),
         "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),

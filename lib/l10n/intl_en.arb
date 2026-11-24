@@ -352,6 +352,8 @@
   "tab_favourites": "Favourites",
   "tab_map": "Map",
   "map_view_satellite": "Satellite view",
+  "view_as_list": "List view",
+  "view_as_map": "Map view",
   "map_view_normal": "Standard map",
   "tab_offers": "Offers",
   "tab_profile": "Profile",

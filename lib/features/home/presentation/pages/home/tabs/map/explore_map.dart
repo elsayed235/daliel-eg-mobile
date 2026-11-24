@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
 import 'package:flutter_tdd/core/constants/map_style.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/features/places/presenation/widgets/place_item_shimmer.dart';
+import 'package:flutter_tdd/features/places/presenation/widgets/place_item_widget.dart';
 import 'package:flutter_tdd/core/helpers/contact_actions.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/requester/requester.dart';
@@ -55,7 +59,8 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
   final Set<String> _drawing = {};
   int? _catId;
   int _selected = 0;
-  bool _satellite = false;
+  /// List mode swaps the map for a plain vertical list of the same places.
+  bool _listMode = false;
 
   /// The map fades in only after its style is applied, so the first tiles
   /// never show default (or stale cached) colours.
@@ -170,6 +175,82 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
     _fitTo(places);
   }
 
+  void _toggleList() {
+    HapticFeedback.selectionClick();
+    setState(() {
+      _listMode = !_listMode;
+      // The map is removed from the tree in list mode; it fades in again on return.
+      _map = null;
+      _mapReady = false;
+    });
+  }
+
+  Widget _buildList(BuildContext context, List<PlaceModel> all, bool loading, bool failed, double top,
+      double bottomInset) {
+    final t = Translate.of(context);
+    final items = all.where((p) => _catId == null || p.catId == _catId).toList();
+    final lang = context.read<DeviceCubit>().state.model.locale.languageCode;
+    final topPad = top + 134;
+    final Widget body;
+    if (loading && all.isEmpty) {
+      body = ListView.separated(
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, topPad, 16, 16),
+        itemCount: 3,
+        separatorBuilder: (_, __) => const SizedBox(height: 14),
+        itemBuilder: (_, __) => const PlaceItemShimmer(allWidth: true),
+      );
+    } else if (failed && all.isEmpty) {
+      body = ListView(
+        padding: EdgeInsets.only(top: topPad),
+        children: [EmptyStateView.error(onRetry: () => widget.controller.nearByPlacesRequester.request())],
+      );
+    } else if (items.isEmpty) {
+      body = ListView(
+        padding: EdgeInsets.only(top: topPad),
+        children: [
+          EmptyStateView(
+            icon: AppIcons.searchOff,
+            title: t.no_places_here,
+            actionLabel: t.show_all_places,
+            onAction: () => _setCategory(null),
+          ),
+        ],
+      );
+    } else {
+      body = ListView.separated(
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: EdgeInsets.fromLTRB(16, topPad, 16, bottomInset + 16),
+        itemCount: items.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 14),
+        itemBuilder: (context, i) {
+          final p = items[i];
+          return PlaceItemWidget(
+            key: ValueKey(p.id),
+            model: p,
+            isMyPlace: false,
+            onTap: () => widget.controller.onFavourite(
+              context,
+              widget.controller.nearByPlacesRequester,
+              all.indexOf(p),
+              lang,
+            ),
+            onRecallData: widget.controller.refreshPlaces,
+          );
+        },
+      );
+    }
+    // Quick fade + rise when switching from the map.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
+      builder: (context, v, child) =>
+          Opacity(opacity: v, child: Transform.translate(offset: Offset(0, (1 - v) * 14), child: child)),
+      child: body,
+    );
+  }
+
   void _goToMe() {
     final loc = context.read<CurrentLocCubit>().state;
     HapticFeedback.selectionClick();
@@ -223,6 +304,7 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
 
             return Stack(
               children: [
+                if (!_listMode) ...[
                 Positioned.fill(child: ColoredBox(color: const Color(0xFFFAF5EA))),
                 Positioned.fill(
                   child: AnimatedOpacity(
@@ -232,7 +314,6 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                   child: GoogleMap(
                     initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 14.5),
                     style: ExploreMapStyle.json,
-                    mapType: _satellite ? MapType.hybrid : MapType.normal,
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
                     zoomControlsEnabled: false,
@@ -254,7 +335,21 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                   ),
                   ),
                 ),
-                // ---- top: search + location + category chips
+                ],
+                if (_listMode)
+                  Positioned.fill(
+                    child: _buildList(context, all, loading, failed, top, bottomInset),
+                  ),
+                // Solid backdrop so list rows never scroll under the search/chips.
+                if (_listMode)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: top + 128,
+                    child: ColoredBox(color: colors.background),
+                  ),
+                // ---- top: search + view switch + category chips
                 Positioned(
                   top: top + 8,
                   left: 0,
@@ -268,9 +363,11 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                             const Expanded(child: _MapSearchPill()),
                             const SizedBox(width: 10),
                             _RoundButton(
-                              icon: AppIcons.myLocation,
-                              label: Translate.of(context).selectLocation,
-                              onTap: _goToMe,
+                              icon: _listMode ? AppIcons.map : AppIcons.list,
+                              label: _listMode
+                                  ? Translate.of(context).view_as_map
+                                  : Translate.of(context).view_as_list,
+                              onTap: _toggleList,
                             ),
                           ],
                         ),
@@ -284,21 +381,19 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                     ],
                   ),
                 ),
-                // ---- map view switch (standard <-> satellite)
-                PositionedDirectional(
-                  start: 16,
-                  bottom: bottomInset + _cardHeight + 16,
-                  child: _RoundButton(
-                    icon: AppIcons.layers,
-                    active: _satellite,
-                    label: Translate.of(context).map_view_satellite,
-                    onTap: () {
-                      HapticFeedback.selectionClick();
-                      setState(() => _satellite = !_satellite);
-                    },
+                // ---- my location (map mode only)
+                if (!_listMode)
+                  PositionedDirectional(
+                    start: 16,
+                    bottom: bottomInset + _cardHeight + 16,
+                    child: _RoundButton(
+                      icon: AppIcons.myLocation,
+                      label: Translate.of(context).selectLocation,
+                      onTap: _goToMe,
+                    ),
                   ),
-                ),
                 // ---- bottom: carousel / skeleton / empty / error
+                if (!_listMode)
                 Positioned(
                   left: 0,
                   right: 0,

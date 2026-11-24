@@ -3560,6 +3560,26 @@ class S {
     );
   }
 
+  /// `List view`
+  String get view_as_list {
+    return Intl.message(
+      'List view',
+      name: 'view_as_list',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Map view`
+  String get view_as_map {
+    return Intl.message(
+      'Map view',
+      name: 'view_as_map',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Standard map`
   String get map_view_normal {
     return Intl.message(
