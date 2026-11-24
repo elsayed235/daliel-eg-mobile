@@ -3819,6 +3819,56 @@ class S {
       args: [],
     );
   }
+
+  /// `Or sign in with`
+  String get or_sign_in_with {
+    return Intl.message(
+      'Or sign in with',
+      name: 'or_sign_in_with',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Or sign up with`
+  String get or_sign_up_with {
+    return Intl.message(
+      'Or sign up with',
+      name: 'or_sign_up_with',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't sign you in, please try again`
+  String get social_login_failed {
+    return Intl.message(
+      'Couldn\'t sign you in, please try again',
+      name: 'social_login_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend in {seconds}s`
+  String resend_in(Object seconds) {
+    return Intl.message(
+      'Resend in ${seconds}s',
+      name: 'resend_in',
+      desc: '',
+      args: [seconds],
+    );
+  }
+
+  /// `Wrong code, please check it and try again`
+  String get wrong_code {
+    return Intl.message(
+      'Wrong code, please check it and try again',
+      name: 'wrong_code',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

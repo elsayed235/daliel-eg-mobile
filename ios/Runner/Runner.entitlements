@@ -8,5 +8,9 @@
 	<array>
 		<string>applinks:tarekfouda-002-site2.atempurl.com</string>
 	</array>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 </dict>
 </plist>

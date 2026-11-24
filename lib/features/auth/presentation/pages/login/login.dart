@@ -40,6 +40,8 @@ class _LoginState extends State<Login> {
             BuildLoginForm(loginController: controller),
             BuildForgetPasswordView(controller: widget.controller),
             BuildLoginButton(controller: controller),
+            const SizedBox(height: 28),
+            const SocialSignInSection(),
             const SizedBox(height: 20),
             AuthFooterLink(
               text: Translate.of(context).dontHaveAcc,

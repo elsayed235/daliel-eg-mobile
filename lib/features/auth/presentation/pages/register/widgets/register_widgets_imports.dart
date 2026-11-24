@@ -1,3 +1,4 @@
+import 'package:flutter_tdd/features/auth/presentation/widgets/social_sign_in_section.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';

@@ -136,6 +136,8 @@ class BuildRegisterForm extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           BuildRegisterBtn(controller: controller, onRegistered: onRegistered),
+          const SizedBox(height: 28),
+          const SocialSignInSection(signUp: true),
           const SizedBox(height: 20),
           AuthFooterLink(text: t.have_account, link: t.visLogin, onTap: onLogin),
         ],

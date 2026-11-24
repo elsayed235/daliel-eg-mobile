@@ -20,12 +20,14 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(MB, files) =>
+  static String m0(seconds) => "إعادة الإرسال بعد ${seconds} ث";
+
+  static String m1(MB, files) =>
       "يجب أن تكون حجم الملفات التالية أقل من ${MB} ميحابيت, ${files}";
 
-  static String m1(current, total) => "الخطوة ${current} من ${total}";
+  static String m2(current, total) => "الخطوة ${current} من ${total}";
 
-  static String m2(km) => "خلال ${km} كم";
+  static String m3(km) => "خلال ${km} كم";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -361,6 +363,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "open_24h": MessageLookupByLibrary.simpleMessage("٢٤ ساعة"),
         "open_place": MessageLookupByLibrary.simpleMessage("عرض المكان"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
+        "or_sign_in_with":
+            MessageLookupByLibrary.simpleMessage("أو سجّل الدخول باستخدام"),
+        "or_sign_up_with":
+            MessageLookupByLibrary.simpleMessage("أو أنشئ حساب باستخدام"),
         "order_now": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
         "order_now_short": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("تمليك"),
@@ -424,6 +430,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
         "resend_code": MessageLookupByLibrary.simpleMessage("إعادة الإرسال"),
+        "resend_in": m0,
         "reset": MessageLookupByLibrary.simpleMessage("إعادة ضبط"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("اعادة تعيين كلمة المرور"),
@@ -468,9 +475,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "show_less": MessageLookupByLibrary.simpleMessage("عرض أقل"),
         "show_more": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
         "show_results": MessageLookupByLibrary.simpleMessage("عرض النتائج"),
-        "size_more_than_mg_error": m0,
+        "size_more_than_mg_error": m1,
         "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
         "social_links": MessageLookupByLibrary.simpleMessage("تابعهم على"),
+        "social_login_failed": MessageLookupByLibrary.simpleMessage(
+            "معرفناش نسجّل الدخول، حاول تاني"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
         "sort_by": MessageLookupByLibrary.simpleMessage("ترتيب حسب"),
@@ -488,7 +497,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "step_contact":
             MessageLookupByLibrary.simpleMessage("التواصل والمواعيد"),
         "step_location": MessageLookupByLibrary.simpleMessage("الموقع"),
-        "step_of": m1,
+        "step_of": m2,
         "step_social":
             MessageLookupByLibrary.simpleMessage("حسابات التواصل (اختياري)"),
         "subCat": MessageLookupByLibrary.simpleMessage("القسم الفرعي"),
@@ -552,10 +561,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
         "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),
-        "within_km": m2,
+        "within_km": m3,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
         "working_hours": MessageLookupByLibrary.simpleMessage("مواعيد العمل"),
+        "wrong_code": MessageLookupByLibrary.simpleMessage(
+            "الكود غلط، اتأكد منه وجرّب تاني"),
         "yes": MessageLookupByLibrary.simpleMessage("نعم"),
         "your_city": MessageLookupByLibrary.simpleMessage("مدينتك"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("وظائفك")

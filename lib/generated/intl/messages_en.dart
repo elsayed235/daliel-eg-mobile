@@ -20,12 +20,14 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(MB, files) =>
+  static String m0(seconds) => "Resend in ${seconds}s";
+
+  static String m1(MB, files) =>
       "Files size must be less than ${MB} MB, ${files}";
 
-  static String m1(current, total) => "Step ${current} of ${total}";
+  static String m2(current, total) => "Step ${current} of ${total}";
 
-  static String m2(km) => "Within ${km} km";
+  static String m3(km) => "Within ${km} km";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -368,6 +370,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "open_24h": MessageLookupByLibrary.simpleMessage("24 hours"),
         "open_place": MessageLookupByLibrary.simpleMessage("Open place"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
+        "or_sign_in_with":
+            MessageLookupByLibrary.simpleMessage("Or sign in with"),
+        "or_sign_up_with":
+            MessageLookupByLibrary.simpleMessage("Or sign up with"),
         "order_now": MessageLookupByLibrary.simpleMessage("Order now"),
         "order_now_short": MessageLookupByLibrary.simpleMessage("Order now"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
@@ -434,6 +440,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
         "resend_code": MessageLookupByLibrary.simpleMessage("Resend code"),
+        "resend_in": m0,
         "reset": MessageLookupByLibrary.simpleMessage("Reset"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("Reset your password"),
@@ -478,9 +485,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "show_less": MessageLookupByLibrary.simpleMessage("Show less"),
         "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
         "show_results": MessageLookupByLibrary.simpleMessage("Show results"),
-        "size_more_than_mg_error": m0,
+        "size_more_than_mg_error": m1,
         "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "social_links": MessageLookupByLibrary.simpleMessage("Follow them on"),
+        "social_login_failed": MessageLookupByLibrary.simpleMessage(
+            "Couldn\'t sign you in, please try again"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
         "sort_by": MessageLookupByLibrary.simpleMessage("Sort by"),
@@ -495,7 +504,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "step_basic": MessageLookupByLibrary.simpleMessage("Basic info"),
         "step_contact": MessageLookupByLibrary.simpleMessage("Contact & hours"),
         "step_location": MessageLookupByLibrary.simpleMessage("Location"),
-        "step_of": m1,
+        "step_of": m2,
         "step_social":
             MessageLookupByLibrary.simpleMessage("Social accounts (optional)"),
         "subCat": MessageLookupByLibrary.simpleMessage("Sub Category"),
@@ -558,10 +567,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
-        "within_km": m2,
+        "within_km": m3,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
         "working_hours": MessageLookupByLibrary.simpleMessage("Working hours"),
+        "wrong_code": MessageLookupByLibrary.simpleMessage(
+            "Wrong code, please check it and try again"),
         "yes": MessageLookupByLibrary.simpleMessage("Yes"),
         "your_city": MessageLookupByLibrary.simpleMessage("Your city"),
         "your_jobs": MessageLookupByLibrary.simpleMessage("Your Jobs")

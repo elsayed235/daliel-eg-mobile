@@ -13,6 +13,7 @@ class ForgetPasswordController {
 
   Future<void> forgetPass(BuildContext context) async {
     if (formKey.currentState!.validate()) {
+      OtpSession.phone = phone.text.trim();
       var result = await getIt<AuthRepository>().forgetPassword(ForgetPassParams(phone: phone.text));
       result.when(
         isSuccess: (data) {

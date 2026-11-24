@@ -377,5 +377,10 @@
   "verify_code_subtitle": "اكتب الكود اللي وصلك في رسالة",
   "didnt_get_code": "موصلكش الكود؟",
   "resend_code": "إعادة الإرسال",
-  "verify": "تأكيد"
+  "verify": "تأكيد",
+  "or_sign_in_with": "أو سجّل الدخول باستخدام",
+  "or_sign_up_with": "أو أنشئ حساب باستخدام",
+  "social_login_failed": "معرفناش نسجّل الدخول، حاول تاني",
+  "resend_in": "إعادة الإرسال بعد {seconds} ث",
+  "wrong_code": "الكود غلط، اتأكد منه وجرّب تاني"
 }
