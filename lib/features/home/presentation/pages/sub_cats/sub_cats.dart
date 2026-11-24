@@ -128,7 +128,7 @@ class _SubCatsState extends State<SubCats> {
             SliverToBoxAdapter(
               child: RequesterConsumer<List<CatModel>>(
                 requester: controller.subCatsRequester,
-                failureBuilder: (context, error, callback) => SectionErrorView(onRetry: callback),
+                failureBuilder: (context, error, callback) => EmptyStateView.error(onRetry: callback),
                 successBuilder: (context, data, isLoading) {
                   if (data.isEmpty) {
                     return EmptyStateView(icon: AppIcons.shapes, title: Translate.of(context).no_data);

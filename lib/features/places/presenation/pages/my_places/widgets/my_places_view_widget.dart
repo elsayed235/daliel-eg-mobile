@@ -22,23 +22,12 @@ class _MyPlacesViewWidgetState extends State<MyPlacesViewWidget> {
   Widget build(BuildContext context) {
     return Visibility(
       visible: widget.data.isNotEmpty,
-      replacement: Center(
-          child: Column(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-            Image.asset(
-              Res.noPlaces,
-              color: context.colors.primary,
-              height: 100,
-              width: 100,
-            ),
-            const SizedBox(height: 10),
-            Text(Translate.of(context).noPlaces,
-                style: AppTextStyle.s16_w700(
-                  color: context.colors.primary,
-                ))
-          ])),
+      replacement: EmptyStateView(
+        icon: AppIcons.store,
+        title: Translate.of(context).noPlaces,
+        actionLabel: Translate.of(context).add_business_cta,
+        onAction: () => AutoRouter.of(context).push(const AddPlace()),
+      ),
       child: Column(
         children: [
           GenericTextField(

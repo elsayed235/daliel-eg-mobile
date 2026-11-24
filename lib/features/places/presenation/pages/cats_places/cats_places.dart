@@ -73,7 +73,7 @@ class _CatsPlacesState extends State<CatsPlaces> {
             ),
             firstPageErrorIndicatorBuilder: (context) => Padding(
               padding: const EdgeInsets.only(top: 24),
-              child: SectionErrorView(onRetry: controller.pagingController.refresh),
+              child: EmptyStateView.error(onRetry: controller.pagingController.refresh),
             ),
             newPageErrorIndicatorBuilder: (context) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),

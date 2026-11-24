@@ -405,5 +405,7 @@
   "terms_h4": "Location and privacy",
   "terms_b4": "We use your location to show places near you. You can turn off location permission in your phone settings at any time.",
   "terms_h5": "Changes to the terms",
-  "terms_b5": "We may update these terms from time to time. Continuing to use the app means you accept the updated version."
+  "terms_b5": "We may update these terms from time to time. Continuing to use the app means you accept the updated version.",
+  "something_wrong": "Something went wrong",
+  "empty_generic_msg": "Nothing here right now"
 }

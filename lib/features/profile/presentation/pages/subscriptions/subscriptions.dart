@@ -36,24 +36,9 @@ class _SubscriptionsState extends State<Subscriptions> {
         successBuilder: (BuildContext context, List<SubscriptionModel> data, isLoading) {
           return Visibility(
             visible: data.isNotEmpty,
-            replacement: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    Res.emptyFolder,
-                    color: context.colors.primary,
-                    height: 100,
-                    width: 100,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    Translate.of(context).noSubscriptions,
-                    style: AppTextStyle.s16_w700(color: context.colors.primary),
-                  ),
-                ],
-              ),
+            replacement: EmptyStateView(
+              icon: AppIcons.bell,
+              title: Translate.of(context).noSubscriptions,
             ),
             child: ListView.builder(
               itemCount: data.length,

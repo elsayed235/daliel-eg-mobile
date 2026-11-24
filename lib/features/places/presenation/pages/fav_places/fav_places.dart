@@ -29,7 +29,7 @@ class _FavPlacesState extends State<FavPlaces> {
           requester: controller.getFavPlacesRequester,
           // Used to print the raw exception text to users.
           failureBuilder: (context, error, callback) => ListView(
-            children: [const SizedBox(height: 24), SectionErrorView(onRetry: callback)],
+            children: [const SizedBox(height: 24), EmptyStateView.error(onRetry: callback)],
           ),
           loadingBuilder: (context) => ListView.separated(
             physics: const NeverScrollableScrollPhysics(),

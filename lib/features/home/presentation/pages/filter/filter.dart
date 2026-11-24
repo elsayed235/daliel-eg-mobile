@@ -324,7 +324,7 @@ class _Results extends StatelessWidget {
             ),
             failureBuilder: (context, error, callback) => Padding(
               padding: const EdgeInsets.only(top: 24),
-              child: Align(alignment: Alignment.topCenter, child: SectionErrorView(onRetry: callback)),
+              child: EmptyStateView.error(onRetry: callback),
             ),
             successBuilder: (context, raw, isLoading) {
               final data = filters.apply(raw);

@@ -160,6 +160,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تعديل الملف الشخصي"),
         "editRealEstate": MessageLookupByLibrary.simpleMessage("تعديل العقار"),
         "email": MessageLookupByLibrary.simpleMessage("البريد الالكتروني"),
+        "empty_generic_msg":
+            MessageLookupByLibrary.simpleMessage("مفيش حاجة هنا دلوقتي"),
         "en": MessageLookupByLibrary.simpleMessage("الانجليزية"),
         "end_date": MessageLookupByLibrary.simpleMessage("انتهت"),
         "enterSecurityCode":
@@ -497,6 +499,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "معرفناش نسجّل الدخول، حاول تاني"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+        "something_wrong": MessageLookupByLibrary.simpleMessage("حصلت مشكلة"),
         "sort_by": MessageLookupByLibrary.simpleMessage("ترتيب حسب"),
         "sort_most_viewed":
             MessageLookupByLibrary.simpleMessage("الأكثر مشاهدة"),

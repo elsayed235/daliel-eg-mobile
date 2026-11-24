@@ -85,7 +85,7 @@ class _OffersState extends State<Offers> {
             separatorBuilder: (context, index) => const SizedBox(height: 14),
           ),
           failureBuilder: (BuildContext context, BaseError error, void Function() callback) {
-            return Center(child: SectionErrorView(onRetry: callback));
+            return EmptyStateView.error(onRetry: callback);
           },
         ),
       ),

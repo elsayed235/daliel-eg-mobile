@@ -39,7 +39,7 @@ class _AllCatsState extends State<AllCats> {
         child: RequesterConsumer<List<CatModel>>(
           requester: controller.catsRequester,
           failureBuilder: (context, error, callback) => ListView(
-            children: [const SizedBox(height: 24), SectionErrorView(onRetry: callback)],
+            children: [const SizedBox(height: 24), EmptyStateView.error(onRetry: callback)],
           ),
           // Uses the requester's data for both display and taps; the grid used
           // to render `widget.cats` while taps read a different list.

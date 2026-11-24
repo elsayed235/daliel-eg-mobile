@@ -49,6 +49,10 @@ class _AllPLacesState extends State<AllPLaces> {
                 ),
               );
             },
+            noItemsFoundIndicatorBuilder: (context) =>
+                EmptyStateView(icon: AppIcons.store, title: Translate.of(context).noPlaces),
+            firstPageErrorIndicatorBuilder: (context) =>
+                EmptyStateView.error(onRetry: controller.pagingController.refresh),
             firstPageProgressIndicatorBuilder: (context) {
               return ObsValueConsumer<bool>(
                 observable: controller.isRefreshingObs,

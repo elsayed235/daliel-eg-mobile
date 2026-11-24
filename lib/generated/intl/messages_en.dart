@@ -161,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "editRealEstate":
             MessageLookupByLibrary.simpleMessage("Edit Real Estate"),
         "email": MessageLookupByLibrary.simpleMessage("Email Address"),
+        "empty_generic_msg":
+            MessageLookupByLibrary.simpleMessage("Nothing here right now"),
         "en": MessageLookupByLibrary.simpleMessage("English"),
         "end_date": MessageLookupByLibrary.simpleMessage("end"),
         "enterSecurityCode":
@@ -506,6 +508,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "social_login_failed": MessageLookupByLibrary.simpleMessage(
             "Couldn\'t sign you in, please try again"),
         "something_went_wrong":
+            MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "something_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
         "sort_by": MessageLookupByLibrary.simpleMessage("Sort by"),
         "sort_most_viewed": MessageLookupByLibrary.simpleMessage("Most viewed"),

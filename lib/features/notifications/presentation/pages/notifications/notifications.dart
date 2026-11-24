@@ -61,7 +61,7 @@ class _NotificationsState extends State<Notifications> {
                   itemBuilder: (context, index) => const LoadingNotifyItem(),
                 ),
                 failureBuilder: (context, error, callback) => ListView(
-                  children: [const SizedBox(height: 24), SectionErrorView(onRetry: callback)],
+                  children: [const SizedBox(height: 24), EmptyStateView.error(onRetry: callback)],
                 ),
                 successBuilder: (context, data, isLoading) {
                   if (data.isEmpty) {
