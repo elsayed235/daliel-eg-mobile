@@ -70,10 +70,10 @@ class SectionHeader extends StatelessWidget {
                 children: [
                   Text(
                     Translate.of(context).seeAll,
-                    style: AppTextStyle.s13_w500(color: colors.primaryDeep),
+                    style: AppTextStyle.s12_w500(color: colors.primaryDeep),
                   ),
                   const SizedBox(width: 2),
-                  AppIcon(AppIcons.chevronForward, size: 20, color: colors.primaryDeep),
+                  AppIcon(AppIcons.chevronForward, size: 15, color: colors.primaryDeep),
                 ],
               ),
             ),

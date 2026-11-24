@@ -6,6 +6,9 @@ part of 'main_screen_w_imports.dart';
 /// 14 keeps their corners concentric with it.
 const double _innerRadius = 14;
 
+/// The small stats tile and mini map read better with a tighter radius.
+const double _smallRadius = 10;
+
 class RecommendedPlaceSection extends StatelessWidget {
   final MainScreenController controller;
 
@@ -32,8 +35,9 @@ class RecommendedPlaceSection extends StatelessWidget {
   }
 
   static const int _carouselCount = 5;
-  /// Card (10 + 54 + 6 + 46 + 6 + 32 + 10 = 164) + 16 bottom for the shadow.
-  static const double _cardHeight = 182;
+  /// Card (10 + photo 92 + 8 + name/subtitle ~37 + 10 ≈ 158) + 12 for the
+  /// shadow. Fitted to the card so no empty band is left under it.
+  static const double _cardHeight = 170;
 
   void _openAll(BuildContext context, List<PlaceModel> ranked) {
     Navigator.of(context).push(
@@ -71,7 +75,7 @@ class RecommendedPlaceSection extends StatelessWidget {
                   padding: EdgeInsetsDirectional.only(
                     start: index == 0 ? 16 : 6,
                     end: index == shown.length - 1 ? 16 : 6,
-                    bottom: 16,
+                    bottom: 12,
                   ),
                   child: Align(
                     alignment: Alignment.topCenter,
@@ -225,7 +229,7 @@ class _StatsTile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
         color: colors.primary,
-        borderRadius: BorderRadius.circular(_innerRadius),
+        borderRadius: BorderRadius.circular(_smallRadius),
       ),
       child: Row(
         children: [
@@ -302,7 +306,7 @@ class _MiniMap extends StatelessWidget {
     final lng = double.tryParse(place.lng ?? '');
     final valid = lat != null && lng != null && !(lat == 0 && lng == 0);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(_innerRadius),
+      borderRadius: BorderRadius.circular(_smallRadius),
       child: !valid
           ? ColoredBox(
               color: colors.offWhite,

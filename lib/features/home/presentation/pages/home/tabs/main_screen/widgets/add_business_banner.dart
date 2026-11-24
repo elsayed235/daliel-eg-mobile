@@ -21,7 +21,7 @@ class AddBusinessBanner extends StatelessWidget {
     // White card: copy + orange pill on one side, a thin orange divider and
     // the shop illustration on the other (from the mockup).
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
       child: PressableScale(
         onTap: onTap,
         semanticLabel: Translate.of(context).add_business_cta,
