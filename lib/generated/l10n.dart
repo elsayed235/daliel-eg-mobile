@@ -3909,6 +3909,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Account`
+  String get sec_account {
+    return Intl.message(
+      'Account',
+      name: 'sec_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My activity`
+  String get sec_activity {
+    return Intl.message(
+      'My activity',
+      name: 'sec_activity',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preferences`
+  String get sec_preferences {
+    return Intl.message(
+      'Preferences',
+      name: 'sec_preferences',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support`
+  String get sec_support {
+    return Intl.message(
+      'Support',
+      name: 'sec_support',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password & security`
+  String get password_security {
+    return Intl.message(
+      'Password & security',
+      name: 'password_security',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `FAQ`
+  String get faq_short {
+    return Intl.message(
+      'FAQ',
+      name: 'faq_short',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `English`
+  String get lang_name {
+    return Intl.message(
+      'English',
+      name: 'lang_name',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

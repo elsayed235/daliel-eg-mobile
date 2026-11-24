@@ -213,6 +213,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تأكد من إتصالك بالانترنيت"),
         "facebookLink": MessageLookupByLibrary.simpleMessage("رابط الفيسبوك"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
+        "faq_short": MessageLookupByLibrary.simpleMessage("الأسئلة الشائعة"),
         "favourites": MessageLookupByLibrary.simpleMessage("الأماكن المفضلة"),
         "featured_places": MessageLookupByLibrary.simpleMessage("أماكن مميزة"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
@@ -278,6 +279,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "label_phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "label_register":
             MessageLookupByLibrary.simpleMessage("تسجيل حساب جديد"),
+        "lang_name": MessageLookupByLibrary.simpleMessage("العربية"),
         "loadingText": MessageLookupByLibrary.simpleMessage("تحميل…"),
         "location": MessageLookupByLibrary.simpleMessage("الموقع"),
         "location_on_map":
@@ -380,6 +382,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور بنجاح"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "من فضلك ادخل على الاقل 6 حروف او ارقام"),
+        "password_security":
+            MessageLookupByLibrary.simpleMessage("كلمة المرور والأمان"),
         "passwords_not_match":
             MessageLookupByLibrary.simpleMessage("كلمتا المرور غير متطابقتين"),
         "phone": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
@@ -457,6 +461,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"),
         "search_type_more":
             MessageLookupByLibrary.simpleMessage("اكتب حرفين على الأقل للبحث"),
+        "sec_account": MessageLookupByLibrary.simpleMessage("الحساب"),
+        "sec_activity": MessageLookupByLibrary.simpleMessage("نشاطي"),
+        "sec_preferences": MessageLookupByLibrary.simpleMessage("التفضيلات"),
+        "sec_support": MessageLookupByLibrary.simpleMessage("الدعم"),
         "section_error":
             MessageLookupByLibrary.simpleMessage("تعذّر تحميل هذا القسم"),
         "seeAll": MessageLookupByLibrary.simpleMessage("إظهار الكل"),

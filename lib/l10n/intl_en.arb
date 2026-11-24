@@ -386,5 +386,12 @@
   "one_moment": "One moment…",
   "auth_needed_title": "Sign in first",
   "auth_needed_desc": "Sign in to save favourite places, add your business and rate places.",
-  "not_now": "Not now"
+  "not_now": "Not now",
+  "sec_account": "Account",
+  "sec_activity": "My activity",
+  "sec_preferences": "Preferences",
+  "sec_support": "Support",
+  "password_security": "Password & security",
+  "faq_short": "FAQ",
+  "lang_name": "English"
 }

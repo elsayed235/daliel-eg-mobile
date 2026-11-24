@@ -215,6 +215,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebookLink": MessageLookupByLibrary.simpleMessage("Facebook Link"),
         "failureActions":
             MessageLookupByLibrary.simpleMessage("Failure Actions"),
+        "faq_short": MessageLookupByLibrary.simpleMessage("FAQ"),
         "favourites": MessageLookupByLibrary.simpleMessage("Favourites"),
         "featured_places":
             MessageLookupByLibrary.simpleMessage("Featured places"),
@@ -284,6 +285,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "label_password": MessageLookupByLibrary.simpleMessage("Password"),
         "label_phone": MessageLookupByLibrary.simpleMessage("Phone"),
         "label_register": MessageLookupByLibrary.simpleMessage("Register"),
+        "lang_name": MessageLookupByLibrary.simpleMessage("English"),
         "loadingText": MessageLookupByLibrary.simpleMessage("Loading…"),
         "location": MessageLookupByLibrary.simpleMessage("location"),
         "location_on_map":
@@ -387,6 +389,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Password changed successfully"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
             "Please enter at least 6 letters or numbers"),
+        "password_security":
+            MessageLookupByLibrary.simpleMessage("Password & security"),
         "passwords_not_match":
             MessageLookupByLibrary.simpleMessage("Passwords do not match"),
         "phone": MessageLookupByLibrary.simpleMessage("Phone Number"),
@@ -467,6 +471,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"),
         "search_type_more": MessageLookupByLibrary.simpleMessage(
             "Type at least 2 characters to search"),
+        "sec_account": MessageLookupByLibrary.simpleMessage("Account"),
+        "sec_activity": MessageLookupByLibrary.simpleMessage("My activity"),
+        "sec_preferences": MessageLookupByLibrary.simpleMessage("Preferences"),
+        "sec_support": MessageLookupByLibrary.simpleMessage("Support"),
         "section_error":
             MessageLookupByLibrary.simpleMessage("Couldn\'t load this section"),
         "seeAll": MessageLookupByLibrary.simpleMessage("See All"),

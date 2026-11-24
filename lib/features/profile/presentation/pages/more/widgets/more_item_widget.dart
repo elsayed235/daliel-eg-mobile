@@ -1,6 +1,6 @@
 part of './more_w_imports.dart';
 
-/// Plain row (reference style): line icon, label, optional trailing value.
+/// Row (reference style): line icon, label, optional value, small arrow.
 class MoreItemWidget extends StatelessWidget {
   final String icon;
   final String title;
@@ -8,6 +8,7 @@ class MoreItemWidget extends StatelessWidget {
   final MoreTabs tab;
   final bool danger;
   final String? trailing;
+  final VoidCallback? onTap;
 
   const MoreItemWidget({
     super.key,
@@ -17,6 +18,7 @@ class MoreItemWidget extends StatelessWidget {
     required this.tab,
     this.danger = false,
     this.trailing,
+    this.onTap,
   });
 
   @override
@@ -26,19 +28,22 @@ class MoreItemWidget extends StatelessWidget {
     return InkWell(
       onTap: () {
         HapticFeedback.selectionClick();
-        controller.getMoreItemRoot(context, tab);
+        onTap != null ? onTap!() : controller.getMoreItemRoot(context, tab);
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         child: Row(
           children: [
-            AppIcon(icon, size: 22, color: fg),
-            const SizedBox(width: 16),
+            AppIcon(icon, size: 21, color: fg),
+            const SizedBox(width: 12),
             Expanded(
               child: Text(title, style: AppTextStyle.s15_w500(color: fg).copyWith(height: 1.3)),
             ),
-            if (trailing != null)
-              Text(trailing!, style: AppTextStyle.s14_w400(color: colors.textColor)),
+            if (trailing != null) ...[
+              Text(trailing!, style: AppTextStyle.s13_w500(color: colors.textColor).copyWith(fontWeight: FontWeight.w400)),
+              const SizedBox(width: 8),
+            ],
+            if (!danger) AppIcon(AppIcons.arrowForward, size: 16, color: colors.ink),
           ],
         ),
       ),
@@ -46,24 +51,36 @@ class MoreItemWidget extends StatelessWidget {
   }
 }
 
-/// A section of rows; sections are separated by a thin grey band.
+/// Section: small grey title + white rounded container with hairline rows.
 class MoreGroup extends StatelessWidget {
   final String? title;
   final List<Widget> children;
-  final bool band;
 
-  const MoreGroup({super.key, this.title, required this.children, this.band = true});
+  const MoreGroup({super.key, this.title, required this.children});
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) items.add(Divider(height: 1, indent: 14, endIndent: 14, color: colors.borderColor));
+      items.add(children[i]);
+    }
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (band) Container(height: 8, color: colors.background),
-        const SizedBox(height: 6),
-        ...children,
-        const SizedBox(height: 6),
+        if (title != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+            child: Text(title!, style: AppTextStyle.s14_w400(color: colors.textColor)),
+          )
+        else
+          const SizedBox(height: 20),
+        Container(
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(AppRadius.lg)),
+          child: Column(children: items),
+        ),
       ],
     );
   }

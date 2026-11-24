@@ -386,5 +386,12 @@
   "one_moment": "لحظة واحدة…",
   "auth_needed_title": "سجّل دخولك الأول",
   "auth_needed_desc": "عشان تحفظ أماكنك المفضلة، وتضيف نشاطك، وتقيّم الأماكن، محتاج تسجّل دخول.",
-  "not_now": "مش دلوقتي"
+  "not_now": "مش دلوقتي",
+  "sec_account": "الحساب",
+  "sec_activity": "نشاطي",
+  "sec_preferences": "التفضيلات",
+  "sec_support": "الدعم",
+  "password_security": "كلمة المرور والأمان",
+  "faq_short": "الأسئلة الشائعة",
+  "lang_name": "العربية"
 }

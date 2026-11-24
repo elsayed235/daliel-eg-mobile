@@ -8,43 +8,69 @@ class MoreItemList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Translate.of(context);
+    final mode = AdaptiveTheme.of(context).mode;
+    final themeLabel = switch (mode) {
+      AdaptiveThemeMode.light => t.theme_light,
+      AdaptiveThemeMode.dark => t.theme_dark,
+      AdaptiveThemeMode.system => t.theme_system,
+    };
+    Widget item(String icon, String title, MoreTabs tab, {String? trailing, VoidCallback? onTap, bool danger = false}) =>
+        MoreItemWidget(
+          icon: icon,
+          title: title,
+          controller: controller,
+          tab: tab,
+          trailing: trailing,
+          onTap: onTap,
+          danger: danger,
+        );
+
     return Expanded(
       child: ListView(
-        // White page; full-width grey bands separate the sections.
-        padding: const EdgeInsets.only(bottom: 140),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 140),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: MoreHeader(controller: controller),
+          MoreHeader(controller: controller),
+          MoreGroup(
+            title: t.sec_account,
+            children: [
+              item(AppIcons.person, t.editProfile, MoreTabs.editProfile),
+              item(AppIcons.lock, t.password_security, MoreTabs.changePassword),
+              item(AppIcons.bell, t.notifications, MoreTabs.settings,
+                  onTap: () => AutoRouter.of(context).push(const NotificationsRoute())),
+              item(AppIcons.globe, t.label_app_language, MoreTabs.settings,
+                  trailing: t.lang_name, onTap: () => showSettingsSheet(context)),
+            ],
           ),
           MoreGroup(
+            title: t.sec_activity,
             children: [
-              MoreItemWidget(
-                icon: AppIcons.building,
-                title: t.myRealEstate,
-                controller: controller,
-                tab: MoreTabs.myRealEstate,
-              ),
-              MoreItemWidget(icon: AppIcons.briefcase, title: t.my_jobs, controller: controller, tab: MoreTabs.userJob),
-              MoreItemWidget(
-                icon: AppIcons.lock,
-                title: t.change_password,
-                controller: controller,
-                tab: MoreTabs.changePassword,
-              ),
-              MoreItemWidget(icon: AppIcons.support, title: t.contact, controller: controller, tab: MoreTabs.contact),
+              item(AppIcons.heart, t.favourites, MoreTabs.fav),
+              item(AppIcons.store, t.myPlaces, MoreTabs.myPlaces),
+              item(AppIcons.tag, t.mySubscriptions, MoreTabs.subscriptions),
+              item(AppIcons.building, t.myRealEstate, MoreTabs.myRealEstate),
+              item(AppIcons.briefcase, t.my_jobs, MoreTabs.userJob),
+            ],
+          ),
+          MoreGroup(
+            title: t.sec_preferences,
+            children: [
+              item(AppIcons.sun, t.appearance, MoreTabs.settings,
+                  trailing: themeLabel, onTap: () => showSettingsSheet(context)),
+              item(AppIcons.info, t.whoAreWe, MoreTabs.settings,
+                  onTap: () => AutoRouter.of(context).push(const Terms())),
+            ],
+          ),
+          MoreGroup(
+            title: t.sec_support,
+            children: [
+              item(AppIcons.support, t.contact, MoreTabs.contact),
+              item(AppIcons.chat, t.faq_short, MoreTabs.faq),
             ],
           ),
           MoreGroup(
             children: [
-              MoreItemWidget(icon: AppIcons.logout, title: t.logout, controller: controller, tab: MoreTabs.logout, danger: true),
-              MoreItemWidget(
-                icon: AppIcons.trash,
-                title: t.deleteAccount,
-                controller: controller,
-                tab: MoreTabs.deleteAccount,
-                danger: true,
-              ),
+              item(AppIcons.logout, t.logout, MoreTabs.logout, danger: true),
+              item(AppIcons.trash, t.deleteAccount, MoreTabs.deleteAccount, danger: true),
             ],
           ),
         ],
