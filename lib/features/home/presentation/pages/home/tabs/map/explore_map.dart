@@ -1,0 +1,667 @@
+import 'dart:convert';
+import 'dart:ui' as ui;
+
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tdd/core/constants/map_style.dart';
+import 'package:flutter_tdd/core/helpers/contact_actions.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter_tdd/core/requester/requester.dart';
+import 'package:flutter_tdd/core/requester/state/requester_state.dart';
+import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/widgets/CachedImage.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
+import 'package:flutter_tdd/core/widgets/sections/pressable_scale.dart';
+import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
+import 'package:flutter_tdd/features/auth/presentation/manager/current_loc_cubit/current_loc_cubit.dart';
+import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
+import 'package:flutter_tdd/features/home/data/models/place_model/place_model.dart';
+import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/main_screen_imports.dart';
+import 'package:flutter_tdd/features/home/presentation/pages/home/widgets/home_w_imports.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+typedef _PlacesState = RequesterState<List<PlaceModel>>;
+
+/// Explore map: full-screen map of nearby places with a search pill and
+/// category chips on top and a swipeable card carousel at the bottom that
+/// stays in sync with the markers.
+///
+/// Opens instantly: the camera starts at the last known location and the
+/// places come from the home controller (already loaded), so there is no
+/// blocking spinner; only the carousel shows a skeleton while loading.
+class ExploreMap extends StatefulWidget {
+  final MainScreenController controller;
+
+  const ExploreMap({super.key, required this.controller});
+
+  @override
+  State<ExploreMap> createState() => _ExploreMapState();
+}
+
+class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMixin {
+  static const double _cardHeight = 124;
+  static final String _mapStyle = jsonEncode(MapStyle.server);
+
+  GoogleMapController? _map;
+  final PageController _pager = PageController(viewportFraction: 0.86);
+  BitmapDescriptor? _pin;
+  BitmapDescriptor? _pinSelected;
+  int? _catId;
+  int _selected = 0;
+
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_pin == null) _buildPins();
+  }
+
+  @override
+  void dispose() {
+    _pager.dispose();
+    _map?.dispose();
+    super.dispose();
+  }
+
+  // ---------------------------------------------------------------- markers
+
+  Future<void> _buildPins() async {
+    final colors = context.colors;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final normal = await _drawPin(dpr, 30, fill: colors.primary, ring: Colors.white);
+    final selected = await _drawPin(dpr, 42, fill: colors.inverseSurface, ring: colors.primary);
+    if (!mounted) return;
+    setState(() {
+      _pin = normal;
+      _pinSelected = selected;
+    });
+  }
+
+  /// Round pin (filled circle, white/orange ring, white dot) drawn once.
+  static Future<BitmapDescriptor> _drawPin(double dpr, double size,
+      {required Color fill, required Color ring}) async {
+    final px = size * dpr;
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    final c = Offset(px / 2, px / 2);
+    canvas.drawCircle(
+      c.translate(0, px * 0.04),
+      px / 2 - px * 0.06,
+      Paint()
+        ..color = Colors.black.withOpacity(0.18)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, px * 0.05),
+    );
+    canvas.drawCircle(c, px / 2 - px * 0.08, Paint()..color = ring);
+    canvas.drawCircle(c, px / 2 - px * 0.18, Paint()..color = fill);
+    canvas.drawCircle(c, px * 0.11, Paint()..color = Colors.white);
+    final image = await recorder.endRecording().toImage(px.round(), px.round());
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    return BitmapDescriptor.bytes(bytes!.buffer.asUint8List(), imagePixelRatio: dpr);
+  }
+
+  static LatLng? _latLng(PlaceModel p) {
+    final lat = double.tryParse(p.lat ?? '');
+    final lng = double.tryParse(p.lng ?? '');
+    if (lat == null || lng == null || (lat == 0 && lng == 0)) return null;
+    return LatLng(lat, lng);
+  }
+
+  List<PlaceModel> _visible(List<PlaceModel> all) =>
+      all.where((p) => _latLng(p) != null && (_catId == null || p.catId == _catId)).toList();
+
+  Set<Marker> _markers(List<PlaceModel> places) {
+    if (_pin == null) return const {};
+    return {
+      for (var i = 0; i < places.length; i++)
+        Marker(
+          markerId: MarkerId("place-${places[i].id ?? i}"),
+          position: _latLng(places[i])!,
+          icon: i == _selected ? _pinSelected! : _pin!,
+          anchor: const Offset(0.5, 0.5),
+          zIndexInt: i == _selected ? 2 : 1,
+          onTap: () => _select(i, fromMarker: true, places: places),
+        ),
+    };
+  }
+
+  // -------------------------------------------------------------- actions
+
+  void _select(int index, {required List<PlaceModel> places, bool fromMarker = false}) {
+    if (index < 0 || index >= places.length) return;
+    HapticFeedback.selectionClick();
+    setState(() => _selected = index);
+    final target = _latLng(places[index]);
+    if (target != null) _map?.animateCamera(CameraUpdate.newLatLng(target));
+    if (fromMarker && _pager.hasClients) {
+      _pager.animateToPage(index, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+    }
+  }
+
+  void _setCategory(int? id) {
+    if (_catId == id) return;
+    HapticFeedback.selectionClick();
+    setState(() {
+      _catId = id;
+      _selected = 0;
+    });
+    if (_pager.hasClients) _pager.jumpToPage(0);
+    final places = _visible(widget.controller.nearByPlacesRequester.data ?? []);
+    _fitTo(places);
+  }
+
+  void _goToMe() {
+    final loc = context.read<CurrentLocCubit>().state;
+    HapticFeedback.selectionClick();
+    _map?.animateCamera(CameraUpdate.newLatLngZoom(LatLng(loc.lat, loc.lng), 14.5));
+  }
+
+  /// Frames all visible places (or the user) after a filter change.
+  void _fitTo(List<PlaceModel> places) {
+    final points = places.map(_latLng).whereType<LatLng>().toList();
+    if (_map == null || points.isEmpty) return;
+    if (points.length == 1) {
+      _map!.animateCamera(CameraUpdate.newLatLngZoom(points.first, 15));
+      return;
+    }
+    var south = points.first.latitude, north = south, west = points.first.longitude, east = west;
+    for (final p in points) {
+      south = p.latitude < south ? p.latitude : south;
+      north = p.latitude > north ? p.latitude : north;
+      west = p.longitude < west ? p.longitude : west;
+      east = p.longitude > east ? p.longitude : east;
+    }
+    _map!.animateCamera(CameraUpdate.newLatLngBounds(
+      LatLngBounds(southwest: LatLng(south, west), northeast: LatLng(north, east)),
+      64,
+    ));
+  }
+
+  // ------------------------------------------------------------------ UI
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final colors = context.colors;
+    final loc = context.read<CurrentLocCubit>().state;
+    final top = MediaQuery.paddingOf(context).top;
+    final bottomInset = BuildHomePersistent.reservedSpace(context);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      child: Scaffold(
+        backgroundColor: colors.background,
+        body: BlocBuilder<Requester<List<PlaceModel>>, _PlacesState>(
+          bloc: widget.controller.nearByPlacesRequester,
+          builder: (context, state) {
+            final all = widget.controller.nearByPlacesRequester.data ?? const <PlaceModel>[];
+            final places = _visible(all);
+            if (_selected >= places.length) _selected = 0;
+            final loading = state.maybeWhen(loading: () => true, init: () => true, orElse: () => false);
+            final failed = state.maybeWhen(failure: (_, __) => true, orElse: () => false);
+
+            return Stack(
+              children: [
+                Positioned.fill(
+                  child: GoogleMap(
+                    initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 13.5),
+                    style: _mapStyle,
+                    myLocationEnabled: true,
+                    myLocationButtonEnabled: false,
+                    zoomControlsEnabled: false,
+                    mapToolbarEnabled: false,
+                    compassEnabled: false,
+                    // Keeps the Google logo and the camera centre clear of the
+                    // floating search bar and the card carousel.
+                    padding: EdgeInsets.only(top: top + 120, bottom: bottomInset + _cardHeight + 8),
+                    markers: _markers(places),
+                    onMapCreated: (c) => _map = c,
+                  ),
+                ),
+                // ---- top: search + location + category chips
+                Positioned(
+                  top: top + 8,
+                  left: 0,
+                  right: 0,
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          children: [
+                            const Expanded(child: _MapSearchPill()),
+                            const SizedBox(width: 10),
+                            _RoundButton(
+                              icon: AppIcons.myLocation,
+                              label: Translate.of(context).selectLocation,
+                              onTap: _goToMe,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      _MapCategoryChips(
+                        controller: widget.controller,
+                        selected: _catId,
+                        onSelect: _setCategory,
+                      ),
+                    ],
+                  ),
+                ),
+                // ---- bottom: carousel / skeleton / empty / error
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: bottomInset - 8,
+                  height: _cardHeight,
+                  child: loading && all.isEmpty
+                      ? const _CarouselSkeleton()
+                      : failed && all.isEmpty
+                          ? _InfoCard(
+                              icon: AppIcons.wifiOff,
+                              text: Translate.of(context).places_couldnt_load,
+                              action: Translate.of(context).retry,
+                              onAction: () => widget.controller.nearByPlacesRequester.request(),
+                            )
+                          : places.isEmpty
+                              ? _InfoCard(
+                                  icon: AppIcons.searchOff,
+                                  text: Translate.of(context).no_places_here,
+                                  action: Translate.of(context).show_all_places,
+                                  onAction: () => _setCategory(null),
+                                )
+                              : PageView.builder(
+                                  controller: _pager,
+                                  itemCount: places.length,
+                                  onPageChanged: (i) => _select(i, places: places),
+                                  itemBuilder: (context, i) => Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                                    child: _MapPlaceCard(
+                                      place: places[i],
+                                      selected: i == _selected,
+                                      onRecallData: widget.controller.refreshPlaces,
+                                    ),
+                                  ),
+                                ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _MapSearchPill extends StatelessWidget {
+  const _MapSearchPill();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return PressableScale(
+      semanticLabel: Translate.of(context).search_hint_home,
+      onTap: () => AutoRouter.of(context).push(const FilterRoute()),
+      child: Container(
+        height: 50,
+        padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 4))],
+        ),
+        child: Row(
+          children: [
+            AppIcon(AppIcons.search, size: 20, color: colors.ink),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                Translate.of(context).search_hint_short,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.s14_w400(color: colors.grey),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RoundButton extends StatelessWidget {
+  final String icon;
+  final String label;
+  final VoidCallback onTap;
+
+  const _RoundButton({required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: colors.surface,
+        shape: const CircleBorder(),
+        elevation: 0,
+        shadowColor: Colors.transparent,
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 4))],
+            ),
+            alignment: Alignment.center,
+            child: AppIcon(icon, size: 22, color: colors.ink),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Dark-when-selected pill chips (like the reference "Courtyards / Views").
+class _MapCategoryChips extends StatelessWidget {
+  final MainScreenController controller;
+  final int? selected;
+  final ValueChanged<int?> onSelect;
+
+  const _MapCategoryChips({required this.controller, required this.selected, required this.onSelect});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 40,
+      child: BlocBuilder<Requester<List<CatModel>>, RequesterState<List<CatModel>>>(
+        bloc: controller.catsRequester,
+        builder: (context, _) {
+          final cats = controller.catsRequester.data ?? const <CatModel>[];
+          return ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            scrollDirection: Axis.horizontal,
+            itemCount: cats.length + 1,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (context, i) {
+              if (i == 0) {
+                return _Chip(
+                  label: Translate.of(context).all_categories,
+                  icon: AppIcons.grid,
+                  selected: selected == null,
+                  onTap: () => onSelect(null),
+                );
+              }
+              final cat = cats[i - 1];
+              return _Chip(
+                label: cat.name ?? '',
+                icon: CategoryIcons.forName(cat.name) ?? AppIcons.shapes,
+                selected: selected == cat.id,
+                onTap: () => onSelect(cat.id),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Chip extends StatelessWidget {
+  final String label;
+  final String icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _Chip({required this.label, required this.icon, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final fg = selected ? colors.onInverseSurface : colors.ink;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: selected ? colors.inverseSurface : colors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 3))],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppIcon(icon, size: 16, color: selected ? colors.onInverseSurface : colors.primary),
+              const SizedBox(width: 6),
+              Text(
+                label,
+                maxLines: 1,
+                style: AppTextStyle.s13_w500(color: fg).copyWith(fontWeight: FontWeight.w600, height: 1.2),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Compact horizontal place card: photo, name, category · distance, rating,
+/// and a directions button.
+class _MapPlaceCard extends StatelessWidget {
+  final PlaceModel place;
+  final bool selected;
+  final VoidCallback onRecallData;
+
+  const _MapPlaceCard({required this.place, required this.selected, required this.onRecallData});
+
+  Future<void> _open(BuildContext context) async {
+    if (place.id == null) return;
+    await AutoRouter.of(context).push<bool>(PlaceDetailsRoute(id: place.id!, isMyPlace: false));
+    onRecallData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final d = place.distance.toDouble();
+    final distance = !(d > 0 && d < 300)
+        ? ''
+        : d < 1
+            ? "${(d * 1000).round()} ${Translate.of(context).meter_short}"
+            : "${d.toStringAsFixed(d < 10 ? 1 : 0)} ${Translate.of(context).km}";
+    final category = place.subCatName ?? place.catName ?? '';
+    final rate = (place.rate ?? 0).toDouble();
+    return PressableScale(
+      onTap: () => _open(context),
+      semanticLabel: place.name,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          border: Border.all(color: selected ? colors.primary : Colors.transparent, width: 1.5),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 18, offset: const Offset(0, 6))],
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              child: CachedImage(
+                width: 104,
+                height: 104,
+                zoomImage: false,
+                haveRadius: false,
+                url: place.img ?? '',
+                fit: BoxFit.cover,
+                bgColor: colors.primarySoft,
+                placeHolder: AppIcon(AppIcons.store, size: 34, color: colors.primary.withOpacity(0.5)),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    place.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.s16_w700(color: colors.ink).copyWith(height: 1.3),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    [category, distance].where((e) => e.isNotEmpty).join(' · '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.s12_w500(color: colors.textColor).copyWith(height: 1.3),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      if (rate > 0) ...[
+                        AppIcon(AppIcons.starFill, size: 15, color: colors.star),
+                        const SizedBox(width: 4),
+                        Text(
+                          rate.toStringAsFixed(1),
+                          style: AppTextStyle.s13_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(width: 3),
+                        Text(
+                          "(${place.totalRatings})",
+                          style: AppTextStyle.s12_w400(color: colors.textColor),
+                        ),
+                      ],
+                      const Spacer(),
+                      _DirectionsButton(place: place),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DirectionsButton extends StatelessWidget {
+  final PlaceModel place;
+
+  const _DirectionsButton({required this.place});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Semantics(
+      button: true,
+      label: Translate.of(context).directions,
+      child: Material(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          onTap: () => ContactActions.directions(lat: place.lat, lng: place.lng, label: place.name),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const AppIcon(AppIcons.directions, size: 16, color: Colors.white),
+                const SizedBox(width: 5),
+                Text(
+                  Translate.of(context).directions,
+                  style: const AppTextStyle.s12_w600(color: Colors.white).copyWith(height: 1.2),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CarouselSkeleton extends StatelessWidget {
+  const _CarouselSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    return BaseShimmerWidget(
+      child: ListView.separated(
+        physics: const NeverScrollableScrollPhysics(),
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: width * 0.07),
+        itemCount: 2,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (_, __) => SkeletonBox(width: width * 0.86 - 12, height: 124, radius: AppRadius.xl),
+      ),
+    );
+  }
+}
+
+class _InfoCard extends StatelessWidget {
+  final String icon;
+  final String text;
+  final String action;
+  final VoidCallback onAction;
+
+  const _InfoCard({required this.icon, required this.text, required this.action, required this.onAction});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 18, offset: const Offset(0, 6))],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
+              alignment: Alignment.center,
+              child: AppIcon(icon, size: 22, color: colors.primary),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.s14_w500(color: colors.ink).copyWith(height: 1.4),
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton(onPressed: onAction, child: Text(action)),
+          ],
+        ),
+      ),
+    );
+  }
+}

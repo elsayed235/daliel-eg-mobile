@@ -313,5 +313,9 @@
   "rating": "التقييم",
   "views": "مشاهدة",
   "open_place": "عرض المكان",
-  "search_hint_short": "دوّر على مكان، خدمة، أو قسم"
+  "search_hint_short": "دوّر على مكان، خدمة، أو قسم",
+  "no_places_here": "مفيش أماكن في القسم ده قريب منك",
+  "places_couldnt_load": "مقدرناش نحمّل الأماكن",
+  "show_all_places": "عرض كل الأماكن",
+  "show": "عرض"
 }

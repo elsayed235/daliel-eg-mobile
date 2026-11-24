@@ -298,6 +298,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لا يوجد اتصال بالانترنت"),
         "no_offers_now": MessageLookupByLibrary.simpleMessage(
             "لا توجد عروض حالياً، اسحب للتحديث أو عد لاحقاً"),
+        "no_places_here": MessageLookupByLibrary.simpleMessage(
+            "مفيش أماكن في القسم ده قريب منك"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
@@ -338,6 +340,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تفاصيل المكان"),
         "place_load_error":
             MessageLookupByLibrary.simpleMessage("تعذّر تحميل بيانات المكان"),
+        "places_couldnt_load":
+            MessageLookupByLibrary.simpleMessage("مقدرناش نحمّل الأماكن"),
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "من فضلك قم بإضافة صور للعقار"),
         "popularCats": MessageLookupByLibrary.simpleMessage("الاقسام"),
@@ -408,6 +412,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "share": MessageLookupByLibrary.simpleMessage("مشاركة"),
         "share_place_text": MessageLookupByLibrary.simpleMessage(
             "اكتشف هذا المكان على دليل مدينتك"),
+        "show": MessageLookupByLibrary.simpleMessage("عرض"),
+        "show_all_places":
+            MessageLookupByLibrary.simpleMessage("عرض كل الأماكن"),
         "show_less": MessageLookupByLibrary.simpleMessage("عرض أقل"),
         "show_more": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
         "size_more_than_mg_error": m0,

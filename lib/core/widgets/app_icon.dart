@@ -146,6 +146,8 @@ class AppIcon extends StatelessWidget {
     if (AppIcons.directional.contains(asset) && Directionality.of(context) == TextDirection.rtl) {
       icon = Transform.flip(flipX: true, child: icon);
     }
-    return SizedBox(width: s, height: s, child: icon);
+    // Like Icon: keep the glyph at [s] and centred even when the parent
+    // forces a bigger box (e.g. a fixed-size Container).
+    return SizedBox(width: s, height: s, child: Center(child: SizedBox(width: s, height: s, child: icon)));
   }
 }

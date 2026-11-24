@@ -3179,6 +3179,46 @@ class S {
       args: [],
     );
   }
+
+  /// `No places in this category near you`
+  String get no_places_here {
+    return Intl.message(
+      'No places in this category near you',
+      name: 'no_places_here',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load places`
+  String get places_couldnt_load {
+    return Intl.message(
+      'Couldn\'t load places',
+      name: 'places_couldnt_load',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show all places`
+  String get show_all_places {
+    return Intl.message(
+      'Show all places',
+      name: 'show_all_places',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View`
+  String get show {
+    return Intl.message(
+      'View',
+      name: 'show',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

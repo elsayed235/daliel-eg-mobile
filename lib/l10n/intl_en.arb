@@ -313,5 +313,9 @@
   "rating": "Rating",
   "views": "views",
   "open_place": "Open place",
-  "search_hint_short": "Search places, services or categories"
+  "search_hint_short": "Search places, services or categories",
+  "no_places_here": "No places in this category near you",
+  "places_couldnt_load": "Couldn't load places",
+  "show_all_places": "Show all places",
+  "show": "View"
 }

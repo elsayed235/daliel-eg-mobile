@@ -193,7 +193,7 @@ class _Discovery extends StatelessWidget {
                   children: [
                     for (final cat in cats)
                       ActionChip(
-                        avatar: AppIcon(AppIcons.store, size: 16, color: colors.primary),
+                        avatar: AppIcon(CategoryIcons.forName(cat.name) ?? AppIcons.shapes, size: 16, color: colors.primary),
                         label: Text(cat.name ?? ''),
                         labelStyle: AppTextStyle.s13_w500(color: colors.ink),
                         backgroundColor: colors.surface,

@@ -304,6 +304,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("No internet connection"),
         "no_offers_now": MessageLookupByLibrary.simpleMessage(
             "No offers right now. Pull to refresh or check back later."),
+        "no_places_here": MessageLookupByLibrary.simpleMessage(
+            "No places in this category near you"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("No results for"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
@@ -345,6 +347,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Place details"),
         "place_load_error":
             MessageLookupByLibrary.simpleMessage("Couldn\'t load this place"),
+        "places_couldnt_load":
+            MessageLookupByLibrary.simpleMessage("Couldn\'t load places"),
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "Please add real estate image"),
         "popularCats": MessageLookupByLibrary.simpleMessage("Categories"),
@@ -418,6 +422,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "share": MessageLookupByLibrary.simpleMessage("Share"),
         "share_place_text": MessageLookupByLibrary.simpleMessage(
             "Check out this place on the city guide"),
+        "show": MessageLookupByLibrary.simpleMessage("View"),
+        "show_all_places":
+            MessageLookupByLibrary.simpleMessage("Show all places"),
         "show_less": MessageLookupByLibrary.simpleMessage("Show less"),
         "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
         "size_more_than_mg_error": m0,
