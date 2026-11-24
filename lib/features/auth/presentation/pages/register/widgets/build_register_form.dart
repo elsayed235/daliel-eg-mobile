@@ -23,15 +23,18 @@ class BuildRegisterForm extends StatelessWidget {
     return Form(
       key: controller.formKey,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 140),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 140),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         children: [
           AuthHeader(title: t.createAccount, subtitle: t.register_subtitle),
-          const SizedBox(height: 28),
+          const SizedBox(height: 32),
           FieldLabel(t.name),
           GenericTextField(
-            fillColor: colors.surface,
+            fillColor: AuthFieldStyle.fill(context),
+            enableBorderColor: Colors.transparent,
+            radius: AuthFieldStyle.radius,
+            contentPadding: AuthFieldStyle.padding,
             fieldTypes: FieldTypes.normal,
             type: TextInputType.name,
             action: TextInputAction.next,
@@ -39,7 +42,6 @@ class BuildRegisterForm extends StatelessWidget {
             // Name had no validation at all (empty names were accepted).
             validate: (value) => (value ?? '').trim().isEmpty ? t.name_required : null,
             hint: t.name,
-            prefixIcon: AppIcon(AppIcons.person, color: colors.grey, size: 20),
             margin: const EdgeInsets.only(bottom: 16),
           ),
           FieldLabel(t.mobile_number),
@@ -49,9 +51,11 @@ class BuildRegisterForm extends StatelessWidget {
             type: TextInputType.phone,
             action: TextInputAction.next,
             validate: (value) => value!.validatePhone(),
-            fillColor: colors.surface,
+            fillColor: AuthFieldStyle.fill(context),
+            enableBorderColor: Colors.transparent,
+            radius: AuthFieldStyle.radius,
+            contentPadding: AuthFieldStyle.padding,
             hint: "01xxxxxxxxx",
-            prefixIcon: AppIcon(AppIcons.phone, color: colors.grey, size: 20),
             margin: const EdgeInsets.only(bottom: 16),
           ),
           FieldLabel(t.label_password),
@@ -64,8 +68,10 @@ class BuildRegisterForm extends StatelessWidget {
               validate: (value) => value?.validatePassword(),
               hint: t.label_password,
               controller: controller.password,
-              fillColor: colors.surface,
-              prefixIcon: AppIcon(AppIcons.lock, color: colors.grey, size: 20),
+              fillColor: AuthFieldStyle.fill(context),
+              enableBorderColor: Colors.transparent,
+              radius: AuthFieldStyle.radius,
+              contentPadding: AuthFieldStyle.padding,
               margin: const EdgeInsets.only(bottom: 16),
               suffixIcon: eye(controller.passObs, hidden),
             ),
@@ -77,7 +83,10 @@ class BuildRegisterForm extends StatelessWidget {
               fieldTypes: hidden ? FieldTypes.password : FieldTypes.normal,
               type: hidden ? TextInputType.visiblePassword : TextInputType.text,
               action: TextInputAction.done,
-              fillColor: colors.surface,
+              fillColor: AuthFieldStyle.fill(context),
+              enableBorderColor: Colors.transparent,
+              radius: AuthFieldStyle.radius,
+              contentPadding: AuthFieldStyle.padding,
               // Previously only length was checked; mismatching passwords
               // were accepted.
               validate: (value) => (value ?? '').isEmpty
@@ -85,26 +94,50 @@ class BuildRegisterForm extends StatelessWidget {
                   : (value != controller.password.text ? t.passwords_not_match : null),
               hint: t.label_confirm_password,
               controller: controller.passwordConfirm,
-              prefixIcon: AppIcon(AppIcons.lock, color: colors.grey, size: 20),
-              margin: const EdgeInsets.only(bottom: 12),
+              margin: const EdgeInsets.only(bottom: 8),
               suffixIcon: eye(controller.confirmPassObs, hidden),
             ),
           ),
-          BuildRegisterBtn(controller: controller, onRegistered: onRegistered),
-          const SizedBox(height: 16),
-          Center(
-            child: TextButton(
-              onPressed: onLogin,
-              style: TextButton.styleFrom(backgroundColor: Colors.transparent, minimumSize: const Size(44, 44)),
-              child: Text.rich(
-                TextSpan(
-                  text: '${t.have_account} ',
-                  style: AppTextStyle.s14_w400(color: colors.textColor),
-                  children: [TextSpan(text: t.visLogin, style: AppTextStyle.s14_w700(color: colors.primaryDeep))],
+          // Terms agreement (required).
+          ObsValueConsumer<bool>(
+            observable: controller.termsObs,
+            builder: (context, agreed) => Row(
+              children: [
+                SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: Checkbox(
+                    value: agreed,
+                    onChanged: (v) => controller.termsObs.setValue(v ?? false),
+                  ),
                 ),
-              ),
+                const SizedBox(width: 4),
+                Expanded(
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text("${t.agree_with} ", style: AppTextStyle.s13_w500(color: colors.ink)),
+                      GestureDetector(
+                        onTap: () => AutoRouter.of(context).push(const Terms()),
+                        child: Text(
+                          t.terms_conditions,
+                          style: AppTextStyle.s13_w500(color: colors.primary).copyWith(
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.underline,
+                            decorationColor: colors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 8),
+          BuildRegisterBtn(controller: controller, onRegistered: onRegistered),
+          const SizedBox(height: 20),
+          AuthFooterLink(text: t.have_account, link: t.visLogin, onTap: onLogin),
         ],
       ),
     );

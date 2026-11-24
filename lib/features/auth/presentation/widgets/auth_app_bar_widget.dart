@@ -19,9 +19,21 @@ class AuthAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.transparent,
       leading: Offstage(
         offstage: !showBack,
-        child: InkWell(
-          onTap:onBack?? AutoRouter.of(context).pop,
-          child: AppIcon(AppIcons.back, size: 30, color: context.colors.black,),
+        // Small round outlined back button (auth design).
+        child: Center(
+          child: Material(
+            color: context.colors.surface,
+            shape: CircleBorder(side: BorderSide(color: context.colors.borderColor)),
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onBack ?? AutoRouter.of(context).pop,
+              child: SizedBox(
+                width: 38,
+                height: 38,
+                child: AppIcon(AppIcons.back, size: 18, color: context.colors.ink),
+              ),
+            ),
+          ),
         ),
       ),
     );

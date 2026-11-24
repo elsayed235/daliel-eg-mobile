@@ -22,15 +22,16 @@ class _ActiveAccountState extends State<ActiveAccount> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: context.colors.white,
+      backgroundColor: context.colors.surface,
       appBar: const AuthAppBarWidget(),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
+        padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
         children: [
-          AuthHeaderTitleWidget(
-            title: Translate.of(context).enterSecurityCode,
-            subTitle: "",
+          AuthHeader(
+            title: Translate.of(context).verify_code,
+            subtitle: Translate.of(context).verify_code_subtitle,
           ),
+          const SizedBox(height: 28),
           PinFieldWidget(
             onComplete: controller.onComplete,
             pinCodeController: controller.pinCodeController,

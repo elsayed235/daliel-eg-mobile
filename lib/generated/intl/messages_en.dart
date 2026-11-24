@@ -39,6 +39,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Job_updated_successfully"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("About Us"),
         "about_place": MessageLookupByLibrary.simpleMessage("About"),
+        "accept_terms_first": MessageLookupByLibrary.simpleMessage(
+            "Please accept the Terms & Conditions"),
         "access_denied": MessageLookupByLibrary.simpleMessage("Access denied"),
         "account_section": MessageLookupByLibrary.simpleMessage("My account"),
         "add": MessageLookupByLibrary.simpleMessage("Add"),
@@ -62,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "added_successfully":
             MessageLookupByLibrary.simpleMessage(" Added successfully"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
+        "agree_with": MessageLookupByLibrary.simpleMessage("Agree with"),
         "all_categories": MessageLookupByLibrary.simpleMessage("All"),
         "all_offers": MessageLookupByLibrary.simpleMessage("All Offers"),
         "all_places": MessageLookupByLibrary.simpleMessage("All Places"),
@@ -130,6 +133,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("Details"),
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("forget my password ?"),
+        "didnt_get_code":
+            MessageLookupByLibrary.simpleMessage("Didn\'t receive the code?"),
         "directions": MessageLookupByLibrary.simpleMessage("Directions"),
         "distance": MessageLookupByLibrary.simpleMessage("Distance"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
@@ -428,6 +433,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rent": MessageLookupByLibrary.simpleMessage("Rent"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
+        "resend_code": MessageLookupByLibrary.simpleMessage("Resend code"),
         "reset": MessageLookupByLibrary.simpleMessage("Reset"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("Reset your password"),
@@ -511,6 +517,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "tab_profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("Tap again to exit"),
+        "terms_conditions":
+            MessageLookupByLibrary.simpleMessage("Terms & Conditions"),
         "theme_dark": MessageLookupByLibrary.simpleMessage("Dark"),
         "theme_light": MessageLookupByLibrary.simpleMessage("Light"),
         "theme_system": MessageLookupByLibrary.simpleMessage("Automatic"),
@@ -536,6 +544,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "useOneOfTheFollowing":
             MessageLookupByLibrary.simpleMessage("Or use one of the following"),
         "user_comments": MessageLookupByLibrary.simpleMessage("User comments"),
+        "verify": MessageLookupByLibrary.simpleMessage("Verify"),
+        "verify_code": MessageLookupByLibrary.simpleMessage("Verify code"),
+        "verify_code_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Enter the code we just sent you"),
         "views": MessageLookupByLibrary.simpleMessage("views"),
         "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),

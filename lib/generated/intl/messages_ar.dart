@@ -39,6 +39,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تم تحديث الوظيفه"),
         "aboutUs": MessageLookupByLibrary.simpleMessage("معلومات عنا"),
         "about_place": MessageLookupByLibrary.simpleMessage("عن المكان"),
+        "accept_terms_first": MessageLookupByLibrary.simpleMessage(
+            "من فضلك وافق على الشروط والأحكام"),
         "access_denied": MessageLookupByLibrary.simpleMessage("تم رفض الوصول"),
         "account_section": MessageLookupByLibrary.simpleMessage("حسابي"),
         "add": MessageLookupByLibrary.simpleMessage("إضافة"),
@@ -61,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "added_successfully":
             MessageLookupByLibrary.simpleMessage("تمت الاضافه بنجاح"),
         "address": MessageLookupByLibrary.simpleMessage("العنوان"),
+        "agree_with": MessageLookupByLibrary.simpleMessage("أوافق على"),
         "all_categories": MessageLookupByLibrary.simpleMessage("الكل"),
         "all_offers": MessageLookupByLibrary.simpleMessage("كل العروض"),
         "all_places": MessageLookupByLibrary.simpleMessage("جميع الأماكن"),
@@ -131,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "details": MessageLookupByLibrary.simpleMessage("التفاصيل"),
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
+        "didnt_get_code": MessageLookupByLibrary.simpleMessage("موصلكش الكود؟"),
         "directions": MessageLookupByLibrary.simpleMessage("الاتجاهات"),
         "distance": MessageLookupByLibrary.simpleMessage("المسافة"),
         "done": MessageLookupByLibrary.simpleMessage("تم"),
@@ -419,6 +423,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
+        "resend_code": MessageLookupByLibrary.simpleMessage("إعادة الإرسال"),
         "reset": MessageLookupByLibrary.simpleMessage("إعادة ضبط"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("اعادة تعيين كلمة المرور"),
@@ -506,6 +511,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "tab_profile": MessageLookupByLibrary.simpleMessage("حسابي"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("إضغط مره أخري للخروج"),
+        "terms_conditions":
+            MessageLookupByLibrary.simpleMessage("الشروط والأحكام"),
         "theme_dark": MessageLookupByLibrary.simpleMessage("داكن"),
         "theme_light": MessageLookupByLibrary.simpleMessage("فاتح"),
         "theme_system": MessageLookupByLibrary.simpleMessage("تلقائي"),
@@ -532,6 +539,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("استخدم واحدة من التالي"),
         "user_comments":
             MessageLookupByLibrary.simpleMessage("تعليقات المستخدمين"),
+        "verify": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "verify_code": MessageLookupByLibrary.simpleMessage("تأكيد الكود"),
+        "verify_code_subtitle": MessageLookupByLibrary.simpleMessage(
+            "اكتب الكود اللي وصلك في رسالة"),
         "views": MessageLookupByLibrary.simpleMessage("مشاهدة"),
         "visLogin": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "visit": MessageLookupByLibrary.simpleMessage("زيارة"),

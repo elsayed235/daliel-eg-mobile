@@ -369,5 +369,13 @@
   "order_now_short": "اطلب الآن",
   "not_specified": "غير محدد",
   "image_deleted": "تم حذف الصورة بنجاح",
-  "cant_open_link": "لا يمكن فتح الرابط"
+  "cant_open_link": "لا يمكن فتح الرابط",
+  "agree_with": "أوافق على",
+  "terms_conditions": "الشروط والأحكام",
+  "accept_terms_first": "من فضلك وافق على الشروط والأحكام",
+  "verify_code": "تأكيد الكود",
+  "verify_code_subtitle": "اكتب الكود اللي وصلك في رسالة",
+  "didnt_get_code": "موصلكش الكود؟",
+  "resend_code": "إعادة الإرسال",
+  "verify": "تأكيد"
 }

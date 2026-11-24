@@ -19,14 +19,12 @@ class PinFieldWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: margin ?? const EdgeInsets.symmetric(horizontal: 40),
+      margin: margin ?? const EdgeInsets.symmetric(horizontal: 32),
       child: Directionality(
         textDirection: TextDirection.ltr,
         child: PinCodeTextField(
           controller: pinCodeController,
-          textStyle: AppTextStyle.s14_w400(
-            color: context.colors.black,
-          ),
+          textStyle: AppTextStyle.s18_w700(color: context.colors.ink),
           length: 4,
           appContext: context,
           onChanged: (String value) {},
@@ -34,15 +32,16 @@ class PinFieldWidget extends StatelessWidget {
           animationType: AnimationType.fade,
           pinTheme: PinTheme(
             shape: PinCodeFieldShape.box,
-            borderRadius: BorderRadius.circular(5),
-            fieldHeight: 60,
-            fieldWidth: 55,
-            inactiveColor: context.colors.greyWhite,
+            borderRadius: BorderRadius.circular(10),
+            fieldHeight: 52,
+            fieldWidth: 52,
+            borderWidth: 1.2,
+            inactiveColor: context.colors.offWhite,
             activeColor: context.colors.primary,
             selectedColor: context.colors.primary,
-            selectedFillColor: context.colors.white,
-            inactiveFillColor: context.colors.white,
-            activeFillColor: context.colors.white,
+            selectedFillColor: context.colors.surface,
+            inactiveFillColor: context.colors.offWhite,
+            activeFillColor: context.colors.surface,
             disabledColor: context.colors.black,
           ),
           animationDuration: const Duration(milliseconds: 300),

@@ -17,7 +17,14 @@ class BuildForgetPasswordView extends StatelessWidget {
           foregroundColor: colors.primaryDeep,
           minimumSize: const Size(44, 44),
         ),
-        child: Text(Translate.of(context).forgetPass, style: AppTextStyle.s13_w500(color: colors.primaryDeep)),
+        child: Text(
+          Translate.of(context).forgetPass,
+          style: AppTextStyle.s12_w500(color: colors.primary).copyWith(
+            fontWeight: FontWeight.w600,
+            decoration: TextDecoration.underline,
+            decorationColor: colors.primary,
+          ),
+        ),
       ),
     );
   }

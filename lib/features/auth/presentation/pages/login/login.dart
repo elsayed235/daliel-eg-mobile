@@ -17,8 +17,9 @@ class _LoginState extends State<Login> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: colors.surface,
       appBar: AppBar(
+        backgroundColor: colors.surface,
         leading: IconButton(
           tooltip: Translate.of(context).back,
           icon: const AppIcon(AppIcons.back),
@@ -28,35 +29,22 @@ class _LoginState extends State<Login> {
       body: GestureDetector(
         onTap: FocusScope.of(context).unfocus,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 140),
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 140),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           children: [
             AuthHeader(
-              title: Translate.of(context).welcome_back,
+              title: Translate.of(context).visLogin,
               subtitle: Translate.of(context).login_subtitle,
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 36),
             BuildLoginForm(loginController: controller),
             BuildForgetPasswordView(controller: widget.controller),
             BuildLoginButton(controller: controller),
-            const SizedBox(height: 16),
-            Center(
-              child: TextButton(
-                onPressed: () => widget.controller.introPageBloc.setValue(IntroScreens.register),
-                style: TextButton.styleFrom(backgroundColor: Colors.transparent, minimumSize: const Size(44, 44)),
-                child: Text.rich(
-                  TextSpan(
-                    text: '${Translate.of(context).dontHaveAcc} ',
-                    style: AppTextStyle.s14_w400(color: colors.textColor),
-                    children: [
-                      TextSpan(
-                        text: Translate.of(context).createAccount,
-                        style: AppTextStyle.s14_w700(color: colors.primaryDeep),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            const SizedBox(height: 20),
+            AuthFooterLink(
+              text: Translate.of(context).dontHaveAcc,
+              link: Translate.of(context).createAccount,
+              onTap: () => widget.controller.introPageBloc.setValue(IntroScreens.register),
             ),
           ],
         ),

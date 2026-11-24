@@ -369,5 +369,13 @@
   "order_now_short": "Order now",
   "not_specified": "Not specified",
   "image_deleted": "Image deleted",
-  "cant_open_link": "Can't open the link"
+  "cant_open_link": "Can't open the link",
+  "agree_with": "Agree with",
+  "terms_conditions": "Terms & Conditions",
+  "accept_terms_first": "Please accept the Terms & Conditions",
+  "verify_code": "Verify code",
+  "verify_code_subtitle": "Enter the code we just sent you",
+  "didnt_get_code": "Didn't receive the code?",
+  "resend_code": "Resend code",
+  "verify": "Verify"
 }

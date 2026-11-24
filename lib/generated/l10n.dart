@@ -3739,6 +3739,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Agree with`
+  String get agree_with {
+    return Intl.message(
+      'Agree with',
+      name: 'agree_with',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Terms & Conditions`
+  String get terms_conditions {
+    return Intl.message(
+      'Terms & Conditions',
+      name: 'terms_conditions',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please accept the Terms & Conditions`
+  String get accept_terms_first {
+    return Intl.message(
+      'Please accept the Terms & Conditions',
+      name: 'accept_terms_first',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify code`
+  String get verify_code {
+    return Intl.message(
+      'Verify code',
+      name: 'verify_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the code we just sent you`
+  String get verify_code_subtitle {
+    return Intl.message(
+      'Enter the code we just sent you',
+      name: 'verify_code_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Didn't receive the code?`
+  String get didnt_get_code {
+    return Intl.message(
+      'Didn\'t receive the code?',
+      name: 'didnt_get_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Resend code`
+  String get resend_code {
+    return Intl.message(
+      'Resend code',
+      name: 'resend_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verify`
+  String get verify {
+    return Intl.message(
+      'Verify',
+      name: 'verify',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

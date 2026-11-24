@@ -15,7 +15,7 @@ class BuildActiveButton extends StatelessWidget {
         return AbsorbPointer(
           absorbing: !data,
           child: LoadingButton(
-              title: Translate.of(context).visLogin,
+              title: Translate.of(context).verify,
               onTap: ()=> controller.validateCode(rightCode,userId, context),
               color: !data ? context.colors.greyWhite : context.colors.primary,
               textColor: !data ? context.colors.black : context.colors.white,

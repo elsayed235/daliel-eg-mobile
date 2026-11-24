@@ -6,6 +6,7 @@ class RegisterController {
   final ObsValue<int> gender = ObsValue.withInit(1);
   final GlobalKey<CustomButtonState> btnKey = GlobalKey();
   final GlobalKey<FormState> formKey = GlobalKey();
+  final ObsValue<bool> termsObs = ObsValue.withInit(false);
   final TextEditingController name = TextEditingController();
   final TextEditingController phoneNumber = TextEditingController();
   final TextEditingController email = TextEditingController();
@@ -20,6 +21,10 @@ class RegisterController {
   void register(BuildContext context, {VoidCallback? onSuccess}) async {
     FocusScope.of(context).unfocus();
     if (!validateForm()) return;
+    if (!termsObs.getValue()) {
+      AppSnackBar.showSimpleToast(msg: Translate.s.accept_terms_first);
+      return;
+    }
     btnKey.currentState?.animateForward();
     var params = await _registerParams(context);
     final value = await getIt<AuthRepository>().register(params);

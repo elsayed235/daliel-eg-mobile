@@ -1,3 +1,4 @@
+import 'package:flutter_tdd/core/widgets/sections/auth_header.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/bloc/base_bloc/base_bloc.dart';

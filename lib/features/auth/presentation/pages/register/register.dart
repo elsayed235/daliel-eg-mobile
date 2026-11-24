@@ -17,7 +17,7 @@ class _RegisterState extends State<Register> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        backgroundColor: context.colors.background,
+        backgroundColor: context.colors.surface,
         appBar: BuildAppBar(controller: widget.controller),
         body: BuildRegisterForm(
           controller: controller,
