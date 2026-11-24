@@ -15,6 +15,8 @@ class BuildHomePersistent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Hide the bar while the keyboard is open (it used to sit on top of it).
+    if (MediaQuery.viewInsetsOf(context).bottom > 0) return const SizedBox.shrink();
     final auth = context.select<DeviceCubit, bool>((c) => c.state.model.auth);
     final colors = context.colors;
     final tabs = controller.tabsData(auth);
