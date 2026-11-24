@@ -27,7 +27,6 @@ import 'package:flutter_tdd/features/real_states/presentation/pages/real_states/
 import 'package:flutter_tdd/res.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:new_version_plus/new_version_plus.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 
 import 'package:flutter_tdd/core/widgets/motion/fade_indexed_stack.dart';

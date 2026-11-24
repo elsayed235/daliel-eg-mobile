@@ -10,7 +10,7 @@ import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/features/places/domain/entities/get_place_by_id.dart';
 import 'package:flutter_tdd/features/places/domain/requesters/get_place_by_id_requester.dart';
 import 'package:get_it/get_it.dart';
-import 'package:uni_links2/uni_links.dart';
+import 'package:app_links/app_links.dart';
 
 class DeepLinkService {
   DeepLinkService._();
@@ -20,6 +20,11 @@ class DeepLinkService {
   static final DeepLinkService instance = DeepLinkService._();
 
   String? _linkToHandle;
+
+  final AppLinks _appLinks = AppLinks();
+  StreamSubscription<Uri>? _linkSubscription;
+  Uri? _initialUri;
+  bool _initialSkippedInStream = false;
 
   Future<void> initUniLinks() async {
     try {
@@ -31,8 +36,15 @@ class DeepLinkService {
   }
 
   void _listenToLink() {
-    uriLinkStream.listen((Uri? uri) {
-      // Parse the link and warn the user, if it is not correct
+    // initUniLinks runs on every home init; subscribe only once.
+    if (_linkSubscription != null) return;
+    _linkSubscription = _appLinks.uriLinkStream.listen((Uri uri) {
+      // app_links also emits the launch link on this stream; that one is
+      // already handled by _handleInitialLink, so skip it once.
+      if (!_initialSkippedInStream && _initialUri != null && uri == _initialUri) {
+        _initialSkippedInStream = true;
+        return;
+      }
       _handleReceivedLink(uri);
     }, onError: (err) {
       // Handle exception by warning the user their action did not succeed
@@ -48,10 +60,11 @@ class DeepLinkService {
       }
       return;
     }
-    final initialLink = await getInitialLink();
+    final initialLink = await _appLinks.getInitialLink();
     initialLinkHandledBefore = true;
+    _initialUri = initialLink;
     if (initialLink != null) {
-      _handleReceivedLink(Uri.parse(initialLink));
+      _handleReceivedLink(initialLink);
     }
   }
 
