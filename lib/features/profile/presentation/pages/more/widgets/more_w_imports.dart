@@ -1,3 +1,4 @@
+import 'package:flutter_tdd/features/general/presentation/pages/terms/terms_conditions_page.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter_tdd/features/profile/presentation/pages/settings/settings_imports.dart';
 import 'package:auto_route/auto_route.dart';

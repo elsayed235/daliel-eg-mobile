@@ -3979,6 +3979,126 @@ class S {
       args: [],
     );
   }
+
+  /// `About the app`
+  String get sec_about {
+    return Intl.message(
+      'About the app',
+      name: 'sec_about',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `By using Madinatak you agree to the following terms.`
+  String get terms_intro {
+    return Intl.message(
+      'By using Madinatak you agree to the following terms.',
+      name: 'terms_intro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Using the app`
+  String get terms_h1 {
+    return Intl.message(
+      'Using the app',
+      name: 'terms_h1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Madinatak is a directory of places and services in your city. Use it lawfully and without harming others or the service.`
+  String get terms_b1 {
+    return Intl.message(
+      'Madinatak is a directory of places and services in your city. Use it lawfully and without harming others or the service.',
+      name: 'terms_b1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account`
+  String get terms_h2 {
+    return Intl.message(
+      'Your account',
+      name: 'terms_h2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You are responsible for the accuracy of your details and for keeping your password secret. Do not share your account.`
+  String get terms_b2 {
+    return Intl.message(
+      'You are responsible for the accuracy of your details and for keeping your password secret. Do not share your account.',
+      name: 'terms_b2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Places, offers and comments`
+  String get terms_h3 {
+    return Intl.message(
+      'Places, offers and comments',
+      name: 'terms_h3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Content you add must be accurate and must not infringe others' rights. We may remove content that breaks these terms.`
+  String get terms_b3 {
+    return Intl.message(
+      'Content you add must be accurate and must not infringe others\' rights. We may remove content that breaks these terms.',
+      name: 'terms_b3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location and privacy`
+  String get terms_h4 {
+    return Intl.message(
+      'Location and privacy',
+      name: 'terms_h4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We use your location to show places near you. You can turn off location permission in your phone settings at any time.`
+  String get terms_b4 {
+    return Intl.message(
+      'We use your location to show places near you. You can turn off location permission in your phone settings at any time.',
+      name: 'terms_b4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Changes to the terms`
+  String get terms_h5 {
+    return Intl.message(
+      'Changes to the terms',
+      name: 'terms_h5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We may update these terms from time to time. Continuing to use the app means you accept the updated version.`
+  String get terms_b5 {
+    return Intl.message(
+      'We may update these terms from time to time. Continuing to use the app means you accept the updated version.',
+      name: 'terms_b5',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

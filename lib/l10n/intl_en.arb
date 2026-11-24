@@ -393,5 +393,17 @@
   "sec_support": "Support",
   "password_security": "Password & security",
   "faq_short": "FAQ",
-  "lang_name": "English"
+  "lang_name": "English",
+  "sec_about": "About the app",
+  "terms_intro": "By using Madinatak you agree to the following terms.",
+  "terms_h1": "Using the app",
+  "terms_b1": "Madinatak is a directory of places and services in your city. Use it lawfully and without harming others or the service.",
+  "terms_h2": "Your account",
+  "terms_b2": "You are responsible for the accuracy of your details and for keeping your password secret. Do not share your account.",
+  "terms_h3": "Places, offers and comments",
+  "terms_b3": "Content you add must be accurate and must not infringe others' rights. We may remove content that breaks these terms.",
+  "terms_h4": "Location and privacy",
+  "terms_b4": "We use your location to show places near you. You can turn off location permission in your phone settings at any time.",
+  "terms_h5": "Changes to the terms",
+  "terms_b5": "We may update these terms from time to time. Continuing to use the app means you accept the updated version."
 }

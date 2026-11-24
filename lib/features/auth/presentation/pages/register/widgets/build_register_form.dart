@@ -118,7 +118,7 @@ class BuildRegisterForm extends StatelessWidget {
                     children: [
                       Text("${t.agree_with} ", style: AppTextStyle.s13_w500(color: colors.ink)),
                       GestureDetector(
-                        onTap: () => AutoRouter.of(context).push(const Terms()),
+                        onTap: () => TermsConditionsPage.open(context),
                         child: Text(
                           t.terms_conditions,
                           style: AppTextStyle.s13_w500(color: colors.primary).copyWith(

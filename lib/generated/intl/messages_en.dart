@@ -471,6 +471,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"),
         "search_type_more": MessageLookupByLibrary.simpleMessage(
             "Type at least 2 characters to search"),
+        "sec_about": MessageLookupByLibrary.simpleMessage("About the app"),
         "sec_account": MessageLookupByLibrary.simpleMessage("Account"),
         "sec_activity": MessageLookupByLibrary.simpleMessage("My activity"),
         "sec_preferences": MessageLookupByLibrary.simpleMessage("Preferences"),
@@ -540,8 +541,28 @@ class MessageLookup extends MessageLookupByLibrary {
         "tab_profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("Tap again to exit"),
+        "terms_b1": MessageLookupByLibrary.simpleMessage(
+            "Madinatak is a directory of places and services in your city. Use it lawfully and without harming others or the service."),
+        "terms_b2": MessageLookupByLibrary.simpleMessage(
+            "You are responsible for the accuracy of your details and for keeping your password secret. Do not share your account."),
+        "terms_b3": MessageLookupByLibrary.simpleMessage(
+            "Content you add must be accurate and must not infringe others\' rights. We may remove content that breaks these terms."),
+        "terms_b4": MessageLookupByLibrary.simpleMessage(
+            "We use your location to show places near you. You can turn off location permission in your phone settings at any time."),
+        "terms_b5": MessageLookupByLibrary.simpleMessage(
+            "We may update these terms from time to time. Continuing to use the app means you accept the updated version."),
         "terms_conditions":
             MessageLookupByLibrary.simpleMessage("Terms & Conditions"),
+        "terms_h1": MessageLookupByLibrary.simpleMessage("Using the app"),
+        "terms_h2": MessageLookupByLibrary.simpleMessage("Your account"),
+        "terms_h3":
+            MessageLookupByLibrary.simpleMessage("Places, offers and comments"),
+        "terms_h4":
+            MessageLookupByLibrary.simpleMessage("Location and privacy"),
+        "terms_h5":
+            MessageLookupByLibrary.simpleMessage("Changes to the terms"),
+        "terms_intro": MessageLookupByLibrary.simpleMessage(
+            "By using Madinatak you agree to the following terms."),
         "theme_dark": MessageLookupByLibrary.simpleMessage("Dark"),
         "theme_light": MessageLookupByLibrary.simpleMessage("Light"),
         "theme_system": MessageLookupByLibrary.simpleMessage("Automatic"),

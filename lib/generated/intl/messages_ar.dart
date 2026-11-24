@@ -461,6 +461,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"),
         "search_type_more":
             MessageLookupByLibrary.simpleMessage("اكتب حرفين على الأقل للبحث"),
+        "sec_about": MessageLookupByLibrary.simpleMessage("حول التطبيق"),
         "sec_account": MessageLookupByLibrary.simpleMessage("الحساب"),
         "sec_activity": MessageLookupByLibrary.simpleMessage("نشاطي"),
         "sec_preferences": MessageLookupByLibrary.simpleMessage("التفضيلات"),
@@ -534,8 +535,26 @@ class MessageLookup extends MessageLookupByLibrary {
         "tab_profile": MessageLookupByLibrary.simpleMessage("حسابي"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("إضغط مره أخري للخروج"),
+        "terms_b1": MessageLookupByLibrary.simpleMessage(
+            "مدينتك دليل للأماكن والخدمات في مدينتك. استخدم التطبيق بشكل قانوني وبدون الإضرار بالآخرين أو بالخدمة."),
+        "terms_b2": MessageLookupByLibrary.simpleMessage(
+            "أنت مسؤول عن صحة بياناتك وعن سرية كلمة المرور، ولا يجوز مشاركة حسابك مع غيرك."),
+        "terms_b3": MessageLookupByLibrary.simpleMessage(
+            "يجب أن يكون المحتوى الذي تضيفه صحيحاً ولا يخالف حقوق الآخرين، ويحق لنا حذف أي محتوى مخالف."),
+        "terms_b4": MessageLookupByLibrary.simpleMessage(
+            "نستخدم موقعك لإظهار الأماكن القريبة منك. يمكنك إيقاف إذن الموقع من إعدادات الهاتف في أي وقت."),
+        "terms_b5": MessageLookupByLibrary.simpleMessage(
+            "قد نحدّث هذه الشروط من وقت لآخر، واستمرارك في استخدام التطبيق يعني موافقتك على النسخة المحدّثة."),
         "terms_conditions":
             MessageLookupByLibrary.simpleMessage("الشروط والأحكام"),
+        "terms_h1": MessageLookupByLibrary.simpleMessage("استخدام التطبيق"),
+        "terms_h2": MessageLookupByLibrary.simpleMessage("حسابك"),
+        "terms_h3":
+            MessageLookupByLibrary.simpleMessage("الأماكن والعروض والتعليقات"),
+        "terms_h4": MessageLookupByLibrary.simpleMessage("الموقع والخصوصية"),
+        "terms_h5": MessageLookupByLibrary.simpleMessage("تعديل الشروط"),
+        "terms_intro": MessageLookupByLibrary.simpleMessage(
+            "باستخدامك تطبيق مدينتك فأنت توافق على الشروط التالية."),
         "theme_dark": MessageLookupByLibrary.simpleMessage("داكن"),
         "theme_light": MessageLookupByLibrary.simpleMessage("فاتح"),
         "theme_system": MessageLookupByLibrary.simpleMessage("تلقائي"),

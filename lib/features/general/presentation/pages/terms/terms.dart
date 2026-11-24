@@ -20,29 +20,25 @@ class _TermsState extends State<Terms> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: DefaultAppBar(
-        title: Translate.of(context).whoAreWe,
-      ),
+      backgroundColor: context.colors.background,
+      appBar: AppBar(centerTitle: false, title: Text(Translate.of(context).whoAreWe)),
       body: RequesterConsumer(
         requester: controller.requester,
         successBuilder: (context, data, isLoading) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Gaps.vGap20,
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Text(
-                    data.aboutUs,
-                    style: AppTextStyle.s14_w500(color: context.colors.black)
-                        .copyWith(
-                      height: 1.5,
-                    ),
-                  ),
-                ),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          child: SingleChildScrollView(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: context.colors.surface,
+                borderRadius: BorderRadius.circular(18),
               ),
-            ],
+              child: Text(
+                data.aboutUs,
+                style: AppTextStyle.s14_w400(color: context.colors.ink).copyWith(height: 1.8),
+              ),
+            ),
           ),
         ),
         failureBuilder:
