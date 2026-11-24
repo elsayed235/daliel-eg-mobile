@@ -25,8 +25,8 @@ class QuestionTitle extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: isExpanded ? context.colors.white : context.colors.primary,
                 ),
-                child: Icon(
-                  isExpanded ? Icons.remove : Icons.add,
+                child: AppIcon(
+                  isExpanded ? AppIcons.minus : AppIcons.plus,
                   color: isExpanded ? context.colors.primary : context.colors.black,
                   size: 16,
                 )

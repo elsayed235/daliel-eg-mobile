@@ -29,8 +29,8 @@ class BuildCommentOwner extends StatelessWidget {
               if(comment.rate != null)Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Icon(
-                    Icons.star_border_outlined,
+                  AppIcon(
+                    AppIcons.star,
                     size: 15,
                     color: context.colors.gold,
                   ),
@@ -46,8 +46,8 @@ class BuildCommentOwner extends StatelessWidget {
         ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 5),
-          child: Icon(
-            Icons.access_time,
+          child: AppIcon(
+            AppIcons.clock,
             color: context.colors.primary,
             size: 10,
           ),

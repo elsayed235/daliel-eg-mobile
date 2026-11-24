@@ -34,7 +34,7 @@ class PlaceDetailsHeader extends StatelessWidget {
                       text: Translate.of(context).special,
                       color: Colors.white,
                       bg: colors.primary,
-                      icon: Icons.workspace_premium_rounded,
+                      icon: AppIcons.medal,
                     ),
                 ],
               ),
@@ -55,7 +55,7 @@ class PlaceDetailsHeader extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.star_rounded, color: colors.star, size: 20),
+                          AppIcon(AppIcons.starFill, color: colors.star, size: 20),
                           const SizedBox(width: 3),
                           Text(
                             hasRating ? (data.rate ?? 0).toStringAsFixed(1) : Translate.of(context).new_badge,
@@ -73,7 +73,7 @@ class PlaceDetailsHeader extends StatelessWidget {
                     ),
                   ),
                   _dot(colors.grey),
-                  Icon(Icons.visibility_outlined, color: colors.textColor, size: 17),
+                  AppIcon(AppIcons.eye, color: colors.textColor, size: 17),
                   const SizedBox(width: 4),
                   Text(
                     "${data.countView} ${Translate.of(context).views}",
@@ -88,7 +88,7 @@ class PlaceDetailsHeader extends StatelessWidget {
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
-                      child: Icon(Icons.location_on_outlined, color: colors.textColor, size: 18),
+                      child: AppIcon(AppIcons.location, color: colors.textColor, size: 18),
                     ),
                     const SizedBox(width: 4),
                     Expanded(
@@ -104,22 +104,22 @@ class PlaceDetailsHeader extends StatelessWidget {
               Row(
                 children: [
                   _QuickAction(
-                    icon: Icons.call_rounded,
+                    icon: AppIcons.call,
                     label: Translate.of(context).call,
                     onTap: phone == null ? null : () => ContactActions.call(phone),
                   ),
                   _QuickAction(
-                    icon: Icons.chat_rounded,
+                    icon: AppIcons.chat,
                     label: Translate.of(context).whatsapp,
                     onTap: whatsapp == null ? null : () => ContactActions.whatsApp(whatsapp),
                   ),
                   _QuickAction(
-                    icon: Icons.directions_rounded,
+                    icon: AppIcons.directions,
                     label: Translate.of(context).directions,
                     onTap: !hasLocation ? null : () => ContactActions.directions(lat: data.lat, lng: data.lng),
                   ),
                   _QuickAction(
-                    icon: Icons.star_outline_rounded,
+                    icon: AppIcons.star,
                     label: Translate.of(context).rate,
                     onTap: () => controller.showRateCommentDialog(context),
                   ),
@@ -144,7 +144,7 @@ class _Chip extends StatelessWidget {
   final String text;
   final Color color;
   final Color bg;
-  final IconData? icon;
+  final String? icon;
 
   const _Chip({required this.text, required this.color, required this.bg, this.icon});
 
@@ -156,7 +156,7 @@ class _Chip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 4)],
+          if (icon != null) ...[AppIcon(icon!, size: 14, color: color), const SizedBox(width: 4)],
           Text(text, style: AppTextStyle.s12_w600(color: color).copyWith(height: 1.3)),
         ],
       ),
@@ -167,7 +167,7 @@ class _Chip extends StatelessWidget {
 /// Large labelled action. Disabled (greyed, not hidden) when the place has no
 /// data for it, so the row layout stays stable between places.
 class _QuickAction extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String label;
   final VoidCallback? onTap;
 
@@ -194,7 +194,7 @@ class _QuickAction extends StatelessWidget {
                   border: Border.all(color: colors.borderColor),
                   boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 10, offset: const Offset(0, 3))],
                 ),
-                child: Icon(icon, color: colors.primary, size: 24),
+                child: AppIcon(icon, color: colors.primary, size: 24),
               ),
               const SizedBox(height: 6),
               Text(label, style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.3)),

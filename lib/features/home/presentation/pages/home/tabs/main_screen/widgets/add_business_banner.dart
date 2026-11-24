@@ -19,7 +19,7 @@ class AddBusinessBanner extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 28, 16, 4),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       child: PressableScale(
         onTap: onTap,
         semanticLabel: Translate.of(context).add_business_cta,
@@ -35,7 +35,7 @@ class AddBusinessBanner extends StatelessWidget {
               PositionedDirectional(
                 end: -10,
                 bottom: -14,
-                child: Icon(Icons.storefront_rounded, size: 96, color: Colors.white.withOpacity(0.07)),
+                child: AppIcon(AppIcons.store, size: 96, color: Colors.white.withOpacity(0.07)),
               ),
               Padding(
                 padding: const EdgeInsets.all(18),
@@ -65,7 +65,7 @@ class AddBusinessBanner extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.add_business_rounded, size: 18, color: Colors.white),
+                          const AppIcon(AppIcons.storeAdd, size: 18, color: Colors.white),
                           const SizedBox(width: 6),
                           Text(
                             Translate.of(context).add_business_cta,

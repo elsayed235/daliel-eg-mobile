@@ -43,7 +43,7 @@ class _CatsPlacesState extends State<CatsPlaces> {
         leading: IconButton(
           tooltip: Translate.of(context).back,
           onPressed: _pop,
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const AppIcon(AppIcons.back),
         ),
         title: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -67,7 +67,7 @@ class _CatsPlacesState extends State<CatsPlaces> {
           builderDelegate: PagedChildBuilderDelegate<PlaceModel>(
             animateTransitions: true,
             noItemsFoundIndicatorBuilder: (context) => EmptyStateView(
-              icon: Icons.storefront_outlined,
+              icon: AppIcons.store,
               title: Translate.of(context).noPlaces,
               message: Translate.of(context).follow_hint,
             ),

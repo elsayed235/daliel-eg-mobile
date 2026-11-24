@@ -8,7 +8,7 @@ class BuildBusinessHoursHeader extends StatelessWidget {
       margin:  const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: Row(
         children: [
-          const Icon(Icons.access_time, color: Colors.grey),
+          const AppIcon(AppIcons.clock, color: Colors.grey),
           const SizedBox(width: 5),
           Text(
             Translate.of(context).businessHours,

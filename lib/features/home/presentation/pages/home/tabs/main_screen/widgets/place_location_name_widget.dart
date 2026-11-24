@@ -23,7 +23,7 @@ class PlaceLocationNameWidget extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(Icons.location_on_outlined, size: 15, color: colors.textColor),
+        AppIcon(AppIcons.location, size: 15, color: colors.textColor),
         const SizedBox(width: 3),
         // Distance first and never truncated; the address takes what is left.
         if (showDistance) ...[
@@ -39,7 +39,7 @@ class PlaceLocationNameWidget extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Icon(Icons.visibility_outlined, size: 14, color: colors.grey),
+        AppIcon(AppIcons.eye, size: 14, color: colors.grey),
         const SizedBox(width: 3),
         Text(compact(place.countView), style: muted),
       ],

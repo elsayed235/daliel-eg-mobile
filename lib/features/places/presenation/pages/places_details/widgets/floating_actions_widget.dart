@@ -28,8 +28,8 @@ class FloatingActionsWidget extends StatelessWidget {
                 color: context.colors.primary,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                Icons.edit,
+              child: AppIcon(
+                AppIcons.edit,
                 color: context.colors.white,
               ),
             ),
@@ -49,8 +49,8 @@ class FloatingActionsWidget extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.all(7),
-                child: Icon(
-                  Icons.add,
+                child: AppIcon(
+                  AppIcons.plus,
                   size: 25,
                   color: context.colors.white,
                 ),
@@ -74,8 +74,8 @@ class FloatingActionsWidget extends StatelessWidget {
                     color: context.colors.primary,
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    Icons.edit,
+                  child: AppIcon(
+                    AppIcons.edit,
                     size: 25,
                     color: context.colors.white,
                   ),

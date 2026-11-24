@@ -94,7 +94,7 @@ class _RealEstateDetailsState extends State<RealEstateDetails> {
                           decoration: const BoxDecoration(
                               color: Colors.red, shape: BoxShape.circle),
                           padding: const EdgeInsets.all(7),
-                          child: const Icon(Icons.location_on_outlined,
+                          child: const AppIcon(AppIcons.location,
                               color: Colors.white),
                         ),
                       )

@@ -24,7 +24,7 @@ class _ProductDetailsState extends State<ProductDetails> {
         title: "تفاصيل المنتج",
         centerTitle: false,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const AppIcon(AppIcons.back),
           onPressed: () => AutoRouter.of(context).pop(),
         ),
         actions: [

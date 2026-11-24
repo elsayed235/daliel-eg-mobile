@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tdd/core/constants/app_loader_widget.dart';
@@ -184,8 +185,8 @@ class _OptionsButtonState<T> extends State<OptionsButton<T>> {
                     widget.controller.clear();
                     widget.onClearPressed?.call();
                   },
-                  child: Icon(
-                    Icons.clear,
+                  child: AppIcon(
+                    AppIcons.close,
                     size: 20,
                     color: AppColors.noContextInstance.blackOpacity,
                   ),
@@ -197,7 +198,7 @@ class _OptionsButtonState<T> extends State<OptionsButton<T>> {
 
             /// Suffix
             widget.customSuffixIcon ??
-                Icon(Icons.keyboard_arrow_down_rounded, size: 20, color: AppColors.noContextInstance.blackOpacity),
+                AppIcon(AppIcons.chevronDown, size: 20, color: AppColors.noContextInstance.blackOpacity),
           ],
         );
       },

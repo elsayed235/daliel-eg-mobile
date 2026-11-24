@@ -54,8 +54,8 @@ class EditPlaceOffers extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           padding: const EdgeInsets.all(10),
-          child: Icon(
-            Icons.add,
+          child: AppIcon(
+            AppIcons.plus,
             color: context.colors.white,
             size: 30,
           ),

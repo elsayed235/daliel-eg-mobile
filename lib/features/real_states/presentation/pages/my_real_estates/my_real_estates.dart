@@ -41,8 +41,8 @@ class _MyRealEStateState extends State<MyRealEState> {
               color: context.colors.primary,
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              Icons.add,
+            child: AppIcon(
+              AppIcons.plus,
               color: context.colors.white,
               size: 25,
             ),

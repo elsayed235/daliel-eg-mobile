@@ -21,7 +21,7 @@ class _LoginState extends State<Login> {
       appBar: AppBar(
         leading: IconButton(
           tooltip: Translate.of(context).back,
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const AppIcon(AppIcons.back),
           onPressed: () => widget.controller.introPageBloc.setValue(IntroScreens.intro),
         ),
       ),

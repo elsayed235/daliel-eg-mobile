@@ -29,8 +29,8 @@ class SuccessViewWidget extends StatelessWidget {
                     style: AppTextStyle.s15_w400(color: context.colors.primary),
                   ),
                   Gaps.hGap5,
-                  Icon(
-                    Icons.filter_list_rounded,
+                  AppIcon(
+                    AppIcons.filter,
                     size: 20,
                     color: context.colors.primary,
                   )

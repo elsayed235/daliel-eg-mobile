@@ -12,7 +12,9 @@ class HomeSectionWidget extends StatelessWidget {
 
   /// Fixed list height = card height (+ room for the card shadow), so the
   /// skeleton and the real cards occupy exactly the same space.
-  static const double _listHeight = 256;
+  /// Card content (~224) + 16 bottom for the shadow. Cards are top-aligned
+  /// and hug their content, so a taller list never leaves empty card space.
+  static const double _listHeight = 250;
 
   double _cardWidth(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width * 0.64;
@@ -44,19 +46,22 @@ class HomeSectionWidget extends StatelessWidget {
               height: _listHeight,
               child: ListView.separated(
                 itemCount: list.length,
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 scrollDirection: Axis.horizontal,
                 separatorBuilder: (_, __) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
                   return SizedBox(
                     width: cardWidth,
-                    child: PlaceItemWidget(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: PlaceItemWidget(
                       key: ValueKey(list[index].id),
                       imageHeight: _imageHeight,
                       onTap: () => controller.onFavourite(context, requester, index, lang),
                       onRecallData: () => controller.refreshPlaces(),
                       model: list[index],
                       isMyPlace: false,
+                    ),
                     ),
                   );
                 },
@@ -74,7 +79,7 @@ class HomeSectionWidget extends StatelessWidget {
             height: _listHeight,
             child: ListView.separated(
               physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               scrollDirection: Axis.horizontal,
               itemCount: 3,
               separatorBuilder: (_, __) => const SizedBox(width: 12),

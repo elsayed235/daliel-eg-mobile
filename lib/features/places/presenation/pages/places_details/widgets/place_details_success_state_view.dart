@@ -39,7 +39,7 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
             leading: Padding(
               padding: const EdgeInsetsDirectional.only(start: 8),
               child: _CircleAction(
-                icon: Icons.arrow_back_rounded,
+                icon: AppIcons.back,
                 label: Translate.of(context).back,
                 flat: collapsed,
                 onTap: () => AutoRouter.of(context).pop(true),
@@ -57,7 +57,7 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
             ),
             actions: [
               _CircleAction(
-                icon: Icons.ios_share_rounded,
+                icon: AppIcons.share,
                 label: Translate.of(context).share,
                 flat: collapsed,
                 onTap: () => ContactActions.sharePlace(
@@ -74,7 +74,7 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
                 loadingBuilder: (_) => const SizedBox.shrink(),
                 failureBuilder: (_, __, ___) => const SizedBox.shrink(),
                 successBuilder: (context, data, _) => _CircleAction(
-                  icon: data.isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                  icon: data.isFav ? AppIcons.heartFill : AppIcons.heart,
                   iconColor: data.isFav ? const Color(0xFFE11D48) : null,
                   label: data.isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
                   flat: collapsed,
@@ -174,7 +174,7 @@ String? _whatsAppNumber(PlaceModel m) =>
 
 /// Round header button: white disc over the photo, flat when collapsed.
 class _CircleAction extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String label;
   final VoidCallback onTap;
   final bool flat;
@@ -198,7 +198,7 @@ class _CircleAction extends StatelessWidget {
             child: SizedBox(
               width: 40,
               height: 40,
-              child: Icon(icon, size: 21, color: iconColor ?? colors.ink),
+              child: AppIcon(icon, size: 21, color: iconColor ?? colors.ink),
             ),
           ),
         ),

@@ -23,19 +23,19 @@ class PlaceDetailsBottom extends StatelessWidget {
         if (data.hasOrder) {
           primary = ElevatedButton.icon(
             onPressed: () => controller.showDeliverySheet(context),
-            icon: const Icon(Icons.delivery_dining_rounded, size: 22),
+            icon: const AppIcon(AppIcons.truck, size: 22),
             label: Text(Translate.of(context).order_now),
           );
         } else if (phone != null) {
           primary = ElevatedButton.icon(
             onPressed: () => ContactActions.call(phone),
-            icon: const Icon(Icons.call_rounded, size: 20),
+            icon: const AppIcon(AppIcons.call, size: 20),
             label: Text(Translate.of(context).call_now),
           );
         } else if (hasLocation) {
           primary = ElevatedButton.icon(
             onPressed: () => ContactActions.directions(lat: data.lat, lng: data.lng),
-            icon: const Icon(Icons.directions_rounded, size: 20),
+            icon: const AppIcon(AppIcons.directions, size: 20),
             label: Text(Translate.of(context).directions),
           );
         } else {
@@ -70,7 +70,7 @@ class PlaceDetailsBottom extends StatelessWidget {
                         foregroundColor: colors.primaryDeep,
                         side: BorderSide(color: colors.primaryLight, width: 1.4),
                       ),
-                      child: Icon(secondaryIsCall ? Icons.call_rounded : Icons.chat_rounded, size: 22),
+                      child: AppIcon(secondaryIsCall ? AppIcons.call : AppIcons.chat, size: 22),
                     ),
                   ),
                 ],

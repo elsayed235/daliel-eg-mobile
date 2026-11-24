@@ -1,5 +1,6 @@
 
 import 'dart:io';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -48,8 +49,8 @@ final void Function() addImage ;
                     },
                     child: const Padding(
                       padding: EdgeInsets.all(8.0),
-                      child: Icon(
-                        Icons.clear,
+                      child: AppIcon(
+                        AppIcons.close,
                         color: Colors.red,
                         size: 20,
                       ),
@@ -66,9 +67,9 @@ final void Function() addImage ;
                     color: context.colors.primary,
                     borderRadius: BorderRadius.circular(15)
                   ),
-                  child: Icon(
+                  child: AppIcon(
                     size: 20,
-                    Icons.add,
+                    AppIcons.plus,
                     color: context.colors.white,
                   ),
                 ),

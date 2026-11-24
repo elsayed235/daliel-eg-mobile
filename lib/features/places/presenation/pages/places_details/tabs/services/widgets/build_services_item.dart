@@ -48,8 +48,8 @@ class BuildServicesItem extends StatelessWidget {
                     ),
                     Container(
                         margin: const EdgeInsets.symmetric(horizontal: 5),
-                        child: const Icon(
-                          Icons.access_time,
+                        child: const AppIcon(
+                          AppIcons.clock,
                           color: Colors.grey,
                         )),
                     const Text(
@@ -63,16 +63,16 @@ class BuildServicesItem extends StatelessWidget {
               ],
             ),
           ),
-          const Icon(
-            Icons.visibility_outlined,
+          const AppIcon(
+            AppIcons.eye,
             color: Colors.grey,
           ),
           Container(
             margin: const EdgeInsets.only(left: 5),
             decoration: BoxDecoration(shape: BoxShape.circle, color: context.colors.primary),
             padding: const EdgeInsets.all(5),
-            child: Icon(
-              Icons.done,
+            child: AppIcon(
+              AppIcons.check,
               color: context.colors.white,
               size: 15,
             ),

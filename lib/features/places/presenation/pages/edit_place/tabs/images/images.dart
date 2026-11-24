@@ -15,8 +15,8 @@ class EditPlaceImages extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           padding: const EdgeInsets.all(10),
-          child: Icon(
-            Icons.add,
+          child: AppIcon(
+            AppIcons.plus,
             color: context.colors.white,
             size: 30,
           ),
@@ -70,8 +70,8 @@ class EditPlaceImages extends StatelessWidget {
                             onTap: () => controller.confirmDeleteImage(images[index].id, context, index),
                             child: const Padding(
                               padding: EdgeInsets.all(8.0),
-                              child: Icon(
-                                Icons.clear,
+                              child: AppIcon(
+                                AppIcons.close,
                                 color: Colors.black,
                                 size: 25,
                               ),

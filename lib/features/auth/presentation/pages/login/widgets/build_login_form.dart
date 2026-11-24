@@ -22,7 +22,7 @@ class BuildLoginForm extends StatelessWidget {
             validate: (value) => value?.validatePhone(),
             hint: "01xxxxxxxxx",
             fillColor: colors.surface,
-            prefixIcon: Icon(Icons.phone_iphone_rounded, color: colors.grey, size: 20),
+            prefixIcon: AppIcon(AppIcons.phone, color: colors.grey, size: 20),
             margin: const EdgeInsets.only(bottom: 16),
           ),
           FieldLabel(Translate.of(context).label_password),
@@ -36,15 +36,15 @@ class BuildLoginForm extends StatelessWidget {
               hint: Translate.of(context).label_password,
               controller: loginController.password,
               fillColor: colors.surface,
-              prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.grey, size: 20),
+              prefixIcon: AppIcon(AppIcons.lock, color: colors.grey, size: 20),
               onSubmit: () => loginController.login(context),
               suffixIcon: IconButton(
                 onPressed: () {
                   loginController.passObs.setValue(!value);
                   loginController.passObs.refresh();
                 },
-                icon: Icon(
-                  value == true ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                icon: AppIcon(
+                  value == true ? AppIcons.eyeOff : AppIcons.eye,
                   color: colors.grey,
                   size: 20,
                 ),

@@ -23,8 +23,8 @@ class BuildReviewDetails extends StatelessWidget {
           allowHalfRating: true,
           itemCount: 5,
           itemSize: 20,
-          itemBuilder: (context, _) =>  Icon(
-            Icons.star,
+          itemBuilder: (context, _) =>  AppIcon(
+            AppIcons.starFill,
             color: context.colors.primary,
           ),
           onRatingUpdate: (rating) {},

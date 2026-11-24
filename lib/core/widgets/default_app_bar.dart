@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -54,9 +55,9 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
                   shape: BoxShape.circle,
                   color: context.colors.cardPrimary,
                 ),
-                child: Icon(
+                child: AppIcon(
                   color: context.colors.white,
-                  Icons.arrow_back,
+                  AppIcons.back,
                 ),
               ),
             ),

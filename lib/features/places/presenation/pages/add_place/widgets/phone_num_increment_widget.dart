@@ -20,8 +20,8 @@ class PhoneNumDecrementWidget extends StatelessWidget {
           shape: BoxShape.circle,
           color: context.colors.selectedCard,
         ),
-        child: const Icon(
-          Icons.remove,
+        child: const AppIcon(
+          AppIcons.minus,
           color: Colors.red,
           size: 20,
         ),

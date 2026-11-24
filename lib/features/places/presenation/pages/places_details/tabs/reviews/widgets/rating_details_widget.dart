@@ -41,8 +41,8 @@ class RatingDetailsWidget extends StatelessWidget {
                 unratedColor: context.colors.greyWhite,
                 itemPadding: const EdgeInsets.symmetric(horizontal: 1.2),
                 itemBuilder: (context, _) {
-                  return Icon(
-                    Icons.star,
+                  return AppIcon(
+                    AppIcons.starFill,
                     color: context.colors.gold,
                     size: 20,
                   );

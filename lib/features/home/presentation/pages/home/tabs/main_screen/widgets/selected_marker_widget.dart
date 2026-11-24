@@ -37,8 +37,8 @@ class BuildSelectedMarker extends StatelessWidget {
                       width: 32,
                       height: 32,
                       decoration: BoxDecoration(color: context.colors.black, shape: BoxShape.circle),
-                      child: Icon(
-                        Icons.close,
+                      child: AppIcon(
+                        AppIcons.close,
                         size: 18,
                         color: context.colors.white,
                       ),

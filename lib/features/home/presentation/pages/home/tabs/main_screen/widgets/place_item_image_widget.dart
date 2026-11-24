@@ -39,7 +39,7 @@ class PlaceItemImgWidget extends StatelessWidget {
             fit: BoxFit.cover,
             // Branded placeholder instead of a flat grey box when there is no photo.
             bgColor: colors.primarySoft,
-            placeHolder: Icon(Icons.storefront_rounded, size: 40, color: colors.primary.withOpacity(0.45)),
+            placeHolder: AppIcon(AppIcons.store, size: 40, color: colors.primary.withOpacity(0.45)),
           ),
           PositionedDirectional(
             top: 10,
@@ -50,7 +50,7 @@ class PlaceItemImgWidget extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.star_rounded, size: 15, color: colors.star),
+                        AppIcon(AppIcons.starFill, size: 15, color: colors.star),
                         const SizedBox(width: 3),
                         Text(
                           (place.rate ?? 0).toStringAsFixed(1),
@@ -87,7 +87,7 @@ class PlaceItemImgWidget extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.workspace_premium_rounded, size: 14, color: colors.secondary),
+                    AppIcon(AppIcons.medal, size: 14, color: colors.secondary),
                     const SizedBox(width: 3),
                     Text(
                       Translate.of(context).special,
@@ -156,8 +156,8 @@ class _FavButton extends StatelessWidget {
                   scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
                   child: child,
                 ),
-                child: Icon(
-                  isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                child: AppIcon(
+                  isFav ? AppIcons.heartFill : AppIcons.heart,
                   key: ValueKey(isFav),
                   size: 19,
                   color: isFav ? const Color(0xFFE11D48) : context.colors.ink,

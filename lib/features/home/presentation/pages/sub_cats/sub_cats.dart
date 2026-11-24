@@ -40,7 +40,7 @@ class _SubCatsState extends State<SubCats> {
         leading: IconButton(
           tooltip: Translate.of(context).back,
           onPressed: () => AutoRouter.of(context).maybePop(true),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const AppIcon(AppIcons.back),
         ),
         title: Text(widget.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -131,7 +131,7 @@ class _SubCatsState extends State<SubCats> {
                 failureBuilder: (context, error, callback) => SectionErrorView(onRetry: callback),
                 successBuilder: (context, data, isLoading) {
                   if (data.isEmpty) {
-                    return EmptyStateView(icon: Icons.category_outlined, title: Translate.of(context).no_data);
+                    return EmptyStateView(icon: AppIcons.shapes, title: Translate.of(context).no_data);
                   }
                   return GridView.builder(
                     shrinkWrap: true,

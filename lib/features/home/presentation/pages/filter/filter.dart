@@ -73,7 +73,7 @@ class _SearchHeader extends StatelessWidget {
           IconButton(
             tooltip: Translate.of(context).back,
             onPressed: () => AutoRouter.of(context).maybePop(),
-            icon: Icon(Icons.arrow_back_rounded, color: colors.ink),
+            icon: AppIcon(AppIcons.back, color: colors.ink),
           ),
           Expanded(
             child: TextField(
@@ -90,7 +90,7 @@ class _SearchHeader extends StatelessWidget {
                 fillColor: colors.surface,
                 isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                prefixIcon: Icon(Icons.search_rounded, color: colors.primary),
+                prefixIcon: AppIcon(AppIcons.search, color: colors.primary),
                 suffixIcon: ObsValueConsumer<String>(
                   observable: controller.queryObs,
                   builder: (context, q) => q.isEmpty
@@ -98,7 +98,7 @@ class _SearchHeader extends StatelessWidget {
                       : IconButton(
                           tooltip: Translate.of(context).clear,
                           onPressed: controller.clear,
-                          icon: Icon(Icons.cancel_rounded, color: colors.grey, size: 20),
+                          icon: AppIcon(AppIcons.closeCircle, color: colors.grey, size: 20),
                         ),
                 ),
                 enabledBorder: OutlineInputBorder(
@@ -160,12 +160,12 @@ class _Discovery extends StatelessWidget {
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     dense: true,
-                    leading: Icon(Icons.history_rounded, color: colors.grey),
+                    leading: AppIcon(AppIcons.history, color: colors.grey),
                     title: Text(q, style: AppTextStyle.s14_w400(color: colors.ink)),
                     trailing: IconButton(
                       tooltip: Translate.of(context).clear,
                       onPressed: () => controller.removeRecent(q),
-                      icon: Icon(Icons.close_rounded, size: 18, color: colors.grey),
+                      icon: AppIcon(AppIcons.close, size: 18, color: colors.grey),
                     ),
                     onTap: () => controller.searchFor(q),
                   ),
@@ -193,7 +193,7 @@ class _Discovery extends StatelessWidget {
                   children: [
                     for (final cat in cats)
                       ActionChip(
-                        avatar: Icon(Icons.storefront_outlined, size: 16, color: colors.primary),
+                        avatar: AppIcon(AppIcons.store, size: 16, color: colors.primary),
                         label: Text(cat.name ?? ''),
                         labelStyle: AppTextStyle.s13_w500(color: colors.ink),
                         backgroundColor: colors.surface,
@@ -244,7 +244,7 @@ class _Results extends StatelessWidget {
             children: [
               const SizedBox(height: 60),
               EmptyStateView(
-                icon: Icons.search_off_rounded,
+                icon: AppIcons.searchOff,
                 title: "${Translate.of(context).no_results_for} \"$query\"",
                 message: Translate.of(context).try_other_words,
               ),

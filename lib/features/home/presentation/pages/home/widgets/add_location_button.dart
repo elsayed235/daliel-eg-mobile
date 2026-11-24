@@ -38,7 +38,7 @@ class AddLocationButton extends StatelessWidget {
                 BoxShadow(color: colors.primary.withOpacity(0.35), blurRadius: 14, offset: const Offset(0, 6)),
               ],
             ),
-            child: const Icon(Icons.add_location_alt_rounded, color: Colors.white, size: 28),
+            child: const AppIcon(AppIcons.locationAdd, color: Colors.white, size: 28),
           ),
         ),
       ),

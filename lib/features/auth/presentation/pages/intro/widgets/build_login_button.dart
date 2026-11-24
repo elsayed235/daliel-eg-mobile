@@ -24,7 +24,7 @@ class BuildLoginButton extends StatelessWidget {
       child: ElevatedButton.icon(
         onPressed: onTab ?? () {},
         style: color == null ? null : ElevatedButton.styleFrom(backgroundColor: color, foregroundColor: textColor),
-        icon: const Icon(Icons.phone_iphone_rounded, size: 20),
+        icon: const AppIcon(AppIcons.phone, size: 20),
         label: Text(title ?? ''),
       ),
     );

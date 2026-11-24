@@ -150,11 +150,11 @@ class HomeController {
 
   List<Map<String, dynamic>> tabsData(bool auth) => [
         {
-          "icon": Res.home,
+          "icon": AppIcons.home,
           "title": "الرئيسية",
         },
         {
-          "icon": Res.map,
+          "icon": AppIcons.map,
           "title": "الخريطة",
         },
           // {
@@ -162,11 +162,11 @@ class HomeController {
           //   "title": "إعلاناتي",
           // },
         {
-          "icon": Res.discount,
+          "icon": AppIcons.offer,
           "title": "العروض",
         },
         {
-          "icon": Res.profile,
+          "icon": AppIcons.person,
           "title": auth ? "حسابي" : "تسجيل الدخول",
         }
       ];

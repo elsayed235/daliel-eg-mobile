@@ -67,7 +67,7 @@ class PlaceDetailsLoadingW extends StatelessWidget {
                 child: IconButton(
                   tooltip: Translate.of(context).back,
                   onPressed: () => AutoRouter.of(context).maybePop(),
-                  icon: Icon(Icons.arrow_back_rounded, color: colors.ink),
+                  icon: AppIcon(AppIcons.back, color: colors.ink),
                 ),
               ),
             ),

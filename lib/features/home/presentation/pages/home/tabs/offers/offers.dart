@@ -36,8 +36,8 @@ class _OffersState extends State<Offers> {
       //         Utilities.showAuthDialog(context);
       //       }
       //     },
-      //     icon: Icon(
-      //       Icons.add,
+      //     icon: AppIcon(
+      //       AppIcons.plus,
       //       color: context.colors.white,
       //       size: 30,
       //     ),
@@ -69,7 +69,7 @@ class _OffersState extends State<Offers> {
                   children: [
                     SizedBox(height: MediaQuery.sizeOf(context).height * 0.18),
                     EmptyStateView(
-                      icon: Icons.local_offer_outlined,
+                      icon: AppIcons.tag,
                       title: Translate.of(context).offers,
                       message: Translate.of(context).no_offers_now,
                     ),

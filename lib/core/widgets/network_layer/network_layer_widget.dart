@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
@@ -54,8 +55,8 @@ class _NetworkLayerWidgetState extends State<NetworkLayerWidget> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          widget.isNetworkConnected ? Icons.wifi_rounded : Icons.wifi_off_rounded,
+                        AppIcon(
+                          widget.isNetworkConnected ? AppIcons.wifi : AppIcons.wifiOff,
                           size: 15,
                           color: Colors.white,
                         ),

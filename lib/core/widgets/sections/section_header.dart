@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -17,7 +18,9 @@ class SectionHeader extends StatelessWidget {
     this.subtitle,
     this.onSeeAll,
     this.leading,
-    this.padding = const EdgeInsetsDirectional.fromSTEB(16, 24, 8, 12),
+    // Spacing rhythm: every home section = header (16 top, 12 below) +
+    // content + 16 bottom, so sections sit 32px apart.
+    this.padding = const EdgeInsetsDirectional.fromSTEB(16, 16, 8, 12),
   });
 
   @override
@@ -70,7 +73,7 @@ class SectionHeader extends StatelessWidget {
                     style: AppTextStyle.s13_w500(color: colors.primaryDeep),
                   ),
                   const SizedBox(width: 2),
-                  Icon(Icons.chevron_right_rounded, size: 20, color: colors.primaryDeep),
+                  AppIcon(AppIcons.chevronForward, size: 20, color: colors.primaryDeep),
                 ],
               ),
             ),

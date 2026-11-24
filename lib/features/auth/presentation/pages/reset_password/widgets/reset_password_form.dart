@@ -28,8 +28,8 @@ class ResetPasswordForm extends StatelessWidget {
                   controller.passObs.setValue(!value);
                   controller.passObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility_off : Icons.visibility,
+                child: AppIcon(
+                  value == true ? AppIcons.eyeOff : AppIcons.eye,
                   color: context.colors.blackOpacity,
                 ),
               ),
@@ -53,8 +53,8 @@ class ResetPasswordForm extends StatelessWidget {
                   controller.confirmPassObs.setValue(!value);
                   controller.confirmPassObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility_off : Icons.visibility,
+                child: AppIcon(
+                  value == true ? AppIcons.eyeOff : AppIcons.eye,
                   color: context.colors.blackOpacity,
                 ),
               ),

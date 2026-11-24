@@ -22,9 +22,9 @@ class AddPLaceAppBar extends StatelessWidget implements PreferredSizeWidget {
             shape: BoxShape.circle,
             color: context.colors.cardPrimary,
           ),
-          child:  Icon(
+          child:  AppIcon(
             color: context.colors.white,
-            Icons.arrow_back,
+            AppIcons.back,
           ),
         ),
       ),

@@ -27,8 +27,8 @@ class LangCard extends StatelessWidget {
             const Spacer(),
             Visibility(
               visible: lang.selected,
-              child: Icon(
-                Icons.check,
+              child: AppIcon(
+                AppIcons.check,
                 color: context.colors.primary,
                 size: 18,
               ),

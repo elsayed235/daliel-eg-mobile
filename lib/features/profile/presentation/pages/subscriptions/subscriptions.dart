@@ -100,8 +100,8 @@ class _SubscriptionsState extends State<Subscriptions> {
                               color: Colors.grey.withOpacity(0.7),
                             ),
                           ),
-                          Icon(
-                            Icons.access_time,
+                          AppIcon(
+                            AppIcons.clock,
                             color: Colors.grey.withOpacity(0.7),
                             size: 20,
                           )

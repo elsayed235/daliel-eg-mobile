@@ -2,7 +2,7 @@ part of './more_w_imports.dart';
 
 /// Settings row: tinted icon tile, label, direction-aware chevron.
 class MoreItemWidget extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String title;
   final MoreController controller;
   final MoreTabs tab;
@@ -37,13 +37,13 @@ class MoreItemWidget extends StatelessWidget {
                 color: danger ? colors.error.withOpacity(0.08) : colors.primarySoft,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, size: 20, color: danger ? colors.error : colors.primaryDeep),
+              child: AppIcon(icon, size: 20, color: danger ? colors.error : colors.primaryDeep),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(title, style: AppTextStyle.s15_w500(color: fg).copyWith(height: 1.3)),
             ),
-            if (!danger) Icon(Icons.chevron_right_rounded, color: colors.grey, size: 22),
+            if (!danger) AppIcon(AppIcons.chevronForward, color: colors.grey, size: 22),
           ],
         ),
       ),

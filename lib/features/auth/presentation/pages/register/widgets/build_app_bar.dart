@@ -10,7 +10,7 @@ class BuildAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       leading: IconButton(
         tooltip: Translate.of(context).back,
-        icon: const Icon(Icons.arrow_back_rounded),
+        icon: const AppIcon(AppIcons.back),
         onPressed: () => controller.introPageBloc.setValue(IntroScreens.intro),
       ),
     );

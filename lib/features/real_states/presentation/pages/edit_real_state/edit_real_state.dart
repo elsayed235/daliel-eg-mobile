@@ -41,8 +41,8 @@ class _EditRealStateState extends State<EditRealState> {
                   validate: (value) {},
                   hint: Translate.of(context).placeImage,
                   margin: const EdgeInsets.only(bottom: 10),
-                  suffixIcon: Icon(
-                    Icons.camera_alt,
+                  suffixIcon: AppIcon(
+                    AppIcons.camera,
                     color: context.colors.primary,
                   ),
                 ),
@@ -130,8 +130,8 @@ class _EditRealStateState extends State<EditRealState> {
                       type: TextInputType.text,
                       action: TextInputAction.next,
                       fillColor: context.colors.selectedCard,
-                      suffixIcon: Icon(
-                        Icons.my_location,
+                      suffixIcon: AppIcon(
+                        AppIcons.myLocation,
                         size: 20,
                         color: context.colors.primary,
                       ),

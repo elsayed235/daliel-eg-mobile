@@ -20,7 +20,7 @@ class BuildGenderItem extends StatelessWidget {
           color: bloc.getValue() == changeValue ? context.colors.primary : context.colors.white,
           border: Border.all(color: context.colors.primary)
         ),
-        child:  Icon(Icons.done, color: context.colors.white, size: 15),
+        child:  AppIcon(AppIcons.check, color: context.colors.white, size: 15),
       ),
     );
   }

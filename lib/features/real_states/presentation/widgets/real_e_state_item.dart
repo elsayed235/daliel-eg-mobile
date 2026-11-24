@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -96,8 +97,8 @@ class RealEStateItemWidget extends StatelessWidget {
                                 color: context.colors.primary.withOpacity(0.1),
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
-                                Icons.delete,
+                              child: const AppIcon(
+                                AppIcons.trash,
                                 color: Colors.red,
                               ),
                             ),
@@ -121,8 +122,8 @@ class RealEStateItemWidget extends StatelessWidget {
                                 color: context.colors.primary.withOpacity(0.1),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(
-                                Icons.edit,
+                              child: AppIcon(
+                                AppIcons.edit,
                                 color: context.colors.white,
                               ),
                             ),
@@ -158,8 +159,8 @@ class RealEStateItemWidget extends StatelessWidget {
                   //     color: context.colors.gold,
                   //   ),
                   // ),
-                  // Icon(
-                  //   Icons.star,
+                  // AppIcon(
+                  //   AppIcons.starFill,
                   //   color: context.colors.gold,
                   //   size: 20,
                   // )
@@ -198,8 +199,8 @@ class RealEStateItemWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 5.w),
-                  Icon(
-                    Icons.location_on_outlined,
+                  AppIcon(
+                    AppIcons.location,
                     size: 20,
                     color: context.colors.primary,
                   ),

@@ -29,8 +29,8 @@ class EditPlaceForm extends StatelessWidget {
             validate: (value) {},
             hint: Translate.of(context).placeImage,
             margin: const EdgeInsets.only(bottom: 10),
-            suffixIcon: Icon(
-              Icons.camera_alt,
+            suffixIcon: AppIcon(
+              AppIcons.camera,
               color: context.colors.primary,
             ),
           ),
@@ -70,8 +70,8 @@ class EditPlaceForm extends StatelessWidget {
                       },
                       child: const Padding(
                         padding: EdgeInsets.all(8.0),
-                        child: Icon(
-                          Icons.clear,
+                        child: AppIcon(
+                          AppIcons.close,
                           color: Colors.red,
                           size: 20,
                         ),
@@ -180,8 +180,8 @@ class EditPlaceForm extends StatelessWidget {
                   fillColor: context.colors.selectedCard,
                   hint: Translate.of(context).workTimeFrom,
                   margin: const EdgeInsets.only(bottom: 10),
-                  suffixIcon: Icon(
-                    Icons.access_time_outlined,
+                  suffixIcon: AppIcon(
+                    AppIcons.clock,
                     color: Colors.grey.withOpacity(0.5),
                   ),
                 ),
@@ -200,8 +200,8 @@ class EditPlaceForm extends StatelessWidget {
                   fillColor: context.colors.selectedCard,
                   hint: Translate.of(context).workTimeTo,
                   margin: const EdgeInsets.only(bottom: 10),
-                  suffixIcon: Icon(
-                    Icons.access_time_outlined,
+                  suffixIcon: AppIcon(
+                    AppIcons.clock,
                     color: Colors.grey.withOpacity(0.5),
                   ),
                 ),
@@ -235,8 +235,8 @@ class EditPlaceForm extends StatelessWidget {
                 type: TextInputType.text,
                 action: TextInputAction.next,
                 fillColor: context.colors.selectedCard,
-                suffixIcon: Icon(
-                  Icons.my_location,
+                suffixIcon: AppIcon(
+                  AppIcons.myLocation,
                   size: 20,
                   color: context.colors.primary,
                 ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -37,8 +38,8 @@ class FollowButton extends StatelessWidget {
                   AnimatedSwitcher(
                     duration: const Duration(milliseconds: 200),
                     transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
-                    child: Icon(
-                      following ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
+                    child: AppIcon(
+                      following ? AppIcons.bell : AppIcons.bell,
                       key: ValueKey(following),
                       size: 18,
                       color: following ? colors.primaryDeep : Colors.white,

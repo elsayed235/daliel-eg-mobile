@@ -28,8 +28,8 @@ class AddressNameWidget extends StatelessWidget {
               lat,
               long,
             ),
-            child: Icon(
-              Icons.location_on_outlined,
+            child: AppIcon(
+              AppIcons.location,
               color: context.colors.primary,
               size: 20,
             ),

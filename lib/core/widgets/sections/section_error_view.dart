@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -31,7 +32,7 @@ class SectionErrorView extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
-            child: Icon(Icons.wifi_off_rounded, color: colors.primaryDeep, size: 20),
+            child: AppIcon(AppIcons.wifiOff, color: colors.primaryDeep, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -49,7 +50,7 @@ class SectionErrorView extends StatelessWidget {
               foregroundColor: colors.primaryDeep,
               side: BorderSide(color: colors.primaryLight),
             ),
-            icon: const Icon(Icons.refresh_rounded, size: 18),
+            icon: const AppIcon(AppIcons.refresh, size: 18),
             label: Text(Translate.of(context).tryAgain, style: AppTextStyle.s13_w500(color: colors.primaryDeep)),
           ),
         ],

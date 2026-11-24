@@ -30,8 +30,8 @@ class AddPlaceForm extends StatelessWidget {
                 validate: (value) {},
                 hint: Translate.of(context).placeImage,
                 margin: const EdgeInsets.only(bottom: 10),
-                suffixIcon: Icon(
-                  Icons.camera_alt,
+                suffixIcon: AppIcon(
+                  AppIcons.camera,
                   color: context.colors.primary,
                 ),
               ),
@@ -84,8 +84,8 @@ class AddPlaceForm extends StatelessWidget {
                         fillColor: context.colors.selectedCard,
                         hint: Translate.of(context).workTimeFrom,
                         margin: const EdgeInsets.only(bottom: 10),
-                        suffixIcon: Icon(
-                          Icons.access_time_outlined,
+                        suffixIcon: AppIcon(
+                          AppIcons.clock,
                           color: Colors.grey.withOpacity(0.5),
                         ),
                       ),
@@ -110,8 +110,8 @@ class AddPlaceForm extends StatelessWidget {
                           context,
                         ),
                         margin: const EdgeInsets.only(bottom: 10),
-                        suffixIcon: Icon(
-                          Icons.access_time_outlined,
+                        suffixIcon: AppIcon(
+                          AppIcons.clock,
                           color: Colors.grey.withOpacity(0.5),
                         ),
                       ),
@@ -146,8 +146,8 @@ class AddPlaceForm extends StatelessWidget {
                     type: TextInputType.text,
                     action: TextInputAction.next,
                     fillColor: context.colors.selectedCard,
-                    suffixIcon: Icon(
-                      Icons.my_location,
+                    suffixIcon: AppIcon(
+                      AppIcons.myLocation,
                       size: 20,
                       color: context.colors.primary,
                     ),

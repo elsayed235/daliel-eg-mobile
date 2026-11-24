@@ -10,7 +10,13 @@ class RecommendedPlaceSection extends StatelessWidget {
   /// Best-rated nearby place; ratings are weighted by how many people rated
   /// so one 5-star review doesn't beat fifty 4.5s. Places with a photo win.
   static PlaceModel? pick(List<PlaceModel> places) {
-    if (places.isEmpty) return null;
+    final all = ranked(places);
+    return all.isEmpty ? null : all.first;
+  }
+
+  /// Nearby places, best recommendation first.
+  static List<PlaceModel> ranked(List<PlaceModel> places) {
+    if (places.isEmpty) return const [];
     double score(PlaceModel p) {
       final rate = (p.rate ?? 0).toDouble();
       final votes = p.totalRatings.toDouble();
@@ -18,8 +24,19 @@ class RecommendedPlaceSection extends StatelessWidget {
       return rate * (votes / (votes + 5)) + photo * 2 + (p.isSpecial ? 0.5 : 0);
     }
 
-    final sorted = List.of(places)..sort((a, b) => score(b).compareTo(score(a)));
-    return sorted.first;
+    return List.of(places)..sort((a, b) => score(b).compareTo(score(a)));
+  }
+
+  static const int _carouselCount = 5;
+  /// Card (8 + 200 tiles + ~68 title row + 8) + 16 bottom for the shadow.
+  static const double _cardHeight = 304;
+
+  void _openAll(BuildContext context, List<PlaceModel> ranked) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RecommendedPlacesPage(places: ranked, onRecallData: controller.refreshPlaces),
+      ),
+    );
   }
 
   @override
@@ -27,18 +44,36 @@ class RecommendedPlaceSection extends StatelessWidget {
     return RequesterConsumer<List<PlaceModel>>(
       requester: controller.nearByPlacesRequester,
       successBuilder: (context, data, isLoading) {
-        final place = pick(data);
-        if (place == null) return const SizedBox.shrink();
+        final all = ranked(data);
+        if (all.isEmpty) return const SizedBox.shrink();
+        final shown = all.take(_carouselCount).toList();
+        final single = shown.length == 1;
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionHeader(title: Translate.of(context).recommended_for_you),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: _RecommendedCard(
-                place: place,
-                onRecallData: controller.refreshPlaces,
+            SectionHeader(
+              title: Translate.of(context).recommended_for_you,
+              onSeeAll: all.length > 1 ? () => _openAll(context, all) : null,
+            ),
+            SizedBox(
+              height: _cardHeight,
+              // Carousel; the next card peeks in so it reads as a list.
+              child: PageView.builder(
+                controller: PageController(viewportFraction: single ? 1 : 0.88),
+                padEnds: false,
+                itemCount: shown.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    start: index == 0 ? 16 : 6,
+                    end: index == shown.length - 1 ? 16 : 6,
+                    bottom: 16,
+                  ),
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    child: _RecommendedCard(place: shown[index], onRecallData: controller.refreshPlaces),
+                  ),
+                ),
               ),
             ),
           ],
@@ -66,7 +101,7 @@ class _RecommendedCard extends StatelessWidget {
 
   const _RecommendedCard({required this.place, required this.onRecallData});
 
-  static const double _tilesHeight = 220;
+  static const double _tilesHeight = 200;
 
   Future<void> _open(BuildContext context) async {
     if (place.id == null) return;
@@ -146,10 +181,8 @@ class _RecommendedCard extends StatelessWidget {
                       width: 52,
                       height: 52,
                       decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
-                      child: Icon(
-                        Directionality.of(context) == TextDirection.rtl
-                            ? Icons.north_west_rounded
-                            : Icons.north_east_rounded,
+                      child: AppIcon(
+                        AppIcons.arrowUpForward,
                         color: Colors.white,
                         size: 24,
                       ),
@@ -185,7 +218,7 @@ class _Photo extends StatelessWidget {
             fit: BoxFit.cover,
             height: _RecommendedCard._tilesHeight,
             bgColor: colors.primarySoft,
-            placeHolder: Icon(Icons.storefront_rounded, size: 48, color: colors.primary.withOpacity(0.45)),
+            placeHolder: AppIcon(AppIcons.store, size: 48, color: colors.primary.withOpacity(0.45)),
           ),
           PositionedDirectional(
             top: 10,
@@ -199,7 +232,7 @@ class _Photo extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.visibility_outlined, size: 15, color: colors.primary),
+                  AppIcon(AppIcons.eye, size: 15, color: colors.primary),
                   const SizedBox(width: 4),
                   Text(
                     PlaceLocationNameWidget.compact(place.countView),
@@ -319,7 +352,7 @@ class _MiniMap extends StatelessWidget {
       child: !valid
           ? ColoredBox(
               color: colors.offWhite,
-              child: Icon(Icons.map_outlined, color: colors.grey, size: 32),
+              child: AppIcon(AppIcons.map, color: colors.grey, size: 32),
             )
           : IgnorePointer(
               child: GoogleMap(
@@ -339,6 +372,30 @@ class _MiniMap extends StatelessWidget {
                 },
               ),
             ),
+    );
+  }
+}
+
+/// Full list of recommendations, best first (opened from "see all").
+class RecommendedPlacesPage extends StatelessWidget {
+  final List<PlaceModel> places;
+  final VoidCallback onRecallData;
+
+  const RecommendedPlacesPage({super.key, required this.places, required this.onRecallData});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: false,
+        title: Text(Translate.of(context).recommended_for_you),
+      ),
+      body: ListView.separated(
+        padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + MediaQuery.paddingOf(context).bottom),
+        itemCount: places.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 16),
+        itemBuilder: (context, index) => _RecommendedCard(place: places[index], onRecallData: onRecallData),
+      ),
     );
   }
 }

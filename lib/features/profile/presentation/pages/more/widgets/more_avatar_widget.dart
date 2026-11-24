@@ -20,7 +20,7 @@ class MoreAvatar extends StatelessWidget {
             ? CircleAvatar(
                 radius: 32,
                 backgroundColor: colors.primarySoft,
-                child: Icon(Icons.person_rounded, size: 34, color: colors.primary),
+                child: AppIcon(AppIcons.person, size: 34, color: colors.primary),
               )
             : CachedImage(
                 width: 64,

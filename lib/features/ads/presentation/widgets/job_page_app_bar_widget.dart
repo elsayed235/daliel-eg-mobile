@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -25,8 +26,8 @@ class JobPageAppBarWidget extends StatelessWidget
       elevation: 0,
       leading: BuildAppBarIcon(
         onTab: () => AutoRouter.of(context).pop(),
-        icon: Icon(
-          Icons.arrow_back,
+        icon: AppIcon(
+          AppIcons.back,
           color: context.colors.white,
         ),
       ),

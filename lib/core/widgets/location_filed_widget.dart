@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
@@ -36,8 +37,8 @@ class LocationFiledWidget extends StatelessWidget {
           validate: (value) => value!.validateEmpty(),
           type: TextInputType.text,
           action: TextInputAction.next,
-          suffixIcon: Icon(
-            Icons.my_location,
+          suffixIcon: AppIcon(
+            AppIcons.myLocation,
             size: 20,
             color: context.colors.primary,
           ),

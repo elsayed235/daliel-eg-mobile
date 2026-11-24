@@ -24,7 +24,7 @@ class EditProfileButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.edit_rounded, size: 16, color: colors.primaryDeep),
+              AppIcon(AppIcons.edit, size: 16, color: colors.primaryDeep),
               const SizedBox(width: 6),
               Text(
                 Translate.of(context).editProfile,

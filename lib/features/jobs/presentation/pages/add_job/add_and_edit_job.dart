@@ -85,8 +85,8 @@ class _AddAndEditJobState extends State<AddAndEditJob> {
                     action: TextInputAction.done,
                     margin: const EdgeInsets.only(bottom: 20),
                     validate: (value) => value?.validateEmpty(),
-                    suffixIcon: Icon(
-                      Icons.calendar_month_outlined,
+                    suffixIcon: AppIcon(
+                      AppIcons.calendar,
                       size: 20,
                       color: context.colors.primary,
                     ),

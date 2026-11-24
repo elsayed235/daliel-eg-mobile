@@ -32,8 +32,8 @@ class _SettingsState extends State<Settings> {
           onTab: () {
             Navigator.of(context).pop();
           },
-          icon: Icon(
-            Icons.arrow_back,
+          icon: AppIcon(
+            AppIcons.back,
             color: context.colors.white,
           ),
         ),

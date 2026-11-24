@@ -45,7 +45,7 @@ class _FavPlacesState extends State<FavPlaces> {
                 children: [
                   SizedBox(height: MediaQuery.sizeOf(context).height * 0.15),
                   EmptyStateView(
-                    icon: Icons.favorite_border_rounded,
+                    icon: AppIcons.heart,
                     title: Translate.of(context).noFavouritePlaces,
                     actionLabel: Translate.of(context).browse_categories,
                     onAction: () => AutoRouter.of(context).maybePop(),

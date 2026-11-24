@@ -86,12 +86,8 @@ class _HeaderIconButton extends StatelessWidget {
             height: 44,
             child: Center(
               child: isNotifications
-                  ? SvgPicture.asset(
-                      Res.notification,
-                      height: 22,
-                      colorFilter: ColorFilter.mode(colors.ink, BlendMode.srcIn),
-                    )
-                  : Icon(Icons.add_location_alt_outlined, size: 22, color: colors.ink),
+                  ? AppIcon(AppIcons.bell, size: 22, color: colors.ink)
+                  : AppIcon(AppIcons.locationAdd, size: 22, color: colors.ink),
             ),
           ),
         ),
@@ -153,7 +149,7 @@ class HomeSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.search_rounded, color: colors.ink, size: 22),
+            AppIcon(AppIcons.search, color: colors.ink, size: 22),
             const SizedBox(width: 10),
             Expanded(
               child: RotatingHintText(
@@ -174,7 +170,7 @@ class HomeSearchBar extends StatelessWidget {
                 color: colors.primary,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.tune_rounded, color: Colors.white, size: 20),
+              child: const AppIcon(AppIcons.filter, color: Colors.white, size: 20),
             ),
           ],
         ),

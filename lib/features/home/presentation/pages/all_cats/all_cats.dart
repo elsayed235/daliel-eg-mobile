@@ -29,7 +29,7 @@ class _AllCatsState extends State<AllCats> {
         leading: IconButton(
           tooltip: Translate.of(context).back,
           onPressed: () => AutoRouter.of(context).maybePop(true),
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: const AppIcon(AppIcons.back),
         ),
         title: Text(Translate.of(context).browse_categories),
       ),

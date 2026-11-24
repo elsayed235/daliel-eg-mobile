@@ -17,7 +17,7 @@ class BuildRegisterForm extends StatelessWidget {
             obs.setValue(!hidden);
             obs.refresh();
           },
-          icon: Icon(hidden ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: colors.grey, size: 20),
+          icon: AppIcon(hidden ? AppIcons.eyeOff : AppIcons.eye, color: colors.grey, size: 20),
         );
 
     return Form(
@@ -39,7 +39,7 @@ class BuildRegisterForm extends StatelessWidget {
             // Name had no validation at all (empty names were accepted).
             validate: (value) => (value ?? '').trim().isEmpty ? t.name_required : null,
             hint: t.name,
-            prefixIcon: Icon(Icons.person_outline_rounded, color: colors.grey, size: 20),
+            prefixIcon: AppIcon(AppIcons.person, color: colors.grey, size: 20),
             margin: const EdgeInsets.only(bottom: 16),
           ),
           FieldLabel(t.mobile_number),
@@ -51,7 +51,7 @@ class BuildRegisterForm extends StatelessWidget {
             validate: (value) => value!.validatePhone(),
             fillColor: colors.surface,
             hint: "01xxxxxxxxx",
-            prefixIcon: Icon(Icons.phone_iphone_rounded, color: colors.grey, size: 20),
+            prefixIcon: AppIcon(AppIcons.phone, color: colors.grey, size: 20),
             margin: const EdgeInsets.only(bottom: 16),
           ),
           FieldLabel(t.label_password),
@@ -65,7 +65,7 @@ class BuildRegisterForm extends StatelessWidget {
               hint: t.label_password,
               controller: controller.password,
               fillColor: colors.surface,
-              prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.grey, size: 20),
+              prefixIcon: AppIcon(AppIcons.lock, color: colors.grey, size: 20),
               margin: const EdgeInsets.only(bottom: 16),
               suffixIcon: eye(controller.passObs, hidden),
             ),
@@ -85,7 +85,7 @@ class BuildRegisterForm extends StatelessWidget {
                   : (value != controller.password.text ? t.passwords_not_match : null),
               hint: t.label_confirm_password,
               controller: controller.passwordConfirm,
-              prefixIcon: Icon(Icons.lock_outline_rounded, color: colors.grey, size: 20),
+              prefixIcon: AppIcon(AppIcons.lock, color: colors.grey, size: 20),
               margin: const EdgeInsets.only(bottom: 12),
               suffixIcon: eye(controller.confirmPassObs, hidden),
             ),

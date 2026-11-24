@@ -27,8 +27,8 @@ class BuildEmployeeData extends StatelessWidget {
               children: [
                 Container(
                     margin: const EdgeInsets.symmetric(horizontal: 5),
-                    child:  Icon(
-                      Icons.star,
+                    child:  AppIcon(
+                      AppIcons.starFill,
                       color: context.colors.primary,
                     )),
                 Text(

@@ -38,7 +38,7 @@ class Details extends StatelessWidget {
     if (!hasAnything) {
       return Padding(
         padding: const EdgeInsets.only(top: 40),
-        child: EmptyStateView(icon: Icons.info_outline_rounded, title: Translate.of(context).no_data),
+        child: EmptyStateView(icon: AppIcons.info, title: Translate.of(context).no_data),
       );
     }
 
@@ -57,19 +57,19 @@ class Details extends StatelessWidget {
               children: [
                 if (time.isNotEmpty)
                   _InfoTile(
-                    icon: Icons.schedule_rounded,
+                    icon: AppIcons.clock,
                     title: Translate.of(context).working_hours,
                     value: time,
                   ),
                 for (final p in phones)
                   _InfoTile(
-                    icon: Icons.call_rounded,
+                    icon: AppIcons.call,
                     title: Translate.of(context).phone,
                     value: p,
                     ltrValue: true,
                     onTap: () => ContactActions.call(p),
                     onLongPress: () => ContactActions.copy(p),
-                    trailing: Icons.call_made_rounded,
+                    trailing: AppIcons.arrowUpForward,
                   ),
               ],
             ),
@@ -124,7 +124,7 @@ class Details extends StatelessWidget {
                         minimumSize: const Size(0, 40),
                         padding: const EdgeInsets.symmetric(horizontal: 14),
                       ),
-                      icon: const Icon(Icons.directions_rounded, size: 18),
+                      icon: const AppIcon(AppIcons.directions, size: 18),
                       label: Text(Translate.of(context).directions),
                     ),
                   ),
@@ -251,12 +251,12 @@ class _Card extends StatelessWidget {
 }
 
 class _InfoTile extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String title;
   final String value;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
-  final IconData? trailing;
+  final String? trailing;
   final bool ltrValue;
 
   const _InfoTile({
@@ -283,7 +283,7 @@ class _InfoTile extends StatelessWidget {
               width: 38,
               height: 38,
               decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(12)),
-              child: Icon(icon, size: 20, color: colors.primaryDeep),
+              child: AppIcon(icon, size: 20, color: colors.primaryDeep),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -301,7 +301,7 @@ class _InfoTile extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) Icon(trailing, size: 20, color: colors.primary),
+            if (trailing != null) AppIcon(trailing!, size: 20, color: colors.primary),
           ],
         ),
       ),

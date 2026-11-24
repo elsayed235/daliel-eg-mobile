@@ -65,8 +65,8 @@ class RateDialog extends StatelessWidget {
                       itemSize: 40,
                       ignoreGestures: isRate,
                       unratedColor: context.colors.greyWhite,
-                      itemBuilder: (context, _) => const Icon(
-                        Icons.star,
+                      itemBuilder: (context, _) => const AppIcon(
+                        AppIcons.starFill,
                         color: Colors.amber,
                         size: 20,
                       ),

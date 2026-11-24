@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/constants/gaps.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
@@ -38,8 +39,8 @@ class JobDetailsBottomSheetWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: context.colors.slightDeepGray.withOpacity(0.3),
                           shape: BoxShape.circle),
-                      child: Icon(
-                        Icons.close,
+                      child: AppIcon(
+                        AppIcons.close,
                         size: 20,
                         color: context.colors.black,
                       )),

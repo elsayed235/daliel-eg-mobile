@@ -47,7 +47,7 @@ class DeliveryItem extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.call),
+                  icon: const AppIcon(AppIcons.call),
                   onPressed: () => getIt<Utilities>().launchPhoneCall(model.phone ?? model.phoneNumbers?.firstOrNull ?? "", context),
                   color: context.colors.primary,
                 ),

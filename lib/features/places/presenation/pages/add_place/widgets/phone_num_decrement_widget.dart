@@ -16,8 +16,8 @@ class PhoneNumIncrementWidget extends StatelessWidget {
           shape: BoxShape.circle,
           color: context.colors.selectedCard,
         ),
-        child: Icon(
-          Icons.add,
+        child: AppIcon(
+          AppIcons.plus,
           color: context.colors.black,
           size: 20,
         ),

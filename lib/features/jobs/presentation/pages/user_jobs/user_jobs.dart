@@ -37,8 +37,8 @@ class _UserJobsState extends State<UserJobs> {
                               style: AppTextStyle.s15_w400(color: context.colors.primary),
                             ),
                             Gaps.hGap5,
-                            Icon(
-                              Icons.filter_list_rounded,
+                            AppIcon(
+                              AppIcons.filter,
                               size: 20,
                               color: context.colors.primary,
                             )
@@ -136,8 +136,8 @@ class _UserJobsState extends State<UserJobs> {
             color: context.colors.primary,
             shape: BoxShape.circle,
           ),
-          child: Icon(
-            Icons.add,
+          child: AppIcon(
+            AppIcons.plus,
             color: context.colors.white,
             size: 25,
           ),

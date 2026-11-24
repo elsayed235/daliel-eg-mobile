@@ -38,8 +38,8 @@ class EditPlacePhoneNumbers extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: context.colors.selectedCard,
                     ),
-                    child: Icon(
-                      Icons.add,
+                    child: AppIcon(
+                      AppIcons.plus,
                       color: context.colors.black,
                       size: 20,
                     ),
@@ -55,8 +55,8 @@ class EditPlacePhoneNumbers extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: context.colors.selectedCard,
                     ),
-                    child: const Icon(
-                      Icons.remove,
+                    child: const AppIcon(
+                      AppIcons.minus,
                       color: Colors.red,
                       size: 20,
                     ),

@@ -41,14 +41,19 @@ class CategoriesSectionWidget extends StatelessWidget {
                     return _CategoryChip(
                       label: Translate.of(context).all_categories,
                       selected: true,
-                      icon: const Icon(Icons.grid_view_rounded, size: 18, color: Colors.white),
+                      icon: const AppIcon(AppIcons.grid, size: 18, color: Colors.white),
                       onTap: () => _openAll(context),
                     );
                   }
                   final cat = data[index - 1];
+                  final local = CategoryIcons.forName(cat.name);
                   return _CategoryChip(
                     label: cat.name ?? "",
-                    icon: CachedImage(
+                    // Brand SVG icon when we have one for this category, else the
+                    // uploaded image.
+                    icon: local != null
+                        ? AppIcon(local, size: 19, color: context.colors.primary)
+                        : CachedImage(
                       width: 22,
                       height: 22,
                       zoomImage: false,
@@ -56,7 +61,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                       fit: BoxFit.contain,
                       bgColor: Colors.transparent,
                       url: cat.img ?? '',
-                      placeHolder: Icon(Icons.category_rounded, color: context.colors.primary, size: 18),
+                      placeHolder: AppIcon(AppIcons.shapes, color: context.colors.primary, size: 18),
                     ),
                     onTap: () async {
                       final result = await AutoRouter.of(context).push(
@@ -82,6 +87,7 @@ class CategoriesSectionWidget extends StatelessWidget {
             ),
           ),
         ),
+        const SizedBox(height: 16),
       ],
     );
   }

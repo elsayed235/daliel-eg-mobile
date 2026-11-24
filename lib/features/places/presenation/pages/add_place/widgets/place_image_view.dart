@@ -32,8 +32,8 @@ class PlaceImageView extends StatelessWidget {
                 },
                 child: const Padding(
                   padding: EdgeInsets.all(8.0),
-                  child: Icon(
-                    Icons.clear,
+                  child: AppIcon(
+                    AppIcons.close,
                     color: Colors.red,
                     size: 20,
                   ),

@@ -26,8 +26,8 @@ class AddOffersInputs extends StatelessWidget {
               validate: (value) {},
               hint: Translate.of(context).placeImage,
               margin: const EdgeInsets.only(bottom: 10),
-              suffixIcon: Icon(
-                Icons.camera_alt,
+              suffixIcon: AppIcon(
+                AppIcons.camera,
                 color: context.colors.primary,
               ),
             ),
@@ -57,8 +57,8 @@ class AddOffersInputs extends StatelessWidget {
                         },
                         child: const Padding(
                           padding: EdgeInsets.all(8.0),
-                          child: Icon(
-                            Icons.clear,
+                          child: AppIcon(
+                            AppIcons.close,
                             color: Colors.red,
                             size: 20,
                           ),
@@ -92,8 +92,8 @@ class AddOffersInputs extends StatelessWidget {
               validate: (value) => value!.validateEmpty(),
               suffixIcon: InkWell(
                 onTap: () => controller.selectDate(context),
-                child: Icon(
-                  Icons.calendar_month,
+                child: AppIcon(
+                  AppIcons.calendar,
                   color: context.colors.primary,
                 ),
               ),

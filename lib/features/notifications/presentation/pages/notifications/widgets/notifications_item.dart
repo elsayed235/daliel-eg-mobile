@@ -28,7 +28,7 @@ class NotificationsItem extends StatelessWidget {
                 width: 42,
                 height: 42,
                 decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(14)),
-                child: Icon(Icons.notifications_rounded, color: colors.primary, size: 22),
+                child: AppIcon(AppIcons.bell, color: colors.primary, size: 22),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -42,7 +42,7 @@ class NotificationsItem extends StatelessWidget {
                     const SizedBox(height: 6),
                     Row(
                       children: [
-                        Icon(Icons.schedule_rounded, size: 13, color: colors.grey),
+                        AppIcon(AppIcons.clock, size: 13, color: colors.grey),
                         const SizedBox(width: 4),
                         Text(model.date, style: AppTextStyle.s12_w400(color: colors.textColor)),
                       ],

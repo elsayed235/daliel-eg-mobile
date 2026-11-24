@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/value_state_manager/value_state_manager_import.dart';
 import 'package:flutter_tdd/core/constants/gaps.dart';
@@ -66,8 +67,8 @@ class FilterBottomSheetWidget extends StatelessWidget {
                   validate: (value) => value!.validateEmpty(),
                   type: TextInputType.text,
                   action: TextInputAction.next,
-                  suffixIcon: Icon(
-                    Icons.my_location,
+                  suffixIcon: AppIcon(
+                    AppIcons.myLocation,
                     size: 20,
                     color: context.colors.primary,
                   ),

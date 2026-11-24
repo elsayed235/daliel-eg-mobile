@@ -14,7 +14,7 @@ class HotDealsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final header = SectionHeader(
       title: Translate.of(context).hotDeals,
-      leading: Icon(Icons.local_fire_department_rounded, color: context.colors.primary, size: 22),
+      leading: AppIcon(AppIcons.fire, color: context.colors.primary, size: 22),
       onSeeAll: onSeaAllPressed,
     );
 
@@ -42,6 +42,7 @@ class HotDealsSection extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 16),
           ],
         );
       },

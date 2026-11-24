@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/widgets/sections/pressable_scale.dart';
@@ -30,13 +32,14 @@ class CatItemWidget extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: colors.borderColor),
-              boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 8, offset: const Offset(0, 2))],
             ),
             child: isLocalImg
                 ? SvgPicture.asset(cat.img ?? Res.logo, width: 36, height: 36)
-                : CachedImage(
+                : CategoryIcons.forName(cat.name) != null
+                    ? AppIcon(CategoryIcons.forName(cat.name)!, size: 28, color: colors.primary)
+                    : CachedImage(
                     width: 38,
                     height: 38,
                     zoomImage: false,
@@ -44,7 +47,7 @@ class CatItemWidget extends StatelessWidget {
                     fit: BoxFit.contain,
                     bgColor: Colors.transparent,
                     url: cat.img ?? '',
-                    placeHolder: Icon(Icons.category_rounded, color: colors.primary, size: 24),
+                    placeHolder: AppIcon(AppIcons.shapes, color: colors.primary, size: 24),
                   ),
           ),
           const SizedBox(height: 6),

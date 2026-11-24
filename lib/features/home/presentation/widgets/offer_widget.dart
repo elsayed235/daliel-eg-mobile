@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -70,7 +71,7 @@ class OfferWidget extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
-                  child: const Icon(Icons.local_offer_rounded, size: 14, color: Colors.white),
+                  child: const AppIcon(AppIcons.tag, size: 14, color: Colors.white),
                 ),
               ),
               PositionedDirectional(
@@ -92,7 +93,7 @@ class OfferWidget extends StatelessWidget {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          const Icon(Icons.storefront_rounded, size: 14, color: Colors.white70),
+                          const AppIcon(AppIcons.store, size: 14, color: Colors.white70),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
@@ -115,7 +116,7 @@ class OfferWidget extends StatelessWidget {
                   child: IconButton(
                     onPressed: onDelete,
                     style: IconButton.styleFrom(backgroundColor: Colors.black38),
-                    icon: const Icon(Icons.close_rounded, color: Colors.white, size: 20),
+                    icon: const AppIcon(AppIcons.close, color: Colors.white, size: 20),
                   ),
                 ),
             ],

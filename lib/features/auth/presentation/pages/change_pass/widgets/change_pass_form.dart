@@ -29,8 +29,8 @@ class ChangePassForm extends StatelessWidget {
                   controller.oldPassObs.setValue(!value);
                   controller.oldPassObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility : Icons.visibility_off,
+                child: AppIcon(
+                  value == true ? AppIcons.eye : AppIcons.eyeOff,
                   color: context.colors.blackOpacity,
                 ),
               ),
@@ -54,8 +54,8 @@ class ChangePassForm extends StatelessWidget {
                   controller.newPassObs.setValue(!value);
                   controller.newPassObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility : Icons.visibility_off,
+                child: AppIcon(
+                  value == true ? AppIcons.eye : AppIcons.eyeOff,
                   color: context.colors.blackOpacity,
                 ),
               ),
@@ -79,8 +79,8 @@ class ChangePassForm extends StatelessWidget {
                   controller.confirmNewPassObs.setValue(!value);
                   controller.confirmNewPassObs.refresh();
                 },
-                child: Icon(
-                  value == true ? Icons.visibility : Icons.visibility_off,
+                child: AppIcon(
+                  value == true ? AppIcons.eye : AppIcons.eyeOff,
                   color: context.colors.blackOpacity,
                 ),
               ),

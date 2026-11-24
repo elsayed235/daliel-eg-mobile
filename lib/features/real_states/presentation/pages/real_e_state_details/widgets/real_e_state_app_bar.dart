@@ -78,9 +78,9 @@ class _RealEStateAppBarState extends State<RealEStateAppBar> {
             shape: BoxShape.circle,
             color: context.colors.cardPrimary,
           ),
-          child: Icon(
+          child: AppIcon(
             color: context.colors.white,
-            Icons.arrow_back,
+            AppIcons.back,
           ),
         ),
       ),

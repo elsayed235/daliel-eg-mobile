@@ -32,7 +32,7 @@ class _MyPlacesState extends State<MyPlaces> {
               Utilities.showAuthDialog(context);
             }
           },
-          icon: Icon(Icons.add, color: context.colors.white, size: 30),
+          icon: AppIcon(AppIcons.plus, color: context.colors.white, size: 30),
         ),
       ),
       appBar: AppBar(
@@ -40,7 +40,7 @@ class _MyPlacesState extends State<MyPlaces> {
           onTap: () {
             AutoRouter.of(context).maybePop();
           },
-          child: Icon(Icons.arrow_back_ios, color: context.colors.black),
+          child: AppIcon(AppIcons.back, color: context.colors.black),
         ),
         backgroundColor: Colors.transparent,
         title: Text(

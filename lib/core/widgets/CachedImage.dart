@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 
@@ -36,13 +37,10 @@ class CachedImage extends StatelessWidget {
       this.haveRadius = true,
       this.zoomImage});
 
-  /// Upgrade plain http to https. The old `replaceAll("http", "https")`
-  /// also rewrote any later "http" inside the URL.
-  static String normalize(String url) {
-    final u = url.trim();
-    if (u.startsWith('http://')) return 'https://${u.substring(7)}';
-    return u;
-  }
+  /// Use the URL exactly as the server sends it. It used to force https,
+  /// but the staging server only serves http, so every image failed and the
+  /// placeholder showed everywhere (the API itself is also plain http).
+  static String normalize(String url) => url.trim();
 
   BoxDecoration _decoration(BuildContext context, {DecorationImage? image, Color? color}) {
     return BoxDecoration(
@@ -67,7 +65,7 @@ class CachedImage extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           placeHolder ??
-              Icon(Icons.storefront_rounded, color: context.colors.grey, size: _iconSize()),
+              AppIcon(AppIcons.store, color: context.colors.grey, size: _iconSize()),
           if (child != null) Positioned.fill(child: child!),
         ],
       ),

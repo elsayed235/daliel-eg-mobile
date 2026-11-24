@@ -33,8 +33,8 @@ class _EditProfileState extends State<EditProfile> {
           onTab: () {
             AutoRouter.of(context).pop();
           },
-          icon: Icon(
-            Icons.arrow_back,
+          icon: AppIcon(
+            AppIcons.back,
             color: context.colors.white,
           ),
         ),
@@ -104,8 +104,8 @@ class _EditProfileState extends State<EditProfile> {
                                 color: context.colors.primary,
                               ),
                               padding: const EdgeInsets.all(5),
-                              child: Icon(
-                                Icons.edit,
+                              child: AppIcon(
+                                AppIcons.edit,
                                 size: 15,
                                 color: context.colors.white,
                               ),

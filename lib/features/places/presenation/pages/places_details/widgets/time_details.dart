@@ -32,8 +32,8 @@ class TimeDetailsWidget extends StatelessWidget {
         children: [
           Row(
             children: [
-               Icon(
-                Icons.access_time,
+               AppIcon(
+                AppIcons.clock,
                 color: context.colors.primary,
                 size: 25,
               ),
@@ -56,8 +56,8 @@ class TimeDetailsWidget extends StatelessWidget {
           Gaps.vGap8,
           Row(
             children: [
-               Icon(
-                Icons.visibility_outlined,
+               AppIcon(
+                AppIcons.eye,
                 size: 25,
                 color: context.colors.primary,
               ),

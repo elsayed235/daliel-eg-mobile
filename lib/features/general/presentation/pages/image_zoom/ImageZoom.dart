@@ -1,6 +1,7 @@
 // ignore_for_file: always_declare_return_types
 
 import 'package:auto_route/annotations.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:photo_view/photo_view.dart';
 
@@ -38,8 +39,8 @@ class _ImageZoomState extends State<ImageZoom> {
         backgroundColor: Colors.black,
         elevation: 0,
         leading: InkWell(
-          child: const Icon(
-            Icons.arrow_back_ios,
+          child: const AppIcon(
+            AppIcons.back,
             size: 25,
             color: Colors.white,
           ),
@@ -58,11 +59,8 @@ class _ImageZoomState extends State<ImageZoom> {
               backgroundDecoration: const BoxDecoration(
                 color: Colors.black87,
               ),
-              imageProvider: NetworkImage(
-                widget.images[index].contains("https")
-                    ? widget.images[index]
-                    : widget.images[index].replaceAll("http", "https"),
-              ),
+              // Same URL as the server sends (staging is http-only).
+              imageProvider: NetworkImage(widget.images[index].trim()),
             ),
           );
         }),

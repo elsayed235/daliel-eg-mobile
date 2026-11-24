@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/motion.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
@@ -6,7 +7,7 @@ import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 /// Friendly empty state: icon in a soft circle, title, optional message and
 /// action. Used instead of blank screens.
 class EmptyStateView extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String title;
   final String? message;
   final String? actionLabel;
@@ -36,7 +37,7 @@ class EmptyStateView extends StatelessWidget {
                   width: 88,
                   height: 88,
                   decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
-                  child: Icon(icon, size: 40, color: colors.primary),
+                  child: AppIcon(icon, size: 40, color: colors.primary),
                 ),
               ),
               const SizedBox(height: 16),

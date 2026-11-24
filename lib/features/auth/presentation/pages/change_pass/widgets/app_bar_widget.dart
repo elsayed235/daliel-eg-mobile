@@ -17,8 +17,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         onTab: () {
           AutoRouter.of(context).pop();
         },
-        icon: Icon(
-          Icons.arrow_back,
+        icon: AppIcon(
+          AppIcons.back,
           color: context.colors.white,
         ),
       ),

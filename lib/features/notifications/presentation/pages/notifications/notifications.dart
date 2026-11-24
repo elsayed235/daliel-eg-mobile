@@ -42,7 +42,7 @@ class _NotificationsState extends State<Notifications> {
       ),
       body: !auth
           ? EmptyStateView(
-              icon: Icons.notifications_none_rounded,
+              icon: AppIcons.bell,
               title: Translate.of(context).loginForContinue,
               message: Translate.of(context).notifications_guest_msg,
               actionLabel: Translate.of(context).visLogin,
@@ -70,7 +70,7 @@ class _NotificationsState extends State<Notifications> {
                       children: [
                         SizedBox(height: MediaQuery.sizeOf(context).height * 0.15),
                         EmptyStateView(
-                          icon: Icons.notifications_none_rounded,
+                          icon: AppIcons.bell,
                           title: Translate.of(context).noNotifications,
                           message: Translate.of(context).notifications_empty_msg,
                         ),

@@ -12,7 +12,7 @@ class FavIconWidget extends StatelessWidget {
         color: context.colors.primary.withOpacity(0.1),
         shape: BoxShape.circle,
       ),
-      child: Icon(Icons.favorite_outlined, color: context.colors.white),
+      child: AppIcon(AppIcons.heartFill, color: context.colors.white),
     );
   }
 }

@@ -9,9 +9,9 @@ class BuildAppDiscription extends StatelessWidget {
     final colors = context.colors;
     final t = Translate.of(context);
     final benefits = [
-      (Icons.favorite_rounded, t.benefit_fav),
-      (Icons.add_business_rounded, t.benefit_add),
-      (Icons.local_offer_rounded, t.benefit_offers),
+      (AppIcons.heartFill, t.benefit_fav),
+      (AppIcons.storeAdd, t.benefit_add),
+      (AppIcons.tag, t.benefit_offers),
     ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -46,7 +46,7 @@ class BuildAppDiscription extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(12)),
-                      child: Icon(benefits[k].$1, color: colors.primary, size: 20),
+                      child: AppIcon(benefits[k].$1, color: colors.primary, size: 20),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

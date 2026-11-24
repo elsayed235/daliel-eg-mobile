@@ -38,7 +38,7 @@ class SearchFieldsWidget extends StatelessWidget {
             builder: (context, state) {
               return GenericTextField(
                 hint: Translate.of(context).selectLocation,
-                prefixIcon: Icon(Icons.location_on_outlined, color: context.colors.greyWhite),
+                prefixIcon: AppIcon(AppIcons.location, color: context.colors.greyWhite),
                 fillColor: Colors.white,
                 contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10).r,
                 controller: controller.searchByLocation,

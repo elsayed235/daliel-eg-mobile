@@ -28,8 +28,8 @@ class EditRealEstateImagesWidget extends StatelessWidget {
                 GestureDetector(
                   child: const Padding(
                     padding: EdgeInsets.symmetric(vertical: 15, horizontal: 15),
-                    child: Icon(
-                      Icons.clear,
+                    child: AppIcon(
+                      AppIcons.close,
                       color: Colors.red,
                       size: 20,
                     ),
@@ -61,8 +61,8 @@ class EditRealEstateImagesWidget extends StatelessWidget {
                   onTap: () => controller.removeAddedImage(images.addedItems[index]),
                   child: const Padding(
                     padding: EdgeInsets.all(8.0),
-                    child: Icon(
-                      Icons.clear,
+                    child: AppIcon(
+                      AppIcons.close,
                       color: Colors.red,
                       size: 20,
                     ),
@@ -79,9 +79,9 @@ class EditRealEstateImagesWidget extends StatelessWidget {
                     color: context.colors.primary,
                     borderRadius: BorderRadius.circular(15)
                 ),
-                child: Icon(
+                child: AppIcon(
                   size: 20,
-                  Icons.add,
+                  AppIcons.plus,
                   color: context.colors.white,
                 ),
               ),

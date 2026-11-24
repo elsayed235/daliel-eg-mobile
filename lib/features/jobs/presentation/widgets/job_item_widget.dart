@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
@@ -67,8 +68,8 @@ class JobItemWidget extends StatelessWidget {
                 replacement: Gaps.empty,
                 child: InkWell(
                   onTap: editJob,
-                  child: const Icon(
-                    Icons.edit_note,
+                  child: const AppIcon(
+                    AppIcons.edit,
                     color: Colors.black,
                   ),
                 ),
@@ -91,8 +92,8 @@ class JobItemWidget extends StatelessWidget {
                       child: InkWell(
                         onTap: () async =>
                             await duringRemoveJob(showLoadingObs),
-                        child: const Icon(
-                          Icons.delete,
+                        child: const AppIcon(
+                          AppIcons.trash,
                           color: Colors.red,
                         ),
                       ),

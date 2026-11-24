@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
@@ -92,7 +93,7 @@ class _SearchFormFieldState extends State<SearchFormField> {
                   widget.onSubmit!(_searchController.text);
                 }
               },
-              child: const Icon(Icons.search_rounded, color: Color(0xFF6E6E6E), size: 20),
+              child: const AppIcon(AppIcons.search, color: Color(0xFF6E6E6E), size: 20),
             ),
             border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(99)), borderSide: BorderSide.none)),

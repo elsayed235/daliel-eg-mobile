@@ -62,7 +62,7 @@ class _FailView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(Translate.of(context).place_details_title)),
       body: EmptyStateView(
-        icon: Icons.wifi_off_rounded,
+        icon: AppIcons.wifiOff,
         title: Translate.of(context).place_load_error,
         message: Translate.of(context).no_internet_connection,
         actionLabel: Translate.of(context).tryAgain,
