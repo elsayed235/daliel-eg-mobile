@@ -206,6 +206,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("from"),
         "furnished": MessageLookupByLibrary.simpleMessage("Furnished"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
+        "get_started": MessageLookupByLibrary.simpleMessage("Get started"),
         "greeting_evening":
             MessageLookupByLibrary.simpleMessage("Good evening"),
         "greeting_morning":
@@ -292,6 +293,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
         "new_password": MessageLookupByLibrary.simpleMessage("New password"),
         "new_place": MessageLookupByLibrary.simpleMessage("New"),
+        "next": MessageLookupByLibrary.simpleMessage("Next"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
         "noFavouritePlaces":
             MessageLookupByLibrary.simpleMessage("No Favourite Places"),
@@ -326,6 +328,17 @@ class MessageLookup extends MessageLookupByLibrary {
         "officialTiming":
             MessageLookupByLibrary.simpleMessage("Official Timing"),
         "old_password": MessageLookupByLibrary.simpleMessage("Old password"),
+        "onb_desc_1": MessageLookupByLibrary.simpleMessage(
+            "Every place and service you need in one app: food, health, banks, shopping and more."),
+        "onb_desc_2": MessageLookupByLibrary.simpleMessage(
+            "See what\'s around you, find the nearest place and get directions in one tap."),
+        "onb_desc_3": MessageLookupByLibrary.simpleMessage(
+            "Deals from places in your city, and save your favourites to find them again."),
+        "onb_title_1":
+            MessageLookupByLibrary.simpleMessage("Discover your city"),
+        "onb_title_2":
+            MessageLookupByLibrary.simpleMessage("Everything on the map"),
+        "onb_title_3": MessageLookupByLibrary.simpleMessage("Offers near you"),
         "open": MessageLookupByLibrary.simpleMessage("open : "),
         "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
             "Turn on your device location to continue"),
@@ -440,6 +453,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
         "show_results": MessageLookupByLibrary.simpleMessage("Show results"),
         "size_more_than_mg_error": m0,
+        "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "social_links": MessageLookupByLibrary.simpleMessage("Follow them on"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),

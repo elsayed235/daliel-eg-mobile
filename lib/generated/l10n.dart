@@ -3379,6 +3379,96 @@ class S {
       args: [],
     );
   }
+
+  /// `Discover your city`
+  String get onb_title_1 {
+    return Intl.message(
+      'Discover your city',
+      name: 'onb_title_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Every place and service you need in one app: food, health, banks, shopping and more.`
+  String get onb_desc_1 {
+    return Intl.message(
+      'Every place and service you need in one app: food, health, banks, shopping and more.',
+      name: 'onb_desc_1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Everything on the map`
+  String get onb_title_2 {
+    return Intl.message(
+      'Everything on the map',
+      name: 'onb_title_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `See what's around you, find the nearest place and get directions in one tap.`
+  String get onb_desc_2 {
+    return Intl.message(
+      'See what\'s around you, find the nearest place and get directions in one tap.',
+      name: 'onb_desc_2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offers near you`
+  String get onb_title_3 {
+    return Intl.message(
+      'Offers near you',
+      name: 'onb_title_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Deals from places in your city, and save your favourites to find them again.`
+  String get onb_desc_3 {
+    return Intl.message(
+      'Deals from places in your city, and save your favourites to find them again.',
+      name: 'onb_desc_3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Skip`
+  String get skip {
+    return Intl.message(
+      'Skip',
+      name: 'skip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Next`
+  String get next {
+    return Intl.message(
+      'Next',
+      name: 'next',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get started`
+  String get get_started {
+    return Intl.message(
+      'Get started',
+      name: 'get_started',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

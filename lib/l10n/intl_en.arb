@@ -333,5 +333,14 @@
   "show_results": "Show results",
   "open_24h": "24 hours",
   "hours_label": "Hours",
-  "new_place": "New"
+  "new_place": "New",
+  "onb_title_1": "Discover your city",
+  "onb_desc_1": "Every place and service you need in one app: food, health, banks, shopping and more.",
+  "onb_title_2": "Everything on the map",
+  "onb_desc_2": "See what's around you, find the nearest place and get directions in one tap.",
+  "onb_title_3": "Offers near you",
+  "onb_desc_3": "Deals from places in your city, and save your favourites to find them again.",
+  "skip": "Skip",
+  "next": "Next",
+  "get_started": "Get started"
 }

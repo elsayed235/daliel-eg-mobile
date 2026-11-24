@@ -202,6 +202,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "from": MessageLookupByLibrary.simpleMessage("من"),
         "furnished": MessageLookupByLibrary.simpleMessage("مفروش"),
         "gender": MessageLookupByLibrary.simpleMessage("الجنس"),
+        "get_started": MessageLookupByLibrary.simpleMessage("يلا نبدأ"),
         "greeting_evening": MessageLookupByLibrary.simpleMessage("مساء الخير"),
         "greeting_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
         "guest": MessageLookupByLibrary.simpleMessage("زائر"),
@@ -286,6 +287,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "new_password":
             MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
         "new_place": MessageLookupByLibrary.simpleMessage("جديد"),
+        "next": MessageLookupByLibrary.simpleMessage("التالي"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
         "noFavouritePlaces":
             MessageLookupByLibrary.simpleMessage("لا يوجد مكانات مفضله"),
@@ -320,6 +322,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "officialTiming": MessageLookupByLibrary.simpleMessage("الوقت الأساسي"),
         "old_password":
             MessageLookupByLibrary.simpleMessage("كلمة المرور القديمة"),
+        "onb_desc_1": MessageLookupByLibrary.simpleMessage(
+            "كل الأماكن والخدمات اللي محتاجها في مكان واحد: مطاعم، صحة، بنوك، تسوق وأكتر."),
+        "onb_desc_2": MessageLookupByLibrary.simpleMessage(
+            "شوف الأماكن اللي حواليك، اعرف أقرب مكان ليك وروحله بالاتجاهات على طول."),
+        "onb_desc_3": MessageLookupByLibrary.simpleMessage(
+            "خصومات وعروض من أماكن مدينتك، واحفظ أماكنك المفضلة عشان ترجعلها بسهولة."),
+        "onb_title_1": MessageLookupByLibrary.simpleMessage("اكتشف مدينتك"),
+        "onb_title_2":
+            MessageLookupByLibrary.simpleMessage("كل حاجة على الخريطة"),
+        "onb_title_3": MessageLookupByLibrary.simpleMessage("عروض قريبة منك"),
         "open": MessageLookupByLibrary.simpleMessage("مفتوح"),
         "openLocationToContinue":
             MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),
@@ -431,6 +443,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "show_more": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
         "show_results": MessageLookupByLibrary.simpleMessage("عرض النتائج"),
         "size_more_than_mg_error": m0,
+        "skip": MessageLookupByLibrary.simpleMessage("تخطي"),
         "social_links": MessageLookupByLibrary.simpleMessage("تابعهم على"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),

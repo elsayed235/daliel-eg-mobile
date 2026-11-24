@@ -34,6 +34,19 @@ class SplashController {
     final elapsed = DateTime.now().difference(started);
     if (elapsed < _minSplash) await Future.delayed(_minSplash - elapsed);
     if (!context.mounted) return;
+    // First launch: onboarding first (it goes to home when finished).
+    if (await Onboarding.shouldShow()) {
+      if (!context.mounted) return;
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 400),
+          pageBuilder: (_, __, ___) => const Onboarding(),
+          transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
+        ),
+      );
+      return;
+    }
+    if (!context.mounted) return;
     // replace (not push) so the splash is not kept underneath home.
     AutoRouter.of(context).replaceAll([Home(initialIndex: 0)]);
   }
