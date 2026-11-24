@@ -35,7 +35,7 @@ class MoreItemList extends StatelessWidget {
             children: [
               item(AppIcons.info, t.whoAreWe, MoreTabs.settings,
                   onTap: () => AutoRouter.of(context).push(const Terms())),
-              item(AppIcons.briefcase, t.terms_conditions, MoreTabs.settings,
+              item(AppIcons.document, t.terms_conditions, MoreTabs.settings,
                   onTap: () => TermsConditionsPage.open(context)),
             ],
           ),

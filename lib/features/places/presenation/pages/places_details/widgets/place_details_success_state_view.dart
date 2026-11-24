@@ -77,7 +77,7 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
                 failureBuilder: (_, __, ___) => const SizedBox.shrink(),
                 successBuilder: (context, data, _) => _CircleAction(
                   icon: data.isFav ? AppIcons.heartFill : AppIcons.heart,
-                  iconColor: data.isFav ? const Color(0xFFE11D48) : null,
+                  iconColor: data.isFav ? const Color(0xFFD9520A) : null,
                   label: data.isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
                   flat: collapsed,
                   onTap: () {

@@ -160,7 +160,7 @@ class _FavButton extends StatelessWidget {
                   isFav ? AppIcons.heartFill : AppIcons.heart,
                   key: ValueKey(isFav),
                   size: 19,
-                  color: isFav ? const Color(0xFFE11D48) : context.colors.ink,
+                  color: isFav ? const Color(0xFFD9520A) : context.colors.ink,
                 ),
               ),
             ),

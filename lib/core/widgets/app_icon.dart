@@ -51,6 +51,7 @@ class AppIcons {
   static const grid = '$_ui/grid.svg';
   static const shapes = '$_ui/shapes.svg';
   static const briefcase = '$_ui/briefcase.svg';
+  static const document = '$_ui/document.svg';
   static const refresh = '$_ui/refresh.svg';
   static const person = '$_ui/person.svg';
   static const history = '$_ui/history.svg';

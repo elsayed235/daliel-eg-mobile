@@ -28,9 +28,12 @@ class _MoreState extends State<More> {
             SizedBox(
               height: 56,
               child: Stack(
-                alignment: Alignment.center,
+                alignment: AlignmentDirectional.centerStart,
                 children: [
-                  Text(t.account_section, style: AppTextStyle.s18_w700(color: colors.ink)),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 16),
+                    child: Text(t.account_section, style: AppTextStyle.s24_w700(color: colors.ink)),
+                  ),
                   PositionedDirectional(
                     end: 8,
                     child: IconButton(
