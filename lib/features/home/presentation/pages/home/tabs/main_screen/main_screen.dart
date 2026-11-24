@@ -69,7 +69,7 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     // 1. Value proposition + greeting
                     const SliverToBoxAdapter(child: HomeHeader()),
                     // 2. Search is the #1 intent in a directory → always visible
-                    SliverPersistentHeader(pinned: true, delegate: HomeSearchBarDelegate()),
+                    SliverPersistentHeader(pinned: true, delegate: HomeSearchBarDelegate(background: colors.background)),
                     // 3. Categories: one row of chips
                     SliverToBoxAdapter(child: CategoriesSectionWidget(controller: controller)),
                     // 4. Hero: best nearby place with distance, rating, mini map

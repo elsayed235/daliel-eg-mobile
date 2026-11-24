@@ -101,6 +101,12 @@ class _HeaderIconButton extends StatelessWidget {
 class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
   static const double height = 64;
 
+  /// Passed in so the header repaints when the theme (light / dark) changes;
+  /// sliver header delegates don't rebuild on their own.
+  final Color background;
+
+  HomeSearchBarDelegate({required this.background});
+
   @override
   double get minExtent => height;
 
@@ -108,7 +114,7 @@ class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
   double get maxExtent => height;
 
   @override
-  bool shouldRebuild(covariant HomeSearchBarDelegate oldDelegate) => false;
+  bool shouldRebuild(covariant HomeSearchBarDelegate oldDelegate) => oldDelegate.background != background;
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -119,7 +125,7 @@ class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
       height: height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: colors.background,
+        color: background,
         boxShadow: overlapsContent
             ? [BoxShadow(color: colors.shadowColor, blurRadius: 12, offset: const Offset(0, 4))]
             : const [],

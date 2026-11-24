@@ -2,6 +2,10 @@ part of 'main_screen_w_imports.dart';
 
 /// "Recommended for you": one hero place picked from the nearby places, shown
 /// as a big photo with a distance / rating tile and a mini map beside it.
+/// Inner pieces (photo, stats, mini map) sit 10px inside the 24px card, so
+/// 14 keeps their corners concentric with it.
+const double _innerRadius = 14;
+
 class RecommendedPlaceSection extends StatelessWidget {
   final MainScreenController controller;
 
@@ -216,7 +220,7 @@ class _StatsTile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
         color: colors.primary,
-        borderRadius: BorderRadius.circular(AppRadius.lg),
+        borderRadius: BorderRadius.circular(_innerRadius),
       ),
       child: Row(
         children: [
@@ -293,7 +297,7 @@ class _MiniMap extends StatelessWidget {
     final lng = double.tryParse(place.lng ?? '');
     final valid = lat != null && lng != null && !(lat == 0 && lng == 0);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
+      borderRadius: BorderRadius.circular(_innerRadius),
       child: !valid
           ? ColoredBox(
               color: colors.offWhite,
@@ -356,7 +360,7 @@ class _Photo extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
+      borderRadius: BorderRadius.circular(_innerRadius),
       child: Stack(
         fit: StackFit.expand,
         children: [
