@@ -30,8 +30,8 @@ class BuildTabIcon extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 260),
-          curve: Curves.easeOutCubic,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOutQuint,
           margin: const EdgeInsets.symmetric(horizontal: 2),
           decoration: BoxDecoration(
             color: active ? colors.primary : Colors.transparent,
@@ -50,8 +50,8 @@ class BuildTabIcon extends StatelessWidget {
               // Label only on the active tab.
               Flexible(
                 child: AnimatedSize(
-                  duration: const Duration(milliseconds: 260),
-                  curve: Curves.easeOutCubic,
+                  duration: const Duration(milliseconds: 320),
+                  curve: Curves.easeOutQuint,
                   child: active
                       ? Padding(
                           padding: const EdgeInsetsDirectional.only(start: 6),

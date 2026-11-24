@@ -74,8 +74,8 @@ class FilterController {
 
   void _search(String q) => filterRequester.request(params: getParams(q));
 
-  /// Applies new filters; re-queries only when the API needs to (distance
-  /// changed, or browsing without text). The rest re-filters locally.
+  /// Applies new filters. Filters are local; a request is only needed when
+  /// browsing starts without text (or nothing was loaded yet).
   void setFilters(SearchFilters next) {
     final prev = filters;
     if (next == prev) return;
@@ -84,7 +84,7 @@ class FilterController {
     final hasQuery = q.length >= minChars;
     if (!hasQuery && !next.canBrowse) {
       filterRequester.reset();
-    } else if (next.distanceKm != prev.distanceKm || (!hasQuery && !prev.canBrowse) || filterRequester.data == null) {
+    } else if ((!hasQuery && !prev.canBrowse) || filterRequester.data == null) {
       _search(hasQuery ? q : '');
     }
   }

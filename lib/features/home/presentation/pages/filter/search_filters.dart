@@ -2,8 +2,8 @@ part of 'filter_imports.dart';
 
 enum SearchSort { nearest, topRated, mostViewed }
 
-/// Search filters. Distance goes to the API; category, featured, rating and
-/// sort are applied to the returned places.
+/// Search filters, all applied to the returned places (the search API ignores
+/// distance and needs text, see FilterRequester).
 @immutable
 class SearchFilters {
   static const distanceOptions = <double?>[null, 1, 5, 10, 25];
@@ -53,6 +53,8 @@ class SearchFilters {
 
   List<PlaceModel> apply(List<PlaceModel> places) {
     final list = places.where((p) {
+      // The API ignores its distance parameter, so distance is applied here.
+      if (distanceKm != null && !(p.distance > 0 && p.distance <= distanceKm!)) return false;
       if (catId != null && p.catId != catId) return false;
       if (specialOnly && !p.isSpecial) return false;
       if (rating4Plus && (p.rate ?? 0) < 4) return false;

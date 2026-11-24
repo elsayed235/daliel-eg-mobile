@@ -56,6 +56,10 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
   int? _catId;
   int _selected = 0;
 
+  /// The map fades in only after its style is applied, so the first tiles
+  /// never show default (or stale cached) colours.
+  bool _mapReady = false;
+
   @override
   bool get wantKeepAlive => true;
 
@@ -217,9 +221,14 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
 
             return Stack(
               children: [
+                Positioned.fill(child: ColoredBox(color: const Color(0xFFFAF5EA))),
                 Positioned.fill(
+                  child: AnimatedOpacity(
+                  opacity: _mapReady ? 1 : 0,
+                  duration: const Duration(milliseconds: 280),
+                  curve: Curves.easeOut,
                   child: GoogleMap(
-                    initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 13.5),
+                    initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 14.5),
                     style: ExploreMapStyle.json,
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
@@ -232,7 +241,14 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                     // floating search bar and the card carousel.
                     padding: EdgeInsets.only(top: top + 120, bottom: bottomInset + _cardHeight + 8),
                     markers: _markers(places),
-                    onMapCreated: (c) => _map = c,
+                    onMapCreated: (c) {
+                      _map = c;
+                      // Give the styled tiles a moment to render before showing.
+                      Future.delayed(const Duration(milliseconds: 350), () {
+                        if (mounted) setState(() => _mapReady = true);
+                      });
+                    },
+                  ),
                   ),
                 ),
                 // ---- top: search + location + category chips

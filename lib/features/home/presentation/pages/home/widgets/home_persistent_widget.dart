@@ -37,13 +37,26 @@ class BuildHomePersistent extends StatelessWidget {
                   BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 24, offset: const Offset(0, 10)),
                 ],
               ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+              // Tab widths animate (the active one gets more room for its label)
+              // together with the pill, instead of jumping between layouts.
+              child: LayoutBuilder(builder: (context, box) {
+                const activeFlex = 5.0, idleFlex = 3.0;
+                final unit = box.maxWidth / (activeFlex + idleFlex * (tabs.length - 1));
+                var start = 0.0;
+                return Stack(children: [
                   for (var i = 0; i < tabs.length; i++)
-                    Expanded(
-                      // The active tab gets more room for its label.
-                      flex: i == value ? 5 : 3,
+                    () {
+                      final w = unit * (i == value ? activeFlex : idleFlex);
+                      final s = start;
+                      start += w;
+                      return AnimatedPositionedDirectional(
+                      key: ValueKey('nav-$i'),
+                      duration: const Duration(milliseconds: 320),
+                      curve: Curves.easeOutQuint,
+                      start: s,
+                      width: w,
+                      top: 0,
+                      bottom: 0,
                       child: BuildTabIcon(
                         index: i,
                         active: i == value,
@@ -54,9 +67,10 @@ class BuildHomePersistent extends StatelessWidget {
                           controller.animateTabsPages(i);
                         },
                       ),
-                    ),
-                ],
-              ),
+                    );
+                    }(),
+                ]);
+              }),
             );
           },
         ),
