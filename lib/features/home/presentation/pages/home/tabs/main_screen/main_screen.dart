@@ -75,7 +75,7 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     SliverToBoxAdapter(
                       child: HotDealsSection(
                         controller: controller,
-                        onSeaAllPressed: () => widget.controller.animateTabsPages(2),
+                        onSeaAllPressed: () => widget.controller.animateTabsPages(3),
                       ),
                     ),
                     // 6. Featured places (paid placement)

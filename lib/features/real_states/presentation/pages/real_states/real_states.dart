@@ -22,7 +22,7 @@ class _RealStatesState extends State<RealStates> {
     return Scaffold(
       appBar: DefaultAppBar(
         onPop: () => AutoRouter.of(context).push(
-           Home(initialIndex: 3),
+           Home(initialIndex: 4),
         ),
         title: Translate.of(context).realEstate,
       ),

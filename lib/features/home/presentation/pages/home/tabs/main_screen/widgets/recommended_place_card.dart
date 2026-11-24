@@ -37,7 +37,7 @@ class RecommendedPlaceSection extends StatelessWidget {
   static const int _carouselCount = 5;
   /// Card (10 + photo 92 + 8 + name/subtitle ~37 + 10 ≈ 158) + 12 for the
   /// shadow. Fitted to the card so no empty band is left under it.
-  static const double _cardHeight = 170;
+  static const double _cardHeight = 166;
 
   void _openAll(BuildContext context, List<PlaceModel> ranked) {
     Navigator.of(context).push(
@@ -75,7 +75,7 @@ class RecommendedPlaceSection extends StatelessWidget {
                   padding: EdgeInsetsDirectional.only(
                     start: index == 0 ? 16 : 6,
                     end: index == shown.length - 1 ? 16 : 6,
-                    bottom: 12,
+                    bottom: 8,
                   ),
                   child: Align(
                     alignment: Alignment.topCenter,

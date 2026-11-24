@@ -51,7 +51,7 @@ class _MyRealEStateState extends State<MyRealEState> {
         appBar: DefaultAppBar(
           title: Translate.of(context).myRealEstate,
           onPop: () => AutoRouter.of(context).push(
-             Home(initialIndex: 3),
+             Home(initialIndex: 4),
           ),
         ),
         body: RequesterConsumer(

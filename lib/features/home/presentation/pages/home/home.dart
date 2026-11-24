@@ -29,7 +29,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: WillPopScope(
         onWillPop: () => controller.onBackPressed(context),
         child: ObsValueConsumer<int>(

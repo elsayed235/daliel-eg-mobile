@@ -14,7 +14,7 @@ class HomeSectionWidget extends StatelessWidget {
   /// skeleton and the real cards occupy exactly the same space.
   /// Card content (~224) + 16 bottom for the shadow. Cards are top-aligned
   /// and hug their content, so a taller list never leaves empty card space.
-  static const double _listHeight = 238;
+  static const double _listHeight = 234;
 
   double _cardWidth(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width * 0.64;
@@ -46,7 +46,7 @@ class HomeSectionWidget extends StatelessWidget {
               height: _listHeight,
               child: ListView.separated(
                 itemCount: list.length,
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 scrollDirection: Axis.horizontal,
                 separatorBuilder: (_, __) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
@@ -79,7 +79,7 @@ class HomeSectionWidget extends StatelessWidget {
             height: _listHeight,
             child: ListView.separated(
               physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
               scrollDirection: Axis.horizontal,
               itemCount: 3,
               separatorBuilder: (_, __) => const SizedBox(width: 12),

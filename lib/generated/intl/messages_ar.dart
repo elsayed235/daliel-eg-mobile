@@ -114,6 +114,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "category_label": MessageLookupByLibrary.simpleMessage("القسم"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
+        "change_password_row":
+            MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
         "clear": MessageLookupByLibrary.simpleMessage("مسح"),
         "clear_all": MessageLookupByLibrary.simpleMessage("مسح الكل"),
         "comment": MessageLookupByLibrary.simpleMessage("أكتب تعليق"),
@@ -216,6 +218,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebookLink": MessageLookupByLibrary.simpleMessage("رابط الفيسبوك"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
         "faq_short": MessageLookupByLibrary.simpleMessage("الأسئلة الشائعة"),
+        "fav_guest_msg": MessageLookupByLibrary.simpleMessage(
+            "سجّل دخولك علشان تحفظ أماكنك المفضلة وترجعلها بسرعة."),
         "favourites": MessageLookupByLibrary.simpleMessage("الأماكن المفضلة"),
         "featured_places": MessageLookupByLibrary.simpleMessage("أماكن مميزة"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),

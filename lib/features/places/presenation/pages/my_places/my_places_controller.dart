@@ -21,32 +21,43 @@ class MyPlacesController {
     var index = data!.indexWhere((element) => element.id == placeId);
     bool isAuth = context.read<DeviceCubit>().state.model.auth;
     if (isAuth) {
-      await addToFavourites(data[index].isFav, placeId, context);
-      myPlacesRequester.request();
+      // Optimistic: flip the heart in place; no list reload / loader.
+      final place = data[index];
+      final was = place.isFav;
+      place.isFav = !was;
+      myPlacesRequester.successState(List.of(data));
+      final ok = await addToFavourites(was, placeId, context);
+      if (!ok) {
+        place.isFav = was;
+        final current = myPlacesRequester.data;
+        if (current != null) myPlacesRequester.successState(List.of(current));
+      }
     } else {
       Utilities.showAuthDialog(context);
     }
   }
 
-  Future<void> addToFavourites(
-      bool isFav, int placeId, BuildContext context) async {
+  /// Returns true when the server accepted the change.
+  Future<bool> addToFavourites(bool isFav, int placeId, BuildContext context) async {
     bool isAuth = context.read<DeviceCubit>().state.model.auth;
-    if (isAuth) {
-      var params = AddToFavParams(placeId: placeId);
-      var data = await getIt<HomeRemoteDataSource>().favourite(params);
-      data.when(
-        isSuccess: (data) => AppSnackBar.showSimpleToast(
-            msg: isFav
-                ? Translate.of(context).itemDeletedFromFav
-                : Translate.of(context).itemAddedToFav,
-            type: ToastType.success),
-        isError: (error) => AppSnackBar.showSimpleToast(
-          msg: error.message,
-        ),
-      );
-    } else {
+    if (!isAuth) {
       Utilities.showAuthDialog(context);
+      return false;
     }
+    var data = await getIt<HomeRemoteDataSource>().favourite(AddToFavParams(placeId: placeId));
+    return data.when(
+      isSuccess: (_) {
+        AppSnackBar.showSimpleToast(
+          msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
+          type: ToastType.success,
+        );
+        return true;
+      },
+      isError: (error) {
+        AppSnackBar.showSimpleToast(msg: error.message);
+        return false;
+      },
+    );
   }
 
   void confirmDeletePlace(BuildContext context, int id) {

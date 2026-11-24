@@ -4119,6 +4119,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Sign in to save your favourite places and find them again quickly.`
+  String get fav_guest_msg {
+    return Intl.message(
+      'Sign in to save your favourite places and find them again quickly.',
+      name: 'fav_guest_msg',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Change password`
+  String get change_password_row {
+    return Intl.message(
+      'Change password',
+      name: 'change_password_row',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -98,11 +98,11 @@ class ImplHomeRemoteDataSource extends HomeRemoteDataSource {
       url: ApiNames.addToFavourite,
       responseType: ResType.type,
       requestMethod: RequestMethod.post,
-      showLoader: true,
+      // No loader: the heart updates instantly (optimistic) and reverts on error.
+      showLoader: false,
       isFormData: true,
       requestBody: params.toJson(),
     );
-    print("======>>>>> ${params.toJson()}");
     return GenericHttpImpl<bool>().call(model);
   }
 

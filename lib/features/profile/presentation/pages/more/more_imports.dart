@@ -1,3 +1,5 @@
+import 'package:flutter_tdd/features/profile/presentation/pages/settings/settings_imports.dart';
+import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:auto_route/auto_route.dart';

@@ -42,9 +42,9 @@ class AdsSliderWidget extends StatelessWidget {
         if (data.isEmpty) return const SizedBox.shrink();
         final colors = context.colors;
         return Padding(
-          padding: const EdgeInsets.only(top: 10),
+          padding: const EdgeInsets.only(top: 12),
           child: SizedBox(
-            height: height + 14,
+            height: height + 20,
             child: Swiper(
               itemCount: data.length,
               autoplay: data.length > 1,
@@ -66,7 +66,7 @@ class AdsSliderWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final ad = data[index];
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: Material(
                     color: colors.shimmerBase,
                     borderRadius: radius,

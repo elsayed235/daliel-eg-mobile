@@ -113,6 +113,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "category_label": MessageLookupByLibrary.simpleMessage("Category"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("Change password"),
+        "change_password_row":
+            MessageLookupByLibrary.simpleMessage("Change password"),
         "clear": MessageLookupByLibrary.simpleMessage("Clear"),
         "clear_all": MessageLookupByLibrary.simpleMessage("Clear all"),
         "comment": MessageLookupByLibrary.simpleMessage("Comment"),
@@ -218,6 +220,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "failureActions":
             MessageLookupByLibrary.simpleMessage("Failure Actions"),
         "faq_short": MessageLookupByLibrary.simpleMessage("FAQ"),
+        "fav_guest_msg": MessageLookupByLibrary.simpleMessage(
+            "Sign in to save your favourite places and find them again quickly."),
         "favourites": MessageLookupByLibrary.simpleMessage("Favourites"),
         "featured_places":
             MessageLookupByLibrary.simpleMessage("Featured places"),

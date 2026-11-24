@@ -16,6 +16,7 @@ class _MoreState extends State<More> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final t = Translate.of(context);
     return Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
@@ -23,12 +24,22 @@ class _MoreState extends State<More> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              child: Text(
-                Translate.of(context).account_section,
-                textAlign: TextAlign.center,
-                style: AppTextStyle.s18_w700(color: colors.ink),
+            // Centered title with the settings gear at the end.
+            SizedBox(
+              height: 56,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Text(t.account_section, style: AppTextStyle.s18_w700(color: colors.ink)),
+                  PositionedDirectional(
+                    end: 8,
+                    child: IconButton(
+                      tooltip: t.settings,
+                      onPressed: () => showSettingsSheet(context),
+                      icon: AppIcon(AppIcons.settings, size: 24, color: colors.ink),
+                    ),
+                  ),
+                ],
               ),
             ),
             MoreItemList(controller: controller),

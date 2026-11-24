@@ -207,19 +207,25 @@ class PlaceDetailsController {
     bool isAuth = context.read<DeviceCubit>().state.model.auth;
     if (isAuth) {
       var params = AddToFavParams(placeId: placeId);
+      // Optimistic: flip the heart now (no loader), put it back if the call fails.
+      void setFav(bool value) {
+        final model = getPlacesByIdRequester.data;
+        if (model == null) return;
+        model.isFav = value;
+        getPlacesByIdRequester.setSuccessState(model);
+      }
+
+      setFav(!isFav);
       var data = await getIt<HomeRemoteDataSource>().favourite(params);
       data.when(
-        isSuccess: (data) {
-          getPlacesByIdRequester.data?.isFav = !isFav;
-          getPlacesByIdRequester.setSuccessState(getPlacesByIdRequester.data!);
-          AppSnackBar.showSimpleToast(
-            msg: isFav
-                ? Translate.of(context).itemDeletedFromFav
-                : Translate.of(context).itemAddedToFav,
-            type: ToastType.success,
-          );
+        isSuccess: (_) => AppSnackBar.showSimpleToast(
+          msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
+          type: ToastType.success,
+        ),
+        isError: (error) {
+          setFav(isFav);
+          AppSnackBar.showSimpleToast(msg: error.message);
         },
-        isError: (error) => AppSnackBar.showSimpleToast(msg: error.message),
       );
     } else {
       Utilities.showAuthDialog(context);

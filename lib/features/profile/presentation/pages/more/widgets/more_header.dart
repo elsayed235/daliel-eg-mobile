@@ -1,6 +1,6 @@
 part of './more_w_imports.dart';
 
-/// Profile card (reference layout): photo, name and phone; tap = edit.
+/// Profile card: photo, name, phone and an edit pencil at the end.
 class MoreHeader extends StatelessWidget {
   final MoreController controller;
 
@@ -16,12 +16,13 @@ class MoreHeader extends StatelessWidget {
       (e) => e.isNotEmpty,
       orElse: () => '',
     );
+    void edit() => controller.getMoreItemRoot(context, MoreTabs.editProfile);
     return Material(
       color: colors.surface,
       borderRadius: BorderRadius.circular(AppRadius.lg),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        onTap: () => controller.getMoreItemRoot(context, MoreTabs.editProfile),
+        onTap: edit,
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Row(
@@ -47,6 +48,17 @@ class MoreHeader extends StatelessWidget {
                       ),
                     ],
                   ],
+                ),
+              ),
+              Semantics(
+                button: true,
+                label: t.editProfile,
+                child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: AppIcon(AppIcons.edit, size: 18, color: colors.primary),
                 ),
               ),
             ],

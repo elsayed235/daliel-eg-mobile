@@ -36,7 +36,7 @@ class HomeController {
 
   void initBottomNav(BuildContext context, TickerProvider ticker, int index) {
     tabController = TabController(
-      length: 4,
+      length: 5,
       vsync: ticker,
       initialIndex: index,
     );
@@ -76,6 +76,7 @@ class HomeController {
     return [
       MainScreen(controller: this),
       MapTab(controller: this),
+      FavPlacesTab(onBrowse: () => animateTabsPages(0)),
       const Offers(),
       const Profile(),
     ];
@@ -161,6 +162,10 @@ class HomeController {
           //   "icon": Res.shop,
           //   "title": "إعلاناتي",
           // },
+        {
+          "icon": AppIcons.heart,
+          "title": Translate.s.tab_favourites,
+        },
         {
           "icon": AppIcons.offer,
           "title": Translate.s.tab_offers,
