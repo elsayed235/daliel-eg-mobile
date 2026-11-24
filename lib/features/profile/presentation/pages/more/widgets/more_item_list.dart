@@ -10,19 +10,19 @@ class MoreItemList extends StatelessWidget {
     final t = Translate.of(context);
     return Expanded(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 140),
+        // The hero scrolls with the list. Favourites, my places and
+        // subscriptions live in the hero's quick tiles.
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
         children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 4, 14),
+            child: Text(t.account_section, style: AppTextStyle.s24_w700(color: context.colors.ink)),
+          ),
+          MoreHeader(controller: controller),
+          const SizedBox(height: 8),
           MoreGroup(
-            title: t.account_section,
+            title: t.more_options,
             children: [
-              MoreItemWidget(icon: AppIcons.heartFill, title: t.favourites, controller: controller, tab: MoreTabs.fav),
-              MoreItemWidget(icon: AppIcons.store, title: t.myPlaces, controller: controller, tab: MoreTabs.myPlaces),
-              MoreItemWidget(
-                icon: AppIcons.bell,
-                title: t.mySubscriptions,
-                controller: controller,
-                tab: MoreTabs.subscriptions,
-              ),
               MoreItemWidget(
                 icon: AppIcons.building,
                 title: t.myRealEstate,

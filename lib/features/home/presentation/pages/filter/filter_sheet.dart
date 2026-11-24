@@ -107,7 +107,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                     for (final cat in widget.cats)
                       _FilterChip(
                         label: cat.name ?? '',
-                        icon: CategoryIcons.forName(cat.name) ?? AppIcons.shapes,
+                        icon: CategoryIcons.artFor(cat.name) ?? AppIcons.shapes,
                         selected: draft.catId == cat.id,
                         onTap: () => _set(draft.copyWith(catId: () => cat.id, catName: () => cat.name)),
                       ),

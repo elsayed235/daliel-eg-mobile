@@ -9,26 +9,25 @@ class EditProfileButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Material(
-      color: colors.surface,
+      color: colors.primary,
       borderRadius: BorderRadius.circular(100),
       child: InkWell(
         borderRadius: BorderRadius.circular(100),
         onTap: () => controller.getMoreItemRoot(context, MoreTabs.editProfile),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 36),
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          constraints: const BoxConstraints(minHeight: 34),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
-            border: Border.all(color: colors.primaryLight),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AppIcon(AppIcons.edit, size: 16, color: colors.primaryDeep),
+              const AppIcon(AppIcons.edit, size: 15, color: Colors.white),
               const SizedBox(width: 6),
               Text(
                 Translate.of(context).editProfile,
-                style: AppTextStyle.s13_w500(color: colors.primaryDeep).copyWith(fontWeight: FontWeight.w600),
+                style: const AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),

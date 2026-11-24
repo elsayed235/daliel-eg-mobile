@@ -27,7 +27,6 @@ class _MoreState extends State<More> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            MoreHeader(controller: controller),
             MoreItemList(controller: controller),
           ],
         ),

@@ -432,7 +432,7 @@ class _MapCategoryChips extends StatelessWidget {
               final cat = cats[i - 1];
               return _Chip(
                 label: cat.name ?? '',
-                icon: CategoryIcons.forName(cat.name) ?? AppIcons.shapes,
+                icon: CategoryIcons.artFor(cat.name) ?? AppIcons.shapes,
                 selected: selected == cat.id,
                 onTap: () => onSelect(cat.id),
               );

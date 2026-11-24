@@ -36,12 +36,12 @@ class _OnboardingState extends State<Onboarding> {
     _PageSpec(
       hero: AppIcons.location,
       orbit: [
-        'assets/icons/categories/restaurant.svg',
-        'assets/icons/categories/health.svg',
-        'assets/icons/categories/bank.svg',
-        'assets/icons/categories/shopping.svg',
-        'assets/icons/categories/car.svg',
-        'assets/icons/categories/education.svg',
+        'assets/icons/categories_color/restaurant.svg',
+        'assets/icons/categories_color/health.svg',
+        'assets/icons/categories_color/bank.svg',
+        'assets/icons/categories_color/shopping.svg',
+        'assets/icons/categories_color/car.svg',
+        'assets/icons/categories_color/education.svg',
       ],
     ),
     _PageSpec(
@@ -50,7 +50,7 @@ class _OnboardingState extends State<Onboarding> {
     ),
     _PageSpec(
       hero: AppIcons.offer,
-      orbit: [AppIcons.tag, AppIcons.heartFill, AppIcons.starFill, 'assets/icons/categories/gift.svg', AppIcons.fire],
+      orbit: [AppIcons.tag, AppIcons.heartFill, AppIcons.starFill, 'assets/icons/categories_color/gift.svg', AppIcons.fire],
     ),
   ];
 
@@ -306,7 +306,7 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
                           ],
                         ),
                         alignment: Alignment.center,
-                        child: AppIcon(items[i], size: d * 0.46, color: colors.primary),
+                        child: AppIcon(items[i], size: d * (items[i].contains('categories_color') ? 0.56 : 0.46), color: colors.primary),
                       ),
                     );
                   }(),

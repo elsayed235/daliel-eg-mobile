@@ -119,6 +119,51 @@ class CategoryIcons {
     }
     return null;
   }
+
+  /// Two-tone colored graphic for [name] (own colour per category), or null.
+  static String? artFor(String? name) {
+    final line = forName(name);
+    if (line == null) return null;
+    return line.replaceFirst('/categories/', '/categories_color/');
+  }
+
+  /// Soft background tint that matches the category graphic.
+  static Color? tintFor(String? name) {
+    final line = forName(name);
+    if (line == null) return null;
+    final key = line.split('/').last.replaceAll('.svg', '');
+    return _tints[key];
+  }
+
+  static const _tints = <String, Color>{
+    'bank': Color(0xFFDBEAFE),
+    'restaurant': Color(0xFFFFEDD5),
+    'car': Color(0xFFCCFBF1),
+    'mosque': Color(0xFFDCFCE7),
+    'government': Color(0xFFE0E7FF),
+    'entertainment': Color(0xFFF3E8FF),
+    'health': Color(0xFFFFE4E6),
+    'hotel': Color(0xFFE0F2FE),
+    'company': Color(0xFFE2E8F0),
+    'education': Color(0xFFE0E7FF),
+    'grocery': Color(0xFFECFCCB),
+    'furniture': Color(0xFFFEF3C7),
+    'sport': Color(0xFFFFEDD5),
+    'bakery': Color(0xFFFEF3C7),
+    'gift': Color(0xFFFCE7F3),
+    'delivery': Color(0xFFCCFBF1),
+    'wedding': Color(0xFFFFE4E6),
+    'law': Color(0xFFE2E8F0),
+    'craftsman': Color(0xFFFEF9C3),
+    'quran': Color(0xFFDCFCE7),
+    'optics': Color(0xFFCFFAFE),
+    'real-estate': Color(0xFFDBEAFE),
+    'plant': Color(0xFFDCFCE7),
+    'freelance': Color(0xFFEDE9FE),
+    'shopping': Color(0xFFFAE8FF),
+    'jobs': Color(0xFFFEF3C7),
+    'home-business': Color(0xFFFFEDD5),
+  };
 }
 
 /// Drop-in replacement for [Icon] that draws one of [AppIcons].
@@ -139,7 +184,8 @@ class AppIcon extends StatelessWidget {
       asset,
       width: s,
       height: s,
-      colorFilter: ColorFilter.mode(c, BlendMode.srcIn),
+      // Colored category graphics keep their own colours.
+      colorFilter: asset.contains('/categories_color/') ? null : ColorFilter.mode(c, BlendMode.srcIn),
       semanticsLabel: semanticLabel,
       excludeFromSemantics: semanticLabel == null,
     );
@@ -149,5 +195,36 @@ class AppIcon extends StatelessWidget {
     // Like Icon: keep the glyph at [s] and centred even when the parent
     // forces a bigger box (e.g. a fixed-size Container).
     return SizedBox(width: s, height: s, child: Center(child: SizedBox(width: s, height: s, child: icon)));
+  }
+}
+
+/// A category's colored graphic in its tinted disc (falls back to the line
+/// icon in the brand colour, or [fallback], when the name isn't known).
+class CategoryArt extends StatelessWidget {
+  final String? name;
+  final double size;
+  final bool disc;
+  final Widget? fallback;
+
+  const CategoryArt({super.key, required this.name, this.size = 40, this.disc = true, this.fallback});
+
+  @override
+  Widget build(BuildContext context) {
+    final art = CategoryIcons.artFor(name);
+    final tint = CategoryIcons.tintFor(name);
+    final Widget glyph = art != null
+        ? SvgPicture.asset(art, width: size * 0.6, height: size * 0.6)
+        : (fallback ?? AppIcon(AppIcons.shapes, size: size * 0.5, color: Theme.of(context).colorScheme.primary));
+    if (!disc) return SizedBox(width: size, height: size, child: Center(child: glyph));
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: tint ?? Theme.of(context).colorScheme.primaryContainer,
+        shape: BoxShape.circle,
+      ),
+      alignment: Alignment.center,
+      child: glyph,
+    );
   }
 }

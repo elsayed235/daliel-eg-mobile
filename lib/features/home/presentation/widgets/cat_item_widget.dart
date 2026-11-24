@@ -31,14 +31,14 @@ class CatItemWidget extends StatelessWidget {
             height: 64,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: colors.surface,
+              color: CategoryIcons.tintFor(cat.name) ?? colors.surface,
               borderRadius: BorderRadius.circular(AppRadius.lg),
               border: Border.all(color: colors.borderColor),
             ),
             child: isLocalImg
                 ? SvgPicture.asset(cat.img ?? Res.logo, width: 36, height: 36)
-                : CategoryIcons.forName(cat.name) != null
-                    ? AppIcon(CategoryIcons.forName(cat.name)!, size: 28, color: colors.primary)
+                : CategoryIcons.artFor(cat.name) != null
+                    ? SvgPicture.asset(CategoryIcons.artFor(cat.name)!, width: 34, height: 34)
                     : CachedImage(
                     width: 38,
                     height: 38,

@@ -46,13 +46,13 @@ class CategoriesSectionWidget extends StatelessWidget {
                     );
                   }
                   final cat = data[index - 1];
-                  final local = CategoryIcons.forName(cat.name);
+                  final art = CategoryIcons.artFor(cat.name);
                   return _CategoryChip(
                     label: cat.name ?? "",
-                    // Brand SVG icon when we have one for this category, else the
-                    // uploaded image.
-                    icon: local != null
-                        ? AppIcon(local, size: 19, color: context.colors.primary)
+                    discColor: CategoryIcons.tintFor(cat.name),
+                    // Colored category graphic when we have one, else the uploaded image.
+                    icon: art != null
+                        ? SvgPicture.asset(art, width: 22, height: 22)
                         : CachedImage(
                       width: 22,
                       height: 22,
@@ -97,9 +97,10 @@ class _CategoryChip extends StatelessWidget {
   final String label;
   final Widget icon;
   final bool selected;
+  final Color? discColor;
   final VoidCallback onTap;
 
-  const _CategoryChip({required this.label, required this.icon, required this.onTap, this.selected = false});
+  const _CategoryChip({required this.label, required this.icon, required this.onTap, this.selected = false, this.discColor});
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +123,7 @@ class _CategoryChip extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? Colors.white.withOpacity(0.12) : colors.primarySoft,
+                color: selected ? Colors.white.withOpacity(0.12) : (discColor ?? colors.primarySoft),
                 shape: BoxShape.circle,
               ),
               child: icon,
