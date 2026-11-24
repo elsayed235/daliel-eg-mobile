@@ -168,13 +168,9 @@ class PlaceDetailsHeader extends StatelessWidget {
     return 2 * r * math.asin(math.sqrt(a));
   }
 
-  /// "12:00 ص - 12:00 ص" (same open and close) means open all day.
   static String _hoursText(BuildContext context, String? time) {
-    final s = (time ?? '').trim();
-    if (s.isEmpty) return "—";
-    final parts = s.split('-').map((e) => e.trim()).toList();
-    if (parts.length == 2 && parts[0] == parts[1]) return Translate.of(context).open_24h;
-    return s;
+    final s = formatPlaceHours(context, time);
+    return s.isEmpty ? "—" : s;
   }
 
   Widget _dot(Color c) => Container(

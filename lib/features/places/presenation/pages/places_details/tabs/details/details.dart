@@ -59,7 +59,7 @@ class Details extends StatelessWidget {
                   _InfoTile(
                     icon: AppIcons.clock,
                     title: Translate.of(context).working_hours,
-                    value: time,
+                    value: formatPlaceHours(context, time),
                   ),
                 for (final p in phones)
                   _InfoTile(
