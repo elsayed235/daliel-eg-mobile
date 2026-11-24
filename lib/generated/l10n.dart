@@ -3530,6 +3530,16 @@ class S {
     );
   }
 
+  /// `Favourites`
+  String get tab_favourites {
+    return Intl.message(
+      'Favourites',
+      name: 'tab_favourites',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Map`
   String get tab_map {
     return Intl.message(

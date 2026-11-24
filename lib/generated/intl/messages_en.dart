@@ -542,6 +542,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "support": MessageLookupByLibrary.simpleMessage("Support"),
         "support_section":
             MessageLookupByLibrary.simpleMessage("Support & security"),
+        "tab_favourites": MessageLookupByLibrary.simpleMessage("Favourites"),
         "tab_home": MessageLookupByLibrary.simpleMessage("Home"),
         "tab_login": MessageLookupByLibrary.simpleMessage("Sign in"),
         "tab_map": MessageLookupByLibrary.simpleMessage("Map"),
