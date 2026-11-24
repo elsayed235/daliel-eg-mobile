@@ -37,6 +37,9 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             builder: (context, value) {
               return Scaffold(
                 extendBody: true,
+                // The floating bar stays put (the keyboard covers it) instead of
+                // riding above the keyboard; inner screens resize themselves.
+                resizeToAvoidBottomInset: false,
                 // Fade-through between tabs. TabBarView.animateTo slid through
                 // every tab in between (e.g. Home → Profile passed 2 screens).
                 body: FadeIndexedStack(
