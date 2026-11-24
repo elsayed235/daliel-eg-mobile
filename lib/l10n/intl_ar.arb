@@ -351,6 +351,8 @@
   "tab_home": "الرئيسية",
   "tab_favourites": "المفضلة",
   "tab_map": "الخريطة",
+  "map_view_satellite": "عرض القمر الصناعي",
+  "map_view_normal": "الخريطة العادية",
   "tab_offers": "العروض",
   "tab_profile": "حسابي",
   "tab_login": "تسجيل الدخول",

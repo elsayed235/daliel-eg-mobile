@@ -71,11 +71,11 @@ class MoreGroup extends StatelessWidget {
       children: [
         if (title != null)
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 14, 4, 8),
             child: Text(title!, style: AppTextStyle.s14_w400(color: colors.textColor)),
           )
         else
-          const SizedBox(height: 20),
+          const SizedBox(height: 14),
         Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(AppRadius.lg)),

@@ -351,6 +351,8 @@
   "tab_home": "Home",
   "tab_favourites": "Favourites",
   "tab_map": "Map",
+  "map_view_satellite": "Satellite view",
+  "map_view_normal": "Standard map",
   "tab_offers": "Offers",
   "tab_profile": "Profile",
   "tab_login": "Sign in",

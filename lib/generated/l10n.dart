@@ -3550,6 +3550,26 @@ class S {
     );
   }
 
+  /// `Satellite view`
+  String get map_view_satellite {
+    return Intl.message(
+      'Satellite view',
+      name: 'map_view_satellite',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Standard map`
+  String get map_view_normal {
+    return Intl.message(
+      'Standard map',
+      name: 'map_view_normal',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Offers`
   String get tab_offers {
     return Intl.message(

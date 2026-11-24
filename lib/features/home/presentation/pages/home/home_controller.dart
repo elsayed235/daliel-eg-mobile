@@ -83,6 +83,11 @@ class HomeController {
   }
 
   Future<bool> onBackPressed(BuildContext context) async {
+    // Any other tab: back goes to Home first, then the double-tap-to-exit.
+    if (homeTabsObs.getValue() != 0) {
+      animateTabsPages(0);
+      return false;
+    }
     DateTime now = DateTime.now();
     if (conTime == null || now.difference(conTime!) > const Duration(seconds: 2)) {
       conTime = now;

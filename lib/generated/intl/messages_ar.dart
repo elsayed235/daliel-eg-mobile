@@ -302,6 +302,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("من فضلك ادخل البريد صحيحا"),
         "map": MessageLookupByLibrary.simpleMessage("الخريطة"),
+        "map_view_normal":
+            MessageLookupByLibrary.simpleMessage("الخريطة العادية"),
+        "map_view_satellite":
+            MessageLookupByLibrary.simpleMessage("عرض القمر الصناعي"),
         "meter_short": MessageLookupByLibrary.simpleMessage("م"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
         "more_options": MessageLookupByLibrary.simpleMessage("خيارات أكتر"),

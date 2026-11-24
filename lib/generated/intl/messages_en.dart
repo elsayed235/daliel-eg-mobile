@@ -308,6 +308,9 @@ class MessageLookup extends MessageLookupByLibrary {
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
         "map": MessageLookupByLibrary.simpleMessage("Map"),
+        "map_view_normal": MessageLookupByLibrary.simpleMessage("Standard map"),
+        "map_view_satellite":
+            MessageLookupByLibrary.simpleMessage("Satellite view"),
         "meter_short": MessageLookupByLibrary.simpleMessage("m"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("Mobile Number"),
         "more_options": MessageLookupByLibrary.simpleMessage("More options"),

@@ -55,6 +55,7 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
   final Set<String> _drawing = {};
   int? _catId;
   int _selected = 0;
+  bool _satellite = false;
 
   /// The map fades in only after its style is applied, so the first tiles
   /// never show default (or stale cached) colours.
@@ -231,6 +232,7 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                   child: GoogleMap(
                     initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 14.5),
                     style: ExploreMapStyle.json,
+                    mapType: _satellite ? MapType.hybrid : MapType.normal,
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
                     zoomControlsEnabled: false,
@@ -280,6 +282,20 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                         onSelect: _setCategory,
                       ),
                     ],
+                  ),
+                ),
+                // ---- map view switch (standard <-> satellite)
+                PositionedDirectional(
+                  start: 16,
+                  bottom: bottomInset + _cardHeight + 16,
+                  child: _RoundButton(
+                    icon: AppIcons.layers,
+                    active: _satellite,
+                    label: Translate.of(context).map_view_satellite,
+                    onTap: () {
+                      HapticFeedback.selectionClick();
+                      setState(() => _satellite = !_satellite);
+                    },
                   ),
                 ),
                 // ---- bottom: carousel / skeleton / empty / error
@@ -367,8 +383,9 @@ class _RoundButton extends StatelessWidget {
   final String icon;
   final String label;
   final VoidCallback onTap;
+  final bool active;
 
-  const _RoundButton({required this.icon, required this.label, required this.onTap});
+  const _RoundButton({required this.icon, required this.label, required this.onTap, this.active = false});
 
   @override
   Widget build(BuildContext context) {
@@ -377,22 +394,23 @@ class _RoundButton extends StatelessWidget {
       button: true,
       label: label,
       child: Material(
-        color: colors.surface,
+        color: Colors.transparent,
         shape: const CircleBorder(),
-        elevation: 0,
-        shadowColor: Colors.transparent,
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap,
-          child: Container(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
             width: 50,
             height: 50,
             decoration: BoxDecoration(
+              color: active ? colors.primary : colors.surface,
               shape: BoxShape.circle,
               boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 4))],
             ),
             alignment: Alignment.center,
-            child: AppIcon(icon, size: 22, color: colors.ink),
+            child: AppIcon(icon, size: 22, color: active ? Colors.white : colors.ink),
           ),
         ),
       ),

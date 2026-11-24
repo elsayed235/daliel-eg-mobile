@@ -39,7 +39,7 @@ class _MoreState extends State<More> {
                     child: IconButton(
                       tooltip: t.settings,
                       onPressed: () => showSettingsSheet(context),
-                      icon: AppIcon(AppIcons.settings, size: 24, color: colors.ink),
+                      icon: const AppIcon(AppIcons.settings, size: 21, color: Color(0xFF2F6FE0)),
                     ),
                   ),
                 ],
