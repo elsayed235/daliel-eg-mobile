@@ -28,8 +28,8 @@ class RecommendedPlaceSection extends StatelessWidget {
   }
 
   static const int _carouselCount = 5;
-  /// Card (8 + 200 tiles + ~68 title row + 8) + 16 bottom for the shadow.
-  static const double _cardHeight = 304;
+  /// Card (10 + 62 + 8 + 58 + 8 + 38 + 10 = 194) + 16 bottom for the shadow.
+  static const double _cardHeight = 212;
 
   void _openAll(BuildContext context, List<PlaceModel> ranked) {
     Navigator.of(context).push(
@@ -86,7 +86,7 @@ class RecommendedPlaceSection extends StatelessWidget {
           SectionHeader(title: Translate.of(context).recommended_for_you),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: BaseShimmerWidget(child: SkeletonBox(width: double.infinity, height: 300, radius: AppRadius.xl)),
+            child: BaseShimmerWidget(child: SkeletonBox(width: double.infinity, height: 194, radius: AppRadius.xl)),
           ),
         ],
       ),
@@ -101,7 +101,8 @@ class _RecommendedCard extends StatelessWidget {
 
   const _RecommendedCard({required this.place, required this.onRecallData});
 
-  static const double _tilesHeight = 200;
+  static const double _sideWidth = 132;
+  static const double _photoHeight = 118;
 
   Future<void> _open(BuildContext context) async {
     if (place.id == null) return;
@@ -117,74 +118,68 @@ class _RecommendedCard extends StatelessWidget {
       onTap: () => _open(context),
       semanticLabel: place.name,
       child: Container(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(AppRadius.xl),
           boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6))],
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: _tilesHeight,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+            // Photo + name.
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(flex: 6, child: _Photo(place: place)),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    flex: 4,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: _StatsTile(place: place)),
-                        const SizedBox(height: 8),
-                        Expanded(child: _MiniMap(place: place)),
-                      ],
+                  SizedBox(height: _photoHeight, child: _Photo(place: place)),
+                  const SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 4),
+                    child: Text(
+                      place.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyle.s16_w700(color: colors.ink).copyWith(height: 1.3),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 4),
+                    child: Text(
+                      [place.subCatName ?? place.catName ?? '', address].where((e) => e.isNotEmpty).join(" · "),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyle.s12_w500(color: colors.textColor).copyWith(height: 1.3),
                     ),
                   ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(8, 12, 4, 4),
-              child: Row(
+            const SizedBox(width: 10),
+            // Stats, mini map, open button.
+            SizedBox(
+              width: _sideWidth,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          place.name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.s18_w700(color: colors.ink).copyWith(height: 1.3),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          [place.subCatName ?? place.catName ?? '', address].where((e) => e.isNotEmpty).join(" · "),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.s13_w500(color: colors.textColor).copyWith(height: 1.3),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Semantics(
-                    button: true,
-                    label: Translate.of(context).open_place,
-                    child: Container(
-                      width: 42,
-                      height: 42,
-                      decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
-                      child: AppIcon(
-                        AppIcons.arrowUpForward,
-                        color: Colors.white,
-                        size: 19,
+                  SizedBox(height: 62, child: _StatsTile(place: place)),
+                  const SizedBox(height: 8),
+                  SizedBox(height: 58, child: _MiniMap(place: place)),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Semantics(
+                      button: true,
+                      label: Translate.of(context).open_place,
+                      child: Container(
+                        width: 38,
+                        height: 38,
+                        decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+                        alignment: Alignment.center,
+                        child: const AppIcon(AppIcons.arrowUpForward, color: Colors.white, size: 17),
                       ),
                     ),
                   ),
@@ -193,56 +188,6 @@ class _RecommendedCard extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Photo extends StatelessWidget {
-  final PlaceModel place;
-
-  const _Photo({required this.place});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.lg),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          CachedImage(
-            zoomImage: false,
-            haveRadius: false,
-            url: place.img ?? '',
-            fit: BoxFit.cover,
-            height: _RecommendedCard._tilesHeight,
-            bgColor: colors.primarySoft,
-            placeHolder: AppIcon(AppIcons.store, size: 48, color: colors.primary.withOpacity(0.45)),
-          ),
-          PositionedDirectional(
-            top: 10,
-            start: 10,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: colors.surface,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppIcon(AppIcons.eye, size: 15, color: colors.primary),
-                  const SizedBox(width: 4),
-                  Text(
-                    PlaceLocationNameWidget.compact(place.countView),
-                    style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.2),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -268,7 +213,7 @@ class _StatsTile extends StatelessWidget {
     final rate = (place.rate ?? 0).toDouble();
     final white = Colors.white.withOpacity(0.85);
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
         color: colors.primary,
         borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -283,8 +228,8 @@ class _StatsTile extends StatelessWidget {
               labelColor: white,
             ),
           ),
-          Container(width: 1, height: 36, color: Colors.white.withOpacity(0.3)),
-          const SizedBox(width: 10),
+          Container(width: 1, height: 30, color: Colors.white.withOpacity(0.35)),
+          const SizedBox(width: 8),
           Expanded(
             child: _Stat(
               label: Translate.of(context).rating,
@@ -321,7 +266,7 @@ class _Stat extends StatelessWidget {
           child: Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: value, style: const AppTextStyle.s24_w700(color: Colors.white)),
+                TextSpan(text: value, style: const AppTextStyle.s18_w700(color: Colors.white)),
                 if (unit.isNotEmpty)
                   TextSpan(text: " $unit", style: const AppTextStyle.s12_w600(color: Colors.white)),
               ],
@@ -396,6 +341,58 @@ class RecommendedPlacesPage extends StatelessWidget {
         itemCount: places.length,
         separatorBuilder: (_, __) => const SizedBox(height: 16),
         itemBuilder: (context, index) => _RecommendedCard(place: places[index], onRecallData: onRecallData),
+      ),
+    );
+  }
+}
+
+/// Place photo (or branded placeholder) with a views badge.
+class _Photo extends StatelessWidget {
+  final PlaceModel place;
+
+  const _Photo({required this.place});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CachedImage(
+            zoomImage: false,
+            haveRadius: false,
+            url: place.img ?? '',
+            fit: BoxFit.cover,
+            height: _RecommendedCard._photoHeight,
+            bgColor: colors.primarySoft,
+            placeHolder: AppIcon(AppIcons.store, size: 40, color: colors.primary.withOpacity(0.45)),
+          ),
+          PositionedDirectional(
+            top: 8,
+            end: 8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+                boxShadow: const [BoxShadow(color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 2))],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    PlaceLocationNameWidget.compact(place.countView),
+                    style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.2),
+                  ),
+                  const SizedBox(width: 4),
+                  AppIcon(AppIcons.eye, size: 14, color: colors.primary),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

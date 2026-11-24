@@ -17,13 +17,19 @@ abstract class AppColors {
   static const Color snackBarRedError = Color(0xFFDC2626);
   static const Color snackBarYellowAlert = Color(0xFFF59E0B);
 
-  static AppColors get noContextInstance =>
-      getIt.get<GlobalContext>().context().read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark
-          ? _dark
-          : _light;
+  /// Colours for the theme that is actually showing (light, dark or the
+  /// system choice). Reading Theme.of also makes widgets rebuild when the
+  /// mode changes; the old version read a cubit without listening and
+  /// ignored "system".
+  static AppColors get noContextInstance {
+    final ctx = getIt.get<GlobalContext>().maybeContext();
+    if (ctx == null) return _light;
+    return Theme.of(ctx).brightness == Brightness.dark ? _dark : _light;
+  }
 
-  static AppColors of(BuildContext context) =>
-      context.read<DeviceCubit>().state.model.themeMode == AdaptiveThemeMode.dark ? _dark : _light;
+  static AppColors of(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? _dark : _light;
+
+  static bool isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
   Color get primary;
 

@@ -18,66 +18,68 @@ class AddBusinessBanner extends StatelessWidget {
       }
     }
 
+    // White card: copy + orange pill on one side, a thin orange divider and
+    // the shop illustration on the other (from the mockup).
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
       child: PressableScale(
         onTap: onTap,
         semanticLabel: Translate.of(context).add_business_cta,
         child: Container(
-          clipBehavior: Clip.antiAlias,
+          padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
           decoration: BoxDecoration(
-            // Solid dark card (no gradient) – matches the dark nav bar.
             borderRadius: BorderRadius.circular(AppRadius.xl),
-            color: colors.inverseSurface,
+            color: colors.surface,
+            boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6))],
           ),
-          child: Stack(
-            children: [
-              PositionedDirectional(
-                end: -10,
-                bottom: -14,
-                child: AppIcon(AppIcons.store, size: 96, color: Colors.white.withOpacity(0.07)),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      Translate.of(context).add_business_title,
-                      style: const AppTextStyle.s18_w700(color: Colors.white).copyWith(height: 1.3),
-                    ),
-                    const SizedBox(height: 4),
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 72),
-                      child: Text(
+          child: IntrinsicHeight(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        Translate.of(context).add_business_title,
+                        style: AppTextStyle.s18_w700(color: colors.ink).copyWith(height: 1.3),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
                         Translate.of(context).add_business_desc,
-                        style: AppTextStyle.s13_w500(color: Colors.white.withOpacity(0.92))
+                        style: AppTextStyle.s13_w500(color: colors.textColor)
                             .copyWith(fontWeight: FontWeight.w400, height: 1.5),
                       ),
-                    ),
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: colors.primary,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+                        decoration: BoxDecoration(
+                          color: colors.primary,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const AppIcon(AppIcons.storeAdd, size: 18, color: Colors.white),
+                            const SizedBox(width: 6),
+                            Text(
+                              Translate.of(context).add_business_cta,
+                              style: const AppTextStyle.s14_w700(color: Colors.white).copyWith(height: 1.2),
+                            ),
+                          ],
+                        ),
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const AppIcon(AppIcons.storeAdd, size: 18, color: Colors.white),
-                          const SizedBox(width: 6),
-                          Text(
-                            Translate.of(context).add_business_cta,
-                            style: const AppTextStyle.s14_w700(color: Colors.white).copyWith(height: 1.2),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                Container(
+                  width: 1.5,
+                  margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  color: colors.primary,
+                ),
+                const AppIcon('assets/icons/categories_color/store-front.svg', size: 76),
+              ],
+            ),
           ),
         ),
       ),

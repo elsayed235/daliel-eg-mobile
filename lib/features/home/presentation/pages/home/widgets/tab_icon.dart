@@ -1,5 +1,6 @@
 part of "home_w_imports.dart";
 
+/// One bottom-bar tab: icon over label; orange and bold when active.
 class BuildTabIcon extends StatelessWidget {
   final int index;
   final bool active;
@@ -20,8 +21,7 @@ class BuildTabIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final title = data["title"] as String;
-    final iconColor = active ? Colors.white : colors.onInverseSurface.withOpacity(0.6);
-    final icon = data["icon"];
+    final color = active ? colors.primary : colors.textColor;
     return Semantics(
       selected: active,
       button: true,
@@ -29,41 +29,26 @@ class BuildTabIcon extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutQuint,
-          margin: const EdgeInsets.symmetric(horizontal: 2),
-          decoration: BoxDecoration(
-            color: active ? colors.primary : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-          ),
-          child: Row(
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              icon is IconData
-                  ? Icon(icon, size: 22, color: iconColor)
-                  : SvgPicture.asset(
-                      icon as String,
-                      height: 22,
-                      colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-                    ),
-              // Label only on the active tab.
-              Flexible(
-                child: AnimatedSize(
-                  duration: const Duration(milliseconds: 320),
-                  curve: Curves.easeOutQuint,
-                  child: active
-                      ? Padding(
-                          padding: const EdgeInsetsDirectional.only(start: 6),
-                          child: Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyle.s13_w500(color: Colors.white).copyWith(height: 1.2, fontWeight: FontWeight.w600),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: active ? 1 : 0),
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutBack,
+                builder: (context, v, child) => Transform.scale(scale: 1 + v * 0.08, child: child),
+                child: AppIcon(data["icon"] as String, size: 24, color: color),
+              ),
+              const SizedBox(height: 4),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 200),
+                style: AppTextStyle.s12_w600(color: color).copyWith(
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  height: 1.2,
                 ),
+                child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
             ],
           ),

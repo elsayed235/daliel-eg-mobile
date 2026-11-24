@@ -87,7 +87,8 @@ class _OnboardingState extends State<Onboarding> {
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      value: (Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent),
       child: Scaffold(
         backgroundColor: colors.background,
         body: Column(

@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
 import 'package:flutter_tdd/core/helpers/global_notification.dart';
@@ -32,9 +33,15 @@ void main() async {
   getIt.registerSingleton(AppRouter());
   await configureDependencies();
   getIt<GlobalNotification>().setupNotification();
+  // Restore the appearance chosen in settings (light / dark / system).
+  final savedThemeMode = await AdaptiveTheme.getThemeMode();
   runApp(
     BlocProvider(
-      create: (BuildContext context) => DeviceCubit(),
+      create: (BuildContext context) {
+        final cubit = DeviceCubit();
+        if (savedThemeMode != null) cubit.updateThemeMode(savedThemeMode);
+        return cubit;
+      },
       child: Phoenix(
         child: const MyApp(),
       ),

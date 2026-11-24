@@ -3469,6 +3469,106 @@ class S {
       args: [],
     );
   }
+
+  /// `Appearance`
+  String get appearance {
+    return Intl.message(
+      'Appearance',
+      name: 'appearance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Light`
+  String get theme_light {
+    return Intl.message(
+      'Light',
+      name: 'theme_light',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dark`
+  String get theme_dark {
+    return Intl.message(
+      'Dark',
+      name: 'theme_dark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Automatic`
+  String get theme_system {
+    return Intl.message(
+      'Automatic',
+      name: 'theme_system',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Follows your phone`
+  String get theme_system_hint {
+    return Intl.message(
+      'Follows your phone',
+      name: 'theme_system_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Home`
+  String get tab_home {
+    return Intl.message(
+      'Home',
+      name: 'tab_home',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Map`
+  String get tab_map {
+    return Intl.message(
+      'Map',
+      name: 'tab_map',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offers`
+  String get tab_offers {
+    return Intl.message(
+      'Offers',
+      name: 'tab_offers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Profile`
+  String get tab_profile {
+    return Intl.message(
+      'Profile',
+      name: 'tab_profile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in`
+  String get tab_login {
+    return Intl.message(
+      'Sign in',
+      name: 'tab_login',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

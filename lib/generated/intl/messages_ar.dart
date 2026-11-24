@@ -63,6 +63,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appSort": MessageLookupByLibrary.simpleMessage("الرئيسيه"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
+        "appearance": MessageLookupByLibrary.simpleMessage("المظهر"),
         "apply_filter": MessageLookupByLibrary.simpleMessage("تطبيق"),
         "ar": MessageLookupByLibrary.simpleMessage("العربية"),
         "areYouSure": MessageLookupByLibrary.simpleMessage("هل انت متاكد ؟"),
@@ -471,8 +472,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "support": MessageLookupByLibrary.simpleMessage("الدعم"),
         "support_section":
             MessageLookupByLibrary.simpleMessage("الدعم والأمان"),
+        "tab_home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
+        "tab_login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "tab_map": MessageLookupByLibrary.simpleMessage("الخريطة"),
+        "tab_offers": MessageLookupByLibrary.simpleMessage("العروض"),
+        "tab_profile": MessageLookupByLibrary.simpleMessage("حسابي"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("إضغط مره أخري للخروج"),
+        "theme_dark": MessageLookupByLibrary.simpleMessage("داكن"),
+        "theme_light": MessageLookupByLibrary.simpleMessage("فاتح"),
+        "theme_system": MessageLookupByLibrary.simpleMessage("تلقائي"),
+        "theme_system_hint":
+            MessageLookupByLibrary.simpleMessage("زي إعدادات الموبايل"),
         "to": MessageLookupByLibrary.simpleMessage("الى"),
         "top_rating": MessageLookupByLibrary.simpleMessage("أعلى 20 مكان"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("حاول مجددا"),

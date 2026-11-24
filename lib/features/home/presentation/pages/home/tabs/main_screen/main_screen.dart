@@ -43,7 +43,8 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
     return BlocListener<CurrentLocCubit, CurrentLocState>(
       listener: _onLocationChanged,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+        value: (Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent),
         child: Scaffold(
           backgroundColor: colors.background,
           body: ObsValueConsumer<MainScreenViews>(

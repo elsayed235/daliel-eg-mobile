@@ -1,13 +1,13 @@
 part of 'home_w_imports.dart';
 
-/// Floating pill bottom bar: a dark capsule over the content; the active tab
-/// expands into an orange pill with icon + label, the others are icon-only.
+/// Floating white bottom bar: every tab shows its icon and label; the active
+/// one turns orange with a short underline that slides between tabs.
 class BuildHomePersistent extends StatelessWidget {
   final HomeController controller;
 
   const BuildHomePersistent({super.key, required this.controller});
 
-  static const double barHeight = 64;
+  static const double barHeight = 70;
 
   /// Space screens should leave at the bottom so content can scroll clear of
   /// the floating bar.
@@ -21,59 +21,60 @@ class BuildHomePersistent extends StatelessWidget {
     // Float clear of the gesture bar / screen corners.
     final bottom = MediaQuery.viewPaddingOf(context).bottom;
     return Padding(
-      padding: EdgeInsets.fromLTRB(0, 0, 0, bottom + 16),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: ObsValueConsumer<int>(
-          observable: controller.homeTabsObs,
-          builder: (context, value) {
-            return Container(
-              height: barHeight,
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: colors.inverseSurface,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.18), blurRadius: 24, offset: const Offset(0, 10)),
-                ],
-              ),
-              // Tab widths animate (the active one gets more room for its label)
-              // together with the pill, instead of jumping between layouts.
-              child: LayoutBuilder(builder: (context, box) {
-                const activeFlex = 5.0, idleFlex = 3.0;
-                final unit = box.maxWidth / (activeFlex + idleFlex * (tabs.length - 1));
-                var start = 0.0;
-                return Stack(children: [
-                  for (var i = 0; i < tabs.length; i++)
-                    () {
-                      final w = unit * (i == value ? activeFlex : idleFlex);
-                      final s = start;
-                      start += w;
-                      return AnimatedPositionedDirectional(
-                      key: ValueKey('nav-$i'),
-                      duration: const Duration(milliseconds: 320),
-                      curve: Curves.easeOutQuint,
-                      start: s,
-                      width: w,
-                      top: 0,
-                      bottom: 0,
-                      child: BuildTabIcon(
-                        index: i,
-                        active: i == value,
-                        isFist: i == 0,
-                        data: tabs[i],
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          controller.animateTabsPages(i);
-                        },
+      padding: EdgeInsets.fromLTRB(16, 0, 16, bottom + 14),
+      child: ObsValueConsumer<int>(
+        observable: controller.homeTabsObs,
+        builder: (context, value) {
+          return Container(
+            height: barHeight,
+            decoration: BoxDecoration(
+              color: colors.surface,
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 28, offset: const Offset(0, 10)),
+              ],
+            ),
+            child: LayoutBuilder(builder: (context, box) {
+              final w = box.maxWidth / tabs.length;
+              return Stack(
+                children: [
+                  // Sliding underline under the active label.
+                  AnimatedPositionedDirectional(
+                    duration: const Duration(milliseconds: 320),
+                    curve: Curves.easeOutQuint,
+                    start: w * value + (w - 30) / 2,
+                    bottom: 9,
+                    child: Container(
+                      width: 30,
+                      height: 3,
+                      decoration: BoxDecoration(
+                        color: colors.primary,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
-                    );
-                    }(),
-                ]);
-              }),
-            );
-          },
-        ),
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      for (var i = 0; i < tabs.length; i++)
+                        Expanded(
+                          child: BuildTabIcon(
+                            index: i,
+                            active: i == value,
+                            isFist: i == 0,
+                            data: tabs[i],
+                            onTap: () {
+                              HapticFeedback.selectionClick();
+                              controller.animateTabsPages(i);
+                            },
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              );
+            }),
+          );
+        },
       ),
     );
   }

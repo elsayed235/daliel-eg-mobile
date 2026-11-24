@@ -342,5 +342,15 @@
   "onb_desc_3": "Deals from places in your city, and save your favourites to find them again.",
   "skip": "Skip",
   "next": "Next",
-  "get_started": "Get started"
+  "get_started": "Get started",
+  "appearance": "Appearance",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+  "theme_system": "Automatic",
+  "theme_system_hint": "Follows your phone",
+  "tab_home": "Home",
+  "tab_map": "Map",
+  "tab_offers": "Offers",
+  "tab_profile": "Profile",
+  "tab_login": "Sign in"
 }

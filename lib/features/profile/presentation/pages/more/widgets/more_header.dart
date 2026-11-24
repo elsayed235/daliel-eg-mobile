@@ -1,6 +1,6 @@
 part of './more_w_imports.dart';
 
-/// Profile hero: dark card with soft orange circles, a large avatar (edit
+/// Profile hero: white card with overlapping orange rings, a large avatar (edit
 /// badge), name and phone, an edit pill, and three quick tiles for the most
 /// used account sections.
 class MoreHeader extends StatelessWidget {
@@ -18,14 +18,14 @@ class MoreHeader extends StatelessWidget {
       (e) => e.isNotEmpty,
       orElse: () => '',
     );
-    final onDark = colors.onInverseSurface;
+    final onDark = colors.ink;
 
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: colors.inverseSurface,
+        color: colors.surface,
         borderRadius: BorderRadius.circular(28),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.16), blurRadius: 24, offset: const Offset(0, 10))],
+        boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 24, offset: const Offset(0, 8))],
       ),
       child: Stack(
         children: [
@@ -38,7 +38,7 @@ class MoreHeader extends StatelessWidget {
           PositionedDirectional(
             top: -50,
             end: -30,
-            child: _Ring(size: 150, color: Colors.white.withOpacity(0.08), width: 1.5),
+            child: _Ring(size: 150, color: colors.primary.withOpacity(0.18), width: 1.5),
           ),
           PositionedDirectional(
             top: 22,
@@ -74,7 +74,7 @@ class MoreHeader extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               textDirection: TextDirection.ltr,
-                              style: AppTextStyle.s13_w500(color: onDark.withOpacity(0.7))
+                              style: AppTextStyle.s13_w500(color: colors.textColor)
                                   .copyWith(fontWeight: FontWeight.w400),
                             ),
                           ],
@@ -142,7 +142,7 @@ class _Blob extends StatelessWidget {
       Container(width: size, height: size, decoration: BoxDecoration(shape: BoxShape.circle, color: color));
 }
 
-/// Translucent tile on the dark hero: orange icon disc + label.
+/// Soft orange tile on the hero: orange icon disc + label.
 class _QuickTile extends StatelessWidget {
   final String icon;
   final String label;
@@ -158,7 +158,7 @@ class _QuickTile extends StatelessWidget {
         button: true,
         label: label,
         child: Material(
-          color: Colors.white.withOpacity(0.07),
+          color: colors.primarySoft,
           borderRadius: BorderRadius.circular(AppRadius.lg),
           child: InkWell(
             borderRadius: BorderRadius.circular(AppRadius.lg),
@@ -185,7 +185,7 @@ class _QuickTile extends StatelessWidget {
                       maxLines: 2,
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.s12_w600(color: colors.onInverseSurface).copyWith(height: 1.25),
+                      style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.25),
                     ),
                   ),
                 ],

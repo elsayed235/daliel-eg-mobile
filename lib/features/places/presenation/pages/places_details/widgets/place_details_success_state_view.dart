@@ -34,7 +34,9 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
             backgroundColor: colors.surface,
             surfaceTintColor: Colors.transparent,
             automaticallyImplyLeading: false,
-            systemOverlayStyle: collapsed ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light,
+            systemOverlayStyle: collapsed && Theme.of(context).brightness != Brightness.dark
+                ? SystemUiOverlayStyle.dark
+                : SystemUiOverlayStyle.light,
             titleSpacing: 0,
             leading: Padding(
               padding: const EdgeInsetsDirectional.only(start: 8),

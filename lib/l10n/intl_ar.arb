@@ -342,5 +342,15 @@
   "onb_desc_3": "خصومات وعروض من أماكن مدينتك، واحفظ أماكنك المفضلة عشان ترجعلها بسهولة.",
   "skip": "تخطي",
   "next": "التالي",
-  "get_started": "يلا نبدأ"
+  "get_started": "يلا نبدأ",
+  "appearance": "المظهر",
+  "theme_light": "فاتح",
+  "theme_dark": "داكن",
+  "theme_system": "تلقائي",
+  "theme_system_hint": "زي إعدادات الموبايل",
+  "tab_home": "الرئيسية",
+  "tab_map": "الخريطة",
+  "tab_offers": "العروض",
+  "tab_profile": "حسابي",
+  "tab_login": "تسجيل الدخول"
 }

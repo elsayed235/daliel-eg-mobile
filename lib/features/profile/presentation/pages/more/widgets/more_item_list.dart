@@ -35,6 +35,7 @@ class MoreItemList extends StatelessWidget {
           MoreGroup(
             title: t.support_section,
             children: [
+              MoreItemWidget(icon: AppIcons.globe, title: t.settings, controller: controller, tab: MoreTabs.settings),
               MoreItemWidget(
                 icon: AppIcons.lock,
                 title: t.change_password,

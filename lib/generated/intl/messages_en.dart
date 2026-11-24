@@ -64,6 +64,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "appSort": MessageLookupByLibrary.simpleMessage("List"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+        "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
         "apply_filter": MessageLookupByLibrary.simpleMessage("Apply Filter"),
         "ar": MessageLookupByLibrary.simpleMessage("Arabic"),
         "areYouSure": MessageLookupByLibrary.simpleMessage("Are you sure ?"),
@@ -478,8 +479,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "support": MessageLookupByLibrary.simpleMessage("Support"),
         "support_section":
             MessageLookupByLibrary.simpleMessage("Support & security"),
+        "tab_home": MessageLookupByLibrary.simpleMessage("Home"),
+        "tab_login": MessageLookupByLibrary.simpleMessage("Sign in"),
+        "tab_map": MessageLookupByLibrary.simpleMessage("Map"),
+        "tab_offers": MessageLookupByLibrary.simpleMessage("Offers"),
+        "tab_profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "tapAgainToExit":
             MessageLookupByLibrary.simpleMessage("Tap again to exit"),
+        "theme_dark": MessageLookupByLibrary.simpleMessage("Dark"),
+        "theme_light": MessageLookupByLibrary.simpleMessage("Light"),
+        "theme_system": MessageLookupByLibrary.simpleMessage("Automatic"),
+        "theme_system_hint":
+            MessageLookupByLibrary.simpleMessage("Follows your phone"),
         "to": MessageLookupByLibrary.simpleMessage("to"),
         "top_rating": MessageLookupByLibrary.simpleMessage("Top 20 Places"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),

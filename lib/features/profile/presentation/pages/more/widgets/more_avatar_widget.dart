@@ -21,7 +21,7 @@ class MoreAvatar extends StatelessWidget {
             decoration: BoxDecoration(shape: BoxShape.circle, color: colors.primary),
             child: Container(
               padding: const EdgeInsets.all(2),
-              decoration: BoxDecoration(shape: BoxShape.circle, color: colors.inverseSurface),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface),
               child: ClipOval(
                 child: userImage.isEmpty
                     ? ColoredBox(
@@ -48,7 +48,8 @@ class MoreAvatar extends StatelessWidget {
               decoration: BoxDecoration(
                 color: colors.surface,
                 shape: BoxShape.circle,
-                border: Border.all(color: colors.inverseSurface, width: 2),
+                border: Border.all(color: colors.surface, width: 2),
+                boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 6, offset: const Offset(0, 2))],
               ),
               alignment: Alignment.center,
               child: AppIcon(AppIcons.edit, size: 13, color: colors.ink),

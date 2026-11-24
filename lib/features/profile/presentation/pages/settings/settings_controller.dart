@@ -4,8 +4,8 @@ part of 'settings_imports.dart';
 
 class SettingsController {
   final ObsValue<List<Lang>> langObs = ObsValue.withInit([
-    // Lang(name: "English", code: "en"),
     Lang(name: "العربية", code: "ar"),
+    Lang(name: "English", code: "en"),
   ]);
 
   void getInitialLang(BuildContext context) {
@@ -38,7 +38,8 @@ class SettingsController {
   void saveLang(String lang, BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var user = prefs.getString("user");
-    UserModel userData = UserModel.fromJson(json.decode(user!));
+    if (user == null) return; // guest: nothing to persist on the account
+    UserModel userData = UserModel.fromJson(json.decode(user));
     userData.lang = lang;
     context.read<UserCubit>().onUpdateUserData(userData);
     prefs.setString("user", json.encode(userData));

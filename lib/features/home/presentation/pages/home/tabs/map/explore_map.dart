@@ -207,7 +207,8 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
     final bottomInset = BuildHomePersistent.reservedSpace(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      value: (Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: Colors.transparent),
       child: Scaffold(
         backgroundColor: colors.background,
         body: BlocBuilder<Requester<List<PlaceModel>>, _PlacesState>(

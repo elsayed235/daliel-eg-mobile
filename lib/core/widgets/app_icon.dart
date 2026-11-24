@@ -63,6 +63,9 @@ class AppIcons {
   static const building = '$_ui/building.svg';
   static const offer = '$_ui/offer.svg';
   static const home = '$_ui/home.svg';
+  static const sun = '$_ui/sun.svg';
+  static const moon = '$_ui/moon.svg';
+  static const monitor = '$_ui/monitor.svg';
 
   /// Icons that point "forward/back" and must flip in RTL (Arabic).
   static const directional = {back, chevronForward, arrowUpForward, logout};
