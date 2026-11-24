@@ -23,7 +23,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(MB, files) =>
       "يجب أن تكون حجم الملفات التالية أقل من ${MB} ميحابيت, ${files}";
 
-  static String m1(km) => "خلال ${km} كم";
+  static String m1(current, total) => "الخطوة ${current} من ${total}";
+
+  static String m2(km) => "خلال ${km} كم";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -367,6 +369,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "من فضلك قم بإضافة صور للعقار"),
         "popularCats": MessageLookupByLibrary.simpleMessage("الاقسام"),
+        "previous": MessageLookupByLibrary.simpleMessage("السابق"),
         "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
         "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
         "quit_app": MessageLookupByLibrary.simpleMessage(
@@ -459,6 +462,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "stars": MessageLookupByLibrary.simpleMessage("نجوم"),
         "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
         "started_date": MessageLookupByLibrary.simpleMessage("بدات"),
+        "step_basic": MessageLookupByLibrary.simpleMessage("البيانات الأساسية"),
+        "step_contact":
+            MessageLookupByLibrary.simpleMessage("التواصل والمواعيد"),
+        "step_location": MessageLookupByLibrary.simpleMessage("الموقع"),
+        "step_of": m1,
+        "step_social":
+            MessageLookupByLibrary.simpleMessage("حسابات التواصل (اختياري)"),
         "subCat": MessageLookupByLibrary.simpleMessage("القسم الفرعي"),
         "sub_categories":
             MessageLookupByLibrary.simpleMessage("الأقسام الفرعية"),
@@ -512,7 +522,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
         "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),
-        "within_km": m1,
+        "within_km": m2,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
         "working_hours": MessageLookupByLibrary.simpleMessage("مواعيد العمل"),

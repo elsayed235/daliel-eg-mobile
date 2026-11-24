@@ -1,3 +1,7 @@
+import 'package:flutter_tdd/core/widgets/motion/fade_indexed_stack.dart';
+import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/localization/translate.dart';
+import 'package:flutter/services.dart';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';

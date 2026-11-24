@@ -165,7 +165,9 @@ class AddPlaceController {
       AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت نهاية العمل');
       return ;
     }
-    if (formKey.currentState!.validate()) {
+    // Steps validate their own forms; the shared key is only attached in
+    // the old single-page form.
+    if (formKey.currentState?.validate() ?? true) {
       validateData();
       FocusScope.of(context).requestFocus(FocusNode());
       var params = _addPlaceParams();

@@ -352,5 +352,11 @@
   "tab_map": "الخريطة",
   "tab_offers": "العروض",
   "tab_profile": "حسابي",
-  "tab_login": "تسجيل الدخول"
+  "tab_login": "تسجيل الدخول",
+  "step_basic": "البيانات الأساسية",
+  "step_contact": "التواصل والمواعيد",
+  "step_location": "الموقع",
+  "step_social": "حسابات التواصل (اختياري)",
+  "step_of": "الخطوة {current} من {total}",
+  "previous": "السابق"
 }

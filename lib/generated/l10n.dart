@@ -3569,6 +3569,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Basic info`
+  String get step_basic {
+    return Intl.message(
+      'Basic info',
+      name: 'step_basic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact & hours`
+  String get step_contact {
+    return Intl.message(
+      'Contact & hours',
+      name: 'step_contact',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Location`
+  String get step_location {
+    return Intl.message(
+      'Location',
+      name: 'step_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Social accounts (optional)`
+  String get step_social {
+    return Intl.message(
+      'Social accounts (optional)',
+      name: 'step_social',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Step {current} of {total}`
+  String step_of(Object current, Object total) {
+    return Intl.message(
+      'Step $current of $total',
+      name: 'step_of',
+      desc: '',
+      args: [current, total],
+    );
+  }
+
+  /// `Back`
+  String get previous {
+    return Intl.message(
+      'Back',
+      name: 'previous',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

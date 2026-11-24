@@ -352,5 +352,11 @@
   "tab_map": "Map",
   "tab_offers": "Offers",
   "tab_profile": "Profile",
-  "tab_login": "Sign in"
+  "tab_login": "Sign in",
+  "step_basic": "Basic info",
+  "step_contact": "Contact & hours",
+  "step_location": "Location",
+  "step_social": "Social accounts (optional)",
+  "step_of": "Step {current} of {total}",
+  "previous": "Back"
 }

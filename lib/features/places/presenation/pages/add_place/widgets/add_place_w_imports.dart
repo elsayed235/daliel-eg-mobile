@@ -21,6 +21,7 @@ import 'package:flutter_tdd/features/general/presentation/pages/location_address
 import 'package:flutter_tdd/features/places/presenation/pages/add_place/add_place_imports.dart';
 
 part 'add_place_app_bar.dart';
+part 'add_place_steps.dart';
 part 'add_place_form.dart';
 part '../../../widgets/places_header_widgets.dart';
 part 'place_phone_numbers_view.dart';

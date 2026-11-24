@@ -23,7 +23,9 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(MB, files) =>
       "Files size must be less than ${MB} MB, ${files}";
 
-  static String m1(km) => "Within ${km} km";
+  static String m1(current, total) => "Step ${current} of ${total}";
+
+  static String m2(km) => "Within ${km} km";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -375,6 +377,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "Please add real estate image"),
         "popularCats": MessageLookupByLibrary.simpleMessage("Categories"),
+        "previous": MessageLookupByLibrary.simpleMessage("Back"),
         "products": MessageLookupByLibrary.simpleMessage("Products"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "quit_app": MessageLookupByLibrary.simpleMessage(
@@ -467,6 +470,12 @@ class MessageLookup extends MessageLookupByLibrary {
         "stars": MessageLookupByLibrary.simpleMessage("Stars"),
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
         "started_date": MessageLookupByLibrary.simpleMessage("started"),
+        "step_basic": MessageLookupByLibrary.simpleMessage("Basic info"),
+        "step_contact": MessageLookupByLibrary.simpleMessage("Contact & hours"),
+        "step_location": MessageLookupByLibrary.simpleMessage("Location"),
+        "step_of": m1,
+        "step_social":
+            MessageLookupByLibrary.simpleMessage("Social accounts (optional)"),
         "subCat": MessageLookupByLibrary.simpleMessage("Sub Category"),
         "sub_categories":
             MessageLookupByLibrary.simpleMessage("Sub-categories"),
@@ -520,7 +529,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
-        "within_km": m1,
+        "within_km": m2,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
         "working_hours": MessageLookupByLibrary.simpleMessage("Working hours"),
