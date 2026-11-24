@@ -317,5 +317,18 @@
   "no_places_here": "مفيش أماكن في القسم ده قريب منك",
   "places_couldnt_load": "مقدرناش نحمّل الأماكن",
   "show_all_places": "عرض كل الأماكن",
-  "show": "عرض"
+  "show": "عرض",
+  "filters": "الفلاتر",
+  "sort_by": "ترتيب حسب",
+  "sort_nearest": "الأقرب",
+  "sort_top_rated": "الأعلى تقييماً",
+  "sort_most_viewed": "الأكثر مشاهدة",
+  "any_distance": "أي مسافة",
+  "within_km": "خلال {km} كم",
+  "category_label": "القسم",
+  "special_only": "المميز فقط",
+  "rating_4_plus": "تقييم ٤ نجوم فأكثر",
+  "more_options": "خيارات أكتر",
+  "reset": "إعادة ضبط",
+  "show_results": "عرض النتائج"
 }

@@ -19,7 +19,7 @@ class AddBusinessBanner extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
       child: PressableScale(
         onTap: onTap,
         semanticLabel: Translate.of(context).add_business_cta,

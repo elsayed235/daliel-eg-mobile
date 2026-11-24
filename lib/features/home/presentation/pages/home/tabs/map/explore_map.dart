@@ -1,10 +1,10 @@
-import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_tdd/core/constants/map_style.dart';
 import 'package:flutter_tdd/core/helpers/contact_actions.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
@@ -45,23 +45,19 @@ class ExploreMap extends StatefulWidget {
 
 class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMixin {
   static const double _cardHeight = 124;
-  static final String _mapStyle = jsonEncode(MapStyle.server);
 
   GoogleMapController? _map;
   final PageController _pager = PageController(viewportFraction: 0.86);
-  BitmapDescriptor? _pin;
-  BitmapDescriptor? _pinSelected;
+
+  /// Marker bitmaps, drawn on demand and cached: one per category icon, plus
+  /// the labelled "selected" variant per place.
+  final Map<String, _MarkerBitmap> _bitmaps = {};
+  final Set<String> _drawing = {};
   int? _catId;
   int _selected = 0;
 
   @override
   bool get wantKeepAlive => true;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_pin == null) _buildPins();
-  }
 
   @override
   void dispose() {
@@ -72,38 +68,44 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
 
   // ---------------------------------------------------------------- markers
 
-  Future<void> _buildPins() async {
+  static String _iconFor(PlaceModel p) =>
+      CategoryIcons.forName(p.catName) ?? CategoryIcons.forName(p.subCatName) ?? AppIcons.store;
+
+  static String _key(PlaceModel p, bool selected) => selected ? "sel|${p.id}|${p.name}" : "pin|${_iconFor(p)}";
+
+  /// Draws any bitmap the current markers need that isn't cached yet.
+  void _ensureBitmaps(List<PlaceModel> places) {
+    final needed = <String, (PlaceModel, bool)>{};
+    for (var i = 0; i < places.length; i++) {
+      final sel = i == _selected;
+      final k = _key(places[i], sel);
+      if (!_bitmaps.containsKey(k) && !_drawing.contains(k)) needed[k] = (places[i], sel);
+      // Pre-draw the normal pin too so deselecting never flashes.
+      final n = _key(places[i], false);
+      if (!_bitmaps.containsKey(n) && !_drawing.contains(n)) needed[n] = (places[i], false);
+    }
+    if (needed.isEmpty) return;
+    _drawing.addAll(needed.keys);
     final colors = context.colors;
     final dpr = MediaQuery.devicePixelRatioOf(context);
-    final normal = await _drawPin(dpr, 30, fill: colors.primary, ring: Colors.white);
-    final selected = await _drawPin(dpr, 42, fill: colors.inverseSurface, ring: colors.primary);
-    if (!mounted) return;
-    setState(() {
-      _pin = normal;
-      _pinSelected = selected;
+    Future.wait(needed.entries.map((e) async {
+      final (place, sel) = e.value;
+      final bmp = await _MarkerPainter.draw(
+        asset: _iconFor(place),
+        dpr: dpr,
+        selected: sel,
+        label: sel ? place.name : null,
+        brand: colors.primary,
+        ink: colors.ink,
+      );
+      return MapEntry(e.key, bmp);
+    })).then((entries) {
+      if (!mounted) return;
+      setState(() {
+        _bitmaps.addEntries(entries);
+        _drawing.removeAll(needed.keys);
+      });
     });
-  }
-
-  /// Round pin (filled circle, white/orange ring, white dot) drawn once.
-  static Future<BitmapDescriptor> _drawPin(double dpr, double size,
-      {required Color fill, required Color ring}) async {
-    final px = size * dpr;
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder);
-    final c = Offset(px / 2, px / 2);
-    canvas.drawCircle(
-      c.translate(0, px * 0.04),
-      px / 2 - px * 0.06,
-      Paint()
-        ..color = Colors.black.withOpacity(0.18)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, px * 0.05),
-    );
-    canvas.drawCircle(c, px / 2 - px * 0.08, Paint()..color = ring);
-    canvas.drawCircle(c, px / 2 - px * 0.18, Paint()..color = fill);
-    canvas.drawCircle(c, px * 0.11, Paint()..color = Colors.white);
-    final image = await recorder.endRecording().toImage(px.round(), px.round());
-    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-    return BitmapDescriptor.bytes(bytes!.buffer.asUint8List(), imagePixelRatio: dpr);
   }
 
   static LatLng? _latLng(PlaceModel p) {
@@ -117,18 +119,25 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
       all.where((p) => _latLng(p) != null && (_catId == null || p.catId == _catId)).toList();
 
   Set<Marker> _markers(List<PlaceModel> places) {
-    if (_pin == null) return const {};
-    return {
-      for (var i = 0; i < places.length; i++)
-        Marker(
-          markerId: MarkerId("place-${places[i].id ?? i}"),
-          position: _latLng(places[i])!,
-          icon: i == _selected ? _pinSelected! : _pin!,
-          anchor: const Offset(0.5, 0.5),
-          zIndexInt: i == _selected ? 2 : 1,
-          onTap: () => _select(i, fromMarker: true, places: places),
-        ),
-    };
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _ensureBitmaps(places);
+    });
+    final markers = <Marker>{};
+    for (var i = 0; i < places.length; i++) {
+      final sel = i == _selected;
+      // Fall back to the plain pin while the labelled one is being drawn.
+      final bmp = _bitmaps[_key(places[i], sel)] ?? _bitmaps[_key(places[i], false)];
+      if (bmp == null) continue;
+      markers.add(Marker(
+        markerId: MarkerId("place-${places[i].id ?? i}"),
+        position: _latLng(places[i])!,
+        icon: bmp.descriptor,
+        anchor: bmp.anchor,
+        zIndexInt: sel ? 2 : 1,
+        onTap: () => _select(i, fromMarker: true, places: places),
+      ));
+    }
+    return markers;
   }
 
   // -------------------------------------------------------------- actions
@@ -211,12 +220,14 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                 Positioned.fill(
                   child: GoogleMap(
                     initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 13.5),
-                    style: _mapStyle,
+                    style: ExploreMapStyle.json,
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
                     zoomControlsEnabled: false,
                     mapToolbarEnabled: false,
                     compassEnabled: false,
+                    // 3D building blocks ignore the map style and read as heavy grey.
+                    buildingsEnabled: false,
                     // Keeps the Google logo and the camera centre clear of the
                     // floating search bar and the card carousel.
                     padding: EdgeInsets.only(top: top + 120, bottom: bottomInset + _cardHeight + 8),
@@ -662,6 +673,113 @@ class _InfoCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _MarkerBitmap {
+  final BitmapDescriptor descriptor;
+  final Offset anchor;
+
+  const _MarkerBitmap(this.descriptor, this.anchor);
+}
+
+/// Draws a category marker: a white disc with the orange category icon, or
+/// (selected) a bigger orange disc with a white icon and the place name in a
+/// pill beside it, like the labelled pins in the reference.
+class _MarkerPainter {
+  static final Map<String, PictureInfo> _svgCache = {};
+
+  static Future<PictureInfo> _svg(String asset) async =>
+      _svgCache[asset] ??= await vg.loadPicture(SvgAssetLoader(asset), null);
+
+  static Future<_MarkerBitmap> draw({
+    required String asset,
+    required double dpr,
+    required bool selected,
+    required Color brand,
+    required Color ink,
+    String? label,
+  }) async {
+    final disc = selected ? 46.0 : 36.0;
+    final iconSize = selected ? 22.0 : 18.0;
+    const pad = 4.0; // room for the shadow
+
+    TextPainter? text;
+    if (label != null && label.trim().isNotEmpty) {
+      final rtl = RegExp(r'[؀-ۿ]').hasMatch(label);
+      text = TextPainter(
+        text: TextSpan(
+          text: label.trim(),
+          style: TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            color: ink,
+          ),
+        ),
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+        maxLines: 1,
+        ellipsis: '…',
+      )..layout(maxWidth: 150);
+    }
+    final labelW = text == null ? 0.0 : text.width + 20;
+    final labelH = 28.0;
+    final w = pad * 2 + disc + (text == null ? 0 : 6 + labelW);
+    final h = pad * 2 + disc;
+
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..scale(dpr);
+    final center = Offset(pad + disc / 2, pad + disc / 2);
+    final shadow = Paint()
+      ..color = Colors.black.withOpacity(0.18)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3);
+
+    // Label pill (behind / beside the disc).
+    if (text != null) {
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(pad + disc - 4, center.dy - labelH / 2, labelW + 10, labelH),
+        Radius.circular(labelH / 2),
+      );
+      canvas.drawRRect(rect.shift(const Offset(0, 1.5)), shadow);
+      canvas.drawRRect(rect, Paint()..color = Colors.white);
+      text.paint(canvas, Offset(pad + disc + 10, center.dy - text.height / 2));
+    }
+
+    // Disc.
+    canvas.drawCircle(center.translate(0, 1.5), disc / 2 - 1, shadow);
+    canvas.drawCircle(center, disc / 2 - 1, Paint()..color = selected ? brand : Colors.white);
+    if (!selected) {
+      canvas.drawCircle(
+        center,
+        disc / 2 - 1.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = brand.withOpacity(0.35),
+      );
+    }
+
+    // Category icon, tinted.
+    final svg = await _svg(asset);
+    final scale = iconSize / svg.size.width;
+    canvas.save();
+    canvas.translate(center.dx - iconSize / 2, center.dy - iconSize / 2);
+    canvas.scale(scale);
+    canvas.saveLayer(
+      Offset.zero & svg.size,
+      Paint()..colorFilter = ColorFilter.mode(selected ? Colors.white : brand, BlendMode.srcIn),
+    );
+    canvas.drawPicture(svg.picture);
+    canvas.restore();
+    canvas.restore();
+
+    final image = await recorder.endRecording().toImage((w * dpr).ceil(), (h * dpr).ceil());
+    final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+    return _MarkerBitmap(
+      BitmapDescriptor.bytes(bytes!.buffer.asUint8List(), imagePixelRatio: dpr),
+      // Anchor on the disc centre so the label never shifts the position.
+      Offset(center.dx / w, 0.5),
     );
   }
 }

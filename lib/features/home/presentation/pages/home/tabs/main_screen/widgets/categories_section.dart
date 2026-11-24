@@ -22,7 +22,7 @@ class CategoriesSectionWidget extends StatelessWidget {
       children: [
         SectionHeader(
           title: Translate.of(context).browse_categories,
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 6, 8, 10),
           onSeeAll: () => _openAll(context),
         ),
         SizedBox(
@@ -87,7 +87,7 @@ class CategoriesSectionWidget extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
       ],
     );
   }

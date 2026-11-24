@@ -317,5 +317,18 @@
   "no_places_here": "No places in this category near you",
   "places_couldnt_load": "Couldn't load places",
   "show_all_places": "Show all places",
-  "show": "View"
+  "show": "View",
+  "filters": "Filters",
+  "sort_by": "Sort by",
+  "sort_nearest": "Nearest",
+  "sort_top_rated": "Top rated",
+  "sort_most_viewed": "Most viewed",
+  "any_distance": "Any distance",
+  "within_km": "Within {km} km",
+  "category_label": "Category",
+  "special_only": "Featured only",
+  "rating_4_plus": "Rated 4+",
+  "more_options": "More options",
+  "reset": "Reset",
+  "show_results": "Show results"
 }

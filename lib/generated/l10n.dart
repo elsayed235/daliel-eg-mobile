@@ -3219,6 +3219,136 @@ class S {
       args: [],
     );
   }
+
+  /// `Filters`
+  String get filters {
+    return Intl.message(
+      'Filters',
+      name: 'filters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sort by`
+  String get sort_by {
+    return Intl.message(
+      'Sort by',
+      name: 'sort_by',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nearest`
+  String get sort_nearest {
+    return Intl.message(
+      'Nearest',
+      name: 'sort_nearest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Top rated`
+  String get sort_top_rated {
+    return Intl.message(
+      'Top rated',
+      name: 'sort_top_rated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Most viewed`
+  String get sort_most_viewed {
+    return Intl.message(
+      'Most viewed',
+      name: 'sort_most_viewed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Any distance`
+  String get any_distance {
+    return Intl.message(
+      'Any distance',
+      name: 'any_distance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Within {km} km`
+  String within_km(Object km) {
+    return Intl.message(
+      'Within $km km',
+      name: 'within_km',
+      desc: '',
+      args: [km],
+    );
+  }
+
+  /// `Category`
+  String get category_label {
+    return Intl.message(
+      'Category',
+      name: 'category_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Featured only`
+  String get special_only {
+    return Intl.message(
+      'Featured only',
+      name: 'special_only',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rated 4+`
+  String get rating_4_plus {
+    return Intl.message(
+      'Rated 4+',
+      name: 'rating_4_plus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More options`
+  String get more_options {
+    return Intl.message(
+      'More options',
+      name: 'more_options',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get reset {
+    return Intl.message(
+      'Reset',
+      name: 'reset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show results`
+  String get show_results {
+    return Intl.message(
+      'Show results',
+      name: 'show_results',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

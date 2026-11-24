@@ -41,3 +41,5 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 part 'filter.dart';
 part 'filter_controller.dart';
+part 'search_filters.dart';
+part 'filter_sheet.dart';

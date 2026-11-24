@@ -11,6 +11,11 @@ class FilterController {
 
   /// Current query text, used to switch between discovery and results.
   final ObsValue<String> queryObs = ObsValue.withInit('');
+
+  /// Active search filters (distance → API, the rest applied locally).
+  final ObsValue<SearchFilters> filtersObs = ObsValue.withInit(const SearchFilters());
+
+  SearchFilters get filters => filtersObs.getValue();
   final debouncer = Debouncer(milliseconds: 400);
 
   static const _kRecent = 'recent_searches';
@@ -31,7 +36,8 @@ class FilterController {
     final q = value.trim();
     queryObs.setValue(q);
     if (q.isEmpty) {
-      filterRequester.reset();
+      // Filter-only browsing keeps showing results without a query.
+      filters.canBrowse ? _search('') : filterRequester.reset();
       return;
     }
     // Was 3 chars and never cleared old results when the text was erased.
@@ -63,21 +69,38 @@ class FilterController {
 
   Future<void> searchRequest(BuildContext context) async {
     final q = filter.text.trim();
-    if (q.length >= minChars) await filterRequester.request(params: getParams());
+    if (q.length >= minChars || filters.canBrowse) await filterRequester.request(params: getParams());
   }
 
-  void _search(String q) => filterRequester.request(params: SearchParams(showLoader: false, search: q));
+  void _search(String q) => filterRequester.request(params: getParams(q));
+
+  /// Applies new filters; re-queries only when the API needs to (distance
+  /// changed, or browsing without text). The rest re-filters locally.
+  void setFilters(SearchFilters next) {
+    final prev = filters;
+    if (next == prev) return;
+    filtersObs.setValue(next);
+    final q = filter.text.trim();
+    final hasQuery = q.length >= minChars;
+    if (!hasQuery && !next.canBrowse) {
+      filterRequester.reset();
+    } else if (next.distanceKm != prev.distanceKm || (!hasQuery && !prev.canBrowse) || filterRequester.data == null) {
+      _search(hasQuery ? q : '');
+    }
+  }
 
   /// Optimistic favourite toggle. The old version indexed an always-empty
   /// list (`filteredPlacesObs`) and crashed with a RangeError.
-  void onFavourite(BuildContext context, int index) async {
+  void onFavourite(BuildContext context, int placeId) async {
     final isAuth = context.read<DeviceCubit>().state.model.auth == true;
     if (!isAuth) {
       Utilities.showAuthDialog(context);
       return;
     }
     final list = filterRequester.data;
-    if (list == null || index >= list.length || list[index].id == null) return;
+    // Match by id: results are sorted / filtered, so list positions differ.
+    final index = list?.indexWhere((p) => p.id == placeId) ?? -1;
+    if (list == null || index < 0) return;
     final place = list[index];
     final wasFav = place.isFav;
     HapticFeedback.lightImpact();
@@ -133,5 +156,9 @@ class FilterController {
     await prefs.remove(_kRecent);
   }
 
-  SearchParams getParams() => SearchParams(showLoader: false, search: filter.text.trim());
+  SearchParams getParams([String? q]) => SearchParams(
+        showLoader: false,
+        search: q ?? filter.text.trim(),
+        distanceKm: filters.distanceKm ?? 1000,
+      );
 }

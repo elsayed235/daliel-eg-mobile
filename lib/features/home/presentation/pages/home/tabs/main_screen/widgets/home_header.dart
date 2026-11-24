@@ -99,7 +99,7 @@ class _HeaderIconButton extends StatelessWidget {
 /// Pinned search bar. Gains a hairline + shadow once content scrolls under
 /// it so it reads as elevated.
 class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
-  static const double height = 76;
+  static const double height = 64;
 
   @override
   double get minExtent => height;
@@ -124,7 +124,7 @@ class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
             ? [BoxShadow(color: colors.shadowColor, blurRadius: 12, offset: const Offset(0, 4))]
             : const [],
       ),
-      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       child: const HomeSearchBar(),
     );
   }
@@ -140,8 +140,8 @@ class HomeSearchBar extends StatelessWidget {
       semanticLabel: Translate.of(context).search_hint_home,
       onTap: () => AutoRouter.of(context).push(const FilterRoute()),
       child: Container(
-        height: 54,
-        padding: const EdgeInsetsDirectional.only(start: 18, end: 6),
+        height: 48,
+        padding: const EdgeInsetsDirectional.only(start: 16, end: 6),
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -149,7 +149,7 @@ class HomeSearchBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AppIcon(AppIcons.search, color: colors.ink, size: 22),
+            AppIcon(AppIcons.search, color: colors.ink, size: 19),
             const SizedBox(width: 10),
             Expanded(
               child: RotatingHintText(
@@ -164,13 +164,13 @@ class HomeSearchBar extends StatelessWidget {
               ),
             ),
             Container(
-              width: 42,
-              height: 42,
+              width: 36,
+              height: 36,
               decoration: BoxDecoration(
                 color: colors.primary,
                 shape: BoxShape.circle,
               ),
-              child: const AppIcon(AppIcons.filter, color: Colors.white, size: 20),
+              child: const AppIcon(AppIcons.filter, color: Colors.white, size: 17),
             ),
           ],
         ),

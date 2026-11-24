@@ -23,6 +23,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(MB, files) =>
       "يجب أن تكون حجم الملفات التالية أقل من ${MB} ميحابيت, ${files}";
 
+  static String m1(km) => "خلال ${km} كم";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "AddressValidation":
@@ -57,6 +59,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "all_categories": MessageLookupByLibrary.simpleMessage("الكل"),
         "all_offers": MessageLookupByLibrary.simpleMessage("كل العروض"),
         "all_places": MessageLookupByLibrary.simpleMessage("جميع الأماكن"),
+        "any_distance": MessageLookupByLibrary.simpleMessage("أي مسافة"),
         "appSort": MessageLookupByLibrary.simpleMessage("الرئيسيه"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
@@ -91,6 +94,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لايمكن مسح الوظيفة"),
         "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
         "cat": MessageLookupByLibrary.simpleMessage("القسم"),
+        "category_label": MessageLookupByLibrary.simpleMessage("القسم"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("تغيير كلمة المرور"),
         "clear": MessageLookupByLibrary.simpleMessage("مسح"),
@@ -187,6 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "featured_places": MessageLookupByLibrary.simpleMessage("أماكن مميزة"),
         "fillField": MessageLookupByLibrary.simpleMessage("الرجاء ملء الحقل"),
         "filter": MessageLookupByLibrary.simpleMessage("بحث"),
+        "filters": MessageLookupByLibrary.simpleMessage("الفلاتر"),
         "findFavoritePlaceAroundLocation":
             MessageLookupByLibrary.simpleMessage("ابحث عن مكان معين ..."),
         "follow": MessageLookupByLibrary.simpleMessage("متابعة"),
@@ -261,6 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "map": MessageLookupByLibrary.simpleMessage("الخريطة"),
         "meter_short": MessageLookupByLibrary.simpleMessage("م"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("رقم الهاتف"),
+        "more_options": MessageLookupByLibrary.simpleMessage("خيارات أكتر"),
         "msg": MessageLookupByLibrary.simpleMessage("رسالتك"),
         "myPlaces": MessageLookupByLibrary.simpleMessage("الأماكن الخاصه بي"),
         "myRealEstate":
@@ -356,6 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("لقد قمت بالتقييم من قبل"),
         "rates": MessageLookupByLibrary.simpleMessage("تقييم"),
         "rating": MessageLookupByLibrary.simpleMessage("التقييم"),
+        "rating_4_plus":
+            MessageLookupByLibrary.simpleMessage("تقييم ٤ نجوم فأكثر"),
         "realEstate": MessageLookupByLibrary.simpleMessage("العقارات"),
         "realEstateAdded":
             MessageLookupByLibrary.simpleMessage("تم إضافة العقار بنجاح"),
@@ -375,6 +383,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rent": MessageLookupByLibrary.simpleMessage("إيجار"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("كرر كلمة المرور الجديدة"),
+        "reset": MessageLookupByLibrary.simpleMessage("إعادة ضبط"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("اعادة تعيين كلمة المرور"),
         "results_label": MessageLookupByLibrary.simpleMessage("نتيجة"),
@@ -417,11 +426,19 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("عرض كل الأماكن"),
         "show_less": MessageLookupByLibrary.simpleMessage("عرض أقل"),
         "show_more": MessageLookupByLibrary.simpleMessage("عرض المزيد"),
+        "show_results": MessageLookupByLibrary.simpleMessage("عرض النتائج"),
         "size_more_than_mg_error": m0,
         "social_links": MessageLookupByLibrary.simpleMessage("تابعهم على"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+        "sort_by": MessageLookupByLibrary.simpleMessage("ترتيب حسب"),
+        "sort_most_viewed":
+            MessageLookupByLibrary.simpleMessage("الأكثر مشاهدة"),
+        "sort_nearest": MessageLookupByLibrary.simpleMessage("الأقرب"),
+        "sort_top_rated":
+            MessageLookupByLibrary.simpleMessage("الأعلى تقييماً"),
         "special": MessageLookupByLibrary.simpleMessage("المميز"),
+        "special_only": MessageLookupByLibrary.simpleMessage("المميز فقط"),
         "stars": MessageLookupByLibrary.simpleMessage("نجوم"),
         "start_now": MessageLookupByLibrary.simpleMessage("ابدأ الآن"),
         "started_date": MessageLookupByLibrary.simpleMessage("بدات"),
@@ -468,6 +485,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
         "whatsappNumber": MessageLookupByLibrary.simpleMessage("رقم الواتساب"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("من نحن"),
+        "within_km": m1,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("وقت العمل من"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("وقت العمل الي"),
         "working_hours": MessageLookupByLibrary.simpleMessage("مواعيد العمل"),

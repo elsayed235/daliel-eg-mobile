@@ -12,11 +12,14 @@ class SearchParams {
   String lng = getIt<GlobalContext>().context().read<CurrentLocCubit>().state.lng.toString();
   String lang = getIt<GlobalContext>().context().read<DeviceCubit>().state.model.locale.languageCode;
 
-  SearchParams({required this.search, required this.showLoader});
+  /// Search radius in km sent to the API (it was always 1000).
+  final double distanceKm;
+
+  SearchParams({required this.search, required this.showLoader, this.distanceKm = 1000});
 
   Map<String, dynamic> toJson()=> {
     if(search != "")"textSearch": search.trim(),
-    "distance":"1000",
+    "distance": distanceKm.round().toString(),
     "lat": lat,
     "lng": lng,
     "lang": lang,

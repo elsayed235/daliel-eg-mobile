@@ -178,13 +178,13 @@ class _RecommendedCard extends StatelessWidget {
                     button: true,
                     label: Translate.of(context).open_place,
                     child: Container(
-                      width: 52,
-                      height: 52,
+                      width: 42,
+                      height: 42,
                       decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
                       child: AppIcon(
                         AppIcons.arrowUpForward,
                         color: Colors.white,
-                        size: 24,
+                        size: 19,
                       ),
                     ),
                   ),
@@ -363,6 +363,7 @@ class _MiniMap extends StatelessWidget {
                 myLocationButtonEnabled: false,
                 compassEnabled: false,
                 initialCameraPosition: CameraPosition(target: LatLng(lat, lng), zoom: 14.5),
+                style: ExploreMapStyle.json,
                 markers: {
                   Marker(
                     markerId: MarkerId("place-${place.id}"),

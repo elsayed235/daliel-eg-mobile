@@ -47,6 +47,7 @@ import 'package:flutter_tdd/features/home/presentation/widgets/offer_shimmer.dar
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_shimmer.dart';
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_widget.dart';
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
+import 'package:flutter_tdd/core/constants/map_style.dart';
 import 'package:flutter_tdd/res.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';

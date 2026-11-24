@@ -42,9 +42,9 @@ class AdsSliderWidget extends StatelessWidget {
         if (data.isEmpty) return const SizedBox.shrink();
         final colors = context.colors;
         return Padding(
-          padding: const EdgeInsets.only(top: 16),
+          padding: const EdgeInsets.only(top: 10),
           child: SizedBox(
-            height: height + 16,
+            height: height + 14,
             child: Swiper(
               itemCount: data.length,
               autoplay: data.length > 1,
@@ -66,7 +66,7 @@ class AdsSliderWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final ad = data[index];
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
                   child: Material(
                     color: colors.shimmerBase,
                     borderRadius: radius,
@@ -91,7 +91,7 @@ class AdsSliderWidget extends StatelessWidget {
       },
       failureBuilder: (context, error, callback) => const SizedBox.shrink(),
       loadingBuilder: (context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
         child: BaseShimmerWidget(child: SkeletonBox(width: width, height: height, radius: 18)),
       ),
     );

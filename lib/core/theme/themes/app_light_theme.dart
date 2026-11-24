@@ -11,7 +11,11 @@ class AppLightTheme extends AppTheme {
   ThemeData get theme => AppTheme.build(
         colors: _c,
         colorScheme: colorScheme,
-        overlay: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+        overlay: SystemUiOverlayStyle.dark.copyWith(
+          statusBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarIconBrightness: Brightness.dark,
+        ),
       );
 
   @override

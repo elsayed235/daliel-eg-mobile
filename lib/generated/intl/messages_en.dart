@@ -23,6 +23,8 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m0(MB, files) =>
       "Files size must be less than ${MB} MB, ${files}";
 
+  static String m1(km) => "Within ${km} km";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
         "AddressValidation":
@@ -58,6 +60,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "all_categories": MessageLookupByLibrary.simpleMessage("All"),
         "all_offers": MessageLookupByLibrary.simpleMessage("All Offers"),
         "all_places": MessageLookupByLibrary.simpleMessage("All Places"),
+        "any_distance": MessageLookupByLibrary.simpleMessage("Any distance"),
         "appSort": MessageLookupByLibrary.simpleMessage("List"),
         "app_cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "app_confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
@@ -90,6 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("can not remove job"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
         "cat": MessageLookupByLibrary.simpleMessage("category"),
+        "category_label": MessageLookupByLibrary.simpleMessage("Category"),
         "change_password":
             MessageLookupByLibrary.simpleMessage("Change password"),
         "clear": MessageLookupByLibrary.simpleMessage("Clear"),
@@ -190,6 +194,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "fillField":
             MessageLookupByLibrary.simpleMessage("Please enter this field"),
         "filter": MessageLookupByLibrary.simpleMessage("Filter"),
+        "filters": MessageLookupByLibrary.simpleMessage("Filters"),
         "findFavoritePlaceAroundLocation": MessageLookupByLibrary.simpleMessage(
             "Find your favorite place around your location"),
         "follow": MessageLookupByLibrary.simpleMessage("Follow"),
@@ -267,6 +272,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "map": MessageLookupByLibrary.simpleMessage("Map"),
         "meter_short": MessageLookupByLibrary.simpleMessage("m"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("Mobile Number"),
+        "more_options": MessageLookupByLibrary.simpleMessage("More options"),
         "msg": MessageLookupByLibrary.simpleMessage("Message"),
         "myFavouritePlaces":
             MessageLookupByLibrary.simpleMessage("My Favourite Places"),
@@ -363,6 +369,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "You have already added Rate previously"),
         "rates": MessageLookupByLibrary.simpleMessage("Rates"),
         "rating": MessageLookupByLibrary.simpleMessage("Rating"),
+        "rating_4_plus": MessageLookupByLibrary.simpleMessage("Rated 4+"),
         "realEstate": MessageLookupByLibrary.simpleMessage("Real Estate"),
         "realEstateAdded": MessageLookupByLibrary.simpleMessage(
             "Real Estate Added successfully"),
@@ -385,6 +392,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "rent": MessageLookupByLibrary.simpleMessage("Rent"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
+        "reset": MessageLookupByLibrary.simpleMessage("Reset"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("Reset your password"),
         "results_label": MessageLookupByLibrary.simpleMessage("results"),
@@ -427,11 +435,17 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Show all places"),
         "show_less": MessageLookupByLibrary.simpleMessage("Show less"),
         "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
+        "show_results": MessageLookupByLibrary.simpleMessage("Show results"),
         "size_more_than_mg_error": m0,
         "social_links": MessageLookupByLibrary.simpleMessage("Follow them on"),
         "something_went_wrong":
             MessageLookupByLibrary.simpleMessage("Something went wrong"),
+        "sort_by": MessageLookupByLibrary.simpleMessage("Sort by"),
+        "sort_most_viewed": MessageLookupByLibrary.simpleMessage("Most viewed"),
+        "sort_nearest": MessageLookupByLibrary.simpleMessage("Nearest"),
+        "sort_top_rated": MessageLookupByLibrary.simpleMessage("Top rated"),
         "special": MessageLookupByLibrary.simpleMessage("Special Places"),
+        "special_only": MessageLookupByLibrary.simpleMessage("Featured only"),
         "stars": MessageLookupByLibrary.simpleMessage("Stars"),
         "start_now": MessageLookupByLibrary.simpleMessage("Start Now"),
         "started_date": MessageLookupByLibrary.simpleMessage("started"),
@@ -478,6 +492,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
+        "within_km": m1,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
         "working_hours": MessageLookupByLibrary.simpleMessage("Working hours"),

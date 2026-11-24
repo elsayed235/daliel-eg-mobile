@@ -18,9 +18,9 @@ class SectionHeader extends StatelessWidget {
     this.subtitle,
     this.onSeeAll,
     this.leading,
-    // Spacing rhythm: every home section = header (16 top, 12 below) +
-    // content + 16 bottom, so sections sit 32px apart.
-    this.padding = const EdgeInsetsDirectional.fromSTEB(16, 16, 8, 12),
+    // Spacing rhythm: every home section = header (10 top, 10 below) +
+    // content + ~14 bottom (room for card shadows), so sections sit ~24px apart.
+    this.padding = const EdgeInsetsDirectional.fromSTEB(16, 10, 8, 10),
   });
 
   @override
