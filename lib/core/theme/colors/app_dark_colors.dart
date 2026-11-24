@@ -109,4 +109,10 @@ class AppDarkColors extends AppColors {
 
   @override
   Color get shimmerHighlight => const Color(0xFF2E2926);
+
+  @override
+  Color get inverseSurface => const Color(0xFFF5F5F4);
+
+  @override
+  Color get onInverseSurface => const Color(0xFF111111);
 }

@@ -8,11 +8,14 @@ import 'package:flutter_tdd/core/theme/motion.dart';
 class AppRadius {
   AppRadius._();
 
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 20;
-  static const double pill = 100;
+  static const double sm = 10;
+  static const double md = 14; // inputs, small tiles
+  static const double lg = 18; // list rows, small cards
+  static const double xl = 24; // cards, sheets
+  static const double pill = 100; // buttons, chips, search, nav bar
+
+  static const double inputHeight = 48;
+  static const double buttonHeight = 52;
 }
 
 abstract class AppTheme {
@@ -33,7 +36,7 @@ abstract class AppTheme {
     required SystemUiOverlayStyle overlay,
   }) {
     final c = colors;
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md));
+    final shape = const StadiumBorder();
     final buttonText = TextStyle(fontFamily: fontFamily, fontSize: 15, fontWeight: FontWeight.w600);
 
     return ThemeData(
@@ -102,7 +105,8 @@ abstract class AppTheme {
         hintStyle: TextStyle(fontFamily: fontFamily, color: c.grey, fontSize: 14),
         labelStyle: TextStyle(fontFamily: fontFamily, color: c.textColor, fontSize: 14),
         errorStyle: TextStyle(fontFamily: fontFamily, color: c.error, fontSize: 12, height: 1.2),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        isDense: true,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: c.borderColor),
@@ -127,7 +131,7 @@ abstract class AppTheme {
           disabledBackgroundColor: c.disableGray,
           disabledForegroundColor: Colors.white,
           elevation: 0,
-          minimumSize: const Size(64, 50),
+          minimumSize: const Size(64, AppRadius.buttonHeight),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: shape,
           textStyle: buttonText,
@@ -137,7 +141,7 @@ abstract class AppTheme {
         style: FilledButton.styleFrom(
           backgroundColor: c.primary,
           foregroundColor: Colors.white,
-          minimumSize: const Size(64, 50),
+          minimumSize: const Size(64, AppRadius.buttonHeight),
           shape: shape,
           textStyle: buttonText,
         ),
@@ -146,7 +150,7 @@ abstract class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: c.ink,
           side: BorderSide(color: c.borderColor),
-          minimumSize: const Size(64, 50),
+          minimumSize: const Size(64, AppRadius.buttonHeight),
           shape: shape,
           textStyle: buttonText,
         ),
@@ -182,16 +186,27 @@ abstract class AppTheme {
           borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl + 4)),
         ),
       ),
-      // Dialog / card / tab-bar themes are intentionally not set: their
-      // ThemeData types changed between Flutter 3.19 (used by this project)
-      // and 3.27+, so setting them would break one or the other.
-      dialogBackgroundColor: c.surface,
+      cardTheme: CardThemeData(
+        color: c.surface,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: c.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
+      ),
       chipTheme: ChipThemeData(
         backgroundColor: c.surface,
-        selectedColor: c.primarySoft,
+        selectedColor: c.inverseSurface,
+        secondarySelectedColor: c.inverseSurface,
         side: BorderSide(color: c.borderColor),
+        showCheckmark: false,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.pill)),
         labelStyle: TextStyle(fontFamily: fontFamily, fontSize: 13, color: c.ink),
+        secondaryLabelStyle: TextStyle(fontFamily: fontFamily, fontSize: 13, color: c.onInverseSurface, fontWeight: FontWeight.w600),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: c.ink,

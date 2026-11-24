@@ -37,7 +37,6 @@ class _NotificationsState extends State<Notifications> {
     return Scaffold(
       backgroundColor: colors.background,
       appBar: AppBar(
-        automaticallyImplyLeading: false,
         centerTitle: false,
         title: Text(Translate.of(context).notifications, style: AppTextStyle.s24_w700(color: colors.ink)),
       ),

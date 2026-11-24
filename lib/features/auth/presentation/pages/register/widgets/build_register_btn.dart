@@ -11,7 +11,6 @@ class BuildRegisterBtn extends StatelessWidget {
     return LoadingButton(
       title: Translate.of(context).createAccount,
       btnKey: controller.btnKey,
-      height: 54,
       margin: const EdgeInsets.only(top: 12),
       onTap: () => controller.register(context, onSuccess: onRegistered),
     );

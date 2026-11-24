@@ -41,12 +41,12 @@ class PlaceLocationNameWidget extends StatelessWidget {
         const SizedBox(width: 8),
         Icon(Icons.visibility_outlined, size: 14, color: colors.grey),
         const SizedBox(width: 3),
-        Text(_compact(place.countView), style: muted),
+        Text(compact(place.countView), style: muted),
       ],
     );
   }
 
-  static String _compact(int n) {
+  static String compact(int n) {
     if (n >= 1000000) return "${(n / 1000000).toStringAsFixed(1)}M";
     if (n >= 1000) return "${(n / 1000).toStringAsFixed(n >= 10000 ? 0 : 1)}K";
     return "$n";

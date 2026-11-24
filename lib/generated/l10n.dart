@@ -2470,10 +2470,10 @@ class S {
     );
   }
 
-  /// `Views`
+  /// `views`
   String get views {
     return Intl.message(
-      'Views',
+      'views',
       name: 'views',
       desc: '',
       args: [],
@@ -3115,6 +3115,66 @@ class S {
     return Intl.message(
       'Passwords do not match',
       name: 'passwords_not_match',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recommended for you`
+  String get recommended_for_you {
+    return Intl.message(
+      'Recommended for you',
+      name: 'recommended_for_you',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Near you`
+  String get near_you {
+    return Intl.message(
+      'Near you',
+      name: 'near_you',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Distance`
+  String get distance {
+    return Intl.message(
+      'Distance',
+      name: 'distance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rating`
+  String get rating {
+    return Intl.message(
+      'Rating',
+      name: 'rating',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open place`
+  String get open_place {
+    return Intl.message(
+      'Open place',
+      name: 'open_place',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search places, services or categories`
+  String get search_hint_short {
+    return Intl.message(
+      'Search places, services or categories',
+      name: 'search_hint_short',
       desc: '',
       args: [],
     );

@@ -12,7 +12,6 @@ class BuildLoginButton extends StatelessWidget {
       onTap: () => controller.login(context),
       btnKey: controller.btnKey,
       margin: const EdgeInsets.only(top: 8),
-      height: 54,
     );
   }
 }

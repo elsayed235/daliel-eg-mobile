@@ -28,13 +28,7 @@ class _SplashState extends State<Splash> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: context.colors.background,
-      body: Container(
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            radius: 0.9,
-            colors: [context.colors.primarySoft, context.colors.background],
-          ),
-        ),
+      body: SizedBox.expand(
         child: Center(
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 0.85, end: 1),

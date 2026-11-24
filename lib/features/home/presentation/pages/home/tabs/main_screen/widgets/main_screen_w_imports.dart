@@ -45,6 +45,7 @@ import 'package:flutter_tdd/features/home/presentation/widgets/cat_item_widget.d
 import 'package:flutter_tdd/features/home/presentation/widgets/offer_shimmer.dart';
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_shimmer.dart';
 import 'package:flutter_tdd/features/places/presenation/widgets/place_item_widget.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 import 'package:flutter_tdd/res.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
@@ -84,3 +85,4 @@ part 'add_business_banner.dart';
 part 'selected_marker_widget.dart';
 
 part 'buy_and_sell_home_button.dart';
+part 'recommended_place_card.dart';

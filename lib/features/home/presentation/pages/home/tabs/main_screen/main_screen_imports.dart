@@ -37,6 +37,7 @@ import 'package:flutter_tdd/features/home/domain/requesters/get_near_by_places_r
 import 'package:flutter_tdd/features/home/domain/requesters/get_offers_requester.dart';
 import 'package:flutter_tdd/features/home/domain/requesters/get_special_places_requester.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart';
+import 'package:flutter_tdd/features/home/presentation/pages/home/widgets/home_w_imports.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/ads_slider_widget.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/main_screen_w_imports.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -49,3 +50,4 @@ import '../../../../../../general/domain/entities/location_entity.dart';
 import 'package:flutter_tdd/features/auth/presentation/manager/current_loc_cubit/current_loc_cubit.dart';
 part 'main_screen.dart';
 part 'main_screen_controller.dart';
+part 'map_tab.dart';

@@ -199,7 +199,7 @@ class MainScreenController {
       case PlacesViewTypes.special:
         return Translate.of(context).special;
       case PlacesViewTypes.nearby:
-        return Translate.of(context).top_rating;
+        return Translate.of(context).near_you;
     }
   }
 

@@ -46,7 +46,7 @@ class PlaceItemWidget extends StatelessWidget {
     final place = model;
     if (place == null) return const SizedBox.shrink();
     final colors = context.colors;
-    final radius = BorderRadius.circular(AppRadius.lg);
+    final radius = BorderRadius.circular(AppRadius.xl);
 
     return Padding(
       padding: isMyPlace ? EdgeInsets.zero : (margin ?? EdgeInsets.zero),
@@ -55,9 +55,8 @@ class PlaceItemWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: radius,
-          border: Border.all(color: colors.borderColor),
           boxShadow: [
-            BoxShadow(color: colors.shadowColor, blurRadius: 14, offset: const Offset(0, 4)),
+            BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6)),
           ],
         ),
         child: Material(
@@ -78,16 +77,23 @@ class PlaceItemWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                PlaceItemImgWidget(
-                  model: place,
-                  onTap: onTap,
-                  isMyPlace: isMyPlace,
-                  height: imageHeight,
-                  refresh: refresh ?? () {},
-                  deletePlace: deletePlace ?? () {},
+                // Image sits inside the card with a small inset (reference style).
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    child: PlaceItemImgWidget(
+                      model: place,
+                      onTap: onTap,
+                      isMyPlace: isMyPlace,
+                      height: imageHeight,
+                      refresh: refresh ?? () {},
+                      deletePlace: deletePlace ?? () {},
+                    ),
+                  ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,

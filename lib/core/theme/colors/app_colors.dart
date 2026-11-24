@@ -99,4 +99,10 @@ abstract class AppColors {
   Color get shimmerBase;
 
   Color get shimmerHighlight;
+
+  /// Dark surface for the floating nav bar, selected chips and dark banners.
+  Color get inverseSurface;
+
+  /// Text and icons on [inverseSurface].
+  Color get onInverseSurface;
 }

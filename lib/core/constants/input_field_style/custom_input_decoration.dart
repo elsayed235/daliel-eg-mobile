@@ -35,24 +35,24 @@ class CustomInputDecoration extends InputDecoration {
   @override
   InputBorder get enabledBorder => OutlineInputBorder(
         borderSide:
-            BorderSide(color: enableColor ?? AppColors.noContextInstance.greyWhite, width: .7),
-        borderRadius: borderRadius ?? BorderRadius.circular( 10),
+            BorderSide(color: enableColor ?? AppColors.noContextInstance.borderColor, width: 1),
+        borderRadius: borderRadius ?? BorderRadius.circular(14),
       );
 
   @override
   InputBorder get focusedBorder => OutlineInputBorder(
-      borderRadius: borderRadius ?? BorderRadius.circular( 10),
+      borderRadius: borderRadius ?? BorderRadius.circular(14),
       borderSide: BorderSide(color: focsColor ?? AppColors.noContextInstance.primary, width: 1.4));
 
   @override
   InputBorder get errorBorder => OutlineInputBorder(
-      borderSide: const BorderSide(color: Colors.red, width: .5),
-      borderRadius: borderRadius ?? BorderRadius.circular( 10));
+      borderSide: BorderSide(color: AppColors.noContextInstance.error, width: 1),
+      borderRadius: borderRadius ?? BorderRadius.circular(14));
 
   @override
   InputBorder get focusedErrorBorder => OutlineInputBorder(
-      borderRadius: borderRadius ?? BorderRadius.circular( 10),
-      borderSide: const BorderSide(color: Colors.red, width: 2));
+      borderRadius: borderRadius ?? BorderRadius.circular(14),
+      borderSide: BorderSide(color: AppColors.noContextInstance.error, width: 1.4));
 
   @override
   TextStyle get errorStyle => const AppTextStyle.s12_w400(color: AppColors.snackBarRedError);
@@ -67,17 +67,21 @@ class CustomInputDecoration extends InputDecoration {
   TextStyle get labelStyle => AppTextStyle.s16_w400(color: AppColors.noContextInstance.blackOpacity);
 
   @override
-  TextStyle? get hintStyle => AppTextStyle.s14_w400(color: AppColors.noContextInstance.blackOpacity);
+  TextStyle? get hintStyle => AppTextStyle.s14_w400(color: AppColors.noContextInstance.grey);
 
   @override
   EdgeInsetsGeometry get contentPadding =>
-      padding ?? const EdgeInsets.symmetric(horizontal: 10, vertical: 18);
+      padding ?? const EdgeInsets.symmetric(horizontal: 14, vertical: 12);
+
+  // Keeps single-line fields at ~48px (they were ~64px).
+  @override
+  bool get isDense => true;
 
   @override
   bool get filled => true;
 
   @override
-  Color get fillColor => customFillColor ?? Colors.transparent;
+  Color get fillColor => customFillColor ?? AppColors.noContextInstance.surface;
 
   @override
   bool get alignLabelWithHint => true;

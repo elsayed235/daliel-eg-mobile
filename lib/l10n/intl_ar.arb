@@ -306,5 +306,12 @@
   "register_subtitle": "دقيقة واحدة وتبدأ",
   "have_account": "لديك حساب بالفعل؟",
   "name_required": "من فضلك أدخل الاسم",
-  "passwords_not_match": "كلمتا المرور غير متطابقتين"
+  "passwords_not_match": "كلمتا المرور غير متطابقتين",
+  "recommended_for_you": "مقترح ليك",
+  "near_you": "قريب منك",
+  "distance": "المسافة",
+  "rating": "التقييم",
+  "views": "مشاهدة",
+  "open_place": "عرض المكان",
+  "search_hint_short": "دوّر على مكان، خدمة، أو قسم"
 }

@@ -9,7 +9,6 @@ class BuildRegisterBtn extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return SizedBox(
-      height: 54,
       child: OutlinedButton(
         onPressed: onRegisterTab,
         style: OutlinedButton.styleFrom(

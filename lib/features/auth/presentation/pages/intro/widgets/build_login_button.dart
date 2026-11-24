@@ -21,7 +21,6 @@ class BuildLoginButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 54,
       child: ElevatedButton.icon(
         onPressed: onTab ?? () {},
         style: color == null ? null : ElevatedButton.styleFrom(backgroundColor: color, foregroundColor: textColor),

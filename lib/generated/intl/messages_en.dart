@@ -119,6 +119,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("forget my password ?"),
         "directions": MessageLookupByLibrary.simpleMessage("Directions"),
+        "distance": MessageLookupByLibrary.simpleMessage("Distance"),
         "done": MessageLookupByLibrary.simpleMessage("Done"),
         "dontHaveAcc":
             MessageLookupByLibrary.simpleMessage("Don\'t have an account Yet"),
@@ -279,6 +280,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Should be more than 8 and less than 30"),
         "name_required":
             MessageLookupByLibrary.simpleMessage("Please enter your name"),
+        "near_you": MessageLookupByLibrary.simpleMessage("Near you"),
         "new_badge": MessageLookupByLibrary.simpleMessage("New"),
         "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
         "new_password": MessageLookupByLibrary.simpleMessage("New password"),
@@ -317,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open": MessageLookupByLibrary.simpleMessage("open : "),
         "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
             "Turn on your device location to continue"),
+        "open_place": MessageLookupByLibrary.simpleMessage("Open place"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
         "order_now": MessageLookupByLibrary.simpleMessage("Order now"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
@@ -355,6 +358,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "ratePreviously": MessageLookupByLibrary.simpleMessage(
             "You have already added Rate previously"),
         "rates": MessageLookupByLibrary.simpleMessage("Rates"),
+        "rating": MessageLookupByLibrary.simpleMessage("Rating"),
         "realEstate": MessageLookupByLibrary.simpleMessage("Real Estate"),
         "realEstateAdded": MessageLookupByLibrary.simpleMessage(
             "Real Estate Added successfully"),
@@ -368,6 +372,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Recent searches"),
         "recently_added":
             MessageLookupByLibrary.simpleMessage("Recently Added"),
+        "recommended_for_you":
+            MessageLookupByLibrary.simpleMessage("Recommended for you"),
         "registerSuccessful":
             MessageLookupByLibrary.simpleMessage("Register Successful"),
         "register_subtitle":
@@ -387,6 +393,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "Search restaurants, pharmacies, doctors…"),
+        "search_hint_short": MessageLookupByLibrary.simpleMessage(
+            "Search places, services or categories"),
         "search_prefix": MessageLookupByLibrary.simpleMessage("Search for"),
         "search_rotating_hints": MessageLookupByLibrary.simpleMessage(
             "restaurants،pharmacies،doctors،cafés،supermarkets،repair shops"),
@@ -453,7 +461,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "update_job": MessageLookupByLibrary.simpleMessage("UpDate Job"),
         "useOneOfTheFollowing":
             MessageLookupByLibrary.simpleMessage("Or use one of the following"),
-        "views": MessageLookupByLibrary.simpleMessage("Views"),
+        "views": MessageLookupByLibrary.simpleMessage("views"),
         "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),
         "welcome":

@@ -17,15 +17,9 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
 
   @override
   void initState() {
-    controller = MainScreenController();
+    controller = widget.controller.mainController;
     _loadedFor = context.read<CurrentLocCubit>().state;
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
   }
 
   // Keep home alive when switching bottom tabs (no reload / scroll reset).
@@ -58,10 +52,14 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
               if (view == MainScreenViews.maps) {
                 return SafeArea(child: MapViewWidget(controller: controller));
               }
-              return RefreshIndicator(
+              // Top SafeArea so the pinned search bar stops under the status bar
+              // instead of sliding beneath it.
+              return SafeArea(
+                bottom: false,
+                child: RefreshIndicator(
                 color: colors.primary,
                 backgroundColor: colors.surface,
-                edgeOffset: MediaQuery.paddingOf(context).top + HomeSearchBarDelegate.height,
+                edgeOffset: HomeSearchBarDelegate.height,
                 onRefresh: controller.reCallData,
                 child: CustomScrollView(
                   controller: controller.scrollController,
@@ -71,10 +69,10 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     const SliverToBoxAdapter(child: HomeHeader()),
                     // 2. Search is the #1 intent in a directory → always visible
                     SliverPersistentHeader(pinned: true, delegate: HomeSearchBarDelegate()),
-                    // 3. Categories: fastest path to value on first open
+                    // 3. Categories: one row of chips
                     SliverToBoxAdapter(child: CategoriesSectionWidget(controller: controller)),
-                    // 4. Sponsored banners (marketing)
-                    SliverToBoxAdapter(child: AdsSliderWidget(controller: controller)),
+                    // 4. Hero: best nearby place with distance, rating, mini map
+                    SliverToBoxAdapter(child: RecommendedPlaceSection(controller: controller)),
                     // 5. Offers (urgency / marketing)
                     SliverToBoxAdapter(
                       child: HotDealsSection(
@@ -86,7 +84,7 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     SliverToBoxAdapter(
                       child: HomeSectionWidget(type: PlacesViewTypes.special, controller: controller),
                     ),
-                    // 7. Top places around you
+                    // 7. Places around you
                     SliverToBoxAdapter(
                       child: HomeSectionWidget(
                         haveSeeAll: false,
@@ -94,6 +92,8 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                         controller: controller,
                       ),
                     ),
+                    // Sponsored banners (marketing)
+                    SliverToBoxAdapter(child: AdsSliderWidget(controller: controller)),
                     // 8. Supply-side growth: invite businesses to list
                     const SliverToBoxAdapter(child: AddBusinessBanner()),
                     // 9. Freshness: newest places
@@ -101,9 +101,10 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                       child: HomeSectionWidget(type: PlacesViewTypes.latest, controller: controller),
                     ),
                     // Room for the floating bottom bar + FAB.
-                    SliverToBoxAdapter(child: SizedBox(height: 120 + MediaQuery.paddingOf(context).bottom)),
+                    SliverToBoxAdapter(child: SizedBox(height: BuildHomePersistent.reservedSpace(context))),
                   ],
                 ),
+              ),
               );
             },
           ),

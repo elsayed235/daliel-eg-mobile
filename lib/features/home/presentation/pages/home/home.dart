@@ -21,6 +21,12 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   }
 
   @override
+  void dispose() {
+    controller.mainController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return DefaultTabController(
       length: 4,
@@ -37,8 +43,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   index: value,
                   children: controller.buildScreens(context),
                 ),
-                floatingActionButton: value == 0 ? const AddLocationButton() : null,
-                floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
                 bottomNavigationBar: BuildHomePersistent(controller: controller),
               );
             }),

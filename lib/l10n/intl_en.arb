@@ -306,5 +306,12 @@
   "register_subtitle": "It only takes a minute",
   "have_account": "Already have an account?",
   "name_required": "Please enter your name",
-  "passwords_not_match": "Passwords do not match"
+  "passwords_not_match": "Passwords do not match",
+  "recommended_for_you": "Recommended for you",
+  "near_you": "Near you",
+  "distance": "Distance",
+  "rating": "Rating",
+  "views": "views",
+  "open_place": "Open place",
+  "search_hint_short": "Search places, services or categories"
 }

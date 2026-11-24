@@ -12,30 +12,7 @@ class HomeHeader extends StatelessWidget {
     final greeting =
         (hour >= 4 && hour < 12) ? Translate.of(context).greeting_morning : Translate.of(context).greeting_evening;
 
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [colors.primarySoft, colors.background],
-              ),
-            ),
-          ),
-        ),
-        // Quiet ambient motion behind the greeting.
-        Positioned.fill(
-          child: AmbientOrbs(
-            colors: [
-              colors.primary.withOpacity(0.16),
-              colors.secondary.withOpacity(0.14),
-              colors.primaryLight.withOpacity(0.5),
-            ],
-          ),
-        ),
-        Padding(
+    return Padding(
           padding: EdgeInsets.fromLTRB(16, MediaQuery.paddingOf(context).top + 12, 16, 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -57,7 +34,9 @@ class HomeHeader extends StatelessWidget {
                       },
                     ),
                   ),
-                  const _CityChip(),
+                  const _HeaderIconButton.addPlace(),
+                  const SizedBox(width: 8),
+                  const _HeaderIconButton.notifications(),
                 ],
               ),
               const SizedBox(height: 6),
@@ -67,35 +46,55 @@ class HomeHeader extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ],
     );
   }
 }
 
-class _CityChip extends StatelessWidget {
-  const _CityChip();
+/// Round white header action (add place / notifications).
+class _HeaderIconButton extends StatelessWidget {
+  final bool isNotifications;
+
+  const _HeaderIconButton.addPlace() : isNotifications = false;
+
+  const _HeaderIconButton.notifications() : isNotifications = true;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
+    final auth = context.select<DeviceCubit, bool>((c) => c.state.model.auth);
+    final label = isNotifications ? Translate.of(context).notifications : Translate.of(context).add_business_cta;
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: colors.primaryLight),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PulseDot(color: colors.primary, size: 7),
-          const SizedBox(width: 2),
-          Text(
-            Translate.of(context).your_city,
-            style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.2),
+        shape: CircleBorder(side: BorderSide(color: colors.borderColor)),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: () {
+            HapticFeedback.selectionClick();
+            if (!auth) {
+              Utilities.showAuthDialog(context);
+            } else if (isNotifications) {
+              AutoRouter.of(context).push(const NotificationsRoute());
+            } else {
+              AutoRouter.of(context).push(const AddPlace());
+            }
+          },
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: isNotifications
+                  ? SvgPicture.asset(
+                      Res.notification,
+                      height: 22,
+                      colorFilter: ColorFilter.mode(colors.ink, BlendMode.srcIn),
+                    )
+                  : Icon(Icons.add_location_alt_outlined, size: 22, color: colors.ink),
+            ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -104,7 +103,7 @@ class _CityChip extends StatelessWidget {
 /// Pinned search bar. Gains a hairline + shadow once content scrolls under
 /// it so it reads as elevated.
 class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
-  static const double height = 72;
+  static const double height = 76;
 
   @override
   double get minExtent => height;
@@ -120,6 +119,9 @@ class HomeSearchBarDelegate extends SliverPersistentHeaderDelegate {
     final colors = context.colors;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
+      // Must paint exactly [height] or the sliver geometry is invalid.
+      height: height,
+      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: colors.background,
         boxShadow: overlapsContent
@@ -142,17 +144,16 @@ class HomeSearchBar extends StatelessWidget {
       semanticLabel: Translate.of(context).search_hint_home,
       onTap: () => AutoRouter.of(context).push(const FilterRoute()),
       child: Container(
-        height: 52,
-        padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
+        height: 54,
+        padding: const EdgeInsetsDirectional.only(start: 18, end: 6),
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: colors.borderColor),
-          boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 10, offset: const Offset(0, 3))],
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 16, offset: const Offset(0, 4))],
         ),
         child: Row(
           children: [
-            Icon(Icons.search_rounded, color: colors.primary, size: 22),
+            Icon(Icons.search_rounded, color: colors.ink, size: 22),
             const SizedBox(width: 10),
             Expanded(
               child: RotatingHintText(
@@ -167,11 +168,11 @@ class HomeSearchBar extends StatelessWidget {
               ),
             ),
             Container(
-              width: 40,
-              height: 40,
+              width: 42,
+              height: 42,
               decoration: BoxDecoration(
                 color: colors.primary,
-                borderRadius: BorderRadius.circular(10),
+                shape: BoxShape.circle,
               ),
               child: const Icon(Icons.tune_rounded, color: Colors.white, size: 20),
             ),

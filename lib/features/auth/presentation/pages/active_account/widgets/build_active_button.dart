@@ -21,8 +21,7 @@ class BuildActiveButton extends StatelessWidget {
               textColor: !data ? context.colors.black : context.colors.white,
               btnKey: controller.btnKey,
               margin: const EdgeInsets.only(top: 40),
-              fontSize: 16,
-              height: 55),
+              fontSize: 16),
         );
       },
     );

@@ -120,6 +120,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "didUForgetPass":
             MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور ؟"),
         "directions": MessageLookupByLibrary.simpleMessage("الاتجاهات"),
+        "distance": MessageLookupByLibrary.simpleMessage("المسافة"),
         "done": MessageLookupByLibrary.simpleMessage("تم"),
         "dontHaveAcc": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
         "duration": MessageLookupByLibrary.simpleMessage("المدة"),
@@ -272,6 +273,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "يجب أن يكون أكثر من ٨ احرف واقل من ٣٠"),
         "name_required":
             MessageLookupByLibrary.simpleMessage("من فضلك أدخل الاسم"),
+        "near_you": MessageLookupByLibrary.simpleMessage("قريب منك"),
         "new_badge": MessageLookupByLibrary.simpleMessage("جديد"),
         "new_job": MessageLookupByLibrary.simpleMessage("الوظيفه الجديدة"),
         "new_password":
@@ -311,6 +313,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open": MessageLookupByLibrary.simpleMessage("مفتوح"),
         "openLocationToContinue":
             MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),
+        "open_place": MessageLookupByLibrary.simpleMessage("عرض المكان"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
         "order_now": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("تمليك"),
@@ -348,6 +351,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "ratePreviously":
             MessageLookupByLibrary.simpleMessage("لقد قمت بالتقييم من قبل"),
         "rates": MessageLookupByLibrary.simpleMessage("تقييم"),
+        "rating": MessageLookupByLibrary.simpleMessage("التقييم"),
         "realEstate": MessageLookupByLibrary.simpleMessage("العقارات"),
         "realEstateAdded":
             MessageLookupByLibrary.simpleMessage("تم إضافة العقار بنجاح"),
@@ -358,6 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "recent_searches":
             MessageLookupByLibrary.simpleMessage("عمليات البحث الأخيرة"),
         "recently_added": MessageLookupByLibrary.simpleMessage("اخر الاضافات"),
+        "recommended_for_you":
+            MessageLookupByLibrary.simpleMessage("مقترح ليك"),
         "registerSuccessful":
             MessageLookupByLibrary.simpleMessage("تم التسجيل بنجاح"),
         "register_subtitle":
@@ -377,6 +383,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "search": MessageLookupByLibrary.simpleMessage("بحث"),
         "search_hint_home": MessageLookupByLibrary.simpleMessage(
             "ابحث عن مطعم، صيدلية، طبيب..."),
+        "search_hint_short":
+            MessageLookupByLibrary.simpleMessage("دوّر على مكان، خدمة، أو قسم"),
         "search_prefix": MessageLookupByLibrary.simpleMessage("ابحث عن"),
         "search_rotating_hints": MessageLookupByLibrary.simpleMessage(
             "مطعم،صيدلية،طبيب،كافيه،سوبر ماركت،مركز صيانة"),

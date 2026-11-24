@@ -37,16 +37,9 @@ class PlaceItemImgWidget extends StatelessWidget {
             height: height,
             url: place.img ?? '',
             fit: BoxFit.cover,
-          ),
-          // Soft top scrim so white badges stay legible on bright photos.
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.center,
-                colors: [Color(0x33000000), Color(0x00000000)],
-              ),
-            ),
+            // Branded placeholder instead of a flat grey box when there is no photo.
+            bgColor: colors.primarySoft,
+            placeHolder: Icon(Icons.storefront_rounded, size: 40, color: colors.primary.withOpacity(0.45)),
           ),
           PositionedDirectional(
             top: 10,
@@ -90,11 +83,11 @@ class PlaceItemImgWidget extends StatelessWidget {
               bottom: 10,
               start: 10,
               child: _Badge(
-                background: colors.primary,
+                background: colors.inverseSurface,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.workspace_premium_rounded, size: 14, color: Colors.white),
+                    Icon(Icons.workspace_premium_rounded, size: 14, color: colors.secondary),
                     const SizedBox(width: 3),
                     Text(
                       Translate.of(context).special,

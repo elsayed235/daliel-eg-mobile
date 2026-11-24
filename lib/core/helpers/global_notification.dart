@@ -14,6 +14,15 @@ import 'package:flutter_tdd/core/helpers/storage_helper.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:injectable/injectable.dart';
 
+/// Runs in a separate background isolate (no UI, no DI, no router), so it
+/// can't navigate. Taps on these notifications are handled by
+/// `onMessageOpenedApp` once the app opens.
+@pragma('vm:entry-point')
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  log("Handling a background message: ${message.messageId}");
+}
+
 @lazySingleton
 class GlobalNotification {
   static final StreamController<Map<String, dynamic>> _onMessageStreamController = StreamController.broadcast();
@@ -54,14 +63,10 @@ class GlobalNotification {
         log('AonMessmageOpenedApp event was published!');
         flutterNotificationClick(json.encode(message.data));
       });
-      FirebaseMessaging.onBackgroundMessage((RemoteMessage message) => _firebaseMessagingBackgroundHandler(message));
+      // Must be a top-level function with @pragma('vm:entry-point'); a closure
+      // made registration throw "Null check operator used on a null value".
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
     }
-  }
-
-  static Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-    log("Handling a background message: ${message.messageId}");
-    await Firebase.initializeApp();
-    flutterNotificationClick(json.encode(message.data));
   }
 
   StreamController<Map<String, dynamic>> get notificationSubject {
@@ -84,9 +89,13 @@ class GlobalNotification {
   }
 
   static Future flutterNotificationClick(String? details) async {
-    print("sxxsxs");
     final context = getIt<GlobalContext>().context();
     final isAuth = context.read<DeviceCubit>().state.model.auth;
-    AutoRouter.of(context).push(Home(initialIndex: isAuth ? 1 : 0));
+    // Notifications moved out of the bottom bar (tab 1 is now the map).
+    if (isAuth) {
+      AutoRouter.of(context).push(const NotificationsRoute());
+    } else {
+      AutoRouter.of(context).push(Home(initialIndex: 0));
+    }
   }
 }

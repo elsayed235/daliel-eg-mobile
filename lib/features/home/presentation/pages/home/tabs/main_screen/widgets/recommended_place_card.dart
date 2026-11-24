@@ -1,0 +1,344 @@
+part of 'main_screen_w_imports.dart';
+
+/// "Recommended for you": one hero place picked from the nearby places, shown
+/// as a big photo with a distance / rating tile and a mini map beside it.
+class RecommendedPlaceSection extends StatelessWidget {
+  final MainScreenController controller;
+
+  const RecommendedPlaceSection({super.key, required this.controller});
+
+  /// Best-rated nearby place; ratings are weighted by how many people rated
+  /// so one 5-star review doesn't beat fifty 4.5s. Places with a photo win.
+  static PlaceModel? pick(List<PlaceModel> places) {
+    if (places.isEmpty) return null;
+    double score(PlaceModel p) {
+      final rate = (p.rate ?? 0).toDouble();
+      final votes = p.totalRatings.toDouble();
+      final photo = (p.img ?? '').trim().isNotEmpty ? 1.0 : 0.0;
+      return rate * (votes / (votes + 5)) + photo * 2 + (p.isSpecial ? 0.5 : 0);
+    }
+
+    final sorted = List.of(places)..sort((a, b) => score(b).compareTo(score(a)));
+    return sorted.first;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return RequesterConsumer<List<PlaceModel>>(
+      requester: controller.nearByPlacesRequester,
+      successBuilder: (context, data, isLoading) {
+        final place = pick(data);
+        if (place == null) return const SizedBox.shrink();
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SectionHeader(title: Translate.of(context).recommended_for_you),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _RecommendedCard(
+                place: place,
+                onRecallData: controller.refreshPlaces,
+              ),
+            ),
+          ],
+        );
+      },
+      loadingBuilder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionHeader(title: Translate.of(context).recommended_for_you),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: BaseShimmerWidget(child: SkeletonBox(width: double.infinity, height: 300, radius: AppRadius.xl)),
+          ),
+        ],
+      ),
+      failureBuilder: (context, error, callback) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _RecommendedCard extends StatelessWidget {
+  final PlaceModel place;
+  final VoidCallback onRecallData;
+
+  const _RecommendedCard({required this.place, required this.onRecallData});
+
+  static const double _tilesHeight = 220;
+
+  Future<void> _open(BuildContext context) async {
+    if (place.id == null) return;
+    await AutoRouter.of(context).push<bool>(PlaceDetailsRoute(id: place.id!, isMyPlace: false));
+    onRecallData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final address = (place.address ?? place.governorateName ?? '').trim();
+    return PressableScale(
+      onTap: () => _open(context),
+      semanticLabel: place.name,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.xl),
+          boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6))],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              height: _tilesHeight,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(flex: 6, child: _Photo(place: place)),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: _StatsTile(place: place)),
+                        const SizedBox(height: 8),
+                        Expanded(child: _MiniMap(place: place)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(8, 12, 4, 4),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          place.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyle.s18_w700(color: colors.ink).copyWith(height: 1.3),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          [place.subCatName ?? place.catName ?? '', address].where((e) => e.isNotEmpty).join(" · "),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTextStyle.s13_w500(color: colors.textColor).copyWith(height: 1.3),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Semantics(
+                    button: true,
+                    label: Translate.of(context).open_place,
+                    child: Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+                      child: Icon(
+                        Directionality.of(context) == TextDirection.rtl
+                            ? Icons.north_west_rounded
+                            : Icons.north_east_rounded,
+                        color: Colors.white,
+                        size: 24,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Photo extends StatelessWidget {
+  final PlaceModel place;
+
+  const _Photo({required this.place});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CachedImage(
+            zoomImage: false,
+            haveRadius: false,
+            url: place.img ?? '',
+            fit: BoxFit.cover,
+            height: _RecommendedCard._tilesHeight,
+            bgColor: colors.primarySoft,
+            placeHolder: Icon(Icons.storefront_rounded, size: 48, color: colors.primary.withOpacity(0.45)),
+          ),
+          PositionedDirectional(
+            top: 10,
+            start: 10,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.pill),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.visibility_outlined, size: 15, color: colors.primary),
+                  const SizedBox(width: 4),
+                  Text(
+                    PlaceLocationNameWidget.compact(place.countView),
+                    style: AppTextStyle.s12_w600(color: colors.ink).copyWith(height: 1.2),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Orange tile: distance + rating, the two facts people decide on.
+class _StatsTile extends StatelessWidget {
+  final PlaceModel place;
+
+  const _StatsTile({required this.place});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final d = place.distance.toDouble();
+    final hasDistance = d > 0 && d < 300;
+    final distance = !hasDistance
+        ? "—"
+        : d < 1
+            ? "${(d * 1000).round()}"
+            : d.toStringAsFixed(d < 10 ? 1 : 0);
+    final unit = !hasDistance ? "" : (d < 1 ? Translate.of(context).meter_short : Translate.of(context).km);
+    final rate = (place.rate ?? 0).toDouble();
+    final white = Colors.white.withOpacity(0.85);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _Stat(
+              label: Translate.of(context).distance,
+              value: distance,
+              unit: unit,
+              labelColor: white,
+            ),
+          ),
+          Container(width: 1, height: 36, color: Colors.white.withOpacity(0.3)),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _Stat(
+              label: Translate.of(context).rating,
+              value: rate > 0 ? rate.toStringAsFixed(1) : "—",
+              unit: rate > 0 ? "★" : "",
+              labelColor: white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Stat extends StatelessWidget {
+  final String label;
+  final String value;
+  final String unit;
+  final Color labelColor;
+
+  const _Stat({required this.label, required this.value, required this.unit, required this.labelColor});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(label, maxLines: 1, style: AppTextStyle.s11_w500(color: labelColor).copyWith(height: 1.2)),
+        const SizedBox(height: 2),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(text: value, style: const AppTextStyle.s24_w700(color: Colors.white)),
+                if (unit.isNotEmpty)
+                  TextSpan(text: " $unit", style: const AppTextStyle.s12_w600(color: Colors.white)),
+              ],
+            ),
+            style: const TextStyle(height: 1.2),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Static (lite mode) map of where the place is. Not interactive: taps go to
+/// the card so the whole card opens the place.
+class _MiniMap extends StatelessWidget {
+  final PlaceModel place;
+
+  const _MiniMap({required this.place});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final lat = double.tryParse(place.lat ?? '');
+    final lng = double.tryParse(place.lng ?? '');
+    final valid = lat != null && lng != null && !(lat == 0 && lng == 0);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      child: !valid
+          ? ColoredBox(
+              color: colors.offWhite,
+              child: Icon(Icons.map_outlined, color: colors.grey, size: 32),
+            )
+          : IgnorePointer(
+              child: GoogleMap(
+                key: ValueKey("mini-map-${place.id}"),
+                liteModeEnabled: true,
+                zoomControlsEnabled: false,
+                mapToolbarEnabled: false,
+                myLocationButtonEnabled: false,
+                compassEnabled: false,
+                initialCameraPosition: CameraPosition(target: LatLng(lat, lng), zoom: 14.5),
+                markers: {
+                  Marker(
+                    markerId: MarkerId("place-${place.id}"),
+                    position: LatLng(lat, lng),
+                    icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
+                  ),
+                },
+              ),
+            ),
+    );
+  }
+}

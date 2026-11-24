@@ -26,22 +26,16 @@ class AddBusinessBanner extends StatelessWidget {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            gradient: LinearGradient(
-              begin: AlignmentDirectional.topStart,
-              end: AlignmentDirectional.bottomEnd,
-              colors: [colors.primary, colors.primaryDeep],
-            ),
-            boxShadow: [
-              BoxShadow(color: colors.primary.withOpacity(0.18), blurRadius: 16, offset: const Offset(0, 6)),
-            ],
+            // Solid dark card (no gradient) – matches the dark nav bar.
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+            color: colors.inverseSurface,
           ),
           child: Stack(
             children: [
               PositionedDirectional(
                 end: -10,
                 bottom: -14,
-                child: Icon(Icons.storefront_rounded, size: 96, color: Colors.white.withOpacity(0.10)),
+                child: Icon(Icons.storefront_rounded, size: 96, color: Colors.white.withOpacity(0.07)),
               ),
               Padding(
                 padding: const EdgeInsets.all(18),
@@ -65,17 +59,17 @@ class AddBusinessBanner extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(100),
+                        color: colors.primary,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.add_business_rounded, size: 18, color: colors.primaryDeep),
+                          const Icon(Icons.add_business_rounded, size: 18, color: Colors.white),
                           const SizedBox(width: 6),
                           Text(
                             Translate.of(context).add_business_cta,
-                            style: AppTextStyle.s14_w700(color: colors.primaryDeep).copyWith(height: 1.2),
+                            style: const AppTextStyle.s14_w700(color: Colors.white).copyWith(height: 1.2),
                           ),
                         ],
                       ),

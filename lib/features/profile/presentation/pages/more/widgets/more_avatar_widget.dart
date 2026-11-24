@@ -11,7 +11,7 @@ class MoreAvatar extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: LinearGradient(colors: [colors.primary, colors.secondary]),
+        color: colors.primary,
       ),
       child: Container(
         padding: const EdgeInsets.all(2),

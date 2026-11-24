@@ -170,7 +170,6 @@ class _EditProfileState extends State<EditProfile> {
             btnKey: controller.btnKey,
             margin: const EdgeInsets.only(top: 40),
             fontSize: 16,
-            height: 55,
           )
         ],
       ),

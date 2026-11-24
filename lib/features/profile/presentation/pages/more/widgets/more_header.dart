@@ -21,12 +21,8 @@ class MoreHeader extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.xl),
-        gradient: LinearGradient(
-          begin: AlignmentDirectional.topStart,
-          end: AlignmentDirectional.bottomEnd,
-          colors: [colors.primarySoft, colors.surface],
-        ),
-        border: Border.all(color: colors.primaryLight),
+        color: colors.surface,
+        border: Border.all(color: colors.borderColor),
       ),
       child: Row(
         children: [

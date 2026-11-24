@@ -23,7 +23,6 @@ class BuildForgetPasswordButton extends StatelessWidget {
             btnKey: controller.btnKey,
             margin: const EdgeInsets.only(top: 40),
             fontSize: 16,
-            height: 55,
           ),
         );
       },

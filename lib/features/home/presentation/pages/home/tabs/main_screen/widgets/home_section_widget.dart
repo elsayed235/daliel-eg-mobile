@@ -12,7 +12,7 @@ class HomeSectionWidget extends StatelessWidget {
 
   /// Fixed list height = card height (+ room for the card shadow), so the
   /// skeleton and the real cards occupy exactly the same space.
-  static const double _listHeight = 236;
+  static const double _listHeight = 256;
 
   double _cardWidth(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width * 0.64;

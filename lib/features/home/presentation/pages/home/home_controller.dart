@@ -7,6 +7,9 @@ class HomeController {
   final ObsValue<int> homeTabsObs = ObsValue<int>.withInit(0);
   final ObsValue<MainScreenViews> mainScreenView = ObsValue<MainScreenViews>.withInit(MainScreenViews.main);
 
+  /// Shared by the home tab and the map tab so places load once.
+  final MainScreenController mainController = MainScreenController();
+
   final BaseBloc<String> bloc = BaseBloc<String>();
   late bool hideNavBar;
   late TabController tabController;
@@ -72,8 +75,7 @@ class HomeController {
   List<Widget> buildScreens(BuildContext context) {
     return [
       MainScreen(controller: this),
-      // Container(),
-      const Notifications(),
+      MapTab(controller: this),
       const Offers(),
       const Profile(),
     ];
@@ -152,8 +154,8 @@ class HomeController {
           "title": "الرئيسية",
         },
         {
-          "icon": Res.notification,
-          "title": "الإشعارات",
+          "icon": Res.map,
+          "title": "الخريطة",
         },
           // {
           //   "icon": Res.shop,

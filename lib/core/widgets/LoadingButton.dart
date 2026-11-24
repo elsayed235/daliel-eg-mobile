@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/constants/CustomButtonAnimation.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 
 class LoadingButton extends StatelessWidget {
   final GlobalKey<CustomButtonState> btnKey;
@@ -50,10 +51,10 @@ class LoadingButton extends StatelessWidget {
             key: btnKey,
             onTap: onTap,
             width: width ?? MediaQuery.of(context).size.width,
-            minWidth: height ?? 50,
-            height: height ?? 50,
+            minWidth: height ?? AppRadius.buttonHeight,
+            height: height ?? AppRadius.buttonHeight,
             color: color ?? context.colors.primary,
-            borderRadius: borderRadius ?? 12,
+            borderRadius: borderRadius ?? AppRadius.pill,
             borderSide: BorderSide(color: borderColor ?? border, width: 1),
             loader: SizedBox(
               width: 22,

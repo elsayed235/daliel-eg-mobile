@@ -1,31 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tdd/core/theme/colors/app_colors.dart';
 
-/// Daleel light palette – warm orange brand on warm neutrals.
+/// Daleel light palette – bright orange brand on clean, cool neutrals
+/// (white cards on a soft grey canvas, near-black ink, dark accents for the
+/// nav bar and selected chips).
 ///
 /// Legacy getter names are kept so all existing screens pick up the new
 /// palette automatically; they now map onto the new design tokens.
 class AppLightColors extends AppColors {
   // ---- Brand ----
+  /// Bright orange. Still passes 3:1 with white for bold button labels.
   @override
-  Color get primary => const Color(0xFFEA580C);
+  Color get primary => const Color(0xFFF26412);
 
   @override
-  Color get primaryDeep => const Color(0xFFC2410C);
+  Color get primaryDeep => const Color(0xFFD9520A);
 
   @override
-  Color get primarySoft => const Color(0xFFFFF4EC);
+  Color get primarySoft => const Color(0xFFFFF2EA);
 
   @override
-  Color get primaryLight => const Color(0xFFFFE2CC);
+  Color get primaryLight => const Color(0xFFFFE1CF);
 
   /// Warm amber used for secondary highlights.
   @override
-  Color get secondary => const Color(0xFFF59E0B);
+  Color get secondary => const Color(0xFFFFA62B);
 
   // ---- Neutrals ----
   @override
-  Color get ink => const Color(0xFF1C1917);
+  Color get ink => const Color(0xFF111111);
 
   @override
   Color get surface => Colors.white;
@@ -34,62 +37,62 @@ class AppLightColors extends AppColors {
   Color get white => Colors.white;
 
   @override
-  Color get black => const Color(0xFF1C1917);
+  Color get black => const Color(0xFF111111);
 
   @override
-  Color get background => const Color(0xFFFAF8F6);
+  Color get background => const Color(0xFFF6F6F7);
 
   @override
-  Color get appBarColor => const Color(0xFFFAF8F6);
+  Color get appBarColor => const Color(0xFFF6F6F7);
 
   @override
-  Color get blackOpacity => const Color(0xFF57534E);
+  Color get blackOpacity => const Color(0xFF55565B);
 
   @override
-  Color get textColor => const Color(0xFF6B6460);
+  Color get textColor => const Color(0xFF6E6F75);
 
   @override
-  Color get grey600 => const Color(0xFF57534E);
+  Color get grey600 => const Color(0xFF55565B);
 
   @override
-  Color get grey => const Color(0xFFA8A29E);
+  Color get grey => const Color(0xFFA0A1A7);
 
   @override
-  Color get slightDeepGray => const Color(0xFFA8A29E);
+  Color get slightDeepGray => const Color(0xFFA0A1A7);
 
   @override
-  Color get greyWhite => const Color(0xFFEDE8E3);
+  Color get greyWhite => const Color(0xFFEDEDF0);
 
   @override
-  Color get borderColor => const Color(0xFFEEE9E4);
+  Color get borderColor => const Color(0xFFEAEAED);
 
   @override
-  Color get disableGray => const Color(0xFFD6D3D1);
+  Color get disableGray => const Color(0xFFD4D5D9);
 
   @override
-  Color get shadowColor => const Color(0x141C1917);
+  Color get shadowColor => const Color(0x12111111);
 
   @override
-  Color get offWhite => const Color(0xFFF5F2EF);
+  Color get offWhite => const Color(0xFFF2F2F4);
 
   // ---- Tints (legacy names) ----
   @override
-  Color get selectedCard => const Color(0xFFF7F4F1);
+  Color get selectedCard => const Color(0xFFF3F3F5);
 
   @override
-  Color get blueGrey => const Color(0xFFF7F4F1);
+  Color get blueGrey => const Color(0xFFF3F3F5);
 
   @override
-  Color get cardPrimary => const Color(0xFFFFE2CC);
+  Color get cardPrimary => const Color(0xFFFFE1CF);
 
   @override
-  Color get lightSecondry => const Color(0xFFFFE2CC);
+  Color get lightSecondry => const Color(0xFFFFE1CF);
 
   @override
-  Color get lightGreen => const Color(0xFFFFF1E6);
+  Color get lightGreen => const Color(0xFFFFF2EA);
 
   @override
-  Color get lightCyanTurquoise => const Color(0xFFFFF1E6);
+  Color get lightCyanTurquoise => const Color(0xFFFFF2EA);
 
   // ---- Semantic ----
   @override
@@ -102,15 +105,22 @@ class AppLightColors extends AppColors {
   Color get error => const Color(0xFFDC2626);
 
   @override
-  Color get gold => const Color(0xFFF5A524);
+  Color get gold => const Color(0xFFFFA62B);
 
   @override
-  Color get star => const Color(0xFFF5A524);
+  Color get star => const Color(0xFFFFA62B);
 
   // ---- Loading ----
   @override
-  Color get shimmerBase => const Color(0xFFEFEBE7);
+  Color get shimmerBase => const Color(0xFFEDEDF0);
 
   @override
-  Color get shimmerHighlight => const Color(0xFFFAF8F6);
+  Color get shimmerHighlight => const Color(0xFFF8F8F9);
+
+  // ---- Inverse ----
+  @override
+  Color get inverseSurface => const Color(0xFF1C1C1F);
+
+  @override
+  Color get onInverseSurface => Colors.white;
 }
