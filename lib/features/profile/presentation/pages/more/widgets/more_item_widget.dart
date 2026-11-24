@@ -1,12 +1,13 @@
 part of './more_w_imports.dart';
 
-/// Settings row: tinted icon tile, label, direction-aware chevron.
+/// Plain row (reference style): line icon, label, optional trailing value.
 class MoreItemWidget extends StatelessWidget {
   final String icon;
   final String title;
   final MoreController controller;
   final MoreTabs tab;
   final bool danger;
+  final String? trailing;
 
   const MoreItemWidget({
     super.key,
@@ -15,6 +16,7 @@ class MoreItemWidget extends StatelessWidget {
     required this.controller,
     required this.tab,
     this.danger = false,
+    this.trailing,
   });
 
   @override
@@ -27,23 +29,16 @@ class MoreItemWidget extends StatelessWidget {
         controller.getMoreItemRoot(context, tab);
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         child: Row(
           children: [
-            Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: danger ? colors.error.withOpacity(0.08) : colors.primarySoft,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: AppIcon(icon, size: 20, color: danger ? colors.error : colors.primaryDeep),
-            ),
-            const SizedBox(width: 12),
+            AppIcon(icon, size: 22, color: fg),
+            const SizedBox(width: 16),
             Expanded(
               child: Text(title, style: AppTextStyle.s15_w500(color: fg).copyWith(height: 1.3)),
             ),
-            if (!danger) AppIcon(AppIcons.chevronForward, color: colors.grey, size: 22),
+            if (trailing != null)
+              Text(trailing!, style: AppTextStyle.s14_w400(color: colors.textColor)),
           ],
         ),
       ),
@@ -51,38 +46,24 @@ class MoreItemWidget extends StatelessWidget {
   }
 }
 
-/// Rounded card grouping rows with hairline dividers.
+/// A section of rows; sections are separated by a thin grey band.
 class MoreGroup extends StatelessWidget {
   final String? title;
   final List<Widget> children;
+  final bool band;
 
-  const MoreGroup({super.key, this.title, required this.children});
+  const MoreGroup({super.key, this.title, required this.children, this.band = true});
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final items = <Widget>[];
-    for (var i = 0; i < children.length; i++) {
-      if (i > 0) items.add(Divider(height: 1, indent: 64, color: colors.borderColor));
-      items.add(children[i]);
-    }
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (title != null)
-          Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(4, 20, 4, 8),
-            child: Text(title!, style: AppTextStyle.s13_w500(color: colors.textColor)),
-          ),
-        Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: colors.surface,
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            border: Border.all(color: colors.borderColor),
-          ),
-          child: Column(children: items),
-        ),
+        if (band) Container(height: 8, color: colors.background),
+        const SizedBox(height: 6),
+        ...children,
+        const SizedBox(height: 6),
       ],
     );
   }

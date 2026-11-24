@@ -1,62 +1,49 @@
 part of './more_w_imports.dart';
 
-/// Large avatar with an orange ring and a small edit badge.
+/// Round avatar: the user's photo, or their first letter on soft orange.
 class MoreAvatar extends StatelessWidget {
-  const MoreAvatar({super.key});
+  final String name;
+
+  const MoreAvatar({super.key, this.name = ''});
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final userImage = context.watch<UserCubit>().state.model?.imgProfile ?? "";
+    final letter = name.isEmpty ? '' : name.characters.first.toUpperCase();
     return SizedBox(
-      width: 82,
-      height: 82,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            width: 82,
-            height: 82,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: colors.primary),
-            child: Container(
-              padding: const EdgeInsets.all(2),
-              decoration: BoxDecoration(shape: BoxShape.circle, color: colors.surface),
-              child: ClipOval(
-                child: userImage.isEmpty
-                    ? ColoredBox(
-                        color: colors.primarySoft,
-                        child: Center(child: AppIcon(AppIcons.person, size: 36, color: colors.primary)),
-                      )
-                    : CachedImage(
-                        width: 72,
-                        height: 72,
-                        boxShape: BoxShape.circle,
-                        haveRadius: false,
-                        fit: BoxFit.cover,
-                        url: userImage,
-                      ),
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            bottom: 0,
-            end: 0,
-            child: Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                color: colors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.surface, width: 2),
-                boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 6, offset: const Offset(0, 2))],
-              ),
-              alignment: Alignment.center,
-              child: AppIcon(AppIcons.edit, size: 13, color: colors.ink),
-            ),
-          ),
-        ],
+      width: 60,
+      height: 60,
+      child: ClipOval(
+        child: userImage.isNotEmpty
+            ? CachedImage(
+                width: 60,
+                height: 60,
+                boxShape: BoxShape.circle,
+                haveRadius: false,
+                fit: BoxFit.cover,
+                url: userImage,
+                bgColor: colors.primarySoft,
+                placeHolder: _Letter(letter: letter),
+              )
+            : ColoredBox(color: colors.primarySoft, child: _Letter(letter: letter)),
       ),
+    );
+  }
+}
+
+class _Letter extends StatelessWidget {
+  final String letter;
+
+  const _Letter({required this.letter});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Center(
+      child: letter.isEmpty
+          ? AppIcon(AppIcons.person, size: 28, color: colors.primary)
+          : Text(letter, style: AppTextStyle.s24_w700(color: colors.primaryDeep)),
     );
   }
 }

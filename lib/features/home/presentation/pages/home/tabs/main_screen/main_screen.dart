@@ -57,15 +57,12 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
               // instead of sliding beneath it.
               return SafeArea(
                 bottom: false,
-                child: RefreshIndicator(
-                color: colors.primary,
-                backgroundColor: colors.surface,
-                edgeOffset: HomeSearchBarDelegate.height,
-                onRefresh: controller.reCallData,
+                // Pull-to-refresh shows the app logo (not the default spinner).
                 child: CustomScrollView(
                   controller: controller.scrollController,
                   physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                   slivers: [
+                    LogoRefreshControl(onRefresh: controller.reCallData),
                     // 1. Value proposition + greeting
                     const SliverToBoxAdapter(child: HomeHeader()),
                     // 2. Search is the #1 intent in a directory → always visible
@@ -105,7 +102,6 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     SliverToBoxAdapter(child: SizedBox(height: BuildHomePersistent.reservedSpace(context))),
                   ],
                 ),
-              ),
               );
             },
           ),

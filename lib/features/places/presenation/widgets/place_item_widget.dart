@@ -56,7 +56,7 @@ class PlaceItemWidget extends StatelessWidget {
           color: colors.surface,
           borderRadius: radius,
           boxShadow: [
-            BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6)),
+            BoxShadow(color: colors.shadowColor, blurRadius: 12, offset: const Offset(0, 4)),
           ],
         ),
         child: Material(

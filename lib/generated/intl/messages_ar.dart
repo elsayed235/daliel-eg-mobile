@@ -83,6 +83,10 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("هل تريد مسح العرض ؟"),
         "areYouSureDeletePlace":
             MessageLookupByLibrary.simpleMessage("هل تريد مسح المكان ؟"),
+        "auth_needed_desc": MessageLookupByLibrary.simpleMessage(
+            "عشان تحفظ أماكنك المفضلة، وتضيف نشاطك، وتقيّم الأماكن، محتاج تسجّل دخول."),
+        "auth_needed_title":
+            MessageLookupByLibrary.simpleMessage("سجّل دخولك الأول"),
         "back": MessageLookupByLibrary.simpleMessage("رجوع"),
         "back_online":
             MessageLookupByLibrary.simpleMessage("تم استعادة الاتصال"),
@@ -336,6 +340,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "مفيش أماكن في القسم ده قريب منك"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
+        "not_now": MessageLookupByLibrary.simpleMessage("مش دلوقتي"),
         "not_specified": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
         "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
@@ -357,6 +362,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onb_title_2":
             MessageLookupByLibrary.simpleMessage("كل حاجة على الخريطة"),
         "onb_title_3": MessageLookupByLibrary.simpleMessage("عروض قريبة منك"),
+        "one_moment": MessageLookupByLibrary.simpleMessage("لحظة واحدة…"),
         "open": MessageLookupByLibrary.simpleMessage("مفتوح"),
         "openLocationToContinue":
             MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),

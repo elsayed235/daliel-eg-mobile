@@ -1,8 +1,7 @@
 part of './more_w_imports.dart';
 
-/// Profile hero: white card with overlapping orange rings, a large avatar (edit
-/// badge), name and phone, an edit pill, and three quick tiles for the most
-/// used account sections.
+/// Top of the profile (reference layout): avatar, name and phone with a
+/// settings gear, then a compact soft card with the three main shortcuts.
 class MoreHeader extends StatelessWidget {
   final MoreController controller;
 
@@ -18,131 +17,92 @@ class MoreHeader extends StatelessWidget {
       (e) => e.isNotEmpty,
       orElse: () => '',
     );
-    final onDark = colors.ink;
 
-    return Container(
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 24, offset: const Offset(0, 8))],
-      ),
-      child: Stack(
-        children: [
-          // Decorative brand circles (no gradient).
-          PositionedDirectional(
-            top: -90,
-            end: -70,
-            child: _Ring(size: 230, color: colors.primary.withOpacity(0.45), width: 1.5),
-          ),
-          PositionedDirectional(
-            top: -50,
-            end: -30,
-            child: _Ring(size: 150, color: colors.primary.withOpacity(0.18), width: 1.5),
-          ),
-          PositionedDirectional(
-            top: 22,
-            end: 26,
-            child: _Blob(size: 10, color: colors.primary),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // ---- identity row (tap = edit profile)
+        InkWell(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          onTap: () => controller.getMoreItemRoot(context, MoreTabs.editProfile),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Row(
               children: [
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => controller.getMoreItemRoot(context, MoreTabs.editProfile),
-                      child: const MoreAvatar(),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name.isEmpty ? t.guest : name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyle.s18_w700(color: onDark).copyWith(fontSize: 20, height: 1.3),
-                          ),
-                          if (contact.isNotEmpty) ...[
-                            const SizedBox(height: 2),
+                MoreAvatar(name: name),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name.isEmpty ? t.guest : name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyle.s18_w700(color: colors.ink).copyWith(fontSize: 20, height: 1.3),
+                      ),
+                      if (contact.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Row(
+                          children: [
                             Text(
                               contact,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                               textDirection: TextDirection.ltr,
-                              style: AppTextStyle.s13_w500(color: colors.textColor)
-                                  .copyWith(fontWeight: FontWeight.w400),
+                              style: AppTextStyle.s13_w500(color: colors.textColor).copyWith(fontWeight: FontWeight.w400),
                             ),
+                            const SizedBox(width: 6),
+                            AppIcon(AppIcons.edit, size: 13, color: colors.primary),
                           ],
-                          const SizedBox(height: 10),
-                          EditProfileButton(controller: controller),
-                        ],
-                      ),
-                    ),
-                  ],
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 18),
-                Row(
-                  children: [
-                    _QuickTile(
-                      icon: AppIcons.heartFill,
-                      label: t.favourites,
-                      onTap: () => controller.getMoreItemRoot(context, MoreTabs.fav),
-                    ),
-                    const SizedBox(width: 8),
-                    _QuickTile(
-                      icon: AppIcons.store,
-                      label: t.myPlaces,
-                      onTap: () => controller.getMoreItemRoot(context, MoreTabs.myPlaces),
-                    ),
-                    const SizedBox(width: 8),
-                    _QuickTile(
-                      icon: AppIcons.bell,
-                      label: t.mySubscriptions,
-                      onTap: () => controller.getMoreItemRoot(context, MoreTabs.subscriptions),
-                    ),
-                  ],
+                IconButton(
+                  tooltip: t.settings,
+                  onPressed: () => showSettingsSheet(context),
+                  icon: AppIcon(AppIcons.settings, size: 24, color: colors.ink),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 14),
+        // ---- shortcuts card (replaces the reference's promo box)
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: colors.primarySoft,
+            borderRadius: BorderRadius.circular(AppRadius.xl),
+          ),
+          child: Row(
+            children: [
+              _QuickTile(
+                icon: AppIcons.heartFill,
+                label: t.favourites,
+                onTap: () => controller.getMoreItemRoot(context, MoreTabs.fav),
+              ),
+              const SizedBox(width: 8),
+              _QuickTile(
+                icon: AppIcons.store,
+                label: t.myPlaces,
+                onTap: () => controller.getMoreItemRoot(context, MoreTabs.myPlaces),
+              ),
+              const SizedBox(width: 8),
+              _QuickTile(
+                icon: AppIcons.bell,
+                label: t.mySubscriptions,
+                onTap: () => controller.getMoreItemRoot(context, MoreTabs.subscriptions),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
-class _Ring extends StatelessWidget {
-  final double size;
-  final Color color;
-  final double width;
-
-  const _Ring({required this.size, required this.color, required this.width});
-
-  @override
-  Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: color, width: width)),
-      );
-}
-
-class _Blob extends StatelessWidget {
-  final double size;
-  final Color color;
-
-  const _Blob({required this.size, required this.color});
-
-  @override
-  Widget build(BuildContext context) =>
-      Container(width: size, height: size, decoration: BoxDecoration(shape: BoxShape.circle, color: color));
-}
-
-/// Soft orange tile on the hero: orange icon disc + label.
+/// White tile on the soft card: orange icon disc + label.
 class _QuickTile extends StatelessWidget {
   final String icon;
   final String label;
@@ -158,26 +118,26 @@ class _QuickTile extends StatelessWidget {
         button: true,
         label: label,
         child: Material(
-          color: colors.primarySoft,
-          borderRadius: BorderRadius.circular(AppRadius.lg),
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
           child: InkWell(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
+            borderRadius: BorderRadius.circular(AppRadius.md),
             onTap: () {
               HapticFeedback.selectionClick();
               onTap();
             },
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
               child: Column(
                 children: [
                   Container(
-                    width: 38,
-                    height: 38,
-                    decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+                    width: 34,
+                    height: 34,
+                    decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
                     alignment: Alignment.center,
-                    child: AppIcon(icon, size: 18, color: Colors.white),
+                    child: AppIcon(icon, size: 17, color: colors.primary),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 6),
                   SizedBox(
                     height: 30,
                     child: Text(

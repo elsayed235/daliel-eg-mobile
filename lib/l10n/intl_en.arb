@@ -382,5 +382,9 @@
   "or_sign_up_with": "Or sign up with",
   "social_login_failed": "Couldn't sign you in, please try again",
   "resend_in": "Resend in {seconds}s",
-  "wrong_code": "Wrong code, please check it and try again"
+  "wrong_code": "Wrong code, please check it and try again",
+  "one_moment": "One moment…",
+  "auth_needed_title": "Sign in first",
+  "auth_needed_desc": "Sign in to save favourite places, add your business and rate places.",
+  "not_now": "Not now"
 }

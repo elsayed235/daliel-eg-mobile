@@ -20,7 +20,7 @@ class _MapViewWidgetState extends State<MapViewWidget> {
     if (context.read<LocationCubit>().state.model?.lat == 0) {
       var loc = await getIt<Utilities>().getCurrentLocation(context);
       widget.controller.locBusinessesBloc.setValue(loc);
-      EasyLoading.dismiss();
+      getIt<LoadingHelper>().dismissDialog();
     } else {
       final LocationEntity loc = context.read<LocationCubit>().state.model!;
       widget.controller.locBusinessesBloc.setValue(LocationData.fromMap(loc.toMap()));

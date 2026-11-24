@@ -23,3 +23,4 @@ import 'widgets/settings_w_imports.dart';
 
 part 'settings.dart';
 part 'settings_controller.dart';
+part 'settings_sheet.dart';

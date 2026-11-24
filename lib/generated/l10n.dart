@@ -3869,6 +3869,46 @@ class S {
       args: [],
     );
   }
+
+  /// `One moment…`
+  String get one_moment {
+    return Intl.message(
+      'One moment…',
+      name: 'one_moment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in first`
+  String get auth_needed_title {
+    return Intl.message(
+      'Sign in first',
+      name: 'auth_needed_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in to save favourite places, add your business and rate places.`
+  String get auth_needed_desc {
+    return Intl.message(
+      'Sign in to save favourite places, add your business and rate places.',
+      name: 'auth_needed_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get not_now {
+    return Intl.message(
+      'Not now',
+      name: 'not_now',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -70,7 +70,7 @@ class AppLightColors extends AppColors {
   Color get disableGray => const Color(0xFFD4D5D9);
 
   @override
-  Color get shadowColor => const Color(0x12111111);
+  Color get shadowColor => const Color(0x0B111111);
 
   @override
   Color get offWhite => const Color(0xFFF2F2F4);

@@ -126,9 +126,11 @@ class _RecommendedCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: colors.surface,
           borderRadius: BorderRadius.circular(AppRadius.xl),
-          boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6))],
+          boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 12, offset: const Offset(0, 4))],
         ),
-        child: Row(
+        child: Stack(
+          children: [
+            Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Photo + name.
@@ -169,25 +171,28 @@ class _RecommendedCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SizedBox(height: 54, child: _StatsTile(place: place)),
+                  SizedBox(height: 52, child: _StatsTile(place: place)),
                   const SizedBox(height: 6),
-                  SizedBox(height: 46, child: _MiniMap(place: place)),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: Semantics(
-                      button: true,
-                      label: Translate.of(context).open_place,
-                      child: Container(
-                        width: 32,
-                        height: 32,
-                        decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
-                        alignment: Alignment.center,
-                        child: const AppIcon(AppIcons.arrowUpForward, color: Colors.white, size: 15),
-                      ),
-                    ),
-                  ),
+                  SizedBox(height: 40, child: _MiniMap(place: place)),
                 ],
+              ),
+            ),
+          ],
+        ),
+            // Open button at the end corner of the card.
+            PositionedDirectional(
+              end: 0,
+              bottom: 0,
+              child: Semantics(
+                button: true,
+                label: Translate.of(context).open_place,
+                child: Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: const AppIcon(AppIcons.arrowUpForward, color: Colors.white, size: 16),
+                ),
               ),
             ),
           ],

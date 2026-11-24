@@ -50,7 +50,7 @@ class Utilities {
         address: "",
       ),
     );
-    EasyLoading.dismiss();
+    getIt<LoadingHelper>().dismissDialog();
     Navigator.of(context).push(
       CupertinoPageRoute(
         builder: (cxt) =>
@@ -386,12 +386,7 @@ class Utilities {
   }
 
   static void showAuthDialog(BuildContext context) {
-    showCupertinoDialog(
-      context: context,
-      builder: (context) {
-        return const BuildVisitor();
-      },
-    );
+    BuildVisitor.show(context);
   }
 
 

@@ -84,6 +84,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Are you want to delete your Offer ?"),
         "areYouSureDeletePlace": MessageLookupByLibrary.simpleMessage(
             "Are you want to delete your place ?"),
+        "auth_needed_desc": MessageLookupByLibrary.simpleMessage(
+            "Sign in to save favourite places, add your business and rate places."),
+        "auth_needed_title":
+            MessageLookupByLibrary.simpleMessage("Sign in first"),
         "back": MessageLookupByLibrary.simpleMessage("Back"),
         "back_online": MessageLookupByLibrary.simpleMessage("Back online"),
         "benefit_add":
@@ -342,6 +346,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "No places in this category near you"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("No results for"),
+        "not_now": MessageLookupByLibrary.simpleMessage("Not now"),
         "not_specified": MessageLookupByLibrary.simpleMessage("Not specified"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
@@ -364,6 +369,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "onb_title_2":
             MessageLookupByLibrary.simpleMessage("Everything on the map"),
         "onb_title_3": MessageLookupByLibrary.simpleMessage("Offers near you"),
+        "one_moment": MessageLookupByLibrary.simpleMessage("One moment…"),
         "open": MessageLookupByLibrary.simpleMessage("open : "),
         "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
             "Turn on your device location to continue"),

@@ -67,6 +67,7 @@ class TabBarWidget extends StatelessWidget {
                                   duration: const Duration(milliseconds: 200),
                                   style: AppTextStyle.s15_w500(color: selected == i ? colors.ink : colors.textColor)
                                       .copyWith(
+                                    fontFamily: AppTheme.fontFamily,
                                     fontWeight: selected == i ? FontWeight.w700 : FontWeight.w500,
                                     height: 1.2,
                                   ),

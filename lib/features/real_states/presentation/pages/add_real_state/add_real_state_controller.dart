@@ -36,7 +36,7 @@ class AddRealStateController {
         address: "",
       ),
     );
-    EasyLoading.dismiss();
+    getIt<LoadingHelper>().dismissDialog();
     Navigator.of(context).push(
       CupertinoPageRoute(
         builder: (cxt) => BlocProvider.value(

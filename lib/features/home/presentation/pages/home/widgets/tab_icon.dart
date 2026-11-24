@@ -45,6 +45,9 @@ class BuildTabIcon extends StatelessWidget {
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
                 style: AppTextStyle.s11_w500(color: color).copyWith(
+                  // AnimatedDefaultTextStyle replaces (not merges) the inherited
+                  // style, so the app font must be set here explicitly.
+                  fontFamily: AppTheme.fontFamily,
                   fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                   height: 1.2,
                 ),

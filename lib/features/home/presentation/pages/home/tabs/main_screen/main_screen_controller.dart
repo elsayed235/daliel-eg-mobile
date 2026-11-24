@@ -277,7 +277,7 @@ class MainScreenController {
           address: "",
         ),
       );
-      EasyLoading.dismiss();
+      getIt<LoadingHelper>().dismissDialog();
     }
     // ignore: use_build_context_synchronously
     await Navigator.of(context).push(

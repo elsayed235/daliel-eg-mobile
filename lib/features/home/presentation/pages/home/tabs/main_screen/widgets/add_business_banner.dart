@@ -30,7 +30,7 @@ class AddBusinessBanner extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.xl),
             color: colors.surface,
-            boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 18, offset: const Offset(0, 6))],
+            boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 12, offset: const Offset(0, 4))],
           ),
           child: IntrinsicHeight(
             child: Row(

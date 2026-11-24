@@ -63,6 +63,7 @@ class AppIcons {
   static const building = '$_ui/building.svg';
   static const offer = '$_ui/offer.svg';
   static const home = '$_ui/home.svg';
+  static const settings = '$_ui/settings.svg';
   static const sun = '$_ui/sun.svg';
   static const moon = '$_ui/moon.svg';
   static const monitor = '$_ui/monitor.svg';

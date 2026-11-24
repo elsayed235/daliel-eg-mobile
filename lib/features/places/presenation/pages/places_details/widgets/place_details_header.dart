@@ -224,7 +224,7 @@ class _StatTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 14, offset: const Offset(0, 4))],
+        boxShadow: [BoxShadow(color: colors.shadowColor, blurRadius: 10, offset: const Offset(0, 3))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
