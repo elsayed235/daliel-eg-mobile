@@ -330,5 +330,8 @@
   "rating_4_plus": "تقييم ٤ نجوم فأكثر",
   "more_options": "خيارات أكتر",
   "reset": "إعادة ضبط",
-  "show_results": "عرض النتائج"
+  "show_results": "عرض النتائج",
+  "open_24h": "٢٤ ساعة",
+  "hours_label": "المواعيد",
+  "new_place": "جديد"
 }

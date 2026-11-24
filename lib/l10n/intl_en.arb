@@ -330,5 +330,8 @@
   "rating_4_plus": "Rated 4+",
   "more_options": "More options",
   "reset": "Reset",
-  "show_results": "Show results"
+  "show_results": "Show results",
+  "open_24h": "24 hours",
+  "hours_label": "Hours",
+  "new_place": "New"
 }

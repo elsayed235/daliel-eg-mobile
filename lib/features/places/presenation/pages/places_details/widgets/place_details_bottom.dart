@@ -46,12 +46,14 @@ class PlaceDetailsBottom extends StatelessWidget {
         final secondaryIsCall = data.hasOrder && phone != null;
         final showSecondary = secondaryIsCall || (!data.hasOrder && whatsapp != null && phone != null);
 
+        // Floating card with rounded top and a soft shadow (was a flat bar).
         return Container(
           decoration: BoxDecoration(
             color: colors.surface,
-            border: Border(top: BorderSide(color: colors.borderColor)),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
+            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 24, offset: const Offset(0, -6))],
           ),
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
           child: SafeArea(
             top: false,
             child: Row(

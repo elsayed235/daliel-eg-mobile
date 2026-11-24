@@ -3349,6 +3349,36 @@ class S {
       args: [],
     );
   }
+
+  /// `24 hours`
+  String get open_24h {
+    return Intl.message(
+      '24 hours',
+      name: 'open_24h',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hours`
+  String get hours_label {
+    return Intl.message(
+      'Hours',
+      name: 'hours_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get new_place {
+    return Intl.message(
+      'New',
+      name: 'new_place',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

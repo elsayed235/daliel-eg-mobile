@@ -16,7 +16,7 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
     required this.isMyPlace,
   });
 
-  static const double _expanded = 300;
+  static const double _expanded = 340;
 
   @override
   Widget build(BuildContext context) {
@@ -97,14 +97,22 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    CachedImage(url: model.img ?? '', fit: BoxFit.cover, haveRadius: false),
+                    CachedImage(
+                      url: model.img ?? '',
+                      fit: BoxFit.cover,
+                      haveRadius: false,
+                      bgColor: colors.primarySoft,
+                      placeHolder: AppIcon(AppIcons.store, size: 64, color: colors.primary.withOpacity(0.45)),
+                    ),
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          stops: [0, 0.35, 0.7, 1],
-                          colors: [Color(0x80000000), Color(0x00000000), Color(0x00000000), Color(0x59000000)],
+                          // Only a soft top shade so the white header buttons and status
+                          // bar stay readable on bright photos.
+                          stops: [0, 0.3],
+                          colors: [Color(0x59000000), Color(0x00000000)],
                         ),
                       ),
                     ),

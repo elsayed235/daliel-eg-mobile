@@ -218,6 +218,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "home_headline": MessageLookupByLibrary.simpleMessage(
             "What are you looking for today?"),
         "hotDeals": MessageLookupByLibrary.simpleMessage("Hot Deals"),
+        "hours_label": MessageLookupByLibrary.simpleMessage("Hours"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("Offer image is required"),
         "images": MessageLookupByLibrary.simpleMessage("Images"),
@@ -290,6 +291,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "new_badge": MessageLookupByLibrary.simpleMessage("New"),
         "new_job": MessageLookupByLibrary.simpleMessage("New Job"),
         "new_password": MessageLookupByLibrary.simpleMessage("New password"),
+        "new_place": MessageLookupByLibrary.simpleMessage("New"),
         "no": MessageLookupByLibrary.simpleMessage("No"),
         "noFavouritePlaces":
             MessageLookupByLibrary.simpleMessage("No Favourite Places"),
@@ -327,6 +329,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open": MessageLookupByLibrary.simpleMessage("open : "),
         "openLocationToContinue": MessageLookupByLibrary.simpleMessage(
             "Turn on your device location to continue"),
+        "open_24h": MessageLookupByLibrary.simpleMessage("24 hours"),
         "open_place": MessageLookupByLibrary.simpleMessage("Open place"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
         "order_now": MessageLookupByLibrary.simpleMessage("Order now"),

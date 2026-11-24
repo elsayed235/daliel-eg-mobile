@@ -212,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "home_headline":
             MessageLookupByLibrary.simpleMessage("عن ماذا تبحث اليوم؟"),
         "hotDeals": MessageLookupByLibrary.simpleMessage("العروض"),
+        "hours_label": MessageLookupByLibrary.simpleMessage("المواعيد"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("من فضلك قم بادخال صورة"),
         "images": MessageLookupByLibrary.simpleMessage("الصور"),
@@ -284,6 +285,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "new_job": MessageLookupByLibrary.simpleMessage("الوظيفه الجديدة"),
         "new_password":
             MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
+        "new_place": MessageLookupByLibrary.simpleMessage("جديد"),
         "no": MessageLookupByLibrary.simpleMessage("لا"),
         "noFavouritePlaces":
             MessageLookupByLibrary.simpleMessage("لا يوجد مكانات مفضله"),
@@ -321,6 +323,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open": MessageLookupByLibrary.simpleMessage("مفتوح"),
         "openLocationToContinue":
             MessageLookupByLibrary.simpleMessage("افتح الموقع للاستمرار"),
+        "open_24h": MessageLookupByLibrary.simpleMessage("٢٤ ساعة"),
         "open_place": MessageLookupByLibrary.simpleMessage("عرض المكان"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
         "order_now": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
