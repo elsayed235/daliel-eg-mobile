@@ -28,8 +28,8 @@ class RecommendedPlaceSection extends StatelessWidget {
   }
 
   static const int _carouselCount = 5;
-  /// Card (10 + 62 + 8 + 58 + 8 + 38 + 10 = 194) + 16 bottom for the shadow.
-  static const double _cardHeight = 212;
+  /// Card (10 + 54 + 6 + 46 + 6 + 32 + 10 = 164) + 16 bottom for the shadow.
+  static const double _cardHeight = 182;
 
   void _openAll(BuildContext context, List<PlaceModel> ranked) {
     Navigator.of(context).push(
@@ -60,7 +60,7 @@ class RecommendedPlaceSection extends StatelessWidget {
               height: _cardHeight,
               // Carousel; the next card peeks in so it reads as a list.
               child: PageView.builder(
-                controller: PageController(viewportFraction: single ? 1 : 0.88),
+                controller: PageController(viewportFraction: single ? 1 : 0.93),
                 padEnds: false,
                 itemCount: shown.length,
                 itemBuilder: (context, index) => Padding(
@@ -86,7 +86,7 @@ class RecommendedPlaceSection extends StatelessWidget {
           SectionHeader(title: Translate.of(context).recommended_for_you),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
-            child: BaseShimmerWidget(child: SkeletonBox(width: double.infinity, height: 194, radius: AppRadius.xl)),
+            child: BaseShimmerWidget(child: SkeletonBox(width: double.infinity, height: 164, radius: AppRadius.xl)),
           ),
         ],
       ),
@@ -101,8 +101,8 @@ class _RecommendedCard extends StatelessWidget {
 
   const _RecommendedCard({required this.place, required this.onRecallData});
 
-  static const double _sideWidth = 132;
-  static const double _photoHeight = 118;
+  static const double _sideWidth = 124;
+  static const double _photoHeight = 92;
 
   Future<void> _open(BuildContext context) async {
     if (place.id == null) return;
@@ -134,17 +134,17 @@ class _RecommendedCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(height: _photoHeight, child: _Photo(place: place)),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 8),
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 4),
                     child: Text(
                       place.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: AppTextStyle.s16_w700(color: colors.ink).copyWith(height: 1.3),
+                      style: AppTextStyle.s15_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700, height: 1.3),
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 1),
                   Padding(
                     padding: const EdgeInsetsDirectional.only(start: 4),
                     child: Text(
@@ -165,21 +165,21 @@ class _RecommendedCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  SizedBox(height: 62, child: _StatsTile(place: place)),
-                  const SizedBox(height: 8),
-                  SizedBox(height: 58, child: _MiniMap(place: place)),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 54, child: _StatsTile(place: place)),
+                  const SizedBox(height: 6),
+                  SizedBox(height: 46, child: _MiniMap(place: place)),
+                  const SizedBox(height: 6),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: Semantics(
                       button: true,
                       label: Translate.of(context).open_place,
                       child: Container(
-                        width: 38,
-                        height: 38,
+                        width: 32,
+                        height: 32,
                         decoration: BoxDecoration(color: colors.primary, shape: BoxShape.circle),
                         alignment: Alignment.center,
-                        child: const AppIcon(AppIcons.arrowUpForward, color: Colors.white, size: 17),
+                        child: const AppIcon(AppIcons.arrowUpForward, color: Colors.white, size: 15),
                       ),
                     ),
                   ),
@@ -213,7 +213,7 @@ class _StatsTile extends StatelessWidget {
     final rate = (place.rate ?? 0).toDouble();
     final white = Colors.white.withOpacity(0.85);
     return Container(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
+      padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
       decoration: BoxDecoration(
         color: colors.primary,
         borderRadius: BorderRadius.circular(AppRadius.lg),

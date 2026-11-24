@@ -18,7 +18,7 @@ class AddOffersInputs extends StatelessWidget {
           children: [
             PlacesHeaderWidget(title: Translate.of(context).placeImage),
             GenericTextField(
-              fillColor: context.colors.selectedCard,
+              fillColor: context.colors.surface,
               fieldTypes: FieldTypes.clickable,
               type: TextInputType.name,
               onTab: () => controller.pickImage(context),
@@ -71,7 +71,7 @@ class AddOffersInputs extends StatelessWidget {
             ),
             PlacesHeaderWidget(title: Translate.of(context).offerName),
             GenericTextField(
-              fillColor: context.colors.selectedCard,
+              fillColor: context.colors.surface,
               fieldTypes: FieldTypes.normal,
               type: TextInputType.name,
               action: TextInputAction.next,
@@ -84,7 +84,7 @@ class AddOffersInputs extends StatelessWidget {
             PlacesHeaderWidget(title: Translate.of(context).duration),
             GenericTextField(
               onTab: () => controller.selectDate(context),
-              fillColor: context.colors.selectedCard,
+              fillColor: context.colors.surface,
               fieldTypes: FieldTypes.clickable,
               type: TextInputType.name,
               action: TextInputAction.next,

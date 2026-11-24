@@ -76,7 +76,7 @@ class _RealEStateAppBarState extends State<RealEStateAppBar> {
           margin: const EdgeInsets.all(7),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: context.colors.cardPrimary,
+            color: context.colors.primary,
           ),
           child: AppIcon(
             color: context.colors.white,

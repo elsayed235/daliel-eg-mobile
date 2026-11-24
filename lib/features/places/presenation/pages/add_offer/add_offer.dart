@@ -31,7 +31,7 @@ class _AddOfferState extends State<AddOffer> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: context.colors.primary,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(100),
               ),
               margin: const EdgeInsets.symmetric(
                 horizontal: 16,

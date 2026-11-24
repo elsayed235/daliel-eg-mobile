@@ -53,7 +53,7 @@ class DefaultAppBar extends StatelessWidget implements PreferredSizeWidget {
                 margin: const EdgeInsets.all(5),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: context.colors.cardPrimary,
+                  color: context.colors.primary,
                 ),
                 child: AppIcon(
                   color: context.colors.white,

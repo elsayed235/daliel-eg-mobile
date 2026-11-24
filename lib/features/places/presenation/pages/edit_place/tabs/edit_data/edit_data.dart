@@ -22,7 +22,7 @@ class EditPlaceData extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 color: context.colors.primary,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(100),
               ),
               alignment: Alignment.center,
               margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),

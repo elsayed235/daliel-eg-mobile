@@ -21,7 +21,7 @@ class PlacePhoneNumbersView extends StatelessWidget {
                   type: TextInputType.phone,
                   action: TextInputAction.next,
                   validate: (value) =>value!.validateEmpty(),
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   hint: Translate.of(context).mobile_number,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),

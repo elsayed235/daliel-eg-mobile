@@ -128,7 +128,7 @@ class _EditProfileState extends State<EditProfile> {
               children: [
                 InputHeaderWidget(title: Translate.of(context).name),
                 GenericTextField(
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   fieldTypes: FieldTypes.normal,
                   type: TextInputType.name,
                   action: TextInputAction.next,
@@ -144,7 +144,7 @@ class _EditProfileState extends State<EditProfile> {
                   type: TextInputType.phone,
                   action: TextInputAction.next,
                   validate: (value) => value!.validatePhone(),
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   hint: Translate.of(context).mobile_number,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),
@@ -155,7 +155,7 @@ class _EditProfileState extends State<EditProfile> {
                 //   type: TextInputType.emailAddress,
                 //   action: TextInputAction.next,
                 //   validate: (value) => value!.validateEmail(),
-                //   fillColor: context.colors.selectedCard,
+                //   fillColor: context.colors.surface,
                 //   hint: Translate.of(context).email,
                 //   margin: const EdgeInsets.only(bottom: 10),
                 // ),

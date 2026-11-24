@@ -14,7 +14,7 @@ class BuildAppBarIcon extends StatelessWidget {
         padding: const EdgeInsets.all(5),
           margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
           decoration:  BoxDecoration(
-              color: context.colors.cardPrimary,
+              color: context.colors.primary,
               shape: BoxShape.circle
           ),
           child: icon

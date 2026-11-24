@@ -30,7 +30,7 @@ class BuildTabIcon extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.only(bottom: 10),
+          padding: EdgeInsets.zero,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -39,12 +39,12 @@ class BuildTabIcon extends StatelessWidget {
                 duration: const Duration(milliseconds: 260),
                 curve: Curves.easeOutBack,
                 builder: (context, v, child) => Transform.scale(scale: 1 + v * 0.08, child: child),
-                child: AppIcon(data["icon"] as String, size: 24, color: color),
+                child: AppIcon(data["icon"] as String, size: 22, color: color),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: 3),
               AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 200),
-                style: AppTextStyle.s12_w600(color: color).copyWith(
+                style: AppTextStyle.s11_w500(color: color).copyWith(
                   fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                   height: 1.2,
                 ),

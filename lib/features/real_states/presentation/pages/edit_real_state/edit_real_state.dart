@@ -33,7 +33,7 @@ class _EditRealStateState extends State<EditRealState> {
               children: [
                  PlacesHeaderWidget(title:Translate.of(context).realEstateImage ),
                 GenericTextField(
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   fieldTypes: FieldTypes.clickable,
                   type: TextInputType.name,
                   onTab: () => controller.pickImage(context),
@@ -49,7 +49,7 @@ class _EditRealStateState extends State<EditRealState> {
                 EditRealEstateImagesWidget(controller: controller,),
                  PlacesHeaderWidget(title:Translate.of(context).realEstateName ),
                 GenericTextField(
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   fieldTypes: FieldTypes.normal,
                   type: TextInputType.name,
                   action: TextInputAction.next,
@@ -60,7 +60,7 @@ class _EditRealStateState extends State<EditRealState> {
                 ),
                  PlacesHeaderWidget(title: Translate.of(context).details),
                 GenericTextField(
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   fieldTypes: FieldTypes.normal,
                   type: TextInputType.name,
                   action: TextInputAction.next,
@@ -129,7 +129,7 @@ class _EditRealStateState extends State<EditRealState> {
                       validate: (value) => value!.validateEmpty(),
                       type: TextInputType.text,
                       action: TextInputAction.next,
-                      fillColor: context.colors.selectedCard,
+                      fillColor: context.colors.surface,
                       suffixIcon: AppIcon(
                         AppIcons.myLocation,
                         size: 20,
@@ -147,7 +147,7 @@ class _EditRealStateState extends State<EditRealState> {
                   type: TextInputType.phone,
                   action: TextInputAction.next,
                   validate: (value) => value!.validatePhone(),
-                  fillColor: context.colors.selectedCard,
+                  fillColor: context.colors.surface,
                   hint: Translate.of(context).mobile_number,
                   margin: const EdgeInsets.only(bottom: 10),
                 ),

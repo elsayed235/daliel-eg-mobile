@@ -1,13 +1,13 @@
 part of 'home_w_imports.dart';
 
-/// Floating white bottom bar: every tab shows its icon and label; the active
-/// one turns orange with a short underline that slides between tabs.
+/// Floating white pill bar: every tab shows its icon and label; the active one
+/// turns orange.
 class BuildHomePersistent extends StatelessWidget {
   final HomeController controller;
 
   const BuildHomePersistent({super.key, required this.controller});
 
-  static const double barHeight = 70;
+  static const double barHeight = 60;
 
   /// Space screens should leave at the bottom so content can scroll clear of
   /// the floating bar.
@@ -29,7 +29,7 @@ class BuildHomePersistent extends StatelessWidget {
             height: barHeight,
             decoration: BoxDecoration(
               color: colors.surface,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               boxShadow: [
                 BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 28, offset: const Offset(0, 10)),
               ],
@@ -38,21 +38,6 @@ class BuildHomePersistent extends StatelessWidget {
               final w = box.maxWidth / tabs.length;
               return Stack(
                 children: [
-                  // Sliding underline under the active label.
-                  AnimatedPositionedDirectional(
-                    duration: const Duration(milliseconds: 320),
-                    curve: Curves.easeOutQuint,
-                    start: w * value + (w - 30) / 2,
-                    bottom: 9,
-                    child: Container(
-                      width: 30,
-                      height: 3,
-                      decoration: BoxDecoration(
-                        color: colors.primary,
-                        borderRadius: BorderRadius.circular(AppRadius.pill),
-                      ),
-                    ),
-                  ),
                   Row(
                     children: [
                       for (var i = 0; i < tabs.length; i++)
