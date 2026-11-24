@@ -3629,6 +3629,116 @@ class S {
       args: [],
     );
   }
+
+  /// `Please choose a category`
+  String get err_pick_cat {
+    return Intl.message(
+      'Please choose a category',
+      name: 'err_pick_cat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose a sub-category`
+  String get err_pick_subcat {
+    return Intl.message(
+      'Please choose a sub-category',
+      name: 'err_pick_subcat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose the opening time`
+  String get err_pick_time_from {
+    return Intl.message(
+      'Please choose the opening time',
+      name: 'err_pick_time_from',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please choose the closing time`
+  String get err_pick_time_to {
+    return Intl.message(
+      'Please choose the closing time',
+      name: 'err_pick_time_to',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User comments`
+  String get user_comments {
+    return Intl.message(
+      'User comments',
+      name: 'user_comments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a comment`
+  String get add_a_comment {
+    return Intl.message(
+      'Add a comment',
+      name: 'add_a_comment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add a comment`
+  String get add_comment_title {
+    return Intl.message(
+      'Add a comment',
+      name: 'add_comment_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order now`
+  String get order_now_short {
+    return Intl.message(
+      'Order now',
+      name: 'order_now_short',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not specified`
+  String get not_specified {
+    return Intl.message(
+      'Not specified',
+      name: 'not_specified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Image deleted`
+  String get image_deleted {
+    return Intl.message(
+      'Image deleted',
+      name: 'image_deleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Can't open the link`
+  String get cant_open_link {
+    return Intl.message(
+      'Can\'t open the link',
+      name: 'cant_open_link',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

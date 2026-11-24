@@ -16,7 +16,7 @@ class SearchFieldsWidget extends StatelessWidget {
             scale: 0.4,
             child: SvgPicture.asset(Res.search,color: context.colors.textColor),
           ),
-          fillColor: Colors.white,
+          fillColor: context.colors.surface,
           enableBorderColor:  const Color(0xffF2F4F7),
           contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10).r,
           margin: const EdgeInsets.only(top: 7).r,
@@ -39,7 +39,7 @@ class SearchFieldsWidget extends StatelessWidget {
               return GenericTextField(
                 hint: Translate.of(context).selectLocation,
                 prefixIcon: AppIcon(AppIcons.location, color: context.colors.greyWhite),
-                fillColor: Colors.white,
+                fillColor: context.colors.surface,
                 contentPadding: const EdgeInsets.symmetric(vertical: 9, horizontal: 10).r,
                 controller: controller.searchByLocation,
                 margin: const EdgeInsets.only(top: 8).r,

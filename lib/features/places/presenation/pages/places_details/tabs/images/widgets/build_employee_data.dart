@@ -19,9 +19,9 @@ class BuildEmployeeData extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
+            Text(
                "JOHN Doe",
-              style: AppTextStyle.s14_w800(color: Colors.black),
+              style: AppTextStyle.s14_w800(color: context.colors.ink),
             ),
             Row(
               children: [

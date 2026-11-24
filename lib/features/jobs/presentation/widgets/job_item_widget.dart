@@ -68,9 +68,9 @@ class JobItemWidget extends StatelessWidget {
                 replacement: Gaps.empty,
                 child: InkWell(
                   onTap: editJob,
-                  child: const AppIcon(
+                  child: AppIcon(
                     AppIcons.edit,
-                    color: Colors.black,
+                    color: context.colors.ink,
                   ),
                 ),
               ),

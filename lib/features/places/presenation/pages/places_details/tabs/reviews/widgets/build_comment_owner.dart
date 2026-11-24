@@ -54,7 +54,7 @@ class BuildCommentOwner extends StatelessWidget {
         ),
          Text(
            DateFormat('HH:mm MM/dd/yyyy').format(DateTime.parse(comment.date)),
-          style: const AppTextStyle.s11_w400(color: Colors.black),
+          style: AppTextStyle.s11_w400(color: context.colors.ink),
         ),
       ],
     );

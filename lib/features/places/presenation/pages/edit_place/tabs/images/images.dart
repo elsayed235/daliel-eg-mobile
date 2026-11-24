@@ -68,11 +68,11 @@ class EditPlaceImages extends StatelessWidget {
                           ),
                           InkWell(
                             onTap: () => controller.confirmDeleteImage(images[index].id, context, index),
-                            child: const Padding(
+                            child: Padding(
                               padding: EdgeInsets.all(8.0),
                               child: AppIcon(
                                 AppIcons.close,
-                                color: Colors.black,
+                                color: context.colors.ink,
                                 size: 25,
                               ),
                             ),

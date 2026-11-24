@@ -16,7 +16,7 @@ class BuildServicesHeader extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const AppTextStyle.s14_w500(color: Colors.black),
+            style: AppTextStyle.s14_w500(color: context.colors.ink),
           ),
           Container(
             margin: const EdgeInsets.only(left: 10),

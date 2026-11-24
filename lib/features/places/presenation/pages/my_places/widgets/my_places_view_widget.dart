@@ -48,7 +48,7 @@ class _MyPlacesViewWidgetState extends State<MyPlacesViewWidget> {
               scale: 0.5,
               child: SvgPicture.asset(Res.search),
             ),
-            fillColor: Colors.white,
+            fillColor: context.colors.surface,
             contentPadding: const EdgeInsets.symmetric(
               vertical: 9,
               horizontal: 10,

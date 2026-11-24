@@ -34,7 +34,7 @@ class DeliverySheet extends StatelessWidget {
               ),
             ),
             child: Text(
-              "أطلب الأن",
+              Translate.s.order_now_short,
               style: AppTextStyle.s16_w700(color: context.colors.black),
             ),
           ),

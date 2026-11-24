@@ -358,5 +358,16 @@
   "step_location": "الموقع",
   "step_social": "حسابات التواصل (اختياري)",
   "step_of": "الخطوة {current} من {total}",
-  "previous": "السابق"
+  "previous": "السابق",
+  "err_pick_cat": "من فضلك اختار القسم",
+  "err_pick_subcat": "من فضلك اختار القسم الفرعي",
+  "err_pick_time_from": "من فضلك اختار وقت بداية العمل",
+  "err_pick_time_to": "من فضلك اختار وقت نهاية العمل",
+  "user_comments": "تعليقات المستخدمين",
+  "add_a_comment": "أضف تعليق",
+  "add_comment_title": "إضافة تعليق",
+  "order_now_short": "اطلب الآن",
+  "not_specified": "غير محدد",
+  "image_deleted": "تم حذف الصورة بنجاح",
+  "cant_open_link": "لا يمكن فتح الرابط"
 }

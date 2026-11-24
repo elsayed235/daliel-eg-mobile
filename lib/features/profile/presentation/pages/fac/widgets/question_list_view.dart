@@ -20,18 +20,18 @@ class QuestionListView extends StatelessWidget {
                     shape: BoxShape.circle,
                     color: context.colors.blueGrey,
                   ),
-                  child: const Text(
+                  child: Text(
                     "3",
-                    style: AppTextStyle.s12_w400(color: Colors.black),
+                    style: AppTextStyle.s12_w400(color: context.colors.ink),
                   ),
                 ),
                 Gaps.hGap8,
                 SizedBox(
                   width: 270.w,
-                  child: const Text(
+                  child: Text(
                     textAlign: TextAlign.start,
                     "Head to Reserva or download the Fresha App and select Sign up.",
-                    style: AppTextStyle.s14_w400(color: Colors.black),
+                    style: AppTextStyle.s14_w400(color: context.colors.ink),
                   ),
                 )
               ],

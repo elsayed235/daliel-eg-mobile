@@ -40,7 +40,7 @@ class RateDialog extends StatelessWidget {
             ),
           ),
           Text(
-            'إضافة تعليق',
+            Translate.s.add_comment_title,
             style: AppTextStyle.s18_w500(color: context.colors.black),
             textAlign: TextAlign.start,
           ),
@@ -81,7 +81,7 @@ class RateDialog extends StatelessWidget {
           ),
           const SizedBox(height: 15),
           Text(
-            'أضف تعليق',
+            Translate.s.add_a_comment,
             style: AppTextStyle.s14_w500(color: context.colors.black),
             textAlign: TextAlign.start,
           ),

@@ -176,7 +176,7 @@ class _FilterButton extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: const AppIcon(AppIcons.filter, size: 19, color: Colors.white),
+                child: AppIcon(AppIcons.filter, size: 19, color: count > 0 ? colors.onInverseSurface : Colors.white),
               ),
               if (count > 0)
                 PositionedDirectional(

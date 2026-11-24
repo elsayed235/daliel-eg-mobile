@@ -47,11 +47,14 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إضافة عقار جديد"),
         "addOffer": MessageLookupByLibrary.simpleMessage("إضافة عرض"),
         "addReview": MessageLookupByLibrary.simpleMessage("اضافة تعليق"),
+        "add_a_comment": MessageLookupByLibrary.simpleMessage("أضف تعليق"),
         "add_business_cta": MessageLookupByLibrary.simpleMessage("أضف مكانك"),
         "add_business_desc": MessageLookupByLibrary.simpleMessage(
             "أضف مكانك مجاناً ليصل إليك كل سكان المدينة"),
         "add_business_title":
             MessageLookupByLibrary.simpleMessage("عندك نشاط تجاري؟"),
+        "add_comment_title":
+            MessageLookupByLibrary.simpleMessage("إضافة تعليق"),
         "add_job": MessageLookupByLibrary.simpleMessage("اضافه وظيفه"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("إضافة عنصر جديد"),
         "added_failed": MessageLookupByLibrary.simpleMessage("فشل الاضافه"),
@@ -96,6 +99,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "can_not_remove_job":
             MessageLookupByLibrary.simpleMessage("لايمكن مسح الوظيفة"),
         "cancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
+        "cant_open_link":
+            MessageLookupByLibrary.simpleMessage("لا يمكن فتح الرابط"),
         "cat": MessageLookupByLibrary.simpleMessage("القسم"),
         "category_label": MessageLookupByLibrary.simpleMessage("القسم"),
         "change_password":
@@ -149,6 +154,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "end_date": MessageLookupByLibrary.simpleMessage("انتهت"),
         "enterSecurityCode":
             MessageLookupByLibrary.simpleMessage("ادخل الكود السري"),
+        "err_pick_cat":
+            MessageLookupByLibrary.simpleMessage("من فضلك اختار القسم"),
+        "err_pick_subcat":
+            MessageLookupByLibrary.simpleMessage("من فضلك اختار القسم الفرعي"),
+        "err_pick_time_from": MessageLookupByLibrary.simpleMessage(
+            "من فضلك اختار وقت بداية العمل"),
+        "err_pick_time_to": MessageLookupByLibrary.simpleMessage(
+            "من فضلك اختار وقت نهاية العمل"),
         "errorLunchFacebook":
             MessageLookupByLibrary.simpleMessage("لا يمكن الاتصال بفيسبوك"),
         "errorLunchInstagram":
@@ -219,6 +232,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "hours_label": MessageLookupByLibrary.simpleMessage("المواعيد"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("من فضلك قم بادخال صورة"),
+        "image_deleted":
+            MessageLookupByLibrary.simpleMessage("تم حذف الصورة بنجاح"),
         "images": MessageLookupByLibrary.simpleMessage("الصور"),
         "instagramLink": MessageLookupByLibrary.simpleMessage("رابط انستجرام"),
         "internet_connected":
@@ -315,6 +330,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "مفيش أماكن في القسم ده قريب منك"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
+        "not_specified": MessageLookupByLibrary.simpleMessage("غير محدد"),
         "notifications": MessageLookupByLibrary.simpleMessage("الإشعارات"),
         "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
             "تابع الأقسام التي تهمك ليصلك كل جديد هنا"),
@@ -342,6 +358,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open_place": MessageLookupByLibrary.simpleMessage("عرض المكان"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("أو بإستخدام"),
         "order_now": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
+        "order_now_short": MessageLookupByLibrary.simpleMessage("اطلب الآن"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("تمليك"),
         "passChanged":
             MessageLookupByLibrary.simpleMessage("تم تغيير كلمة المرور بنجاح"),
@@ -513,6 +530,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "update_job": MessageLookupByLibrary.simpleMessage("تحديث الوظيفه"),
         "useOneOfTheFollowing":
             MessageLookupByLibrary.simpleMessage("استخدم واحدة من التالي"),
+        "user_comments":
+            MessageLookupByLibrary.simpleMessage("تعليقات المستخدمين"),
         "views": MessageLookupByLibrary.simpleMessage("مشاهدة"),
         "visLogin": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
         "visit": MessageLookupByLibrary.simpleMessage("زيارة"),

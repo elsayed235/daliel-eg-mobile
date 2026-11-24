@@ -29,7 +29,7 @@ class _RealEstateDetailsState extends State<RealEstateDetails> {
                   textAlign: TextAlign.start,
                   widget.model.title ?? "",
                   style:
-                      const AppTextStyle.s16_w500(color: Colors.black).copyWith(
+                      AppTextStyle.s16_w500(color: context.colors.ink).copyWith(
                     height: 1.5,
                   ),
                 ),
@@ -37,7 +37,7 @@ class _RealEstateDetailsState extends State<RealEstateDetails> {
                   textAlign: TextAlign.start,
                   widget.model.desc ?? "",
                   style:
-                      const AppTextStyle.s14_w400(color: Colors.black).copyWith(
+                      AppTextStyle.s14_w400(color: context.colors.ink).copyWith(
                     height: 1.5,
                   ),
                 ),

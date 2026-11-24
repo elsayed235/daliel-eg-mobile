@@ -131,38 +131,38 @@ class AddPlaceController {
 
   void validateData (){
    if(selectedCats.isEmpty){
-    AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من إختيار القسم');
+    AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_cat);
     return ;
    }
    if(selectedSubCatsObs.getValue().isEmpty){
-    AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار القسم الفرعى');
+    AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_subcat);
     return ;
    }
    if(timeFromObs.getValue().isEmpty){
-    AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت بداية العمل');
+    AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_from);
     return ;
    }
    if(timeToObs.getValue().isEmpty){
-    AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت نهاية العمل');
+    AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_to);
     return ;
    }
   }
 
   Future<void> appPlace(BuildContext context) async {
     if(selectedCats.isEmpty){
-      AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من إختيار القسم');
+      AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_cat);
       return ;
     }
     if(selectedSubCatsObs.getValue().isEmpty){
-      AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار القسم الفرعى');
+      AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_subcat);
       return ;
     }
     if(timeFromObs.getValue().isEmpty){
-      AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت بداية العمل');
+      AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_from);
       return ;
     }
     if(timeToObs.getValue().isEmpty){
-      AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت نهاية العمل');
+      AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_to);
       return ;
     }
     // Steps validate their own forms; the shared key is only attached in

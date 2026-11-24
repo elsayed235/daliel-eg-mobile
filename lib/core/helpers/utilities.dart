@@ -215,7 +215,7 @@ class Utilities {
     if (await canLaunchUrl(Uri.parse(url))) {
       await launchUrl(Uri.parse(url));
     } else {
-      AppSnackBar.showSimpleToast(msg: "لا يمكن فتح الرابط",);
+      AppSnackBar.showSimpleToast(msg: Translate.s.cant_open_link,);
     }
 
   }

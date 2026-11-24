@@ -20,9 +20,9 @@ class BuildVisitor extends StatelessWidget {
           CupertinoDialogAction(
             child: Text(
               Translate.of(context).back,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: Colors.black,
+                color: context.colors.ink,
               ),
             ),
             onPressed: () => Navigator.pop(context),
@@ -30,9 +30,9 @@ class BuildVisitor extends StatelessWidget {
           CupertinoDialogAction(
             child: Text(
               Translate.of(context).visLogin,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: Colors.black,
+                color: context.colors.ink,
               ),
             ),
             onPressed: () => AutoRouter.of(context).replace(ProfileRoute()),

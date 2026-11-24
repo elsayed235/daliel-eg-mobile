@@ -32,20 +32,20 @@ class _AddPlaceState extends State<AddPlace> {
     switch (_step) {
       case 0:
         if (controller.selectedCats.isEmpty) {
-          AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من إختيار القسم');
+          AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_cat);
           return false;
         }
         if (controller.selectedSubCatsObs.getValue().isEmpty) {
-          AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار القسم الفرعى');
+          AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_subcat);
           return false;
         }
       case 1:
         if (controller.timeFromObs.getValue().isEmpty) {
-          AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت بداية العمل');
+          AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_from);
           return false;
         }
         if (controller.timeToObs.getValue().isEmpty) {
-          AppSnackBar.showSimpleToast(msg: 'من فضلك تأكد من أختيار وقت نهاية العمل');
+          AppSnackBar.showSimpleToast(msg: Translate.s.err_pick_time_to);
           return false;
         }
     }

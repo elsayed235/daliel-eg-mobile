@@ -12,7 +12,7 @@ class MyPlacesErrorBuilder extends StatelessWidget {
           Text(
             textAlign: TextAlign.center,
             error.toString(),
-            style: const AppTextStyle.s14_w500(color: Colors.black),
+            style: AppTextStyle.s14_w500(color: context.colors.ink),
           ),
           const SizedBox(height: 10),
           ElevatedButton(

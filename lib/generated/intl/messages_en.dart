@@ -47,12 +47,15 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Add New Real Estate"),
         "addOffer": MessageLookupByLibrary.simpleMessage("Add Offer"),
         "addReview": MessageLookupByLibrary.simpleMessage("Add Review"),
+        "add_a_comment": MessageLookupByLibrary.simpleMessage("Add a comment"),
         "add_business_cta":
             MessageLookupByLibrary.simpleMessage("Add your place"),
         "add_business_desc": MessageLookupByLibrary.simpleMessage(
             "List it for free and get found by everyone in the city"),
         "add_business_title":
             MessageLookupByLibrary.simpleMessage("Own a business?"),
+        "add_comment_title":
+            MessageLookupByLibrary.simpleMessage("Add a comment"),
         "add_job": MessageLookupByLibrary.simpleMessage("Add Job"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("Add new item"),
         "added_failed": MessageLookupByLibrary.simpleMessage("Added failed"),
@@ -95,6 +98,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "can_not_remove_job":
             MessageLookupByLibrary.simpleMessage("can not remove job"),
         "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
+        "cant_open_link":
+            MessageLookupByLibrary.simpleMessage("Can\'t open the link"),
         "cat": MessageLookupByLibrary.simpleMessage("category"),
         "category_label": MessageLookupByLibrary.simpleMessage("Category"),
         "change_password":
@@ -149,6 +154,14 @@ class MessageLookup extends MessageLookupByLibrary {
         "end_date": MessageLookupByLibrary.simpleMessage("end"),
         "enterSecurityCode":
             MessageLookupByLibrary.simpleMessage("Enter your security code"),
+        "err_pick_cat":
+            MessageLookupByLibrary.simpleMessage("Please choose a category"),
+        "err_pick_subcat": MessageLookupByLibrary.simpleMessage(
+            "Please choose a sub-category"),
+        "err_pick_time_from": MessageLookupByLibrary.simpleMessage(
+            "Please choose the opening time"),
+        "err_pick_time_to": MessageLookupByLibrary.simpleMessage(
+            "Please choose the closing time"),
         "errorLunchFacebook":
             MessageLookupByLibrary.simpleMessage("Cannot connect to Facebook"),
         "errorLunchInstagram":
@@ -225,6 +238,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "hours_label": MessageLookupByLibrary.simpleMessage("Hours"),
         "imageRequired":
             MessageLookupByLibrary.simpleMessage("Offer image is required"),
+        "image_deleted": MessageLookupByLibrary.simpleMessage("Image deleted"),
         "images": MessageLookupByLibrary.simpleMessage("Images"),
         "instagramLink": MessageLookupByLibrary.simpleMessage("Instagram Link"),
         "internet_connected":
@@ -321,6 +335,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "No places in this category near you"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("No results for"),
+        "not_specified": MessageLookupByLibrary.simpleMessage("Not specified"),
         "notifications": MessageLookupByLibrary.simpleMessage("Notifications"),
         "notifications_empty_msg": MessageLookupByLibrary.simpleMessage(
             "Follow the categories you care about and updates will show up here"),
@@ -349,6 +364,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "open_place": MessageLookupByLibrary.simpleMessage("Open place"),
         "orViaSocial": MessageLookupByLibrary.simpleMessage("Or via social"),
         "order_now": MessageLookupByLibrary.simpleMessage("Order now"),
+        "order_now_short": MessageLookupByLibrary.simpleMessage("Order now"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
         "passChanged": MessageLookupByLibrary.simpleMessage(
             "Password changed successfully"),
@@ -519,6 +535,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "update_job": MessageLookupByLibrary.simpleMessage("UpDate Job"),
         "useOneOfTheFollowing":
             MessageLookupByLibrary.simpleMessage("Or use one of the following"),
+        "user_comments": MessageLookupByLibrary.simpleMessage("User comments"),
         "views": MessageLookupByLibrary.simpleMessage("views"),
         "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),

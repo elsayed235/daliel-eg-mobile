@@ -17,11 +17,11 @@ class BuildServiceCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 5),
-          const Expanded(
+          Expanded(
             child: Text(
               "Deep Tissue Massage",
               style: AppTextStyle.s12_w500(
-                color: Colors.black,
+                color: context.colors.ink,
               ),
             ),
           ),
@@ -32,10 +32,10 @@ class BuildServiceCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
           ),
           const SizedBox(width: 5),
-          const Text(
+          Text(
             "Joao phelix",
             style: AppTextStyle.s12_w500(
-              color: Colors.black,
+              color: context.colors.ink,
             ),
           )
         ],

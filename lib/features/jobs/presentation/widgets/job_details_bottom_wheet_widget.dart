@@ -82,7 +82,7 @@ class JobDetailsBottomSheetWidget extends StatelessWidget {
                 SizedBox(
                     width: MediaQuery.of(context).size.width * 0.6,
                     child: Text(
-                      model.salary ==  0 ? "غير محدد" : model.salary.toString(),
+                      model.salary ==  0 ? Translate.s.not_specified : model.salary.toString(),
                       style: AppTextStyle.s16_w500(
                         color: context.colors.primary,
                       ).copyWith(

@@ -358,5 +358,16 @@
   "step_location": "Location",
   "step_social": "Social accounts (optional)",
   "step_of": "Step {current} of {total}",
-  "previous": "Back"
+  "previous": "Back",
+  "err_pick_cat": "Please choose a category",
+  "err_pick_subcat": "Please choose a sub-category",
+  "err_pick_time_from": "Please choose the opening time",
+  "err_pick_time_to": "Please choose the closing time",
+  "user_comments": "User comments",
+  "add_a_comment": "Add a comment",
+  "add_comment_title": "Add a comment",
+  "order_now_short": "Order now",
+  "not_specified": "Not specified",
+  "image_deleted": "Image deleted",
+  "cant_open_link": "Can't open the link"
 }

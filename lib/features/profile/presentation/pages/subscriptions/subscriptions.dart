@@ -114,8 +114,8 @@ class _SubscriptionsState extends State<Subscriptions> {
                         children: [
                           Text(
                             data[index].getCatName,
-                            style: const AppTextStyle.s12_w600(
-                              color: Colors.black,
+                            style: AppTextStyle.s12_w600(
+                              color: context.colors.ink,
                             ),
                           )
                         ],

@@ -193,7 +193,7 @@ class AdaptivePicker {
         borderRadius: BorderRadius.only(
             topLeft: Radius.circular(13), topRight: Radius.circular(13)),
       ),
-      backgroundColor: Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       context: context,
       builder: (context) => SizedBox(
         height: 340,

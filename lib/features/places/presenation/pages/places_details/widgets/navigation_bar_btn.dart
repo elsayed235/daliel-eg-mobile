@@ -38,7 +38,7 @@ class NavigationBarBtn extends StatelessWidget {
                         color: context.colors.primary, shape: BoxShape.circle),
                     child: Text(
                       "2",
-                      style: const AppTextStyle.s16_w800(color: Colors.black),
+                      style: AppTextStyle.s16_w800(color: context.colors.ink),
 
                     ),
                   ),

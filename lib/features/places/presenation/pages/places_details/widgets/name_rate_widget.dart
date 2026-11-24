@@ -12,7 +12,7 @@ class NameRateWidget extends StatelessWidget {
         Expanded(
           child: Text(
             name,
-            style: const AppTextStyle.s18_w500(color: Colors.black).copyWith(
+            style: AppTextStyle.s18_w500(color: context.colors.ink).copyWith(
               height: 1.5,
             ),
           ),

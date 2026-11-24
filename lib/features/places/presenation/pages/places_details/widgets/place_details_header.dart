@@ -43,7 +43,7 @@ class PlaceDetailsHeader extends StatelessWidget {
                   if (data.isSpecial)
                     _Chip(
                       text: t.special,
-                      color: Colors.white,
+                      color: colors.onInverseSurface,
                       bg: colors.inverseSurface,
                       icon: AppIcons.medal,
                       iconColor: colors.secondary,

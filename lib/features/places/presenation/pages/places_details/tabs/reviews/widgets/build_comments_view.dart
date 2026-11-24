@@ -27,7 +27,7 @@ class BuildCommentView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "تعليقات المستخدمين",
+                Translate.s.user_comments,
                 style: AppTextStyle.s14_w500(color: context.colors.black),
               ),
               GestureDetector(
@@ -39,7 +39,7 @@ class BuildCommentView extends StatelessWidget {
                       SvgPicture.asset(Res.addComment),
                       Gaps.hGap5,
                       Text(
-                        "أضف تعليق",
+                        Translate.s.add_a_comment,
                         style: AppTextStyle.s14_w500(color: context.colors.primary),
                       ),
                     ],

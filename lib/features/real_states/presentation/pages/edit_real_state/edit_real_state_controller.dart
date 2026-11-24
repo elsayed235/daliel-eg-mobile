@@ -22,7 +22,7 @@ class EditRealStateController {
         value.existedItems.remove(image);
         editImageObs.setValue(value);
         editImageObs.refresh();
-        AppSnackBar.showSimpleToast(msg: "تمت حذف الصورة بنجاح");
+        AppSnackBar.showSimpleToast(msg: Translate.s.image_deleted);
       },
       isError: (error) {},
     );

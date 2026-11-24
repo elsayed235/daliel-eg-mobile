@@ -91,7 +91,7 @@ class PlaceItemImgWidget extends StatelessWidget {
                     const SizedBox(width: 3),
                     Text(
                       Translate.of(context).special,
-                      style: const AppTextStyle.s11_w700(color: Colors.white).copyWith(height: 1.2),
+                      style: AppTextStyle.s11_w700(color: colors.onInverseSurface).copyWith(height: 1.2),
                     ),
                   ],
                 ),
@@ -145,10 +145,10 @@ class _FavButton extends StatelessWidget {
             child: Container(
               width: 34,
               height: 34,
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration: BoxDecoration(
+                color: context.colors.surface,
                 shape: BoxShape.circle,
-                boxShadow: [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))],
+                boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 6, offset: Offset(0, 2))],
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 220),

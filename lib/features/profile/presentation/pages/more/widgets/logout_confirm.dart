@@ -29,7 +29,7 @@ class ConfirmDialog extends StatelessWidget {
               Translate.of(context).no,
               style:  TextStyle(
                 fontSize: 14,
-                color: Colors.black,
+                color: context.colors.ink,
 
               ),
             ),
@@ -40,7 +40,7 @@ class ConfirmDialog extends StatelessWidget {
               Translate.of(context).yes,
               style:  TextStyle(
                 fontSize: 14,
-                color: Colors.black,
+                color: context.colors.ink,
 
 
               ),

@@ -43,12 +43,12 @@ class TimeDetailsWidget extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 5),
                   child: Text(
                     Translate.of(context).open,
-                    style: const AppTextStyle.s14_w400(color: Colors.black),
+                    style: AppTextStyle.s14_w400(color: context.colors.ink),
                   ),
                 ),
               Text(
-                availableTime.replaceAll(":", "").trim() == "" ? "مفتوح 24 ساعة" : availableTime,
-                style: const AppTextStyle.s14_w400(color: Colors.black),
+                availableTime.replaceAll(":", "").trim() == "" ? Translate.s.open_24h : availableTime,
+                style: AppTextStyle.s14_w400(color: context.colors.ink),
               ),
               const Spacer(),
             ],
