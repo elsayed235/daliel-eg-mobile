@@ -17,58 +17,7 @@ class AddOffersInputs extends StatelessWidget {
         child: ListView(
           children: [
             PlacesHeaderWidget(title: Translate.of(context).placeImage),
-            GenericTextField(
-              fillColor: context.colors.surface,
-              fieldTypes: FieldTypes.clickable,
-              type: TextInputType.name,
-              onTab: () => controller.pickImage(context),
-              action: TextInputAction.next,
-              validate: (value) {},
-              hint: Translate.of(context).placeImage,
-              margin: const EdgeInsets.only(bottom: 10),
-              suffixIcon: AppIcon(
-                AppIcons.camera,
-                color: context.colors.primary,
-              ),
-            ),
-            ObsValueConsumer<File?>(
-              observable: controller.imageObs,
-              builder: (context, state) {
-                if (state == null) {
-                  return Container();
-                }
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Stack(
-                    alignment: AlignmentDirectional.topEnd,
-                    children: [
-                      Container(
-                        height: 100,
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: FileImage(state),
-                          ),
-                        ),
-                      ),
-                      InkWell(
-                        onTap: () {
-                          controller.imageObs.setValue(null);
-                          controller.imageObs.refresh();
-                        },
-                        child: const Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: AppIcon(
-                            AppIcons.close,
-                            color: Colors.red,
-                            size: 20,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
+            SinglePhotoPicker(observable: controller.imageObs, onPick: () => controller.pickImage(context)),
             PlacesHeaderWidget(title: Translate.of(context).offerName),
             GenericTextField(
               fillColor: context.colors.surface,

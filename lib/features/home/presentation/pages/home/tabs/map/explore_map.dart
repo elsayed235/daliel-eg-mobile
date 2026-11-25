@@ -346,8 +346,19 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                     top: 0,
                     left: 0,
                     right: 0,
-                    height: top + 128,
-                    child: ColoredBox(color: colors.background),
+                    height: top + 128 + 18,
+                    // Solid under the search + chips, then fades out so list
+                    // rows slide away softly instead of hitting a hard edge.
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [colors.background, colors.background, colors.background.withOpacity(0)],
+                          stops: [0, (top + 128) / (top + 146), 1],
+                        ),
+                      ),
+                    ),
                   ),
                 // ---- top: search + view switch + category chips
                 Positioned(
@@ -530,6 +541,7 @@ class _MapCategoryChips extends StatelessWidget {
         builder: (context, _) {
           final cats = controller.catsRequester.data ?? const <CatModel>[];
           return ListView.separated(
+            clipBehavior: Clip.none,
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: cats.length + 1,
@@ -582,7 +594,7 @@ class _Chip extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? colors.inverseSurface : colors.surface,
             borderRadius: BorderRadius.circular(AppRadius.pill),
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 10, offset: const Offset(0, 3))],
+            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 12, offset: const Offset(0, 3))],
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

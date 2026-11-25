@@ -35,14 +35,14 @@ class CustomInputDecoration extends InputDecoration {
   @override
   InputBorder get enabledBorder => OutlineInputBorder(
         borderSide:
-            BorderSide(color: enableColor ?? AppColors.noContextInstance.borderColor, width: 1),
+            BorderSide(color: enableColor ?? AppColors.noContextInstance.borderColor, width: 0.6),
         borderRadius: borderRadius ?? BorderRadius.circular(14),
       );
 
   @override
   InputBorder get focusedBorder => OutlineInputBorder(
       borderRadius: borderRadius ?? BorderRadius.circular(14),
-      borderSide: BorderSide(color: focsColor ?? AppColors.noContextInstance.primary, width: 1.4));
+      borderSide: BorderSide(color: focsColor ?? AppColors.noContextInstance.primary, width: 1.2));
 
   @override
   InputBorder get errorBorder => OutlineInputBorder(

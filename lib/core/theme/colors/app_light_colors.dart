@@ -40,10 +40,10 @@ class AppLightColors extends AppColors {
   Color get black => const Color(0xFF111111);
 
   @override
-  Color get background => const Color(0xFFF6F7F9);
+  Color get background => const Color(0xFFF1F2F4);
 
   @override
-  Color get appBarColor => const Color(0xFFF6F7F9);
+  Color get appBarColor => const Color(0xFFF1F2F4);
 
   @override
   Color get blackOpacity => const Color(0xFF55565B);

@@ -21,21 +21,7 @@ class AddPlaceForm extends StatelessWidget {
           child: Column(
             children: [
               PlacesHeaderWidget(title: Translate.of(context).placeImage),
-              GenericTextField(
-                fillColor: context.colors.surface,
-                fieldTypes: FieldTypes.clickable,
-                type: TextInputType.name,
-                onTab: () => controller.pickImage(context),
-                action: TextInputAction.next,
-                validate: (value) {},
-                hint: Translate.of(context).placeImage,
-                margin: const EdgeInsets.only(bottom: 10),
-                suffixIcon: AppIcon(
-                  AppIcons.camera,
-                  color: context.colors.primary,
-                ),
-              ),
-              PlaceImageView(controller: controller),
+              SinglePhotoPicker(observable: controller.image, onPick: () => controller.pickImage(context)),
               PlacesHeaderWidget(title: Translate.of(context).placeName),
               GenericTextField(
                 fillColor: context.colors.surface,

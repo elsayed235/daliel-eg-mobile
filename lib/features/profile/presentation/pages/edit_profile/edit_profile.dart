@@ -19,158 +19,143 @@ class _EditProfileState extends State<EditProfile> {
 
   @override
   Widget build(BuildContext context) {
-    var userImage = context.watch<UserCubit>().state.model!.imgProfile;
+    final colors = context.colors;
+    final t = Translate.of(context);
+    final userImage = context.watch<UserCubit>().state.model!.imgProfile;
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        title: Text(
-        Translate.of(context).editMyProfile,
-          style: AppTextStyle.s14_w600(color: context.colors.black),
-        ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: BuildAppBarIcon(
-          onTab: () {
-            AutoRouter.of(context).pop();
-          },
-          icon: AppIcon(
-            AppIcons.back,
-            color: context.colors.white,
-          ),
-        ),
-      ),
+      backgroundColor: colors.background,
+      appBar: AppBar(centerTitle: false, title: Text(t.editMyProfile)),
       body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-        physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics()),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         children: [
-          Column(
-            children: [
-              ObsValueConsumer(
-                observable: controller.image,
-                builder: (BuildContext context, value) {
-                  if (value == null && userImage == '') {
-                    return GestureDetector(
-                      onTap: () => controller.pickImage(context),
-                      child: Container(
-                        height: 70.h,
-                        width: 70.h,
-                        decoration: BoxDecoration(
-                            color: context.colors.lightCyanTurquoise,
-                            shape: BoxShape.circle),
-                        child: Transform.scale(
-                          scale: 0.5,
-                          child: SvgPicture.asset(
-                            Res.person,
-                            height: 18,
-                            width: 10,
+          // Avatar: tap anywhere on it to pick a new photo.
+          Center(
+            child: ObsValueConsumer<File?>(
+              observable: controller.image,
+              builder: (context, file) {
+                const size = 96.0;
+                Widget face;
+                if (file != null) {
+                  face = Container(
+                    width: size,
+                    height: size,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      image: DecorationImage(fit: BoxFit.cover, image: FileImage(file)),
+                    ),
+                  );
+                } else if (userImage.isNotEmpty) {
+                  face = CachedImage(
+                    url: userImage,
+                    height: size,
+                    width: size,
+                    fit: BoxFit.cover,
+                    boxShape: BoxShape.circle,
+                    haveRadius: false,
+                  );
+                } else {
+                  face = Container(
+                    width: size,
+                    height: size,
+                    decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
+                    alignment: Alignment.center,
+                    child: AppIcon(AppIcons.person, size: 40, color: colors.primary),
+                  );
+                }
+                return GestureDetector(
+                  onTap: () => controller.pickImage(context),
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      face,
+                      PositionedDirectional(
+                        bottom: 0,
+                        end: 0,
+                        child: Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: colors.primary,
+                            border: Border.all(color: colors.background, width: 3),
                           ),
+                          alignment: Alignment.center,
+                          child: const AppIcon(AppIcons.camera, size: 15, color: Colors.white),
                         ),
                       ),
-                    );
-                  } else {
-                    return Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        if (value != null)
-                          Container(
-                            height: 80.h,
-                            width: 80.w,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              image: DecorationImage(
-                                fit: BoxFit.cover,
-                                image: FileImage(value),
-                              ),
-                            ),
-                          )
-                        else
-                          CachedImage(
-                            url: userImage,
-                            height: 80.h,
-                            width: 80.w,
-                            fit: BoxFit.cover,
-                            boxShape: BoxShape.circle,
-                            haveRadius: false,
-                          ),
-                        PositionedDirectional(
-                          bottom: 0,
-                          end: 150,
-                          child: GestureDetector(
-                            onTap: () => controller.pickImage(context),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: context.colors.primary,
-                              ),
-                              padding: const EdgeInsets.all(5),
-                              child: AppIcon(
-                                AppIcons.edit,
-                                size: 15,
-                                color: context.colors.white,
-                              ),
-                            ),
-                          ),
-                        )
-                      ],
-                    );
-                  }
-                },
-              ),
-            ],
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
-          const SizedBox(
-            height: 20,
-          ),
+          const SizedBox(height: 8),
           Form(
             key: controller.formKey,
             child: Column(
               children: [
-                InputHeaderWidget(title: Translate.of(context).name),
+                InputHeaderWidget(title: t.name),
                 GenericTextField(
-                  fillColor: context.colors.surface,
+                  fillColor: colors.surface,
                   fieldTypes: FieldTypes.normal,
                   type: TextInputType.name,
                   action: TextInputAction.next,
                   controller: controller.name,
                   validate: (value) {},
-                  hint: Translate.of(context).name,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  hint: t.name,
+                  margin: const EdgeInsets.only(bottom: 2),
                 ),
-                InputHeaderWidget(title: Translate.of(context).mobile_number),
+                InputHeaderWidget(title: t.mobile_number),
                 GenericTextField(
                   fieldTypes: FieldTypes.normal,
                   controller: controller.phoneNumber,
                   type: TextInputType.phone,
                   action: TextInputAction.next,
                   validate: (value) => value!.validatePhone(),
-                  fillColor: context.colors.surface,
-                  hint: Translate.of(context).mobile_number,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  fillColor: colors.surface,
+                  hint: t.mobile_number,
+                  margin: const EdgeInsets.only(bottom: 2),
                 ),
-                // InputHeaderWidget(title: Translate.of(context).email),
-                // GenericTextField(
-                //   fieldTypes: FieldTypes.normal,
-                //   controller: controller.email,
-                //   type: TextInputType.emailAddress,
-                //   action: TextInputAction.next,
-                //   validate: (value) => value!.validateEmail(),
-                //   fillColor: context.colors.surface,
-                //   hint: Translate.of(context).email,
-                //   margin: const EdgeInsets.only(bottom: 10),
-                // ),
               ],
             ),
           ),
+          const SizedBox(height: 16),
+          // Password lives here now (it was in the settings sheet).
+          GestureDetector(
+            onTap: () => AutoRouter.of(context).push(const ChangePassRoute()),
+            behavior: HitTestBehavior.opaque,
+            child: Container(
+              height: 52,
+              padding: const EdgeInsetsDirectional.only(start: 14, end: 12),
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(color: colors.borderColor),
+              ),
+              child: Row(
+                children: [
+                  AppIcon(AppIcons.lock, size: 20, color: colors.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(t.change_password_row, style: AppTextStyle.s14_w500(color: colors.ink)),
+                  ),
+                  AppIcon(AppIcons.chevronForward, size: 18, color: colors.grey),
+                ],
+              ),
+            ),
+          ),
           LoadingButton(
-            title: Translate.of(context).saveChanges,
+            title: t.saveChanges,
             onTap: () => controller.saveChanges(context),
-            color: context.colors.primary,
-            textColor: context.colors.white,
+            color: colors.primary,
+            textColor: colors.white,
             btnKey: controller.btnKey,
-            margin: const EdgeInsets.only(top: 40),
-            fontSize: 16,
-          )
+            margin: const EdgeInsets.only(top: 28),
+            fontSize: 15,
+            height: 46,
+            borderRadius: AppRadius.pill,
+          ),
         ],
       ),
     );

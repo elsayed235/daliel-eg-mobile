@@ -60,27 +60,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
         children: [
           Text(t.settings, style: AppTextStyle.s18_w700(color: colors.ink)),
           const SizedBox(height: 8),
-          // Change password.
-          InkWell(
-            borderRadius: BorderRadius.circular(AppRadius.md),
-            onTap: () {
-              Navigator.of(context).pop();
-              getIt<AppRouter>().push(const ChangePassRoute());
-            },
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Row(
-                children: [
-                  AppIcon(AppIcons.lock, size: 21, color: colors.ink),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(t.password_security, style: AppTextStyle.s15_w500(color: colors.ink))),
-                  AppIcon(AppIcons.arrowForward, size: 16, color: colors.ink),
-                ],
-              ),
-            ),
-          ),
-          Divider(height: 1, color: colors.borderColor),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
           Text(t.appearance, style: AppTextStyle.s13_w500(color: colors.textColor)),
           const SizedBox(height: 8),
           // Segmented control.

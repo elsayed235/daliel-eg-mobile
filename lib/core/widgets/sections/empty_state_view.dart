@@ -10,7 +10,7 @@ import 'package:flutter_tdd/core/widgets/app_icon.dart';
 /// Which illustration to show. Picked automatically from the icon the call
 /// site passes (search-off → search, heart → favourites, ...), or set with
 /// [EmptyStateView.kind].
-enum EmptyKind { generic, search, favourites, places, offers, notifications, error }
+enum EmptyKind { generic, search, favourites, places, offers, notifications, jobs, realEstate, error }
 
 /// Empty / error state: an animated illustration (hills, trees and a floating
 /// hero object that fits the list), title, message and an optional action
@@ -48,6 +48,8 @@ class EmptyStateView extends StatelessWidget {
     if (icon == AppIcons.store || icon == AppIcons.storeAdd) return EmptyKind.places;
     if (icon == AppIcons.tag || icon == AppIcons.offer) return EmptyKind.offers;
     if (icon == AppIcons.bell) return EmptyKind.notifications;
+    if (icon == AppIcons.briefcase) return EmptyKind.jobs;
+    if (icon == AppIcons.building) return EmptyKind.realEstate;
     if (icon == AppIcons.wifiOff) return EmptyKind.error;
     return EmptyKind.generic;
   }
@@ -136,6 +138,8 @@ class _EmptyIllustrationState extends State<EmptyIllustration> with SingleTicker
         EmptyKind.places => AppIcons.store,
         EmptyKind.offers => AppIcons.offer,
         EmptyKind.notifications => AppIcons.bell,
+        EmptyKind.jobs => AppIcons.briefcase,
+        EmptyKind.realEstate => AppIcons.building,
         EmptyKind.error => AppIcons.wifiOff,
         EmptyKind.generic => AppIcons.shapes,
       };
@@ -168,6 +172,11 @@ class _EmptyIllustrationState extends State<EmptyIllustration> with SingleTicker
               dx = t < 0.25 ? math.sin(2 * math.pi * t * 8) * 4 * (1 - t / 0.25) : 0;
             case EmptyKind.offers:
               rot = wave * 0.12;
+            case EmptyKind.jobs:
+              rot = wave * 0.07;
+              dx = wave * 5;
+            case EmptyKind.realEstate:
+              scale = 1 + 0.04 * wave;
             case EmptyKind.places:
             case EmptyKind.generic:
               break;

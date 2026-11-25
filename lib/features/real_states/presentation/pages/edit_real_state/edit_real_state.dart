@@ -32,21 +32,30 @@ class _EditRealStateState extends State<EditRealState> {
             child: Column(
               children: [
                  PlacesHeaderWidget(title:Translate.of(context).realEstateImage ),
-                GenericTextField(
-                  fillColor: context.colors.surface,
-                  fieldTypes: FieldTypes.clickable,
-                  type: TextInputType.name,
-                  onTab: () => controller.pickImage(context),
-                  action: TextInputAction.next,
-                  validate: (value) {},
-                  hint: Translate.of(context).placeImage,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  suffixIcon: AppIcon(
-                    AppIcons.camera,
-                    color: context.colors.primary,
+                EditRealEstateImagesWidget(controller: controller,),
+                const SizedBox(height: 8),
+                GestureDetector(
+                  onTap: () => controller.pickImage(context),
+                  child: Container(
+                    height: 52,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: context.colors.primarySoft,
+                      borderRadius: BorderRadius.circular(AppRadius.md),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        AppIcon(AppIcons.camera, size: 20, color: context.colors.primary),
+                        const SizedBox(width: 8),
+                        Text(
+                          Translate.of(context).realEstateImage,
+                          style: AppTextStyle.s14_w500(color: context.colors.primary),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                EditRealEstateImagesWidget(controller: controller,),
                  PlacesHeaderWidget(title:Translate.of(context).realEstateName ),
                 GenericTextField(
                   fillColor: context.colors.surface,

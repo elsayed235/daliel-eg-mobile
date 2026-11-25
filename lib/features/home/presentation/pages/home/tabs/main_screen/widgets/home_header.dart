@@ -35,7 +35,7 @@ class HomeHeader extends StatelessWidget {
                     ),
                   ),
                   const _HeaderIconButton.addPlace(),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 6),
                   const _HeaderIconButton.notifications(),
                 ],
               ),
@@ -82,12 +82,12 @@ class _HeaderIconButton extends StatelessWidget {
             }
           },
           child: SizedBox(
-            width: 44,
-            height: 44,
+            width: 38,
+            height: 38,
             child: Center(
               child: isNotifications
-                  ? AppIcon(AppIcons.bell, size: 22, color: colors.ink)
-                  : AppIcon(AppIcons.locationAdd, size: 22, color: colors.ink),
+                  ? AppIcon(AppIcons.bell, size: 19, color: colors.ink)
+                  : AppIcon(AppIcons.locationAdd, size: 19, color: colors.ink),
             ),
           ),
         ),

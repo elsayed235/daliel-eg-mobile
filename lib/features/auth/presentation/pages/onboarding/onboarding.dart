@@ -154,11 +154,16 @@ class _OnboardingState extends State<Onboarding> {
                       TextButton(
                         onPressed: _finish,
                         style: TextButton.styleFrom(
-                          foregroundColor: colors.textColor,
-                          minimumSize: const Size(64, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          backgroundColor: colors.primary,
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size(0, 44),
+                          padding: const EdgeInsets.symmetric(horizontal: 22),
+                          shape: const StadiumBorder(),
                         ),
-                        child: Text(t.skip, style: AppTextStyle.s14_w500(color: colors.textColor)),
+                        child: Text(
+                          t.skip,
+                          style: AppTextStyle.s14_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
+                        ),
                       ),
                       Expanded(child: _Dots(count: _pageCount, index: _page)),
                       GestureDetector(
@@ -200,8 +205,10 @@ class _OnboardingState extends State<Onboarding> {
   }
 }
 
-/// A phone mock-up (content changes per page) standing on a soft ground
-/// shadow, with small badges floating around it.
+/// Layered onboarding scene: soft blobs and a ground shadow at the back, a
+/// phone with page-specific UI in the middle, a character standing in front
+/// of it, and props that carry each page's message (search / map / offers).
+/// Only three colours are used: brand orange, ink and soft cream tints.
 class _Illustration extends StatefulWidget {
   final int page;
 
@@ -213,7 +220,7 @@ class _Illustration extends StatefulWidget {
 
 class _IllustrationState extends State<_Illustration> with SingleTickerProviderStateMixin {
   late final AnimationController _float =
-      AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+      AnimationController(vsync: this, duration: const Duration(seconds: 5))..repeat();
 
   @override
   void dispose() {
@@ -223,7 +230,7 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
 
   static const _cat = 'assets/icons/categories_color/';
 
-  Widget _badge(BuildContext context, double size, String icon, {bool colored = false, Color? bg}) {
+  Widget _badge(BuildContext context, double size, String icon, {Color? bg}) {
     final colors = context.colors;
     return Container(
       width: size,
@@ -231,12 +238,15 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: bg ?? colors.surface,
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 14, offset: const Offset(0, 6))],
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 16, offset: const Offset(0, 6))],
       ),
       alignment: Alignment.center,
       child: AppIcon(icon, size: size * 0.5, color: bg != null ? Colors.white : colors.primary),
     );
   }
+
+  Widget _pill(double w, double h, Color c) =>
+      Container(width: w, height: h, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(100)));
 
   Widget _screen(BuildContext context, double w, double h) {
     final colors = context.colors;
@@ -246,11 +256,30 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
         final cats = ['restaurant', 'health', 'bank', 'shopping', 'car', 'education'];
         return Column(children: [
           Container(
-            height: h * 0.07,
-            decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(100)),
+            height: h * 0.085,
+            padding: EdgeInsets.symmetric(horizontal: w * 0.05),
+            decoration: BoxDecoration(color: colors.background, borderRadius: BorderRadius.circular(100)),
+            child: Row(children: [
+              AppIcon(AppIcons.search, size: w * 0.09, color: colors.primary),
+              SizedBox(width: w * 0.04),
+              Expanded(child: _pill(double.infinity, h * 0.016, bar)),
+            ]),
           ),
-          SizedBox(height: h * 0.04),
+          SizedBox(height: h * 0.03),
+          Row(children: [
+            Container(
+              width: w * 0.3,
+              height: h * 0.06,
+              decoration: BoxDecoration(color: colors.inverseSurface, borderRadius: BorderRadius.circular(100)),
+            ),
+            SizedBox(width: w * 0.04),
+            _pill(w * 0.26, h * 0.06, colors.primarySoft),
+            SizedBox(width: w * 0.04),
+            _pill(w * 0.2, h * 0.06, colors.primarySoft),
+          ]),
+          SizedBox(height: h * 0.035),
           Expanded(
+            flex: 5,
             child: GridView.count(
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: 3,
@@ -260,39 +289,72 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
               children: [
                 for (final c in cats)
                   Container(
-                    decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(w * 0.07)),
+                    decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(w * 0.08)),
                     alignment: Alignment.center,
-                    child: AppIcon('$_cat$c.svg', size: w * 0.15, color: colors.primary),
+                    child: AppIcon('$_cat$c.svg', size: w * 0.17, color: colors.primary),
                   ),
               ],
             ),
           ),
-          SizedBox(height: h * 0.02),
-          Container(height: h * 0.05, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(100))),
+          SizedBox(height: h * 0.03),
+          for (var r = 0; r < 2; r++)
+            Container(
+              height: h * 0.1,
+              margin: EdgeInsets.only(bottom: h * 0.02),
+              padding: EdgeInsets.symmetric(horizontal: w * 0.04),
+              decoration: BoxDecoration(color: colors.background, borderRadius: BorderRadius.circular(w * 0.07)),
+              child: Row(children: [
+                Container(width: h * 0.062, height: h * 0.062, decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle)),
+                SizedBox(width: w * 0.04),
+                Expanded(
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    _pill(double.infinity, h * 0.018, bar),
+                    SizedBox(height: h * 0.012),
+                    _pill(w * 0.3, h * 0.014, bar.withOpacity(0.7)),
+                  ]),
+                ),
+              ]),
+            ),
         ]);
       case 1:
         return Stack(children: [
           Positioned.fill(
             child: Container(
-              decoration: BoxDecoration(color: const Color(0xFFF5EEE0), borderRadius: BorderRadius.circular(w * 0.08)),
-              child: CustomPaint(painter: _RoadsPainter()),
+              decoration: BoxDecoration(color: const Color(0xFFF5EEE0), borderRadius: BorderRadius.circular(w * 0.09)),
+              child: CustomPaint(painter: _RoadsPainter(route: colors.primary)),
             ),
           ),
-          Positioned(top: h * 0.14, left: w * 0.18, child: _badge(context, w * 0.2, AppIcons.store)),
-          Positioned(top: h * 0.34, right: w * 0.12, child: _badge(context, w * 0.26, AppIcons.location, bg: colors.primary)),
-          Positioned(top: h * 0.5, left: w * 0.3, child: _badge(context, w * 0.17, AppIcons.myLocation)),
+          Positioned(top: h * 0.1, left: w * 0.12, child: _badge(context, w * 0.2, AppIcons.store)),
+          Positioned(top: h * 0.3, right: w * 0.1, child: _badge(context, w * 0.27, AppIcons.location, bg: colors.primary)),
+          Positioned(top: h * 0.52, left: w * 0.26, child: _badge(context, w * 0.18, AppIcons.myLocation)),
           Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
+            left: w * 0.04,
+            right: w * 0.04,
+            bottom: h * 0.03,
             child: Container(
-              height: h * 0.15,
+              height: h * 0.2,
               padding: EdgeInsets.all(w * 0.05),
-              decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(w * 0.08)),
+              decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(w * 0.09)),
               child: Row(children: [
-                Container(width: h * 0.08, height: h * 0.08, decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle)),
+                Container(
+                  width: h * 0.1,
+                  height: h * 0.1,
+                  decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: AppIcon(AppIcons.store, size: h * 0.05, color: colors.primary),
+                ),
                 SizedBox(width: w * 0.04),
-                Expanded(child: Container(height: h * 0.03, decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(100)))),
+                Expanded(
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    _pill(double.infinity, h * 0.022, bar),
+                    SizedBox(height: h * 0.016),
+                    Container(
+                      width: w * 0.42,
+                      height: h * 0.05,
+                      decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
+                    ),
+                  ]),
+                ),
               ]),
             ),
           ),
@@ -305,16 +367,27 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
                 padding: EdgeInsets.all(w * 0.05),
                 decoration: BoxDecoration(
                   color: i == 0 ? colors.primary : colors.primarySoft,
-                  borderRadius: BorderRadius.circular(w * 0.08),
+                  borderRadius: BorderRadius.circular(w * 0.09),
                 ),
                 child: Row(children: [
-                  AppIcon(i == 0 ? AppIcons.fire : AppIcons.tag, size: w * 0.2, color: i == 0 ? Colors.white : colors.primary),
+                  if (i == 0)
+                    Text(
+                      '30%',
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: w * 0.2,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    )
+                  else
+                    AppIcon(AppIcons.tag, size: w * 0.2, color: colors.primary),
                   SizedBox(width: w * 0.05),
                   Expanded(
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Container(height: h * 0.025, width: double.infinity, decoration: BoxDecoration(color: (i == 0 ? Colors.white : colors.primary).withOpacity(0.85), borderRadius: BorderRadius.circular(100))),
+                      _pill(double.infinity, h * 0.026, (i == 0 ? Colors.white : colors.primary).withOpacity(0.85)),
                       SizedBox(height: h * 0.02),
-                      Container(height: h * 0.02, width: w * 0.3, decoration: BoxDecoration(color: (i == 0 ? Colors.white : colors.primary).withOpacity(0.45), borderRadius: BorderRadius.circular(100))),
+                      _pill(w * 0.3, h * 0.02, (i == 0 ? Colors.white : colors.primary).withOpacity(0.45)),
                     ]),
                   ),
                 ]),
@@ -330,71 +403,143 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
   Widget build(BuildContext context) {
     final colors = context.colors;
     return LayoutBuilder(builder: (context, box) {
-      final size = math.min(box.maxWidth, box.maxHeight) * 0.92;
-      final pw = size * 0.46;
-      final ph = size * 0.8;
+      final w = box.maxWidth * 0.74;
+      final h = math.min(box.maxHeight * 0.78, w * 1.3);
+      final pw = w * 0.54;
+      final ph = h * 0.74;
+      final personW = w * 0.34;
       return SizedBox(
-        width: size,
-        height: size,
+        width: w,
+        height: h,
         child: AnimatedBuilder(
           animation: _float,
           builder: (context, _) {
-            final t = _float.value * 2 * math.pi;
-            double bob(double phase) => math.sin(t + phase) * 6;
-            final badges = switch (widget.page) {
-              0 => [(AppIcons.location, 0.02, 0.14, 0.2), (AppIcons.heartFill, 0.80, 0.30, 0.17), (AppIcons.starFill, 0.04, 0.62, 0.15)],
-              1 => [(AppIcons.directions, 0.02, 0.20, 0.19), (AppIcons.search, 0.82, 0.12, 0.16), (AppIcons.location, 0.80, 0.62, 0.19)],
-              _ => [(AppIcons.tag, 0.02, 0.18, 0.19), (AppIcons.starFill, 0.82, 0.22, 0.16), (AppIcons.heartFill, 0.04, 0.64, 0.16)],
-            };
+            final t = _float.value;
+            final wave = math.sin(t * 2 * math.pi);
+            double bob(double phase, [double amp = 6]) => math.sin(t * 2 * math.pi + phase) * amp;
+            final skinPants = widget.page == 1 ? colors.inverseSurface : colors.primary;
+            final shirt = widget.page == 1 ? colors.primary : colors.inverseSurface;
+            final shoes = widget.page == 2 ? colors.primary : colors.inverseSurface;
             return Stack(
               clipBehavior: Clip.none,
-              alignment: Alignment.center,
               children: [
-                // Soft backdrop disc and ground shadow.
-                Container(
-                  width: size * 0.86,
-                  height: size * 0.86,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: colors.primary.withOpacity(0.07)),
+                // --- back layer: blobs + dotted accent
+                Positioned(
+                  left: w * 0.04,
+                  top: h * 0.06,
+                  child: Container(
+                    width: w * 0.92,
+                    height: w * 0.92,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: colors.primary.withOpacity(0.07)),
+                  ),
                 ),
                 Positioned(
-                  bottom: size * 0.02,
+                  right: -w * 0.02,
+                  top: h * 0.02,
                   child: Container(
-                    width: size * 0.62,
-                    height: size * 0.07,
+                    width: w * 0.36,
+                    height: w * 0.36,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: colors.primary.withOpacity(0.08)),
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  top: h * 0.3,
+                  child: CustomPaint(size: Size(w * 0.18, w * 0.3), painter: _DotsPainter(colors.primary.withOpacity(0.35))),
+                ),
+                // ground shadow
+                Positioned(
+                  left: w * 0.06,
+                  right: w * 0.06,
+                  bottom: h * 0.02,
+                  child: Container(
+                    height: h * 0.06,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(100),
-                      color: colors.primary.withOpacity(0.14),
+                      color: colors.primary.withOpacity(0.13),
                     ),
                   ),
                 ),
-                // The phone.
-                Transform.translate(
-                  offset: Offset(0, bob(0) * 0.5),
+                // ghost panels behind the phone (depth)
+                Positioned(
+                  left: w * 0.0,
+                  bottom: h * 0.2,
+                  child: Container(
+                    width: w * 0.3,
+                    height: h * 0.22,
+                    decoration: BoxDecoration(
+                      color: colors.surface.withOpacity(0.7),
+                      borderRadius: BorderRadius.circular(w * 0.05),
+                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 16)],
+                    ),
+                  ),
+                ),
+                // --- phone
+                Positioned(
+                  left: w * 0.12,
+                  bottom: h * 0.075 + bob(0, 3),
                   child: Container(
                     width: pw,
                     height: ph,
-                    padding: EdgeInsets.all(pw * 0.06),
+                    padding: EdgeInsets.all(pw * 0.055),
                     decoration: BoxDecoration(
                       color: colors.surface,
-                      borderRadius: BorderRadius.circular(pw * 0.16),
-                      border: Border.all(color: colors.ink.withOpacity(0.85), width: 3),
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 28, offset: const Offset(0, 14))],
+                      borderRadius: BorderRadius.circular(pw * 0.15),
+                      border: Border.all(color: colors.inverseSurface, width: 3.5),
+                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.12), blurRadius: 30, offset: const Offset(0, 14))],
                     ),
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 250),
                       child: KeyedSubtree(
                         key: ValueKey(widget.page),
-                        child: _screen(context, pw * 0.88, ph - pw * 0.12),
+                        child: _screen(context, pw * 0.89, ph - pw * 0.11),
                       ),
                     ),
                   ),
                 ),
-                for (var i = 0; i < badges.length; i++)
-                  Positioned(
-                    left: size * badges[i].$2,
-                    top: size * badges[i].$3 + bob(i * 1.7),
-                    child: _badge(context, size * badges[i].$4, badges[i].$1),
+                // plant
+                Positioned(
+                  left: -w * 0.01,
+                  bottom: h * 0.05,
+                  child: CustomPaint(
+                    size: Size(w * 0.14, h * 0.17),
+                    painter: _PlantPainter(sway: wave, leaf: colors.primary, pot: colors.inverseSurface),
                   ),
+                ),
+                // --- page props (carry the message)
+                if (widget.page == 2) ...[
+                  Positioned(
+                    left: w * 0.52,
+                    bottom: h * 0.062,
+                    child: CustomPaint(size: Size(w * 0.2, w * 0.2), painter: _CoinsPainter(colors.primary, colors.inverseSurface)),
+                  ),
+                ],
+                if (widget.page == 1)
+                  Positioned(
+                    left: w * 0.5,
+                    bottom: h * 0.07 + bob(1, 4).abs(),
+                    child: CustomPaint(size: Size(w * 0.17, w * 0.24), painter: _PinPainter(colors.primary)),
+                  ),
+                // --- the character
+                Positioned(
+                  right: w * 0.0,
+                  bottom: h * 0.05,
+                  child: CustomPaint(
+                    size: Size(personW, personW * 2.4),
+                    painter: _PersonPainter(
+                      t: t,
+                      shirt: shirt,
+                      pants: skinPants,
+                      shoes: shoes,
+                      accent: colors.primary,
+                      skin: const Color(0xFFF0C4A0),
+                      hair: const Color(0xFF2B2018),
+                      pose: widget.page,
+                    ),
+                  ),
+                ),
+                // --- floating badges, each bobbing on its own phase
+                ..._badges(context, w, h, bob),
               ],
             );
           },
@@ -402,9 +547,271 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
       );
     });
   }
+
+  List<Widget> _badges(BuildContext context, double w, double h, double Function(double, [double]) bob) {
+    final colors = context.colors;
+    final spec = switch (widget.page) {
+      0 => [
+          (AppIcons.search, 0.00, 0.06, 0.2, true),
+          (AppIcons.location, 0.46, 0.0, 0.16, false),
+          (AppIcons.heartFill, 0.84, 0.2, 0.14, false),
+          (AppIcons.starFill, 0.78, 0.04, 0.11, false),
+        ],
+      1 => [
+          (AppIcons.directions, 0.02, 0.08, 0.19, false),
+          (AppIcons.myLocation, 0.8, 0.06, 0.15, true),
+          (AppIcons.store, 0.52, 0.01, 0.14, false),
+        ],
+      _ => [
+          (AppIcons.tag, 0.0, 0.08, 0.19, true),
+          (AppIcons.starFill, 0.8, 0.07, 0.14, false),
+          ('assets/icons/categories_color/gift.svg', 0.5, 0.0, 0.17, false),
+          (AppIcons.heartFill, 0.84, 0.27, 0.12, false),
+        ],
+    };
+    return [
+      for (var i = 0; i < spec.length; i++)
+        Positioned(
+          left: w * spec[i].$2,
+          top: h * spec[i].$3 + bob(i * 1.7),
+          child: _badge(context, w * spec[i].$4, spec[i].$1, bg: spec[i].$5 ? colors.primary : null),
+        ),
+    ];
+  }
+}
+
+/// Flat standing character on a 100 x 240 grid. One arm points / waves at the
+/// phone (angle depends on [pose]); eyes blink, head bobs. Sleeves have an
+/// [accent] cuff so it ties in with the brand colour.
+class _PersonPainter extends CustomPainter {
+  final double t;
+  final Color shirt;
+  final Color pants;
+  final Color shoes;
+  final Color accent;
+  final Color skin;
+  final Color hair;
+  final int pose;
+
+  _PersonPainter({
+    required this.t,
+    required this.shirt,
+    required this.pants,
+    required this.shoes,
+    required this.accent,
+    required this.skin,
+    required this.hair,
+    required this.pose,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 100, size.height / 240);
+    final wave = math.sin(t * 2 * math.pi);
+    Paint fill(Color c) => Paint()..color = c;
+    Paint stroke(Color c, double w) => Paint()
+      ..color = c
+      ..strokeWidth = w
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    final dark = Color.lerp(skin, const Color(0xFF8A4B35), 0.25)!;
+
+    // Legs + crease, shoes with soles.
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(33, 140, 15, 88), const Radius.circular(7)), fill(pants));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(52, 140, 15, 88), const Radius.circular(7)), fill(pants));
+    canvas.drawLine(const Offset(40.5, 160), const Offset(40.5, 215), stroke(Colors.black.withOpacity(0.08), 1.4));
+    canvas.drawLine(const Offset(59.5, 160), const Offset(59.5, 215), stroke(Colors.black.withOpacity(0.08), 1.4));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(27, 222, 23, 12), const Radius.circular(6)), fill(shoes));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(50, 222, 23, 12), const Radius.circular(6)), fill(shoes));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(27, 231, 23, 4), const Radius.circular(2)), fill(Colors.white.withOpacity(0.85)));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(50, 231, 23, 4), const Radius.circular(2)), fill(Colors.white.withOpacity(0.85)));
+
+    // Hanging arm (viewer's right) with cuff + hand.
+    canvas.drawLine(const Offset(68, 84), const Offset(76, 138), stroke(shirt, 12));
+    canvas.drawLine(const Offset(75.2, 130), const Offset(76, 138), stroke(accent, 12.5));
+    canvas.drawCircle(const Offset(76.8, 144), 6, fill(skin));
+
+    // Torso, belt, pocket.
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(28, 70, 44, 80), const Radius.circular(16)), fill(shirt));
+    canvas.drawRect(const Rect.fromLTWH(28, 142, 44, 8), fill(Colors.black.withOpacity(0.18)));
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(56, 96, 11, 12), const Radius.circular(3)), fill(Colors.white.withOpacity(0.14)));
+
+    // Animated arm toward the phone (viewer's left).
+    final shoulder = const Offset(32, 84);
+    final base = switch (pose) {
+      0 => 1.75,
+      1 => 2.05,
+      _ => 2.55,
+    };
+    final amp = pose == 2 ? 0.28 : 0.14;
+    final theta = base + wave * amp;
+    final dir = Offset(-math.sin(theta), math.cos(theta));
+    final hand = shoulder + dir * 58;
+    canvas.drawLine(shoulder, hand, stroke(shirt, 12));
+    canvas.drawLine(hand - dir * 10, hand - dir * 2, stroke(accent, 12.5));
+    canvas.drawCircle(hand + dir * 2, 6.5, fill(skin));
+
+    // Neck + collar.
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(44, 56, 12, 20), const Radius.circular(5)), fill(skin));
+    final collar = Path()
+      ..moveTo(40, 71)
+      ..lineTo(50, 86)
+      ..lineTo(60, 71)
+      ..lineTo(56, 69)
+      ..lineTo(50, 77)
+      ..lineTo(44, 69)
+      ..close();
+    canvas.drawPath(collar, fill(Colors.white.withOpacity(0.9)));
+
+    // Head: ears, face, hair, brows, eyes, nose, smile.
+    final headC = Offset(50, 40 + wave * 0.8);
+    canvas.drawCircle(headC + const Offset(-22, 4), 4.2, fill(dark));
+    canvas.drawCircle(headC + const Offset(22, 4), 4.2, fill(dark));
+    canvas.drawCircle(headC, 22, fill(skin));
+    final hairPath = Path()
+      ..moveTo(headC.dx - 23, headC.dy - 1)
+      ..quadraticBezierTo(headC.dx - 26, headC.dy - 30, headC.dx + 2, headC.dy - 27)
+      ..quadraticBezierTo(headC.dx + 27, headC.dy - 28, headC.dx + 23, headC.dy - 1)
+      ..quadraticBezierTo(headC.dx + 14, headC.dy - 15, headC.dx - 4, headC.dy - 12)
+      ..quadraticBezierTo(headC.dx - 15, headC.dy - 10, headC.dx - 23, headC.dy - 1)
+      ..close();
+    canvas.drawPath(hairPath, fill(hair));
+    final brow = stroke(hair, 1.8);
+    canvas.drawLine(headC + const Offset(-11, -4), headC + const Offset(-5, -5), brow);
+    canvas.drawLine(headC + const Offset(5, -5), headC + const Offset(11, -4), brow);
+    final blink = (t > 0.62 && t < 0.67) ? 0.15 : 1.0;
+    final eye = fill(const Color(0xFF2B2018));
+    canvas.drawOval(Rect.fromCenter(center: headC + const Offset(-8, 2), width: 4.4, height: 5.6 * blink), eye);
+    canvas.drawOval(Rect.fromCenter(center: headC + const Offset(8, 2), width: 4.4, height: 5.6 * blink), eye);
+    canvas.drawLine(headC + const Offset(0, 4), headC + const Offset(-1.5, 9), stroke(dark, 1.6));
+    final smile = Path()
+      ..moveTo(headC.dx - 6, headC.dy + 12)
+      ..quadraticBezierTo(headC.dx, headC.dy + 18, headC.dx + 6, headC.dy + 12);
+    canvas.drawPath(smile, stroke(const Color(0xFF8A4B35), 2));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _PersonPainter old) => old.t != t || old.shirt != shirt || old.pants != pants || old.pose != pose;
+}
+
+/// Small potted plant whose leaves sway with [sway] (-1..1).
+class _PlantPainter extends CustomPainter {
+  final double sway;
+  final Color leaf;
+  final Color pot;
+
+  _PlantPainter({required this.sway, required this.leaf, required this.pot});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final path = Path()
+      ..moveTo(w * 0.2, h * 0.72)
+      ..lineTo(w * 0.8, h * 0.72)
+      ..lineTo(w * 0.7, h)
+      ..lineTo(w * 0.3, h)
+      ..close();
+    canvas.drawPath(path, Paint()..color = pot);
+    void leafAt(double angle, double len, double opacity) {
+      canvas.save();
+      canvas.translate(w * 0.5, h * 0.72);
+      canvas.rotate(angle + sway * 0.06);
+      final p = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(-w * 0.22, -len * 0.5, 0, -len)
+        ..quadraticBezierTo(w * 0.22, -len * 0.5, 0, 0);
+      canvas.drawPath(p, Paint()..color = leaf.withOpacity(opacity));
+      canvas.restore();
+    }
+
+    leafAt(-0.6, h * 0.55, 0.55);
+    leafAt(0.6, h * 0.5, 0.55);
+    leafAt(0, h * 0.74, 0.9);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PlantPainter old) => old.sway != sway;
+}
+
+/// Stack of four coins.
+class _CoinsPainter extends CustomPainter {
+  final Color coin;
+  final Color edge;
+
+  _CoinsPainter(this.coin, this.edge);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final rim = Color.lerp(coin, Colors.black, 0.22)!;
+    for (var i = 0; i < 4; i++) {
+      final y = h * 0.82 - i * h * 0.17;
+      final rect = Rect.fromLTWH(0, y - h * 0.1, w, h * 0.2);
+      canvas.drawOval(rect.shift(Offset(0, h * 0.06)), Paint()..color = rim);
+      canvas.drawOval(rect, Paint()..color = coin);
+      canvas.drawOval(rect.deflate(w * 0.12), Paint()
+        ..color = Colors.white.withOpacity(0.35)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Standing map pin (circle head + tail) with a white centre.
+class _PinPainter extends CustomPainter {
+  final Color color;
+
+  _PinPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final r = w * 0.5;
+    final head = Offset(w * 0.5, r);
+    final path = Path()
+      ..addOval(Rect.fromCircle(center: head, radius: r))
+      ..moveTo(w * 0.12, r * 1.45)
+      ..quadraticBezierTo(w * 0.5, h * 1.02, w * 0.88, r * 1.45)
+      ..close();
+    canvas.drawShadow(path, Colors.black.withOpacity(0.35), 8, true);
+    canvas.drawPath(path, Paint()..color = color);
+    canvas.drawCircle(head, r * 0.42, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// A small grid of dots used as a decorative accent behind the scene.
+class _DotsPainter extends CustomPainter {
+  final Color color;
+
+  _DotsPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..color = color;
+    for (var x = 0; x < 4; x++) {
+      for (var y = 0; y < 6; y++) {
+        canvas.drawCircle(Offset(x * size.width / 3.6 + 2, y * size.height / 5.6 + 2), 1.8, p);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _RoadsPainter extends CustomPainter {
+  final Color route;
+
+  _RoadsPainter({required this.route});
+
   @override
   void paint(Canvas canvas, Size size) {
     final p = Paint()
@@ -420,6 +827,24 @@ class _RoadsPainter extends CustomPainter {
       RRect.fromRectAndRadius(Rect.fromLTWH(size.width * 0.58, size.height * 0.05, size.width * 0.3, size.height * 0.1), const Radius.circular(8)),
       g,
     );
+    // Dashed route from the user's dot to the pin.
+    final path = Path()
+      ..moveTo(size.width * 0.35, size.height * 0.6)
+      ..cubicTo(size.width * 0.5, size.height * 0.52, size.width * 0.3, size.height * 0.42, size.width * 0.72, size.height * 0.38);
+    for (final m in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < m.length) {
+        canvas.drawPath(
+          m.extractPath(d, d + 6),
+          Paint()
+            ..color = route
+            ..strokeWidth = 2.6
+            ..strokeCap = StrokeCap.round
+            ..style = PaintingStyle.stroke,
+        );
+        d += 12;
+      }
+    }
   }
 
   @override

@@ -15,7 +15,7 @@ class AppRadius {
   static const double pill = 100; // buttons, chips, search, nav bar
 
   static const double inputHeight = 48;
-  static const double buttonHeight = 52;
+  static const double buttonHeight = 48;
 }
 
 abstract class AppTheme {
@@ -113,11 +113,11 @@ abstract class AppTheme {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: c.borderColor),
+          borderSide: BorderSide(color: c.borderColor, width: 0.6),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: BorderSide(color: c.primary, width: 1.4),
+          borderSide: BorderSide(color: c.primary, width: 1.2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),

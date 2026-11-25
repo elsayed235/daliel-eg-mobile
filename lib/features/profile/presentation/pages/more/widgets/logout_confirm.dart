@@ -53,28 +53,28 @@ class ConfirmDialog extends StatelessWidget {
           child: Transform.scale(scale: 0.92 + 0.08 * v, child: child),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(22, 28, 22, 20),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: 76,
-                height: 76,
+                width: 60,
+                height: 60,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: tint),
                 alignment: Alignment.center,
                 child: Container(
-                  width: 54,
-                  height: 54,
+                  width: 42,
+                  height: 42,
                   decoration: BoxDecoration(shape: BoxShape.circle, color: accent.withOpacity(0.14)),
                   alignment: Alignment.center,
-                  child: AppIcon(icon ?? (danger ? AppIcons.trash : AppIcons.info), size: 26, color: accent),
+                  child: AppIcon(icon ?? (danger ? AppIcons.trash : AppIcons.info), size: 21, color: accent),
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               Text(
                 confirmText,
                 textAlign: TextAlign.center,
-                style: AppTextStyle.s16_w700(color: colors.ink).copyWith(height: 1.4),
+                style: AppTextStyle.s15_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700, height: 1.4),
               ),
               if (message != null) ...[
                 const SizedBox(height: 8),
@@ -84,12 +84,12 @@ class ConfirmDialog extends StatelessWidget {
                   style: AppTextStyle.s14_w400(color: colors.textColor).copyWith(height: 1.5),
                 ),
               ],
-              const SizedBox(height: 24),
+              const SizedBox(height: 18),
               Row(
                 children: [
                   Expanded(
                     child: SizedBox(
-                      height: 50,
+                      height: 42,
                       child: TextButton(
                         onPressed: () => Navigator.pop(context),
                         style: TextButton.styleFrom(
@@ -97,14 +97,14 @@ class ConfirmDialog extends StatelessWidget {
                           foregroundColor: colors.ink,
                           shape: const StadiumBorder(),
                         ),
-                        child: Text(cancelLabel ?? t.no, style: AppTextStyle.s15_w500(color: colors.ink)),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(cancelLabel ?? t.no, maxLines: 1, style: AppTextStyle.s14_w500(color: colors.ink))),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: SizedBox(
-                      height: 50,
+                      height: 42,
                       child: FilledButton(
                         onPressed: () => onPressed.call(),
                         style: FilledButton.styleFrom(
@@ -112,9 +112,13 @@ class ConfirmDialog extends StatelessWidget {
                           foregroundColor: Colors.white,
                           shape: const StadiumBorder(),
                         ),
-                        child: Text(
-                          confirmLabel ?? t.yes,
-                          style: AppTextStyle.s15_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            confirmLabel ?? t.yes,
+                            maxLines: 1,
+                            style: AppTextStyle.s14_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ),
                     ),

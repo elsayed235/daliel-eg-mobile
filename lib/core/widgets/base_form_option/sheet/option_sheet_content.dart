@@ -77,40 +77,63 @@ class _OptionSheetContentState<T> extends State<OptionSheetContent<T>> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Gaps.vGap16,
+                    // Grab handle, then title + search on one compact row.
+                    Align(
+                      alignment: Alignment.center,
+                      child: Container(
+                        margin: const EdgeInsets.only(top: 10),
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: AppColors.of(context).disableGray,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                      ),
+                    ),
                     if (!widget.bottomSheetTitle.isNullEmptyOrWhitespace || widget.showSearch)
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            if (!widget.bottomSheetTitle.isNullEmptyOrWhitespace)
-                              ObsValueConsumer(
-                                observable: _titleObs,
-                                builder: (context, value) {
-                                  if (value) {
-                                    return Gaps.empty;
-                                  }
-                                  return Flexible(
-                                    flex: 2,
-                                    child: Text(
-                                      widget.bottomSheetTitle!,
-                                      style: AppTextStyle.s16_w400(
-                                        color: AppColors.of(context).blueGrey,
+                        padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                        child: ObsValueConsumer<bool>(
+                          observable: _titleObs,
+                          builder: (context, focused) => LayoutBuilder(
+                            builder: (context, box) {
+                              final hasTitle = !widget.bottomSheetTitle.isNullEmptyOrWhitespace;
+                              final canSearch = widget.showSearch && !widget.isViewMode;
+                              // Search is a compact field next to the title and
+                              // grows to the full row while it has focus.
+                              final searchWidth = !canSearch
+                                  ? 0.0
+                                  : (focused || !hasTitle ? box.maxWidth : box.maxWidth * 0.58);
+                              return Row(
+                                children: [
+                                  if (hasTitle)
+                                    Expanded(
+                                      child: AnimatedOpacity(
+                                        duration: const Duration(milliseconds: 150),
+                                        opacity: focused ? 0 : 1,
+                                        child: Text(
+                                          widget.bottomSheetTitle!,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: AppTextStyle.s16_w700(color: AppColors.of(context).ink),
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
-                              ),
-                            if (widget.showSearch && !widget.isViewMode)
-                              Flexible(
-                                child: SearchFormField(
-                                  onChange: widget.onSearch,
-                                  onSubmit: widget.onSearch,
-                                  onFocus: (val) => _titleObs.setValue(val),
-                                ),
-                              ),
-                          ],
+                                  if (canSearch)
+                                    AnimatedContainer(
+                                      duration: const Duration(milliseconds: 240),
+                                      curve: Curves.easeOutCubic,
+                                      width: searchWidth,
+                                      child: SearchFormField(
+                                        onChange: widget.onSearch,
+                                        onSubmit: widget.onSearch,
+                                        onFocus: (val) => _titleObs.setValue(val),
+                                      ),
+                                    ),
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     Expanded(

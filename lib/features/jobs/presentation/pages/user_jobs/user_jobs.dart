@@ -83,34 +83,7 @@ class _UserJobsState extends State<UserJobs> {
                   ],
                 );
         },
-        failureBuilder: (context, error, callback) {
-          return SizedBox(
-            height: 200,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    Translate.of(context).error_general,
-                    style: const AppTextStyle.s16_w400(
-                      color: Colors.red,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  InkWell(
-                    onTap: () => callback.call(),
-                    child: Text(
-                      Translate.of(context).tryAgain,
-                      style: AppTextStyle.s16_w800(
-                        color: context.colors.primary,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            ),
-          );
-        },
+        failureBuilder: (context, error, callback) => EmptyStateView.error(onRetry: callback),
         loadingBuilder: (context) {
           return const JobItemShimmer();
         },

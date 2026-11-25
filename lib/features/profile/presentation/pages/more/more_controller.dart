@@ -67,8 +67,7 @@ class MoreController {
         return ConfirmDialog(
           icon: AppIcons.logout,
           danger: true,
-          confirmText: Translate.of(context).logout,
-          message: Translate.of(context).areYouSure,
+          confirmText: Translate.of(context).areYouSure,
           confirmLabel: Translate.of(context).logout,
           cancelLabel: Translate.of(context).cancel,
           onPressed: () => logout(context),
@@ -82,8 +81,7 @@ class MoreController {
       builder: (context) {
         return ConfirmDialog(
           danger: true,
-          confirmText: Translate.of(context).deleteAccount,
-          message: Translate.of(context).deleteAccountDesc,
+          confirmText: Translate.of(context).deleteAccountDesc,
           confirmLabel: Translate.of(context).deleteAccount,
           cancelLabel: Translate.of(context).cancel,
           onPressed: () => logout(context),
