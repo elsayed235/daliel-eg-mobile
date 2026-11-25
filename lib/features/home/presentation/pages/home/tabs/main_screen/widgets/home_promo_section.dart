@@ -56,7 +56,7 @@ class _PromoStripState extends State<_PromoStrip> {
     _timer = Timer.periodic(const Duration(seconds: 4), (_) {
       if (!mounted || !_ticker.hasClients) return;
       // One composited scroll step: no rebuilds, so no jank.
-      _ticker.nextPage(duration: const Duration(milliseconds: 550), curve: Curves.easeInOutCubic);
+      _ticker.nextPage(duration: const Duration(milliseconds: 650), curve: Curves.easeInOutCubicEmphasized);
     });
   }
 
@@ -157,7 +157,7 @@ class _PromoStripState extends State<_PromoStrip> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       child: GestureDetector(
         onTap: widget.onTap,
         child: SizedBox(
@@ -166,7 +166,22 @@ class _PromoStripState extends State<_PromoStrip> {
             scrollDirection: Axis.vertical,
             controller: _ticker,
             physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) => RepaintBoundary(child: _slide(context, index % _count)),
+            itemBuilder: (context, index) => RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _ticker,
+                builder: (context, child) {
+                  // Fade + tiny scale as a slide leaves / arrives.
+                  double page = index.toDouble();
+                  if (_ticker.hasClients && _ticker.position.haveDimensions) page = _ticker.page ?? page;
+                  final d = (page - index).abs().clamp(0.0, 1.0);
+                  return Opacity(
+                    opacity: 1 - d * 0.7,
+                    child: Transform.scale(scale: 1 - d * 0.04, child: child),
+                  );
+                },
+                child: _slide(context, index % _count),
+              ),
+            ),
           ),
         ),
       ),
@@ -193,19 +208,22 @@ class _AdsCarousel extends StatefulWidget {
 }
 
 class _AdsCarouselState extends State<_AdsCarousel> {
+  // Ads are about places (not products): restaurants, cafés, gyms, clinics...
   static const _ads = [
-    _Ad('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=70',
-        'خصم 30% على التجميل', 'منتجات العناية والجمال من أفضل المحلات', 'تصفّح العروض'),
-    _Ad('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=70',
-        'اشتري 2 والثالث هدية', 'عروض نهاية الأسبوع في متاجر مدينتك', 'اكتشف الآن'),
-    _Ad('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=70',
-        'وجبات عائلية بأسعار مميزة', 'أفضل المطاعم والكافيهات حواليك', 'شوف المطاعم'),
-    _Ad('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=70',
-        'تسوّق من مدينتك', 'دعم المحلات القريبة منك وتوفير أكتر', 'ابدأ التسوق'),
+    _Ad('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&h=1050&q=70',
+        'أشهى مطاعم مدينتك', 'خصومات حتى 30% على أفضل المطاعم', 'شوف المطاعم'),
+    _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70',
+        'كافيهات تستاهل تجربها', 'أجواء هادية وقهوة مميزة قريبة منك', 'اكتشف الكافيهات'),
+    _Ad('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1050&q=70',
+        'جيم ونوادي رياضية', 'اشتراكات بعروض خاصة على النوادي', 'شوف النوادي'),
+    _Ad('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&h=1050&q=70',
+        'عيادات ومراكز طبية', 'احجز عند أفضل الأطباء حواليك', 'تصفّح العيادات'),
+    _Ad('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&h=1050&q=70',
+        'فنادق وأماكن إقامة', 'إقامة مريحة بأسعار مناسبة', 'اكتشف الآن'),
   ];
 
   // Starts in the middle of a huge range so it scrolls forever either way.
-  final PageController _pager = PageController(viewportFraction: 0.56, initialPage: _ads.length * 1000);
+  final PageController _pager = PageController(viewportFraction: 0.68, initialPage: _ads.length * 1000);
   double _page = 0;
   Timer? _timer;
 
@@ -235,7 +253,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     // Portrait card (about 2:3, like the reference ad), narrower than before.
-    final height = (width * 0.56) * 1.5;
+    final height = (width * 0.68) * 1.4;
     return Column(
       children: [
         SizedBox(
@@ -248,7 +266,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
               return Transform.scale(
                 scale: scale,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 1.5),
                   child: _AdCard(ad: _ads[i % _ads.length]),
                 ),
               );
