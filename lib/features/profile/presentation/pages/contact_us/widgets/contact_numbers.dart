@@ -5,70 +5,64 @@ class ContactNumbersWidget extends StatelessWidget {
 
   const ContactNumbersWidget({super.key, required this.controller});
 
+  Widget _card(BuildContext context, {required Widget number, required Widget icon, VoidCallback? onTap}) {
+    final colors = context.colors;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 60,
+        padding: const EdgeInsetsDirectional.only(start: 16, end: 12),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(color: colors.primarySoft, shape: BoxShape.circle),
+              alignment: Alignment.center,
+              child: icon,
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Align(alignment: AlignmentDirectional.centerStart, child: number)),
+            AppIcon(AppIcons.chevronForward, size: 18, color: colors.grey),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Column(
       children: [
-        Text(
-          Translate.of(context).orViaSocial,
-          style: AppTextStyle.s12_w500(color: context.colors.black),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(child: Divider(color: colors.borderColor)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(Translate.of(context).orViaSocial, style: AppTextStyle.s12_w500(color: colors.textColor)),
+            ),
+            Expanded(child: Divider(color: colors.borderColor)),
+          ],
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 14),
         BaseBlocBuilder(
           bloc: controller.settingBloc,
-          onSuccessWidget: (data) => GestureDetector(
+          onSuccessWidget: (data) => _card(
+            context,
             onTap: () => getIt<Utilities>().launchWhatsApp(phone: data.phone),
-            child: Container(
-              height: 45,
-              margin: const EdgeInsets.all(15),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: context.colors.greyWhite),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    data.phone,
-                    style: AppTextStyle.s14_w500(
-                      color: context.colors.black,
-                    ),
-                  ),
-                  Image.asset(
-                    Res.whatsapp,
-                    width: 25,
-                    height: 25,
-                    color: context.colors.primary,
-                  )
-                ],
-              ),
-            ),
+            number: Text(data.phone, style: AppTextStyle.s15_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w600)),
+            icon: Image.asset(Res.whatsapp, width: 22, height: 22, color: colors.primary),
           ),
-          onLoadingWidget: (context) => Container(
-            height: 45,
-            margin: const EdgeInsets.all(15),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: context.colors.greyWhite),
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const TextShimmer(
-                  lineWidthPercent: .5,
-                ),
-                BaseShimmerWidget(
-                  child: Image.asset(
-                    Res.whatsapp,
-                    width: 25,
-                    height: 25,
-                    color: context.colors.primary,
-                  ),
-                )
-              ],
-            ),
+          onLoadingWidget: (context) => _card(
+            context,
+            number: const BaseShimmerWidget(child: SkeletonBox(width: 140, height: 14, radius: 7)),
+            icon: Image.asset(Res.whatsapp, width: 22, height: 22, color: colors.primary),
           ),
         ),
       ],

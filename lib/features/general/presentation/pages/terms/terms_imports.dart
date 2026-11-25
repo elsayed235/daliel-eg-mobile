@@ -8,7 +8,8 @@ import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 
 import 'package:flutter_tdd/core/widgets/default_app_bar.dart';
-import 'package:flutter_tdd/core/widgets/shimmers/text_shimmer.dart';
+import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
 import 'package:flutter_tdd/features/general/domain/requesters/get_about_us_requester.dart';
 
 

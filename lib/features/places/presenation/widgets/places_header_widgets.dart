@@ -9,7 +9,7 @@ class PlacesHeaderWidget extends StatelessWidget {
     return  Row(
         children: [
           Container(
-            margin: const EdgeInsets.symmetric(vertical: 10),
+            margin: const EdgeInsets.only(top: 12, bottom: 8),
             child: Text(
               title,
               style: AppTextStyle.s14_w400(color: context.colors.black),

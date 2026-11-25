@@ -51,7 +51,7 @@ class BuildTabIcon extends StatelessWidget {
                   fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                   height: 1.2,
                 ),
-                child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(title, maxLines: 1)),
               ),
             ],
           ),

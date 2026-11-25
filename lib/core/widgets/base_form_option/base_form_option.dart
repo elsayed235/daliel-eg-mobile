@@ -182,7 +182,7 @@ class BaseFormOptionState<T, S> extends State<BaseFormOption<T, S>> {
                   builder: (context, state) {
                     return OptionSheetButton<List<T>>(
                       constraints:
-                          BoxConstraints(minHeight: const BoxConstraints(minHeight: 42, maxHeight: 42).minHeight),
+                          const BoxConstraints(minHeight: 48, maxHeight: 48),
                       hintText: widget.hintText,
                       bottomSheetTitle: widget.bottomSheetTitle,
                       controller: _optionController,

@@ -165,6 +165,7 @@ class PlaceDetailsController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           onPressed: () => deletePlace(id, context),
           confirmText: Translate.of(context).areYouSureDeletePlace,
         );

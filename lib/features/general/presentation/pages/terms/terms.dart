@@ -41,33 +41,34 @@ class _TermsState extends State<Terms> {
             ),
           ),
         ),
-        failureBuilder:
-            (BuildContext context, BaseError error, void Function() callback) {
-          return Center(
-            child: Column(
-              children: [
-                Text(
-                  Translate.of(context).error_BadRequest_Error,
-                  style: AppTextStyle.s14_w400(color: context.colors.black),
-                ),
-                Gaps.vGap12,
-                TextButton(
-                  onPressed: callback,
-                  child: Text(
-                    Translate.of(context).retry,
-                    style: AppTextStyle.s14_w400(color: context.colors.primary),
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
+        failureBuilder: (BuildContext context, BaseError error, void Function() callback) =>
+            EmptyStateView.error(onRetry: callback),
         loadingBuilder: (BuildContext context) {
-          return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-              itemCount: 30,
-              itemBuilder: (context, index) => const TextShimmer(
-              lineWidthPercent:1.9,
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: context.colors.surface,
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: BaseShimmerWidget(
+                child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < 9; i++) ...[
+                    // Full-width lines (last one shorter); sized by layout, so
+                    // they can never overflow the card.
+                    FractionallySizedBox(
+                      widthFactor: i == 8 ? 0.55 : 1,
+                      child: const SkeletonBox(height: 14, radius: 7),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                ],
+              ),
+              ),
             ),
           );
         },

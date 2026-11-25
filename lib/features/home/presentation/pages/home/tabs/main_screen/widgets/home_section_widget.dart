@@ -8,13 +8,13 @@ class HomeSectionWidget extends StatelessWidget {
 
   const HomeSectionWidget({super.key, required this.type, required this.controller, this.haveSeeAll});
 
-  static const double _imageHeight = 128;
+  static const double _imageHeight = 112;
 
   /// Fixed list height = card height (+ room for the card shadow), so the
   /// skeleton and the real cards occupy exactly the same space.
   /// Card content (~224) + 16 bottom for the shadow. Cards are top-aligned
   /// and hug their content, so a taller list never leaves empty card space.
-  static const double _listHeight = 234;
+  static const double _listHeight = 218;
 
   double _cardWidth(BuildContext context) {
     final w = MediaQuery.sizeOf(context).width * 0.64;

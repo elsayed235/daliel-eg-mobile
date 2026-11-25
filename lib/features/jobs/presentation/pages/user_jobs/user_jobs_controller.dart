@@ -60,6 +60,7 @@ class UserJobsController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           confirmText: Translate.of(context).areYouSure,
           onPressed: () => removeJob(model, context),
         );

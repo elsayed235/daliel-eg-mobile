@@ -8,7 +8,7 @@ class CategoriesSectionWidget extends StatelessWidget {
 
   const CategoriesSectionWidget({super.key, required this.controller});
 
-  static const double _height = 46;
+  static const double _height = 42;
 
   void _openAll(BuildContext context) {
     AutoRouter.of(context).push(AllCatsRoute(cats: controller.catsRequester.data ?? []));
@@ -40,7 +40,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                     return _CategoryChip(
                       label: Translate.of(context).all_categories,
                       selected: true,
-                      icon: const AppIcon(AppIcons.grid, size: 18, color: Colors.white),
+                      icon: const AppIcon(AppIcons.grid, size: 16, color: Colors.white),
                       onTap: () => _openAll(context),
                     );
                   }
@@ -51,16 +51,16 @@ class CategoriesSectionWidget extends StatelessWidget {
                     discColor: CategoryIcons.tintFor(cat.name),
                     // Colored category graphic when we have one, else the uploaded image.
                     icon: art != null
-                        ? SvgPicture.asset(art, width: 22, height: 22)
+                        ? SvgPicture.asset(art, width: 19, height: 19)
                         : CachedImage(
-                      width: 22,
-                      height: 22,
+                      width: 19,
+                      height: 19,
                       zoomImage: false,
                       haveRadius: false,
                       fit: BoxFit.contain,
                       bgColor: Colors.transparent,
                       url: cat.img ?? '',
-                      placeHolder: AppIcon(AppIcons.shapes, color: context.colors.primary, size: 18),
+                      placeHolder: AppIcon(AppIcons.shapes, color: context.colors.primary, size: 16),
                     ),
                     onTap: () async {
                       final result = await AutoRouter.of(context).push(
@@ -118,8 +118,8 @@ class _CategoryChip extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 34,
-              height: 34,
+              width: 30,
+              height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected ? Colors.white.withOpacity(0.12) : (discColor ?? colors.primarySoft),

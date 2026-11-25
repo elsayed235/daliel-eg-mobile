@@ -61,6 +61,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("إضافة تعليق"),
         "add_job": MessageLookupByLibrary.simpleMessage("اضافه وظيفه"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("إضافة عنصر جديد"),
+        "add_real_estate_cta":
+            MessageLookupByLibrary.simpleMessage("أضف عقارك"),
         "added_failed": MessageLookupByLibrary.simpleMessage("فشل الاضافه"),
         "added_successfully":
             MessageLookupByLibrary.simpleMessage("تمت الاضافه بنجاح"),
@@ -126,6 +128,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm_new_password":
             MessageLookupByLibrary.simpleMessage("تاكيد كلمة المرور الجديدة"),
         "contact": MessageLookupByLibrary.simpleMessage("اتصل بنا"),
+        "contact_intro_desc": MessageLookupByLibrary.simpleMessage(
+            "اترك رسالتك وسنرد عليك في أقرب وقت."),
+        "contact_intro_title":
+            MessageLookupByLibrary.simpleMessage("يسعدنا سماعك"),
         "continueWith":
             MessageLookupByLibrary.simpleMessage("استمرار بإستخدام الفيسبوك"),
         "continue_to": MessageLookupByLibrary.simpleMessage("إستمرار"),
@@ -217,6 +223,39 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("تأكد من إتصالك بالانترنيت"),
         "facebookLink": MessageLookupByLibrary.simpleMessage("رابط الفيسبوك"),
         "failureActions": MessageLookupByLibrary.simpleMessage("إجراءات الفشل"),
+        "faq_a1": MessageLookupByLibrary.simpleMessage(
+            "من تبويب حسابي اختر إنشاء حساب، وأدخل اسمك ورقم هاتفك وكلمة المرور، ثم أكّد الرمز الذي يصلك على هاتفك."),
+        "faq_a2": MessageLookupByLibrary.simpleMessage(
+            "من شاشة تسجيل الدخول اضغط على نسيت كلمة المرور، وأدخل رقم هاتفك لنرسل لك رمزاً لإعادة التعيين."),
+        "faq_a3": MessageLookupByLibrary.simpleMessage(
+            "من حسابي اضغط على أيقونة الترس، ثم اختر اللغة والمظهر (فاتح أو داكن أو تلقائي)."),
+        "faq_a4": MessageLookupByLibrary.simpleMessage(
+            "من حسابي اختر الأماكن الخاصة بي ثم أضف مكانك، واملأ بياناته على أربع خطوات بسيطة."),
+        "faq_a5": MessageLookupByLibrary.simpleMessage(
+            "اضغط على علامة القلب في بطاقة المكان، وستجده دائماً في تبويب المفضلة."),
+        "faq_a6": MessageLookupByLibrary.simpleMessage(
+            "افتح تبويب الخريطة واختر المكان، ثم اضغط الاتجاهات لفتح الطريق في خرائط جوجل."),
+        "faq_a7": MessageLookupByLibrary.simpleMessage(
+            "في تبويب العروض ستجد أحدث العروض، ويمكنك متابعة الأقسام لتصلك عروضها أولاً بأول."),
+        "faq_a8": MessageLookupByLibrary.simpleMessage(
+            "من حسابي اختر اتصل بنا وأرسل رسالتك، أو تواصل معنا مباشرة عبر واتساب."),
+        "faq_cat_account": MessageLookupByLibrary.simpleMessage("الحساب"),
+        "faq_cat_all": MessageLookupByLibrary.simpleMessage("الكل"),
+        "faq_cat_offers": MessageLookupByLibrary.simpleMessage("العروض"),
+        "faq_cat_places": MessageLookupByLibrary.simpleMessage("الأماكن"),
+        "faq_q1":
+            MessageLookupByLibrary.simpleMessage("كيف أنشئ حساباً جديداً؟"),
+        "faq_q2": MessageLookupByLibrary.simpleMessage(
+            "نسيت كلمة المرور، ماذا أفعل؟"),
+        "faq_q3": MessageLookupByLibrary.simpleMessage(
+            "كيف أغيّر لغة التطبيق أو شكله؟"),
+        "faq_q4": MessageLookupByLibrary.simpleMessage("كيف أضيف مكاني؟"),
+        "faq_q5":
+            MessageLookupByLibrary.simpleMessage("كيف أحفظ مكاناً في المفضلة؟"),
+        "faq_q6": MessageLookupByLibrary.simpleMessage(
+            "كيف أصل إلى مكان على الخريطة؟"),
+        "faq_q7": MessageLookupByLibrary.simpleMessage("أين أجد العروض؟"),
+        "faq_q8": MessageLookupByLibrary.simpleMessage("كيف أتواصل مع الدعم؟"),
         "faq_short": MessageLookupByLibrary.simpleMessage("الأسئلة الشائعة"),
         "fav_guest_msg": MessageLookupByLibrary.simpleMessage(
             "سجّل دخولك علشان تحفظ أماكنك المفضلة وترجعلها بسرعة."),
@@ -350,6 +389,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "لا توجد عروض حالياً، اسحب للتحديث أو عد لاحقاً"),
         "no_places_here": MessageLookupByLibrary.simpleMessage(
             "مفيش أماكن في القسم ده قريب منك"),
+        "no_real_estates":
+            MessageLookupByLibrary.simpleMessage("لا توجد عقارات"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("لا توجد نتائج لـ"),
         "not_now": MessageLookupByLibrary.simpleMessage("مش دلوقتي"),
@@ -541,7 +582,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("الدعم والأمان"),
         "tab_favourites": MessageLookupByLibrary.simpleMessage("المفضلة"),
         "tab_home": MessageLookupByLibrary.simpleMessage("الرئيسية"),
-        "tab_login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+        "tab_login": MessageLookupByLibrary.simpleMessage("دخول"),
         "tab_map": MessageLookupByLibrary.simpleMessage("الخريطة"),
         "tab_offers": MessageLookupByLibrary.simpleMessage("العروض"),
         "tab_profile": MessageLookupByLibrary.simpleMessage("حسابي"),

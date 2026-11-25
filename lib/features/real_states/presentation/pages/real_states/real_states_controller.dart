@@ -45,6 +45,7 @@ class RealEStatesController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           confirmText: Translate.of(context).areYouSure,
           onPressed: () => deleteRealEState(param, isOwner, context),
         );

@@ -62,6 +62,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Add a comment"),
         "add_job": MessageLookupByLibrary.simpleMessage("Add Job"),
         "add_new_item": MessageLookupByLibrary.simpleMessage("Add new item"),
+        "add_real_estate_cta":
+            MessageLookupByLibrary.simpleMessage("Add your property"),
         "added_failed": MessageLookupByLibrary.simpleMessage("Added failed"),
         "added_successfully":
             MessageLookupByLibrary.simpleMessage(" Added successfully"),
@@ -125,6 +127,10 @@ class MessageLookup extends MessageLookupByLibrary {
         "confirm_new_password":
             MessageLookupByLibrary.simpleMessage("Confirm new password"),
         "contact": MessageLookupByLibrary.simpleMessage("Contact"),
+        "contact_intro_desc": MessageLookupByLibrary.simpleMessage(
+            "Leave your message and we will get back to you soon."),
+        "contact_intro_title": MessageLookupByLibrary.simpleMessage(
+            "We would love to hear from you"),
         "continueWith":
             MessageLookupByLibrary.simpleMessage("Continue with Facebook"),
         "continue_to": MessageLookupByLibrary.simpleMessage("Continue"),
@@ -219,6 +225,42 @@ class MessageLookup extends MessageLookupByLibrary {
         "facebookLink": MessageLookupByLibrary.simpleMessage("Facebook Link"),
         "failureActions":
             MessageLookupByLibrary.simpleMessage("Failure Actions"),
+        "faq_a1": MessageLookupByLibrary.simpleMessage(
+            "From the Profile tab choose Create account, enter your name, phone and password, then confirm the code sent to your phone."),
+        "faq_a2": MessageLookupByLibrary.simpleMessage(
+            "On the sign-in screen tap Forgot password and enter your phone number. We will send you a reset code."),
+        "faq_a3": MessageLookupByLibrary.simpleMessage(
+            "From Profile tap the gear icon, then pick the language and appearance (light, dark or automatic)."),
+        "faq_a4": MessageLookupByLibrary.simpleMessage(
+            "From Profile open My places, then Add your place and fill in its details in four simple steps."),
+        "faq_a5": MessageLookupByLibrary.simpleMessage(
+            "Tap the heart on the place card. You will always find it in the Favourites tab."),
+        "faq_a6": MessageLookupByLibrary.simpleMessage(
+            "Open the Map tab, pick the place and tap Directions to open the route in Google Maps."),
+        "faq_a7": MessageLookupByLibrary.simpleMessage(
+            "The Offers tab lists the latest offers. Follow categories to get their offers first."),
+        "faq_a8": MessageLookupByLibrary.simpleMessage(
+            "From Profile choose Contact us and send your message, or reach us directly on WhatsApp."),
+        "faq_cat_account": MessageLookupByLibrary.simpleMessage("Account"),
+        "faq_cat_all": MessageLookupByLibrary.simpleMessage("All"),
+        "faq_cat_offers": MessageLookupByLibrary.simpleMessage("Offers"),
+        "faq_cat_places": MessageLookupByLibrary.simpleMessage("Places"),
+        "faq_q1":
+            MessageLookupByLibrary.simpleMessage("How do I create an account?"),
+        "faq_q2": MessageLookupByLibrary.simpleMessage(
+            "I forgot my password. What now?"),
+        "faq_q3": MessageLookupByLibrary.simpleMessage(
+            "How do I change the language or theme?"),
+        "faq_q4":
+            MessageLookupByLibrary.simpleMessage("How do I add my place?"),
+        "faq_q5": MessageLookupByLibrary.simpleMessage(
+            "How do I save a place to favourites?"),
+        "faq_q6": MessageLookupByLibrary.simpleMessage(
+            "How do I get to a place on the map?"),
+        "faq_q7":
+            MessageLookupByLibrary.simpleMessage("Where can I find offers?"),
+        "faq_q8":
+            MessageLookupByLibrary.simpleMessage("How do I contact support?"),
         "faq_short": MessageLookupByLibrary.simpleMessage("FAQ"),
         "fav_guest_msg": MessageLookupByLibrary.simpleMessage(
             "Sign in to save your favourite places and find them again quickly."),
@@ -355,6 +397,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "No offers right now. Pull to refresh or check back later."),
         "no_places_here": MessageLookupByLibrary.simpleMessage(
             "No places in this category near you"),
+        "no_real_estates":
+            MessageLookupByLibrary.simpleMessage("No properties yet"),
         "no_results_for":
             MessageLookupByLibrary.simpleMessage("No results for"),
         "not_now": MessageLookupByLibrary.simpleMessage("Not now"),

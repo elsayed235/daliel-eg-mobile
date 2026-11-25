@@ -17,6 +17,11 @@ class _MyRealEStateState extends State<MyRealEState> {
     super.initState();
   }
 
+  Future<void> _add() async {
+    await AutoRouter.of(context).push(const AddRealStateRoute());
+    controller.myRealStateRequester.request();
+  }
+
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
@@ -25,28 +30,28 @@ class _MyRealEStateState extends State<MyRealEState> {
         return true;
       },
       child: Scaffold(
-        floatingActionButton: InkWell(
-          onTap: () async {
-            await AutoRouter.of(context).push(const AddRealStateRoute());
-            controller.myRealStateRequester.request();
+        // The empty view has its own "add" button; the round one appears
+        // once there is at least one property.
+        floatingActionButton: StreamBuilder<Object?>(
+          stream: controller.myRealStateRequester.stream,
+          builder: (context, _) {
+            final has = controller.myRealStateRequester.data?.isNotEmpty ?? false;
+            return AnimatedScale(
+              scale: has ? 1 : 0,
+              duration: const Duration(milliseconds: 200),
+              curve: Curves.easeOutBack,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: !has ? null : _add,
+                child: Container(
+                  padding: const EdgeInsets.all(14),
+                  margin: EdgeInsetsDirectional.only(start: 70.w, end: 10.w, bottom: 10.h),
+                  decoration: BoxDecoration(color: context.colors.primary, shape: BoxShape.circle),
+                  child: AppIcon(AppIcons.plus, color: context.colors.white, size: 26),
+                ),
+              ),
+            );
           },
-          child: Container(
-            padding: const EdgeInsets.all(10),
-            margin: EdgeInsetsDirectional.only(
-              start: 70.w,
-              end: 10.w,
-              bottom: 10.h,
-            ),
-            decoration: BoxDecoration(
-              color: context.colors.primary,
-              shape: BoxShape.circle,
-            ),
-            child: AppIcon(
-              AppIcons.plus,
-              color: context.colors.white,
-              size: 25,
-            ),
-          ),
         ),
         appBar: DefaultAppBar(
           title: Translate.of(context).myRealEstate,
@@ -57,27 +62,11 @@ class _MyRealEStateState extends State<MyRealEState> {
         body: RequesterConsumer(
           successBuilder: (context, data, isLoading) => Visibility(
             visible: data.isNotEmpty,
-            replacement: Center(
-              child: Padding(
-                padding: const EdgeInsets.only(top: 250),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      Res.emptyFolder,
-                      height: 100,
-                      width: 100,
-                      color: context.colors.primary,
-                    ),
-                    Text(
-                      Translate.of(context).no_data,
-                      style: AppTextStyle.s16_w400(
-                        color: context.colors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            replacement: EmptyStateView(
+              icon: AppIcons.building,
+              title: Translate.of(context).no_real_estates,
+              actionLabel: Translate.of(context).add_real_estate_cta,
+              onAction: _add,
             ),
             child: ListView.builder(
               itemCount: data.length,
@@ -93,30 +82,7 @@ class _MyRealEStateState extends State<MyRealEState> {
             ),
           ),
           requester: controller.myRealStateRequester,
-          failureBuilder: (context, error, callback) {
-            return Center(
-              child: Column(
-                children: [
-                  Text(
-                    Translate.of(context).error_BadRequest_Error,
-                    style: AppTextStyle.s12_w400(
-                      color: context.colors.black,
-                    ),
-                  ),
-                  Gaps.vGap12,
-                  InkWell(
-                    onTap: () => callback.call(),
-                    child: Text(
-                      Translate.of(context).tryAgain,
-                      style: AppTextStyle.s14_w500(
-                        color: context.colors.primary,
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            );
-          },
+          failureBuilder: (context, error, callback) => EmptyStateView.error(onRetry: callback),
           loadingBuilder: (BuildContext context) {
             return ListView.separated(
               itemCount: 3,

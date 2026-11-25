@@ -65,6 +65,7 @@ class MyPlacesController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           onPressed: () =>
               deletePlace(myPlacesRequester.data!.first.id!, context),
           confirmText: Translate.of(context).areYouSureDeletePlace,

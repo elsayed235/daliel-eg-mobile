@@ -19,7 +19,7 @@ class _AddRealStateState extends State<AddRealState> {
       ),
       body: ListView(
         physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 10.h),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
           Form(
             key: controller.formKey,
@@ -27,20 +27,6 @@ class _AddRealStateState extends State<AddRealState> {
               children: [
                 PlacesHeaderWidget(
                     title: Translate.of(context).realEstateImage),
-                GenericTextField(
-                  fillColor: context.colors.surface,
-                  fieldTypes: FieldTypes.clickable,
-                  type: TextInputType.name,
-                  onTab: () => controller.pickImage(context),
-                  action: TextInputAction.next,
-                  validate: (value) {},
-                  hint: Translate.of(context).placeImage,
-                  margin: const EdgeInsets.only(bottom: 10),
-                  suffixIcon: AppIcon(
-                    AppIcons.camera,
-                    color: context.colors.primary,
-                  ),
-                ),
                 RealEStateImageWidget(
                   observable: controller.imageObs,
                   addImage: () => controller.addImages(context),
@@ -54,7 +40,7 @@ class _AddRealStateState extends State<AddRealState> {
                   controller: controller.titleController,
                   validate: (value) => value!.validateEmpty(),
                   hint: Translate.of(context).realEstateName,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  margin: const EdgeInsets.only(bottom: 2),
                 ),
                 PlacesHeaderWidget(title: Translate.of(context).details),
                 GenericTextField(
@@ -66,50 +52,50 @@ class _AddRealStateState extends State<AddRealState> {
                   controller: controller.descController,
                   validate: (value) => value!.validateEmpty(),
                   hint: Translate.of(context).details,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  margin: const EdgeInsets.only(bottom: 2),
                 ),
+                const SizedBox(height: 16),
                 SelectTypeWidget(
                   observable: controller.typeObs,
                 ),
                 ObsValueConsumer(
                   observable: controller.typeObs,
-                  builder: (context, typeValue) => Visibility(
-                    visible: typeValue.isEven,
-                    child: ObsValueConsumer(
-                      observable: controller.isFurnishedApartment,
-                      builder: (context, isFurnishedApartment) => Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          ObsValueConsumer<bool>(
+                  builder: (context, typeValue) => AnimatedSize(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    child: typeValue.isEven
+                        ? ObsValueConsumer<bool>(
                             observable: controller.isFurnishedApartment,
-                            builder: (context, obsVale) => Checkbox(
-                              side: BorderSide(
-                                  color:
-                                      context.colors.greyWhite.withOpacity(0.5),
-                                  width: 1),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(4),
+                            builder: (context, furnished) => Container(
+                              margin: const EdgeInsets.only(top: 12),
+                              padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+                              decoration: BoxDecoration(
+                                color: context.colors.surface,
+                                borderRadius: BorderRadius.circular(AppRadius.md),
+                                border: Border.all(color: context.colors.borderColor),
                               ),
-                              value: obsVale,
-                              activeColor: context.colors.primary,
-                              checkColor: context.colors.white,
-                              onChanged: (bool? value) {
-                                controller.isFurnishedApartment
-                                    .setValue(!obsVale);
-                                controller.isFurnishedApartment.refresh();
-                              },
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      Translate.of(context).furnished,
+                                      style: AppTextStyle.s14_w500(color: context.colors.ink),
+                                    ),
+                                  ),
+                                  Switch(
+                                    value: furnished,
+                                    activeColor: Colors.white,
+                                    activeTrackColor: context.colors.primary,
+                                    onChanged: (v) {
+                                      controller.isFurnishedApartment.setValue(v);
+                                      controller.isFurnishedApartment.refresh();
+                                    },
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          Text(
-                            Translate.of(context).furnished,
-                            style: AppTextStyle.s14_w500(
-                              color: context.colors.black,
-                            ),
-                          ),
-                          const Spacer()
-                        ],
-                      ),
-                    ),
+                          )
+                        : const SizedBox(width: double.infinity),
                   ),
                 ),
                 PlacesHeaderWidget(
@@ -135,7 +121,7 @@ class _AddRealStateState extends State<AddRealState> {
                         size: 20,
                         color: context.colors.primary,
                       ),
-                      margin: const EdgeInsets.symmetric(vertical: 10),
+                      margin: const EdgeInsets.only(bottom: 2),
                       onTab: () => controller.onLocationClick(context),
                     );
                   },
@@ -149,7 +135,7 @@ class _AddRealStateState extends State<AddRealState> {
                   validate: (value) => value!.validatePhone(),
                   fillColor: context.colors.surface,
                   hint: Translate.of(context).mobile_number,
-                  margin: const EdgeInsets.only(bottom: 10),
+                  margin: const EdgeInsets.only(bottom: 2),
                 ),
               ],
             ),

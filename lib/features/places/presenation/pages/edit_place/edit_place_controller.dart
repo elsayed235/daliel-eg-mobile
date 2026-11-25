@@ -330,6 +330,7 @@ class EditPlacesController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           onPressed: () =>
               deleteOffer(id, context, index),
           confirmText: Translate.of(context).areYouSureDeleteOffer,
@@ -342,6 +343,7 @@ class EditPlacesController {
       context: context,
       builder: (context) {
         return ConfirmDialog(
+          danger: true,
           onPressed: () =>
               deleteImage(id, context, index),
           confirmText: Translate.of(context).areYouSureDeleteOffer,

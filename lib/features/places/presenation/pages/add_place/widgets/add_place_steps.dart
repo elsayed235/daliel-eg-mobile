@@ -21,7 +21,7 @@ class AddPlaceStepBasic extends StatelessWidget {
           action: TextInputAction.next,
           validate: (value) {},
           hint: Translate.of(context).placeImage,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
           suffixIcon: AppIcon(AppIcons.camera, color: context.colors.primary),
         ),
         PlaceImageView(controller: controller),
@@ -34,7 +34,7 @@ class AddPlaceStepBasic extends StatelessWidget {
           controller: controller.name,
           validate: (value) => value!.validateEmpty(),
           hint: Translate.of(context).placeName,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
         ),
         PlacesHeaderWidget(title: Translate.of(context).description),
         GenericTextField(
@@ -46,7 +46,7 @@ class AddPlaceStepBasic extends StatelessWidget {
           validate: (value) => value!.validateEmpty(),
           fillColor: context.colors.surface,
           hint: Translate.of(context).description,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
         ),
         OptionsWidget(controller: controller),
       ],
@@ -75,7 +75,7 @@ class AddPlaceStepContact extends StatelessWidget {
               validate: (value) {},
               fillColor: context.colors.surface,
               hint: from ? Translate.of(context).workTimeFrom : Translate.of(context).workTimeTo,
-              margin: const EdgeInsets.only(bottom: 10),
+              margin: const EdgeInsets.only(bottom: 2),
               suffixIcon: AppIcon(AppIcons.clock, color: context.colors.primary),
             ),
           ),
@@ -99,7 +99,7 @@ class AddPlaceStepContact extends StatelessWidget {
           validate: (value) => value!.noValidate(),
           fillColor: context.colors.surface,
           hint: Translate.of(context).whatsappNumber,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
         ),
         Row(
           children: [
@@ -131,7 +131,7 @@ class AddPlaceStepLocation extends StatelessWidget {
           fillColor: context.colors.surface,
           controller: controller.address,
           hint: Translate.of(context).address,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
         ),
         PlacesHeaderWidget(title: Translate.of(context).location_on_map),
         BlocConsumer<LocationCubit, LocationState>(
@@ -150,7 +150,7 @@ class AddPlaceStepLocation extends StatelessWidget {
               action: TextInputAction.next,
               fillColor: context.colors.surface,
               suffixIcon: AppIcon(AppIcons.myLocation, size: 20, color: context.colors.primary),
-              margin: const EdgeInsets.only(bottom: 10),
+              margin: const EdgeInsets.only(bottom: 2),
               onTab: () => controller.onLocationClick(context),
             );
           },
@@ -177,7 +177,7 @@ class AddPlaceStepSocial extends StatelessWidget {
           validate: (value) => value!.noValidate(),
           fillColor: context.colors.surface,
           hint: title,
-          margin: const EdgeInsets.only(bottom: 10),
+          margin: const EdgeInsets.only(bottom: 2),
         ),
       ],
     );

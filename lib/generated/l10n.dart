@@ -1580,6 +1580,26 @@ class S {
     );
   }
 
+  /// `We would love to hear from you`
+  String get contact_intro_title {
+    return Intl.message(
+      'We would love to hear from you',
+      name: 'contact_intro_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave your message and we will get back to you soon.`
+  String get contact_intro_desc {
+    return Intl.message(
+      'Leave your message and we will get back to you soon.',
+      name: 'contact_intro_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Enter your security code`
   String get enterSecurityCode {
     return Intl.message(
@@ -2625,6 +2645,26 @@ class S {
     return Intl.message(
       'Add your place',
       name: 'add_business_cta',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No properties yet`
+  String get no_real_estates {
+    return Intl.message(
+      'No properties yet',
+      name: 'no_real_estates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your property`
+  String get add_real_estate_cta {
+    return Intl.message(
+      'Add your property',
+      name: 'add_real_estate_cta',
       desc: '',
       args: [],
     );
@@ -4185,6 +4225,206 @@ class S {
     return Intl.message(
       'Change password',
       name: 'change_password_row',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get faq_cat_all {
+    return Intl.message(
+      'All',
+      name: 'faq_cat_all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Account`
+  String get faq_cat_account {
+    return Intl.message(
+      'Account',
+      name: 'faq_cat_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Places`
+  String get faq_cat_places {
+    return Intl.message(
+      'Places',
+      name: 'faq_cat_places',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offers`
+  String get faq_cat_offers {
+    return Intl.message(
+      'Offers',
+      name: 'faq_cat_offers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I create an account?`
+  String get faq_q1 {
+    return Intl.message(
+      'How do I create an account?',
+      name: 'faq_q1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From the Profile tab choose Create account, enter your name, phone and password, then confirm the code sent to your phone.`
+  String get faq_a1 {
+    return Intl.message(
+      'From the Profile tab choose Create account, enter your name, phone and password, then confirm the code sent to your phone.',
+      name: 'faq_a1',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I forgot my password. What now?`
+  String get faq_q2 {
+    return Intl.message(
+      'I forgot my password. What now?',
+      name: 'faq_q2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On the sign-in screen tap Forgot password and enter your phone number. We will send you a reset code.`
+  String get faq_a2 {
+    return Intl.message(
+      'On the sign-in screen tap Forgot password and enter your phone number. We will send you a reset code.',
+      name: 'faq_a2',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I change the language or theme?`
+  String get faq_q3 {
+    return Intl.message(
+      'How do I change the language or theme?',
+      name: 'faq_q3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Profile tap the gear icon, then pick the language and appearance (light, dark or automatic).`
+  String get faq_a3 {
+    return Intl.message(
+      'From Profile tap the gear icon, then pick the language and appearance (light, dark or automatic).',
+      name: 'faq_a3',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I add my place?`
+  String get faq_q4 {
+    return Intl.message(
+      'How do I add my place?',
+      name: 'faq_q4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Profile open My places, then Add your place and fill in its details in four simple steps.`
+  String get faq_a4 {
+    return Intl.message(
+      'From Profile open My places, then Add your place and fill in its details in four simple steps.',
+      name: 'faq_a4',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I save a place to favourites?`
+  String get faq_q5 {
+    return Intl.message(
+      'How do I save a place to favourites?',
+      name: 'faq_q5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap the heart on the place card. You will always find it in the Favourites tab.`
+  String get faq_a5 {
+    return Intl.message(
+      'Tap the heart on the place card. You will always find it in the Favourites tab.',
+      name: 'faq_a5',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I get to a place on the map?`
+  String get faq_q6 {
+    return Intl.message(
+      'How do I get to a place on the map?',
+      name: 'faq_q6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the Map tab, pick the place and tap Directions to open the route in Google Maps.`
+  String get faq_a6 {
+    return Intl.message(
+      'Open the Map tab, pick the place and tap Directions to open the route in Google Maps.',
+      name: 'faq_a6',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Where can I find offers?`
+  String get faq_q7 {
+    return Intl.message(
+      'Where can I find offers?',
+      name: 'faq_q7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The Offers tab lists the latest offers. Follow categories to get their offers first.`
+  String get faq_a7 {
+    return Intl.message(
+      'The Offers tab lists the latest offers. Follow categories to get their offers first.',
+      name: 'faq_a7',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How do I contact support?`
+  String get faq_q8 {
+    return Intl.message(
+      'How do I contact support?',
+      name: 'faq_q8',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From Profile choose Contact us and send your message, or reach us directly on WhatsApp.`
+  String get faq_a8 {
+    return Intl.message(
+      'From Profile choose Contact us and send your message, or reach us directly on WhatsApp.',
+      name: 'faq_a8',
       desc: '',
       args: [],
     );

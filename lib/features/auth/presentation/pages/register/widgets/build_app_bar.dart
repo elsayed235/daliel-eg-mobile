@@ -8,6 +8,9 @@ class BuildAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: context.colors.surface,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
       leading: IconButton(
         tooltip: Translate.of(context).back,
         icon: const AppIcon(AppIcons.back),
