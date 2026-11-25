@@ -98,19 +98,20 @@ class _PromoStripState extends State<_PromoStrip> {
             ),
           ],
         );
-      case 1: // discover: ink with an orange "new" tag
+      case 1: // discover: clean white with an orange "new" tag
         return _shell(
           key: const ValueKey(1),
-          bg: colors.inverseSurface,
+          bg: colors.surface,
+          border: colors.borderColor,
           children: [
-            _chip(colors.primary.withOpacity(0.2), AppIcon(AppIcons.location, size: 16, color: colors.primary)),
+            _chip(colors.primarySoft, AppIcon(AppIcons.location, size: 16, color: colors.primary)),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
                 'اكتشف أماكن جديدة بالقرب منك',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
+                style: AppTextStyle.s13_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700),
               ),
             ),
             Container(
@@ -191,13 +192,11 @@ class _PromoStripState extends State<_PromoStrip> {
 
 // -------------------------------------------------------------- carousel
 
+/// An ad is just a picture (no text or buttons), bright and airy.
 class _Ad {
   final String image;
-  final String title;
-  final String subtitle;
-  final String cta;
 
-  const _Ad(this.image, this.title, this.subtitle, this.cta);
+  const _Ad(this.image);
 }
 
 class _AdsCarousel extends StatefulWidget {
@@ -208,18 +207,13 @@ class _AdsCarousel extends StatefulWidget {
 }
 
 class _AdsCarouselState extends State<_AdsCarousel> {
-  // Ads are about places (not products): restaurants, cafés, gyms, clinics...
+  // Ads are about places (restaurant, cafe, gym, clinic, hotel); picture only.
   static const _ads = [
-    _Ad('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&h=1050&q=70',
-        'أشهى مطاعم مدينتك', 'خصومات حتى 30% على أفضل المطاعم', 'شوف المطاعم'),
-    _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70',
-        'كافيهات تستاهل تجربها', 'أجواء هادية وقهوة مميزة قريبة منك', 'اكتشف الكافيهات'),
-    _Ad('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1050&q=70',
-        'جيم ونوادي رياضية', 'اشتراكات بعروض خاصة على النوادي', 'شوف النوادي'),
-    _Ad('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&h=1050&q=70',
-        'عيادات ومراكز طبية', 'احجز عند أفضل الأطباء حواليك', 'تصفّح العيادات'),
-    _Ad('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&h=1050&q=70',
-        'فنادق وأماكن إقامة', 'إقامة مريحة بأسعار مناسبة', 'اكتشف الآن'),
+    _Ad('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&h=1050&q=70'),
   ];
 
   // Starts in the middle of a huge range so it scrolls forever either way.
@@ -293,65 +287,8 @@ class _AdCard extends StatelessWidget {
         children: [
           ColoredBox(color: colors.shimmerBase),
           CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
-          // Bottom scrim so the copy stays readable on any photo.
-          const DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0x00000000), Color(0x00000000), Color(0xCC111111)],
-                stops: [0, 0.45, 1],
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            top: 14,
-            end: 14,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(
-                color: Colors.black.withOpacity(0.35),
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Text('إعلان', style: AppTextStyle.s11_w500(color: Colors.white)),
-            ),
-          ),
-          PositionedDirectional(
-            start: 14,
-            end: 14,
-            bottom: 14,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  ad.title,
-                  maxLines: 2,
-                  style: AppTextStyle.s16_w700(color: Colors.white).copyWith(height: 1.25),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  ad.subtitle,
-                  maxLines: 2,
-                  style: AppTextStyle.s13_w500(color: Colors.white.withOpacity(0.85)).copyWith(height: 1.4),
-                ),
-                const SizedBox(height: 12),
-                Container(
-                  height: 34,
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
-                  child: Text(
-                    ad.cta,
-                    style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 }
-
