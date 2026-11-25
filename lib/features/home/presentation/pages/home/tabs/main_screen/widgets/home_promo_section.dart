@@ -70,8 +70,8 @@ class _PromoStripState extends State<_PromoStrip> {
   static const _red = Color(0xFFE5322D);
 
   Widget _chip(Color bg, Widget child) => Container(
-        width: 28,
-        height: 28,
+        width: 26,
+        height: 26,
         decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
         alignment: Alignment.center,
         child: child,
@@ -84,10 +84,11 @@ class _PromoStripState extends State<_PromoStrip> {
       case 3: // wide image banner
         return Container(
           key: const ValueKey(3),
-          height: 44,
+          height: 40,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill)),
-          child: Image.asset('assets/images/ads/ad_strip.webp', fit: BoxFit.cover, width: double.infinity),
+          // The banner is ~9.2:1, so filling a 40dp strip stretches it only ~6% and never crops.
+          child: Image.asset('assets/images/ads/ad_strip.webp', fit: BoxFit.fill, width: double.infinity, height: 40),
         );
       case 0: // offers: brand orange, red flame
         return _shell(
@@ -153,7 +154,7 @@ class _PromoStripState extends State<_PromoStrip> {
 
   Widget _shell({required Key key, required Color bg, Color? border, required List<Widget> children}) => Container(
         key: key,
-        height: 44,
+        height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
           color: bg,
@@ -170,7 +171,7 @@ class _PromoStripState extends State<_PromoStrip> {
       child: GestureDetector(
         onTap: widget.onTap,
         child: SizedBox(
-          height: 44,
+          height: 40,
           child: PageView.builder(
             scrollDirection: Axis.vertical,
             controller: _ticker,
@@ -229,7 +230,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   ];
 
   // Starts in the middle of a huge range so it scrolls forever either way.
-  final PageController _pager = PageController(viewportFraction: 0.68, initialPage: _ads.length * 1000);
+  final PageController _pager = PageController(viewportFraction: 0.76, initialPage: _ads.length * 1000);
   double _page = 0;
   Timer? _timer;
 
@@ -259,7 +260,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     // Portrait card (about 2:3, like the reference ad), narrower than before.
-    final height = (width * 0.68) * 1.5; // 2:3 like the poster
+    final height = (width * 0.76) * 1.36;
     return Column(
       children: [
         SizedBox(
@@ -292,16 +293,25 @@ class _AdCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ColoredBox(color: colors.shimmerBase),
-          ad.isAsset
-              ? Image.asset(ad.image, fit: BoxFit.cover)
-              : CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
-        ],
+    final radius = BorderRadius.circular(AppRadius.md);
+    // Hairline + soft shadow so an all-white poster still reads as a card.
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        border: Border.all(color: colors.borderColor, width: 1),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 14, offset: const Offset(0, 5))],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ColoredBox(color: colors.shimmerBase),
+            ad.isAsset
+                ? Image.asset(ad.image, fit: BoxFit.cover)
+                : CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
+          ],
+        ),
       ),
     );
   }
