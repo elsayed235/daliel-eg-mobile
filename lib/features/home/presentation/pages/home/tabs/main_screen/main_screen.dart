@@ -72,7 +72,10 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                       child: HomePromoSection(onOpenOffers: () => widget.controller.animateTabsPages(3)),
                     ),
                     // 3. Categories: one row of chips
-                    SliverToBoxAdapter(child: CategoriesSectionWidget(controller: controller)),
+                    SliverPersistentHeader(
+                      pinned: true,
+                      delegate: CategoriesPinnedDelegate(controller: controller, background: colors.background),
+                    ),
                     // 4. Hero: best nearby place with distance, rating, mini map
                     SliverToBoxAdapter(child: RecommendedPlaceSection(controller: controller)),
                     // 5. Offers (urgency / marketing)

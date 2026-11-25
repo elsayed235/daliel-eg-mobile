@@ -6,7 +6,10 @@ part of 'main_screen_w_imports.dart';
 class CategoriesSectionWidget extends StatelessWidget {
   final MainScreenController controller;
 
-  const CategoriesSectionWidget({super.key, required this.controller});
+  /// When false only the chips are built (the pinned header shows its own title).
+  final bool showHeader;
+
+  const CategoriesSectionWidget({super.key, required this.controller, this.showHeader = true});
 
   static const double _height = 42;
 
@@ -20,10 +23,11 @@ class CategoriesSectionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        SectionHeader(
-          title: Translate.of(context).browse_categories,
-          onSeeAll: () => _openAll(context),
-        ),
+        if (showHeader)
+          SectionHeader(
+            title: Translate.of(context).browse_categories,
+            onSeeAll: () => _openAll(context),
+          ),
         SizedBox(
           height: _height,
           child: RequesterConsumer<List<CatModel>>(
@@ -88,6 +92,75 @@ class CategoriesSectionWidget extends StatelessWidget {
         ),
         const SizedBox(height: 8),
       ],
+    );
+  }
+}
+
+/// Categories pinned right under the search bar. While the page scrolls the
+/// "Browse categories" title slides up and fades out, leaving just the chips
+/// stuck below the search; a soft shadow fades in once content passes under.
+class CategoriesPinnedDelegate extends SliverPersistentHeaderDelegate {
+  final MainScreenController controller;
+  final Color background;
+
+  CategoriesPinnedDelegate({required this.controller, required this.background});
+
+  static const double _titleH = 52; // SectionHeader: 12 + 30 + 10
+  static const double _chipsH = 6 + 42 + 8;
+
+  @override
+  double get minExtent => _chipsH;
+
+  @override
+  double get maxExtent => _titleH + _chipsH;
+
+  @override
+  bool shouldRebuild(covariant CategoriesPinnedDelegate old) => old.background != background;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    final colors = context.colors;
+    final p = (shrinkOffset / (maxExtent - minExtent)).clamp(0.0, 1.0);
+    final titleOpacity = (1 - p * 1.7).clamp(0.0, 1.0);
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
+      decoration: BoxDecoration(
+        color: background,
+        boxShadow: overlapsContent
+            ? [BoxShadow(color: colors.shadowColor, blurRadius: 14, offset: const Offset(0, 5))]
+            : const [],
+      ),
+      child: Stack(
+        clipBehavior: Clip.hardEdge,
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: Opacity(
+              opacity: titleOpacity,
+              child: Transform.translate(
+                offset: Offset(0, -14 * p),
+                child: SectionHeader(
+                  title: Translate.of(context).browse_categories,
+                  onSeeAll: () =>
+                      AutoRouter.of(context).push(AllCatsRoute(cats: controller.catsRequester.data ?? [])),
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: CategoriesSectionWidget(controller: controller, showHeader: false),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
