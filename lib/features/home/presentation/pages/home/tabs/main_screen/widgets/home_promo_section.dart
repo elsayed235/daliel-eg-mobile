@@ -22,13 +22,11 @@ class HomePromoSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const SizedBox(height: 4),
+        const SizedBox(height: 2),
         _PromoStrip(onTap: onOpenOffers),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
         const _AdsCarousel(),
-        const SizedBox(height: 14),
-        _EventBanner(onTap: onOpenOffers),
-        const SizedBox(height: 6),
+        const SizedBox(height: 2),
       ],
     );
   }
@@ -46,89 +44,129 @@ class _PromoStrip extends StatefulWidget {
 }
 
 class _PromoStripState extends State<_PromoStrip> {
-  // (icon, text) – swap for API data.
-  static const _slides = [
-    (AppIcons.fire, 'خصومات حتى 50% على مطاعم مدينتك'),
-    (AppIcons.location, 'اكتشف أماكن جديدة بالقرب منك'),
-    (AppIcons.storeAdd, 'أضف نشاطك التجاري مجاناً'),
-  ];
+  static const _count = 3;
 
-  int _i = 0;
+  // Starts far from 0 so it can loop forever in both directions.
+  final PageController _ticker = PageController(initialPage: _count * 1000);
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
     _timer = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (mounted) setState(() => _i = (_i + 1) % _slides.length);
+      if (!mounted || !_ticker.hasClients) return;
+      // One composited scroll step: no rebuilds, so no jank.
+      _ticker.nextPage(duration: const Duration(milliseconds: 550), curve: Curves.easeInOutCubic);
     });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _ticker.dispose();
     super.dispose();
   }
 
+  static const _red = Color(0xFFE5322D);
+
+  Widget _chip(Color bg, Widget child) => Container(
+        width: 28,
+        height: 28,
+        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
+        alignment: Alignment.center,
+        child: child,
+      );
+
+  /// Three different looks (not one style with different words).
+  Widget _slide(BuildContext context, int i) {
+    final colors = context.colors;
+    switch (i) {
+      case 0: // offers: brand orange, red flame
+        return _shell(
+          key: const ValueKey(0),
+          bg: colors.primary,
+          children: [
+            _chip(Colors.white, const AppIcon(AppIcons.fire, size: 16, color: _red)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'خصومات حتى 50% على مطاعم مدينتك',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        );
+      case 1: // discover: ink with an orange "new" tag
+        return _shell(
+          key: const ValueKey(1),
+          bg: colors.inverseSurface,
+          children: [
+            _chip(colors.primary.withOpacity(0.2), AppIcon(AppIcons.location, size: 16, color: colors.primary)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'اكتشف أماكن جديدة بالقرب منك',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
+              child: Text('جديد', style: AppTextStyle.s11_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w700)),
+            ),
+          ],
+        );
+      default: // add business: soft cream with an action chip
+        return _shell(
+          key: const ValueKey(2),
+          bg: colors.primarySoft,
+          border: colors.primary.withOpacity(0.35),
+          children: [
+            _chip(colors.primary, const AppIcon(AppIcons.storeAdd, size: 15, color: Colors.white)),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'أضف نشاطك التجاري مجاناً',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.s13_w500(color: colors.primaryDeep).copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+            AppIcon(AppIcons.chevronForward, size: 16, color: colors.primaryDeep),
+          ],
+        );
+    }
+  }
+
+  Widget _shell({required Key key, required Color bg, Color? border, required List<Widget> children}) => Container(
+        key: key,
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          border: border == null ? null : Border.all(color: border),
+        ),
+        child: Row(children: children),
+      );
+
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final slide = _slides[_i];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: GestureDetector(
         onTap: widget.onTap,
-        child: Container(
+        child: SizedBox(
           height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(AppRadius.pill)),
-          child: Row(
-            children: [
-              Expanded(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 380),
-                  switchInCurve: Curves.easeOutCubic,
-                  transitionBuilder: (child, a) => FadeTransition(
-                    opacity: a,
-                    child: SlideTransition(
-                      position: Tween(begin: const Offset(0, 0.5), end: Offset.zero).animate(a),
-                      child: child,
-                    ),
-                  ),
-                  child: Row(
-                    key: ValueKey(_i),
-                    children: [
-                      AppIcon(slide.$1, size: 18, color: Colors.white),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          slide.$2,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Row(
-                children: [
-                  for (var d = 0; d < _slides.length; d++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
-                      margin: const EdgeInsets.symmetric(horizontal: 2),
-                      width: d == _i ? 14 : 5,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(d == _i ? 1 : 0.5),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                    ),
-                ],
-              ),
-            ],
+          child: PageView.builder(
+            scrollDirection: Axis.vertical,
+            controller: _ticker,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) => RepaintBoundary(child: _slide(context, index % _count)),
           ),
         ),
       ),
@@ -166,7 +204,8 @@ class _AdsCarouselState extends State<_AdsCarousel> {
         'تسوّق من مدينتك', 'دعم المحلات القريبة منك وتوفير أكتر', 'ابدأ التسوق'),
   ];
 
-  final PageController _pager = PageController(viewportFraction: 0.84);
+  // Starts in the middle of a huge range so it scrolls forever either way.
+  final PageController _pager = PageController(viewportFraction: 0.64, initialPage: _ads.length * 1000);
   double _page = 0;
   Timer? _timer;
 
@@ -180,7 +219,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
     });
     _timer = Timer.periodic(const Duration(seconds: 5), (_) {
       if (!mounted || !_pager.hasClients) return;
-      final next = (_page.round() + 1) % _ads.length;
+      final next = _page.round() + 1;
       _pager.animateToPage(next, duration: const Duration(milliseconds: 600), curve: Curves.easeOutCubic);
     });
   }
@@ -194,45 +233,31 @@ class _AdsCarouselState extends State<_AdsCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final width = MediaQuery.sizeOf(context).width;
-    final height = (width * 0.84) * 0.92;
+    // Portrait card (about 2:3, like the reference ad), narrower than before.
+    final height = (width * 0.64) * 1.5;
     return Column(
       children: [
-        SizedBox(
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 12),
+          child: SizedBox(
           height: height,
           child: PageView.builder(
+            padEnds: false,
             controller: _pager,
-            itemCount: _ads.length,
             itemBuilder: (context, i) {
               final d = (_page - i).abs().clamp(0.0, 1.0);
               final scale = 1 - d * 0.06;
               return Transform.scale(
                 scale: scale,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: _AdCard(ad: _ads[i]),
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: _AdCard(ad: _ads[i % _ads.length]),
                 ),
               );
             },
           ),
         ),
-        const SizedBox(height: 10),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < _ads.length; i++)
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                margin: const EdgeInsets.symmetric(horizontal: 3),
-                width: _page.round() == i ? 18 : 6,
-                height: 6,
-                decoration: BoxDecoration(
-                  color: _page.round() == i ? colors.primary : colors.greyWhite,
-                  borderRadius: BorderRadius.circular(100),
-                ),
-              ),
-          ],
         ),
       ],
     );
@@ -248,7 +273,7 @@ class _AdCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(AppRadius.xl),
+      borderRadius: BorderRadius.circular(AppRadius.md),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -278,9 +303,9 @@ class _AdCard extends StatelessWidget {
             ),
           ),
           PositionedDirectional(
-            start: 18,
-            end: 18,
-            bottom: 18,
+            start: 14,
+            end: 14,
+            bottom: 14,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -288,7 +313,7 @@ class _AdCard extends StatelessWidget {
                 Text(
                   ad.title,
                   maxLines: 2,
-                  style: AppTextStyle.s18_w700(color: Colors.white).copyWith(height: 1.25),
+                  style: AppTextStyle.s16_w700(color: Colors.white).copyWith(height: 1.25),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -296,10 +321,10 @@ class _AdCard extends StatelessWidget {
                   maxLines: 2,
                   style: AppTextStyle.s13_w500(color: Colors.white.withOpacity(0.85)).copyWith(height: 1.4),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 Container(
-                  height: 38,
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  height: 34,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
                   child: Text(
@@ -316,111 +341,3 @@ class _AdCard extends StatelessWidget {
   }
 }
 
-// ----------------------------------------------------------------- event
-
-class _EventBanner extends StatefulWidget {
-  final VoidCallback onTap;
-
-  const _EventBanner({required this.onTap});
-
-  @override
-  State<_EventBanner> createState() => _EventBannerState();
-}
-
-class _EventBannerState extends State<_EventBanner> with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          widget.onTap();
-        },
-        child: Container(
-          height: 68,
-          clipBehavior: Clip.antiAlias,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          decoration: BoxDecoration(color: colors.secondary, borderRadius: BorderRadius.circular(AppRadius.lg)),
-          child: Stack(
-            children: [
-              // Decorative circles for a bit of depth.
-              PositionedDirectional(
-                start: -24,
-                top: -28,
-                child: Container(
-                  width: 90,
-                  height: 90,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withOpacity(0.22)),
-                ),
-              ),
-              PositionedDirectional(
-                end: 70,
-                bottom: -34,
-                child: Container(
-                  width: 70,
-                  height: 70,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withOpacity(0.16)),
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('عروض الجمعة الصفراء', style: AppTextStyle.s16_w700(color: colors.inverseSurface)),
-                        const SizedBox(height: 2),
-                        Text(
-                          'خصومات كل يوم في محلات مدينتك',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppTextStyle.s12_w500(color: colors.inverseSurface.withOpacity(0.75)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Container(
-                    height: 32,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    decoration: BoxDecoration(color: colors.inverseSurface, borderRadius: BorderRadius.circular(100)),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedBuilder(
-                          animation: _pulse,
-                          builder: (context, _) => Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color.lerp(const Color(0xFFFF6B5B), Colors.white, _pulse.value * 0.35),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text('متاح الآن', style: AppTextStyle.s12_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
