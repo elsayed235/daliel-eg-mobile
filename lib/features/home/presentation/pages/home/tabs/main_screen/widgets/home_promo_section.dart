@@ -205,7 +205,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   ];
 
   // Starts in the middle of a huge range so it scrolls forever either way.
-  final PageController _pager = PageController(viewportFraction: 0.64, initialPage: _ads.length * 1000);
+  final PageController _pager = PageController(viewportFraction: 0.56, initialPage: _ads.length * 1000);
   double _page = 0;
   Timer? _timer;
 
@@ -235,19 +235,16 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     // Portrait card (about 2:3, like the reference ad), narrower than before.
-    final height = (width * 0.64) * 1.5;
+    final height = (width * 0.56) * 1.5;
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(start: 12),
-          child: SizedBox(
+        SizedBox(
           height: height,
           child: PageView.builder(
-            padEnds: false,
             controller: _pager,
             itemBuilder: (context, i) {
               final d = (_page - i).abs().clamp(0.0, 1.0);
-              final scale = 1 - d * 0.06;
+              final scale = 1 - d * 0.1;
               return Transform.scale(
                 scale: scale,
                 child: Padding(
@@ -257,7 +254,6 @@ class _AdsCarouselState extends State<_AdsCarousel> {
               );
             },
           ),
-        ),
         ),
       ],
     );
