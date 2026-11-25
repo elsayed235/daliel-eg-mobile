@@ -44,10 +44,10 @@ class _PromoStrip extends StatefulWidget {
 }
 
 class _PromoStripState extends State<_PromoStrip> {
-  static const _count = 3;
+  static const _count = 4;
 
   // Starts far from 0 so it can loop forever in both directions.
-  final PageController _ticker = PageController(initialPage: _count * 1000);
+  final PageController _ticker = PageController(initialPage: _count * 1000 + 3);
   Timer? _timer;
 
   @override
@@ -81,6 +81,14 @@ class _PromoStripState extends State<_PromoStrip> {
   Widget _slide(BuildContext context, int i) {
     final colors = context.colors;
     switch (i) {
+      case 3: // wide image banner
+        return Container(
+          key: const ValueKey(3),
+          height: 44,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill)),
+          child: Image.asset('assets/images/ads/ad_strip.webp', fit: BoxFit.cover, width: double.infinity),
+        );
       case 0: // offers: brand orange, red flame
         return _shell(
           key: const ValueKey(0),
@@ -195,8 +203,11 @@ class _PromoStripState extends State<_PromoStrip> {
 /// An ad is just a picture (no text or buttons), bright and airy.
 class _Ad {
   final String image;
+  final bool isAsset;
 
-  const _Ad(this.image);
+  const _Ad(this.image) : isAsset = false;
+
+  const _Ad.asset(this.image) : isAsset = true;
 }
 
 class _AdsCarousel extends StatefulWidget {
@@ -209,6 +220,7 @@ class _AdsCarousel extends StatefulWidget {
 class _AdsCarouselState extends State<_AdsCarousel> {
   // Ads are about places (restaurant, cafe, gym, clinic, hotel); picture only.
   static const _ads = [
+    _Ad.asset('assets/images/ads/ad_poster.webp'),
     _Ad('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&h=1050&q=70'),
     _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70'),
     _Ad('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1050&q=70'),
@@ -247,7 +259,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     // Portrait card (about 2:3, like the reference ad), narrower than before.
-    final height = (width * 0.68) * 1.4;
+    final height = (width * 0.68) * 1.5; // 2:3 like the poster
     return Column(
       children: [
         SizedBox(
@@ -286,7 +298,9 @@ class _AdCard extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           ColoredBox(color: colors.shimmerBase),
-          CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
+          ad.isAsset
+              ? Image.asset(ad.image, fit: BoxFit.cover)
+              : CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
         ],
       ),
     );
