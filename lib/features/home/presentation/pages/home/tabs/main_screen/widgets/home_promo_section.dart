@@ -222,9 +222,9 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   // Ads are about places (restaurant, cafe, gym, clinic, hotel); picture only.
   static const _ads = [
     _Ad.asset('assets/images/ads/ad_poster.webp'),
-    _Ad('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad.asset('assets/images/ads/ad_poster_dark.webp'),
     _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70'),
-    _Ad('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&h=1050&q=70'),
+    _Ad.asset('assets/images/ads/ad_poster_color.webp'),
     _Ad('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&h=1050&q=70'),
     _Ad('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&h=1050&q=70'),
   ];

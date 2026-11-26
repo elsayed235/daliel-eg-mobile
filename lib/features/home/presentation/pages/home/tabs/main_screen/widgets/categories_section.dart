@@ -105,7 +105,7 @@ class CategoriesPinnedDelegate extends SliverPersistentHeaderDelegate {
 
   CategoriesPinnedDelegate({required this.controller, required this.background});
 
-  static const double _titleH = 52; // SectionHeader: 12 + 30 + 10
+  static const double _titleH = 46; // title row ends at 42; chips start 10 below it
   static const double _chipsH = 6 + 42 + 8;
 
   @override
