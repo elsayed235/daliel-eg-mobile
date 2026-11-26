@@ -264,7 +264,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: height + 20,
+          height: height + 6,
           child: PageView.builder(
             clipBehavior: Clip.none,
             controller: _pager,
@@ -274,7 +274,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
               return Transform.scale(
                 scale: scale,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(1.5, 0, 1.5, 20),
+                  padding: const EdgeInsets.fromLTRB(1.5, 0, 1.5, 6),
                   child: _AdCard(ad: _ads[i % _ads.length]),
                 ),
               );
