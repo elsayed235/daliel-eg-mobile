@@ -264,8 +264,9 @@ class _AdsCarouselState extends State<_AdsCarousel> {
     return Column(
       children: [
         SizedBox(
-          height: height,
+          height: height + 20,
           child: PageView.builder(
+            clipBehavior: Clip.none,
             controller: _pager,
             itemBuilder: (context, i) {
               final d = (_page - i).abs().clamp(0.0, 1.0);
@@ -273,7 +274,7 @@ class _AdsCarouselState extends State<_AdsCarousel> {
               return Transform.scale(
                 scale: scale,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 1.5),
+                  padding: const EdgeInsets.fromLTRB(1.5, 0, 1.5, 20),
                   child: _AdCard(ad: _ads[i % _ads.length]),
                 ),
               );
@@ -293,13 +294,13 @@ class _AdCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final radius = BorderRadius.circular(AppRadius.md);
+    final radius = BorderRadius.circular(AppRadius.lg);
     // Hairline + soft shadow so an all-white poster still reads as a card.
     return Container(
       decoration: BoxDecoration(
         borderRadius: radius,
         border: Border.all(color: colors.borderColor, width: 1),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.07), blurRadius: 14, offset: const Offset(0, 5))],
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 20, offset: const Offset(0, 8))],
       ),
       child: ClipRRect(
         borderRadius: radius,
