@@ -1,0 +1,27 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Placeholder for a listing with no photo: a wrapped parcel with a price
+       tag, drawn in the brand orange over a warm tint. -->
+  <circle cx="100" cy="100" r="78" fill="#FFF2EA"/>
+  <circle cx="100" cy="100" r="78" stroke="#FFE1CF" stroke-width="2"/>
+
+  <!-- soft ground shadow -->
+  <ellipse cx="100" cy="152" rx="46" ry="7" fill="#F26412" fill-opacity="0.10"/>
+
+  <!-- box body -->
+  <path d="M58 78 L100 60 L142 78 L142 128 L100 146 L58 128 Z" fill="#FFFFFF" stroke="#F26412" stroke-width="4" stroke-linejoin="round"/>
+  <!-- lid fold -->
+  <path d="M58 78 L100 96 L142 78" stroke="#F26412" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100 96 L100 146" stroke="#F26412" stroke-width="4" stroke-linecap="round"/>
+  <!-- tape -->
+  <path d="M79 69 L121 87" stroke="#FFA62B" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- price tag -->
+  <g>
+    <path d="M118 104 L150 104 L164 120 L138 142 L118 118 Z" fill="#FFFFFF" stroke="#D9520A" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="145" cy="116" r="5" fill="#D9520A"/>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M48 56 L48 68 M42 62 L54 62" stroke="#FFA62B" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="152" cy="62" r="4" fill="#FFA62B"/>
+</svg>

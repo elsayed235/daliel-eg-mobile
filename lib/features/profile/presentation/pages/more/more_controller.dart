@@ -15,7 +15,9 @@ enum MoreTabs {
   editProfile,
   deleteAccount,
   jobs,
-  userJob
+  userJob,
+  marketplace,
+  myProducts
 }
 
 class MoreController {
@@ -47,16 +49,29 @@ class MoreController {
       case MoreTabs.editProfile:
         AutoRouter.of(context).push(const EditProfileRoute());
         break;
+      // The jobs cases used to be nested inside this one, so tapping
+      // "subscriptions" pushed three screens on top of each other.
       case MoreTabs.subscriptions:
         AutoRouter.of(context).push(const SubscriptionsRouter());
-        case MoreTabs.jobs:
-          AutoRouter.of(context).push( JobPageRoute(isUserJob: false));
-          case MoreTabs.userJob:
-          AutoRouter.of(context).push( const UserJobsPageRoute());
+        break;
+      case MoreTabs.jobs:
+        AutoRouter.of(context).push(JobPageRoute(isUserJob: false));
+        break;
+      case MoreTabs.userJob:
+        AutoRouter.of(context).push(const UserJobsPageRoute());
+        break;
+      case MoreTabs.marketplace:
+        AutoRouter.of(context).push(const MarketplaceRoute());
+        break;
+      case MoreTabs.myProducts:
+        AutoRouter.of(context).push(const MyProductsRoute());
+        break;
       case MoreTabs.deleteAccount:
         confirmDeleteAccount(context);
+        break;
       case MoreTabs.myRealEstate:
         AutoRouter.of(context).push(const MyRealEStateRouter());
+        break;
     }
   }
 
@@ -78,21 +93,40 @@ class MoreController {
   void confirmDeleteAccount(BuildContext context) {
     showCupertinoDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return ConfirmDialog(
+          icon: AppIcons.trash,
           danger: true,
           confirmText: Translate.of(context).deleteAccountDesc,
           confirmLabel: Translate.of(context).deleteAccount,
           cancelLabel: Translate.of(context).cancel,
-          onPressed: () => logout(context),
+          onPressed: () {
+            Navigator.of(dialogContext).pop();
+            deleteAccount(context);
+          },
         );
       },
     );
   }
 
+  /// Really deletes the account. This used to call [logout], so the dialog
+  /// said the account was deleted while it was only signed out.
+  void deleteAccount(BuildContext context) async {
+    final params = await _logoutParams(context);
+    if (!context.mounted) return;
+    final data = await getIt.get<ProfileRepository>().deleteAccount(params);
+    if (!context.mounted) return;
+    data.when(
+      isSuccess: (_) => removeUser(context),
+      isError: (error) => AppSnackBar.showSimpleToast(
+        msg: error.message,
+        type: ToastType.error,
+      ),
+    );
+  }
+
   void logout(BuildContext context) async {
     var params = await _logoutParams(context);
-    print(params.toUrl());
     var data = await getIt.get<ProfileRepository>().logout(params);
     data.when(
       isSuccess: (data) {

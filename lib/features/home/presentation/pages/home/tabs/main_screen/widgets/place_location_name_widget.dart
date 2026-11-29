@@ -30,7 +30,11 @@ class PlaceLocationNameWidget extends StatelessWidget {
           Text(distanceText, style: muted.copyWith(color: colors.ink, fontWeight: FontWeight.w600)),
           if (address.isNotEmpty) Text("  ·  ", style: muted),
         ],
+        // The address gets the lion's share of the row. It used to be squeezed
+        // between the distance and the view counter and ellipsised around
+        // halfway, which hid the part of the address that identifies a place.
         Expanded(
+          flex: 3,
           child: Text(
             address,
             maxLines: 1,
@@ -38,10 +42,26 @@ class PlaceLocationNameWidget extends StatelessWidget {
             style: muted,
           ),
         ),
-        const SizedBox(width: 8),
-        AppIcon(AppIcons.eye, size: 14, color: colors.grey),
-        const SizedBox(width: 3),
-        Text(compact(place.countView), style: muted),
+        const SizedBox(width: 6),
+        // Shrinks before the address does when the row is tight.
+        Flexible(
+          flex: 1,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              AppIcon(AppIcons.eye, size: 14, color: colors.grey),
+              const SizedBox(width: 3),
+              Flexible(
+                child: Text(
+                  compact(place.countView),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: muted,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

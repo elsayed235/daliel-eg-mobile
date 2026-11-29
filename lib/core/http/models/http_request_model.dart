@@ -13,6 +13,10 @@ class HttpRequestModel {
   bool refresh;
   bool isFormData;
 
+  /// Fire-and-forget calls set this so a failure stays quiet (no global snack
+  /// bar); the caller still gets the error in its result.
+  final bool silentErrors;
+
   HttpRequestModel(
       {required this.url,
       required this.responseType,
@@ -23,5 +27,6 @@ class HttpRequestModel {
       this.showLoader,
       this.errorFunc,
       this.isFormData = false,
+      this.silentErrors = false,
       this.refresh = true});
 }

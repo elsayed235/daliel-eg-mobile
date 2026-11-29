@@ -11,6 +11,7 @@ import '../models/subscription_model/subscription_model.dart';
 abstract class ProfileDataSources {
   Future<MyResult<UserModel>> profile(UpdateProfileParams params);
   Future<MyResult<String>> logout(LogoutParams params);
+  Future<MyResult<String>> deleteAccount(LogoutParams params);
   Future<MyResult<bool>> contactUs (ContactUsParams params);
   Future<MyResult<List<SubscriptionModel>>> getSubscriptions ();
   Future<MyResult<SettingsModel>> getSettings ();

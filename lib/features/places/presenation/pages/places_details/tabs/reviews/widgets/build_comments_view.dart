@@ -10,6 +10,14 @@ class BuildCommentView extends StatelessWidget {
     required this.placeId,
   });
 
+  /// True when the signed-in user owns this place, so only they are offered
+  /// the reply action. The server checks it again anyway.
+  bool _ownsPlace(BuildContext context) {
+    final userId = context.read<UserCubit>().state.model?.id ?? "";
+    final ownerId = controller.getPlacesByIdRequester.data?.userId ?? "";
+    return userId.isNotEmpty && userId == ownerId;
+  }
+
   @override
   Widget build(BuildContext context) {
     return BaseBlocBuilder<List<CommentModel>>(
@@ -55,7 +63,13 @@ class BuildCommentView extends StatelessWidget {
             child: Column(
               children: List.generate(
                 comments.length,
-                (index) => BuildComment(model: comments[index]),
+                (index) => BuildComment(
+                  model: comments[index],
+                  // Ownership is read from the loaded place rather than
+                  // threaded down through the tabs.
+                  canReply: _ownsPlace(context),
+                  onReplied: () => controller.getListComment(placeId),
+                ),
               ),
             ),
           ),

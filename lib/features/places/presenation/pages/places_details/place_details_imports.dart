@@ -1,4 +1,8 @@
 import 'package:auto_route/annotations.dart';
+import 'package:flutter_tdd/core/requester/state/requester_state.dart';
+import 'package:flutter_tdd/features/marketplace/data/models/product_details_model/product_details_model.dart';
+import 'package:flutter_tdd/features/marketplace/domain/requesters/get_place_products_requester.dart';
+import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/place_products_tab.dart';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:cached_network_image/cached_network_image.dart';

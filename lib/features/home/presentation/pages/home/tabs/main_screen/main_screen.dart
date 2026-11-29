@@ -67,15 +67,17 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     const SliverToBoxAdapter(child: HomeHeader()),
                     // 2. Search is the #1 intent in a directory → always visible
                     SliverPersistentHeader(pinned: true, delegate: HomeSearchBarDelegate(background: colors.background)),
-                    // 2b. Promo strip + ads carousel + event banner (static for now)
-                    SliverToBoxAdapter(
-                      child: HomePromoSection(onOpenOffers: () => widget.controller.animateTabsPages(3)),
-                    ),
+                    // 2b. Dashboard banners: the slim strip and the poster
+                    // carousel, both from NewListAds.
+                    SliverToBoxAdapter(child: HomePromoSection(controller: controller)),
                     // 3. Categories: one row of chips
                     SliverPersistentHeader(
                       pinned: true,
                       delegate: CategoriesPinnedDelegate(controller: controller, background: colors.background),
                     ),
+                    // 3b. Buy & sell: the marketplace entry, right after the
+                    // categories so browsing and selling are both one tap away.
+                    const SliverToBoxAdapter(child: BuySellEntryCard()),
                     // 4. Hero: best nearby place with distance, rating, mini map
                     SliverToBoxAdapter(child: RecommendedPlaceSection(controller: controller)),
                     // 5. Offers (urgency / marketing)
@@ -89,16 +91,15 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
                     SliverToBoxAdapter(
                       child: HomeSectionWidget(type: PlacesViewTypes.special, controller: controller),
                     ),
-                    // 7. Places around you
+                    // 7. Places around you. "See all" was switched off here
+                    // even though the row is usually the longest on the page;
+                    // it now follows the same rule as every other section.
                     SliverToBoxAdapter(
                       child: HomeSectionWidget(
-                        haveSeeAll: false,
                         type: PlacesViewTypes.nearby,
                         controller: controller,
                       ),
                     ),
-                    // Sponsored banners (marketing)
-                    SliverToBoxAdapter(child: AdsSliderWidget(controller: controller)),
                     // 8. Supply-side growth: invite businesses to list
                     const SliverToBoxAdapter(child: AddBusinessBanner()),
                     // 9. Freshness: newest places

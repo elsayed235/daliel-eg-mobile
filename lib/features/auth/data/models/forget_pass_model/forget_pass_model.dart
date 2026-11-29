@@ -8,7 +8,9 @@ class ForgetPassModel with _$ForgetPassModel{
   const ForgetPassModel._();
   @JsonSerializable(explicitToJson: true)
   factory ForgetPassModel({
-    required int code,
+    /// Null in production: the server sends the code by SMS and never
+    /// returns it, so the app cannot (and must not) check it locally.
+    int? code,
     required String userId
   }) = _ForgetPassModel;
 

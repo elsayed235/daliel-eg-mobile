@@ -3,6 +3,16 @@ part of 'place_details_imports.dart';
 class PlaceDetailsController {
   /// obs
   final ObsValue<int> tabObs = ObsValue.withInit(0);
+
+  /// The place's own listings, loaded lazily: most places have none, so the
+  /// tab only appears once something comes back.
+  GetPlaceProductsRequester? placeProductsRequester;
+
+  void loadPlaceProducts(int placeId) {
+    if (placeProductsRequester != null) return;
+    placeProductsRequester = GetPlaceProductsRequester(placeId)..setLoadingState();
+    placeProductsRequester!.request();
+  }
   final ObsValue<int> rateObs = ObsValue.withInit(0);
   final ObsValue<int> rateValObs = ObsValue.withInit(0);
   final ObsValue<bool> favObs = ObsValue.withInit(false);
@@ -105,6 +115,7 @@ class PlaceDetailsController {
     getImages(id);
     getListComment(id);
     getOffers(id);
+    loadPlaceProducts(id);
     final place = getPlacesByIdRequester.data;
     if (place != null) syncModelToObservables(place);
   }
@@ -219,10 +230,8 @@ class PlaceDetailsController {
       setFav(!isFav);
       var data = await getIt<HomeRemoteDataSource>().favourite(params);
       data.when(
-        isSuccess: (_) => AppSnackBar.showSimpleToast(
-          msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
-          type: ToastType.success,
-        ),
+        // No message on success: the heart itself is the feedback.
+        isSuccess: (_) {},
         isError: (error) {
           setFav(isFav);
           AppSnackBar.showSimpleToast(msg: error.message);

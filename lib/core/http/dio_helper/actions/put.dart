@@ -30,8 +30,11 @@ class Put extends DioHelper {
       getIt<HandleErrors>().catchError(
         errorFunc: params.errorFunc,
         response: e.response,
+        silent: params.silentErrors,
+        type: e.type,
       );
-      return MyResult.isError(CustomError(msg: e.message.toString()));
+      return MyResult.isError(CustomError(
+          msg: e.response == null ? HandleErrors.offlineMessage(e.type) : e.message.toString()));
     }
   }
 }

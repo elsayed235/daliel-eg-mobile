@@ -16,6 +16,8 @@ _$CommentModelImpl _$$CommentModelImplFromJson(Map<String, dynamic> json) =>
       comment: json['comment'] as String?,
       img: json['img'] as String?,
       rate: (json['rate'] as num?)?.toInt(),
+      ownerReply: json['ownerReply'] as String?,
+      ownerReplyAt: json['ownerReplyAt'] as String?,
     );
 
 Map<String, dynamic> _$$CommentModelImplToJson(_$CommentModelImpl instance) =>
@@ -28,4 +30,6 @@ Map<String, dynamic> _$$CommentModelImplToJson(_$CommentModelImpl instance) =>
       'comment': instance.comment,
       'img': instance.img,
       'rate': instance.rate,
+      'ownerReply': instance.ownerReply,
+      'ownerReplyAt': instance.ownerReplyAt,
     };

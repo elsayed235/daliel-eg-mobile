@@ -33,6 +33,21 @@ class ImplProfileDataSources extends ProfileDataSources {
     return await GenericHttpImpl<UserModel>()(model);
   }
 
+  /// Deletes the account on the server. The app then clears the session the
+  /// same way it does after logout.
+  @override
+  Future<MyResult<String>> deleteAccount(LogoutParams params) async {
+    HttpRequestModel model = HttpRequestModel(
+      url: ApiNames.deleteAccount + params.toUrl(),
+      requestMethod: RequestMethod.delete,
+      responseType: ResType.type,
+      responseKey: (data) => data['msg'],
+      isFormData: false,
+      showLoader: true,
+    );
+    return await GenericHttpImpl<String>().call(model);
+  }
+
   @override
   Future<MyResult<String>> logout(LogoutParams params) async {
     HttpRequestModel model = HttpRequestModel(

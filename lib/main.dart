@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tdd/core/bloc/app_settings_cubit/app_settings_cubit.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
@@ -36,12 +37,19 @@ void main() async {
   // Restore the appearance chosen in settings (light / dark / system).
   final savedThemeMode = await AdaptiveTheme.getThemeMode();
   runApp(
-    BlocProvider(
-      create: (BuildContext context) {
-        final cubit = DeviceCubit();
-        if (savedThemeMode != null) cubit.updateThemeMode(savedThemeMode);
-        return cubit;
-      },
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (BuildContext context) {
+            final cubit = DeviceCubit();
+            if (savedThemeMode != null) cubit.updateThemeMode(savedThemeMode);
+            return cubit;
+          },
+        ),
+        // App-control settings from the dashboard (minimum version,
+        // maintenance, feature kill switches). Loaded in the background.
+        BlocProvider(create: (_) => AppSettingsCubit()..load()),
+      ],
       child: Phoenix(
         child: const MyApp(),
       ),

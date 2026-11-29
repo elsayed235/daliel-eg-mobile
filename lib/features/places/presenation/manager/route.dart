@@ -30,7 +30,4 @@ var placesRoutes = [
   AutoRoute(
     page: AllPlacesRoute.page,
   ),
-  AutoRoute(
-    page: ProductDetailsRoute.page,
-  ),
 ];

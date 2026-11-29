@@ -16,8 +16,11 @@ class CommentModel with _$CommentModel{
     String ? placeName,
      String? comment,
     String? img,
-     int? rate
+     int? rate,
 
+    /// The place owner's answer to this review, when they replied.
+    String? ownerReply,
+    String? ownerReplyAt,
   }) = _CommentModel;
 
 

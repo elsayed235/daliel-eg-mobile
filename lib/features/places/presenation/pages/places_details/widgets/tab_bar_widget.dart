@@ -6,7 +6,14 @@ part of 'place_details_w_imports.dart';
 class TabBarWidget extends StatelessWidget {
   final PlaceDetailsController businessDetailsController;
 
-  const TabBarWidget({super.key, required this.businessDetailsController});
+  /// Adds the products tab. Only true when the place has listings.
+  final bool showProducts;
+
+  const TabBarWidget({
+    super.key,
+    required this.businessDetailsController,
+    this.showProducts = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +22,7 @@ class TabBarWidget extends StatelessWidget {
       Translate.of(context).details,
       Translate.of(context).reviews,
       Translate.of(context).offers,
+      if (showProducts) Translate.of(context).products,
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 22, 16, 8),

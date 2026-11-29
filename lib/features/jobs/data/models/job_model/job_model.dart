@@ -20,6 +20,11 @@ class JobModel with _$JobModel{
     required int distance,
     required int salary,
     required bool isActive,
+
+    /// How to reach the employer. There was no way to apply at all before.
+    String? phone,
+    String? whatsapp,
+    String? companyName,
   }) = _JobModel;
 
 

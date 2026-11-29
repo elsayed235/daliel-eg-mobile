@@ -1,4 +1,8 @@
 import 'package:flutter_tdd/core/helpers/place_hours.dart';
+import 'package:flutter_tdd/core/requester/state/requester_state.dart';
+import 'package:flutter_tdd/features/marketplace/data/models/product_details_model/product_details_model.dart';
+import 'package:flutter_tdd/features/marketplace/domain/requesters/get_place_products_requester.dart';
+import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/place_products_tab.dart';
 
 
 import 'dart:math' as math;
@@ -32,7 +36,6 @@ import 'package:flutter_tdd/core/widgets/shimmers/base_shimmer_widget.dart';
 import 'package:flutter_tdd/core/widgets/shimmers/text_shimmer.dart';
 import 'package:flutter_tdd/features/home/data/models/place_model/place_model.dart';
 import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/details/details_imports.dart';
-import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/products/products_imports.dart';
 import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/reviews/reviews_imports.dart';
 import 'package:flutter_tdd/features/places/presenation/pages/places_details/tabs/services/services_imports.dart';
 import 'package:flutter_tdd/features/places/presenation/widgets/tab_item.dart';

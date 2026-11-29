@@ -4,4 +4,9 @@ import 'package:flutter_tdd/features/notifications/data/models/notify_model/noti
 abstract class NotificationsRepository {
   Future<MyResult<List<NotifyModel>>> getNotifications(bool param);
 
+  Future<MyResult<bool>> markAsRead(int notificationId);
+
+  Future<MyResult<bool>> markAllAsRead();
+
+  Future<MyResult<bool>> changeNotify({required bool enabled, required String lang});
 }

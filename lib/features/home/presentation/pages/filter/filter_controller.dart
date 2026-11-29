@@ -118,10 +118,6 @@ class FilterController {
     var data = await getIt<HomeRemoteDataSource>().favourite(AddToFavParams(placeId: placeId));
     return data.when(
       isSuccess: (_) {
-        AppSnackBar.showSimpleToast(
-          msg: isFav ? Translate.s.itemDeletedFromFav : Translate.s.itemAddedToFav,
-          type: ToastType.success,
-        );
         return true;
       },
       isError: (error) {

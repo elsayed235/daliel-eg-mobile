@@ -1,5 +1,10 @@
 part of 'forget_password_imports.dart';
 
+/// Step 1 of resetting a password: the phone number.
+///
+/// Styled like the other auth screens (centered header, labelled field, full
+/// width action); it had been left on the old plain layout when the rest of
+/// the auth flow was redesigned, so it looked like a different app.
 @RoutePage()
 class ForgetPassword extends StatefulWidget {
   final VoidCallback? onBack;
@@ -15,24 +20,25 @@ class _ForgetPasswordState extends State<ForgetPassword> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return Scaffold(
-      appBar: AuthAppBarWidget(
-        title: Translate.of(context).reset_pass,
-        onBack: widget.onBack,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 20,
-          vertical: 10,
+      backgroundColor: colors.surface,
+      appBar: AuthAppBarWidget(onBack: widget.onBack),
+      body: GestureDetector(
+        onTap: FocusScope.of(context).unfocus,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 140),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          children: [
+            AuthHeader(
+              title: Translate.of(context).reset_pass,
+              subtitle: Translate.of(context).reset_pass_subtitle,
+            ),
+            const SizedBox(height: 36),
+            BuildForgetForm(controller: controller),
+            BuildForgetPasswordButton(controller: controller),
+          ],
         ),
-        children: [
-          BuildForgetForm(
-            controller: controller,
-          ),
-          BuildForgetPasswordButton(
-            controller: controller,
-          ),
-        ],
       ),
     );
   }

@@ -21,6 +21,11 @@ _$RealStateModelImpl _$$RealStateModelImplFromJson(Map<String, dynamic> json) =>
       location: json['location'] as String?,
       phoneNumber: json['phoneNumber'] as String?,
       isFurnishedApartment: json['isFurnishedApartment'] as bool,
+      price: json['price'] as num?,
+      area: (json['area'] as num?)?.toInt(),
+      rooms: (json['rooms'] as num?)?.toInt(),
+      bathrooms: (json['bathrooms'] as num?)?.toInt(),
+      floor: (json['floor'] as num?)?.toInt(),
       images: (json['images'] as List<dynamic>)
           .map((e) => ImageModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -42,5 +47,10 @@ Map<String, dynamic> _$$RealStateModelImplToJson(
       'location': instance.location,
       'phoneNumber': instance.phoneNumber,
       'isFurnishedApartment': instance.isFurnishedApartment,
+      'price': instance.price,
+      'area': instance.area,
+      'rooms': instance.rooms,
+      'bathrooms': instance.bathrooms,
+      'floor': instance.floor,
       'images': instance.images.map((e) => e.toJson()).toList(),
     };

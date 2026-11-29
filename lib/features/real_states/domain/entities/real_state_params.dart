@@ -18,6 +18,15 @@ class RealStateParams {
 
   bool isFurnishedApartment ;
 
+  /// Asking price. Null when the seller left it blank.
+  num? price;
+
+  /// Area in square metres.
+  int? area;
+  int? rooms;
+  int? bathrooms;
+  int? floor;
+
   List<File> images;
 
   RealStateParams({
@@ -30,6 +39,11 @@ class RealStateParams {
     required this.location,
     required this.phoneNumber,
     required this.isFurnishedApartment,
+    this.price,
+    this.area,
+    this.rooms,
+    this.bathrooms,
+    this.floor,
     required this.images,
   });
 
@@ -43,6 +57,13 @@ class RealStateParams {
     "Location":location,
     "PhoneNumber":phoneNumber,
     "Images":images,
-    "IsFurnishedApartment": isFurnishedApartment
+    "IsFurnishedApartment": isFurnishedApartment,
+    // Left out entirely when blank, so an empty box does not overwrite a
+    // value that is already saved.
+    if (price != null) "Price": price,
+    if (area != null) "Area": area,
+    if (rooms != null) "Rooms": rooms,
+    if (bathrooms != null) "Bathrooms": bathrooms,
+    if (floor != null) "Floor": floor,
   };
 }

@@ -40,6 +40,7 @@ class Res {
   static const String userIcon = "assets/images/user_icon.svg";
   static const String emptyFolder = "assets/images/empty-folder.png";
   static const String noPlaces = "assets/images/no_places.png";
+  static const String noProductImage = "assets/images/no_product_image.svg";
   static const String ratting = "assets/images/rating.png";
   static const String twitter = "assets/images/twitter.png";
   static const String youtube = "assets/images/youtube.png";

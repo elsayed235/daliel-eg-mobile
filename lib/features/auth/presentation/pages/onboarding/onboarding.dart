@@ -10,6 +10,10 @@ import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_tdd/core/widgets/CachedImage.dart';
+import 'package:flutter_tdd/features/home/data/models/cat_model/cat_model.dart';
+import 'package:flutter_tdd/features/home/domain/requesters/get_cats_requester.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// First-launch onboarding: three pages (discover / map / offers), each an
@@ -35,6 +39,35 @@ class _OnboardingState extends State<Onboarding> {
 
   static const _pageCount = 3;
 
+  /// The categories are fetched while the onboarding is on screen, so home
+  /// already has them (and their artwork is in the image cache) by the time
+  /// the user gets there. The same images are drawn in the illustration, so
+  /// the first screen shows this city's real categories, not stock icons.
+  final GetCatsRequester _cats = GetCatsRequester();
+
+  @override
+  void initState() {
+    super.initState();
+    _cats.setLoadingState();
+    _cats.request().then((_) {
+      if (!mounted) return;
+      setState(() {});
+      _precacheCategoryImages();
+    });
+  }
+
+  void _precacheCategoryImages() {
+    for (final cat in _categoryImages) {
+      precacheImage(CachedNetworkImageProvider(cat), context).catchError((_) {});
+    }
+  }
+
+  List<String> get _categoryImages => (_cats.data ?? const <CatModel>[])
+      .map((c) => (c.img ?? "").trim())
+      .where((img) => img.startsWith('http'))
+      .take(6)
+      .toList();
+
   @override
   void dispose() {
     _pager.dispose();
@@ -46,9 +79,17 @@ class _OnboardingState extends State<Onboarding> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(Onboarding._kSeen, true);
     if (!mounted) return;
-    // This page is pushed with a plain Navigator route, so go through the
-    // app router directly instead of looking it up from this context.
+    // This page is shown over the router's own stack, so it has to be popped
+    // from the root navigator. Rewriting the router stack underneath it (what
+    // this used to do) left the onboarding sitting on top, which is why
+    // neither "skip" nor "get started" appeared to do anything.
+    final navigator = Navigator.of(context);
+    // Point the router at home first, then pop this imperative route off the
+    // top so home is what is revealed. Rewriting the router stack on its own
+    // (what this used to do) left the onboarding sitting over it, which is
+    // why neither "skip" nor "get started" appeared to do anything.
     getIt<AppRouter>().replaceAll([Home(initialIndex: 0)]);
+    if (navigator.canPop()) navigator.pop();
   }
 
   void _next() {
@@ -99,7 +140,7 @@ class _OnboardingState extends State<Onboarding> {
                             child: Transform.translate(offset: Offset(delta * 60, 0), child: child),
                           );
                         },
-                        child: Center(child: _Illustration(page: i)),
+                        child: Center(child: _Illustration(page: i, categoryImages: _categoryImages)),
                       ),
                     ),
                   ],
@@ -212,7 +253,11 @@ class _OnboardingState extends State<Onboarding> {
 class _Illustration extends StatefulWidget {
   final int page;
 
-  const _Illustration({required this.page});
+  /// Real category artwork from the server, when it has arrived. Empty on a
+  /// cold start or offline, and then the bundled icons are drawn instead.
+  final List<String> categoryImages;
+
+  const _Illustration({required this.page, this.categoryImages = const []});
 
   @override
   State<_Illustration> createState() => _IllustrationState();
@@ -287,11 +332,25 @@ class _IllustrationState extends State<_Illustration> with SingleTickerProviderS
               crossAxisSpacing: w * 0.05,
               padding: EdgeInsets.zero,
               children: [
-                for (final c in cats)
+                for (var i = 0; i < cats.length; i++)
                   Container(
                     decoration: BoxDecoration(color: colors.primarySoft, borderRadius: BorderRadius.circular(w * 0.08)),
                     alignment: Alignment.center,
-                    child: AppIcon('$_cat$c.svg', size: w * 0.17, color: colors.primary),
+                    clipBehavior: Clip.antiAlias,
+                    child: i < widget.categoryImages.length
+                        // The city's own categories, straight from the API.
+                        ? Padding(
+                            padding: EdgeInsets.all(w * 0.03),
+                            child: CachedImage(
+                              url: widget.categoryImages[i],
+                              fit: BoxFit.contain,
+                              haveRadius: false,
+                              zoomImage: false,
+                              bgColor: Colors.transparent,
+                              placeHolder: const SizedBox.shrink(),
+                            ),
+                          )
+                        : AppIcon('$_cat${cats[i]}.svg', size: w * 0.17, color: colors.primary),
                   ),
               ],
             ),

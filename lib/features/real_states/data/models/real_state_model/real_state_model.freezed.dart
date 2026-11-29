@@ -33,6 +33,16 @@ mixin _$RealStateModel {
   String? get location => throw _privateConstructorUsedError;
   String? get phoneNumber => throw _privateConstructorUsedError;
   bool get isFurnishedApartment => throw _privateConstructorUsedError;
+
+  /// Asking price. A property ad without one is not usable, so the server
+  /// now carries it; null means the seller left it blank.
+  num? get price => throw _privateConstructorUsedError;
+
+  /// Area in square metres.
+  int? get area => throw _privateConstructorUsedError;
+  int? get rooms => throw _privateConstructorUsedError;
+  int? get bathrooms => throw _privateConstructorUsedError;
+  int? get floor => throw _privateConstructorUsedError;
   List<ImageModel> get images => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -61,6 +71,11 @@ abstract class $RealStateModelCopyWith<$Res> {
       String? location,
       String? phoneNumber,
       bool isFurnishedApartment,
+      num? price,
+      int? area,
+      int? rooms,
+      int? bathrooms,
+      int? floor,
       List<ImageModel> images});
 }
 
@@ -90,6 +105,11 @@ class _$RealStateModelCopyWithImpl<$Res, $Val extends RealStateModel>
     Object? location = freezed,
     Object? phoneNumber = freezed,
     Object? isFurnishedApartment = null,
+    Object? price = freezed,
+    Object? area = freezed,
+    Object? rooms = freezed,
+    Object? bathrooms = freezed,
+    Object? floor = freezed,
     Object? images = null,
   }) {
     return _then(_value.copyWith(
@@ -145,6 +165,26 @@ class _$RealStateModelCopyWithImpl<$Res, $Val extends RealStateModel>
           ? _value.isFurnishedApartment
           : isFurnishedApartment // ignore: cast_nullable_to_non_nullable
               as bool,
+      price: freezed == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as num?,
+      area: freezed == area
+          ? _value.area
+          : area // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rooms: freezed == rooms
+          ? _value.rooms
+          : rooms // ignore: cast_nullable_to_non_nullable
+              as int?,
+      bathrooms: freezed == bathrooms
+          ? _value.bathrooms
+          : bathrooms // ignore: cast_nullable_to_non_nullable
+              as int?,
+      floor: freezed == floor
+          ? _value.floor
+          : floor // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
@@ -175,6 +215,11 @@ abstract class _$$RealStateModelImplCopyWith<$Res>
       String? location,
       String? phoneNumber,
       bool isFurnishedApartment,
+      num? price,
+      int? area,
+      int? rooms,
+      int? bathrooms,
+      int? floor,
       List<ImageModel> images});
 }
 
@@ -202,6 +247,11 @@ class __$$RealStateModelImplCopyWithImpl<$Res>
     Object? location = freezed,
     Object? phoneNumber = freezed,
     Object? isFurnishedApartment = null,
+    Object? price = freezed,
+    Object? area = freezed,
+    Object? rooms = freezed,
+    Object? bathrooms = freezed,
+    Object? floor = freezed,
     Object? images = null,
   }) {
     return _then(_$RealStateModelImpl(
@@ -257,6 +307,26 @@ class __$$RealStateModelImplCopyWithImpl<$Res>
           ? _value.isFurnishedApartment
           : isFurnishedApartment // ignore: cast_nullable_to_non_nullable
               as bool,
+      price: freezed == price
+          ? _value.price
+          : price // ignore: cast_nullable_to_non_nullable
+              as num?,
+      area: freezed == area
+          ? _value.area
+          : area // ignore: cast_nullable_to_non_nullable
+              as int?,
+      rooms: freezed == rooms
+          ? _value.rooms
+          : rooms // ignore: cast_nullable_to_non_nullable
+              as int?,
+      bathrooms: freezed == bathrooms
+          ? _value.bathrooms
+          : bathrooms // ignore: cast_nullable_to_non_nullable
+              as int?,
+      floor: freezed == floor
+          ? _value.floor
+          : floor // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
@@ -283,6 +353,11 @@ class _$RealStateModelImpl extends _RealStateModel {
       this.location,
       this.phoneNumber,
       required this.isFurnishedApartment,
+      this.price,
+      this.area,
+      this.rooms,
+      this.bathrooms,
+      this.floor,
       required final List<ImageModel> images})
       : _images = images,
         super._();
@@ -316,6 +391,21 @@ class _$RealStateModelImpl extends _RealStateModel {
   final String? phoneNumber;
   @override
   final bool isFurnishedApartment;
+
+  /// Asking price. A property ad without one is not usable, so the server
+  /// now carries it; null means the seller left it blank.
+  @override
+  final num? price;
+
+  /// Area in square metres.
+  @override
+  final int? area;
+  @override
+  final int? rooms;
+  @override
+  final int? bathrooms;
+  @override
+  final int? floor;
   final List<ImageModel> _images;
   @override
   List<ImageModel> get images {
@@ -326,7 +416,7 @@ class _$RealStateModelImpl extends _RealStateModel {
 
   @override
   String toString() {
-    return 'RealStateModel(id: $id, title: $title, desc: $desc, type: $type, date: $date, isActive: $isActive, userId: $userId, lat: $lat, lng: $lng, distance: $distance, location: $location, phoneNumber: $phoneNumber, isFurnishedApartment: $isFurnishedApartment, images: $images)';
+    return 'RealStateModel(id: $id, title: $title, desc: $desc, type: $type, date: $date, isActive: $isActive, userId: $userId, lat: $lat, lng: $lng, distance: $distance, location: $location, phoneNumber: $phoneNumber, isFurnishedApartment: $isFurnishedApartment, price: $price, area: $area, rooms: $rooms, bathrooms: $bathrooms, floor: $floor, images: $images)';
   }
 
   @override
@@ -352,27 +442,39 @@ class _$RealStateModelImpl extends _RealStateModel {
                 other.phoneNumber == phoneNumber) &&
             (identical(other.isFurnishedApartment, isFurnishedApartment) ||
                 other.isFurnishedApartment == isFurnishedApartment) &&
+            (identical(other.price, price) || other.price == price) &&
+            (identical(other.area, area) || other.area == area) &&
+            (identical(other.rooms, rooms) || other.rooms == rooms) &&
+            (identical(other.bathrooms, bathrooms) ||
+                other.bathrooms == bathrooms) &&
+            (identical(other.floor, floor) || other.floor == floor) &&
             const DeepCollectionEquality().equals(other._images, _images));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      title,
-      desc,
-      type,
-      date,
-      isActive,
-      userId,
-      lat,
-      lng,
-      distance,
-      location,
-      phoneNumber,
-      isFurnishedApartment,
-      const DeepCollectionEquality().hash(_images));
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        title,
+        desc,
+        type,
+        date,
+        isActive,
+        userId,
+        lat,
+        lng,
+        distance,
+        location,
+        phoneNumber,
+        isFurnishedApartment,
+        price,
+        area,
+        rooms,
+        bathrooms,
+        floor,
+        const DeepCollectionEquality().hash(_images)
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -404,6 +506,11 @@ abstract class _RealStateModel extends RealStateModel {
       final String? location,
       final String? phoneNumber,
       required final bool isFurnishedApartment,
+      final num? price,
+      final int? area,
+      final int? rooms,
+      final int? bathrooms,
+      final int? floor,
       required final List<ImageModel> images}) = _$RealStateModelImpl;
   _RealStateModel._() : super._();
 
@@ -436,6 +543,21 @@ abstract class _RealStateModel extends RealStateModel {
   String? get phoneNumber;
   @override
   bool get isFurnishedApartment;
+  @override
+
+  /// Asking price. A property ad without one is not usable, so the server
+  /// now carries it; null means the seller left it blank.
+  num? get price;
+  @override
+
+  /// Area in square metres.
+  int? get area;
+  @override
+  int? get rooms;
+  @override
+  int? get bathrooms;
+  @override
+  int? get floor;
   @override
   List<ImageModel> get images;
   @override

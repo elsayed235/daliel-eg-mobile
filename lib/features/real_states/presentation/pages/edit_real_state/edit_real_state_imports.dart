@@ -27,6 +27,7 @@ import 'package:flutter_tdd/features/real_states/domain/entities/edit_image_mode
 import 'package:flutter_tdd/features/real_states/domain/entities/real_state_params.dart';
 import 'package:flutter_tdd/features/real_states/domain/repository/real_states_repositrory.dart';
 import 'package:flutter_tdd/features/real_states/presentation/pages/edit_real_state/widgets/edit_real_state_w_imports.dart';
+import 'package:flutter_tdd/features/real_states/presentation/widgets/real_state_detail_fields.dart';
 import 'package:flutter_tdd/features/real_states/presentation/widgets/select_type_widget.dart';
 
 import '../../../../../core/localization/translate.dart';

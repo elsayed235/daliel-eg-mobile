@@ -5,6 +5,8 @@ import 'package:flutter_tdd/core/constants/gaps.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
+import 'package:flutter_tdd/core/helpers/contact_actions.dart';
+import 'package:flutter_tdd/core/widgets/app_button.dart';
 import 'package:flutter_tdd/features/jobs/data/models/job_model/job_model.dart';
 
 class JobDetailsBottomSheetWidget extends StatelessWidget {
@@ -160,6 +162,9 @@ class JobDetailsBottomSheetWidget extends StatelessWidget {
               ],
             ),
             Gaps.vGap15,
+            // How to actually apply. The job endpoints carried no contact
+            // details at all before, so an ad could be read and nothing more.
+            _JobContactBar(model: model),
           ],
         ),
       ),
@@ -171,5 +176,51 @@ class JobDetailsBottomSheetWidget extends StatelessWidget {
     String convertedDate =
         "${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
     return convertedDate;
+  }
+}
+
+/// Call / WhatsApp the employer. Hidden entirely when no number was given,
+/// rather than showing buttons that do nothing.
+class _JobContactBar extends StatelessWidget {
+  final JobModel model;
+
+  const _JobContactBar({required this.model});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final t = Translate.of(context);
+    final phone = ContactActions.isValidPhone(model.phone) ? model.phone : null;
+    final whatsapp =
+        ContactActions.isValidPhone(model.whatsapp) ? model.whatsapp : phone;
+    if (phone == null && whatsapp == null) return const SizedBox.shrink();
+
+    final message = '${t.job_apply}: ${model.title}';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          if (whatsapp != null)
+            Expanded(
+              child: AppTextButton.minCustom(
+                onPressed: () => ContactActions.whatsApp(whatsapp, message: message),
+                text: t.whatsapp,
+                bgColor: colors.primary,
+                txtColor: Colors.white,
+              ),
+            ),
+          if (whatsapp != null && phone != null) const SizedBox(width: 10),
+          if (phone != null)
+            Expanded(
+              child: AppTextButton.minCustom(
+                onPressed: () => ContactActions.call(phone),
+                text: t.call,
+                bgColor: colors.offWhite,
+                txtColor: colors.ink,
+              ),
+            ),
+        ],
+      ),
+    );
   }
 }

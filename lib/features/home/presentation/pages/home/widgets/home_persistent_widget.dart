@@ -27,16 +27,32 @@ class BuildHomePersistent extends StatelessWidget {
       child: ObsValueConsumer<int>(
         observable: controller.homeTabsObs,
         builder: (context, value) {
+          // Frosted glass: the content scrolling underneath shows through,
+          // blurred. BackdropFilter is drawn by Flutter itself, so this looks
+          // the same on Android as it does on iOS.
+          final dark = Theme.of(context).brightness == Brightness.dark;
           return Container(
             height: barHeight,
             decoration: BoxDecoration(
-              color: colors.surface,
               borderRadius: BorderRadius.circular(AppRadius.pill),
               boxShadow: [
                 BoxShadow(color: Colors.black.withOpacity(0.10), blurRadius: 28, offset: const Offset(0, 10)),
               ],
             ),
-            child: LayoutBuilder(builder: (context, box) {
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.surface.withOpacity(dark ? 0.62 : 0.72),
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    border: Border.all(
+                      color: (dark ? Colors.white : Colors.white).withOpacity(dark ? 0.10 : 0.55),
+                      width: 1,
+                    ),
+                  ),
+                  child: LayoutBuilder(builder: (context, box) {
               final w = box.maxWidth / tabs.length;
               return Stack(
                 children: [
@@ -57,9 +73,12 @@ class BuildHomePersistent extends StatelessWidget {
                         ),
                     ],
                   ),
-                ],
-              );
-            }),
+                      ],
+                    );
+                  }),
+                ),
+              ),
+            ),
           );
         },
       ),

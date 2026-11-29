@@ -203,7 +203,12 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
     } else if (failed && all.isEmpty) {
       body = ListView(
         padding: EdgeInsets.only(top: topPad),
-        children: [EmptyStateView.error(onRetry: () => widget.controller.nearByPlacesRequester.request())],
+        children: [
+          EmptyStateView.error(
+            onRetry: () => widget.controller.nearByPlacesRequester.request(),
+            error: widget.controller.nearByPlacesRequester.error,
+          )
+        ],
       );
     } else if (items.isEmpty) {
       body = ListView(
@@ -313,7 +318,7 @@ class _ExploreMapState extends State<ExploreMap> with AutomaticKeepAliveClientMi
                   curve: Curves.easeOut,
                   child: GoogleMap(
                     initialCameraPosition: CameraPosition(target: LatLng(loc.lat, loc.lng), zoom: 14.5),
-                    style: ExploreMapStyle.json,
+                    style: ExploreMapStyle.forBrightness(Theme.of(context).brightness),
                     myLocationEnabled: true,
                     myLocationButtonEnabled: false,
                     zoomControlsEnabled: false,
@@ -550,15 +555,31 @@ class _MapCategoryChips extends StatelessWidget {
               if (i == 0) {
                 return _Chip(
                   label: Translate.of(context).all_categories,
-                  icon: AppIcons.grid,
+                  icon: AppIcon(
+                    AppIcons.grid,
+                    size: 16,
+                    color: selected == null ? Colors.white : context.colors.primary,
+                  ),
                   selected: selected == null,
                   onTap: () => onSelect(null),
                 );
               }
               final cat = cats[i - 1];
+              // The real category artwork from the dashboard, same as the home
+              // chips — a drawn icon never matched what the categories are.
               return _Chip(
                 label: cat.name ?? '',
-                icon: CategoryIcons.artFor(cat.name) ?? AppIcons.shapes,
+                discColor: cat.tint,
+                icon: CachedImage(
+                  width: 19,
+                  height: 19,
+                  zoomImage: false,
+                  haveRadius: false,
+                  fit: BoxFit.contain,
+                  bgColor: Colors.transparent,
+                  url: cat.img ?? '',
+                  placeHolder: AppIcon(AppIcons.shapes, color: context.colors.primary, size: 16),
+                ),
                 selected: selected == cat.id,
                 onTap: () => onSelect(cat.id),
               );
@@ -572,11 +593,18 @@ class _MapCategoryChips extends StatelessWidget {
 
 class _Chip extends StatelessWidget {
   final String label;
-  final String icon;
+  final Widget icon;
   final bool selected;
+  final Color? discColor;
   final VoidCallback onTap;
 
-  const _Chip({required this.label, required this.icon, required this.selected, required this.onTap});
+  const _Chip({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+    this.discColor,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -590,7 +618,7 @@ class _Chip extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
+          padding: const EdgeInsetsDirectional.fromSTEB(5, 5, 14, 5),
           decoration: BoxDecoration(
             color: selected ? colors.inverseSurface : colors.surface,
             borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -599,8 +627,17 @@ class _Chip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AppIcon(icon, size: 16, color: selected ? colors.onInverseSurface : colors.primary),
-              const SizedBox(width: 6),
+              Container(
+                width: 28,
+                height: 28,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: selected ? Colors.white.withOpacity(0.12) : (discColor ?? colors.primarySoft),
+                  shape: BoxShape.circle,
+                ),
+                child: icon,
+              ),
+              const SizedBox(width: 7),
               Text(
                 label,
                 maxLines: 1,
@@ -845,7 +882,15 @@ class _MarkerPainter {
   }) async {
     final disc = selected ? 46.0 : 36.0;
     final iconSize = selected ? 22.0 : 18.0;
-    const pad = 4.0; // room for the shadow
+
+    // Google Maps hit-tests a marker by its bitmap rectangle, so the tap
+    // target was the 36dp disc plus 4dp of shadow room — under the 48dp
+    // minimum, which is why a pin often had to be tapped two or three times.
+    // The extra padding is fully transparent: the pin looks identical and the
+    // anchor is computed from the centre, so nothing moves.
+    const shadowPad = 4.0;
+    const touchPad = 10.0;
+    const pad = shadowPad + touchPad;
 
     TextPainter? text;
     if (label != null && label.trim().isNotEmpty) {

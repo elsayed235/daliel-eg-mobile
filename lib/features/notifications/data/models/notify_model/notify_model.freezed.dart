@@ -21,9 +21,41 @@ NotifyModel _$NotifyModelFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$NotifyModel {
   int get id => throw _privateConstructorUsedError;
+  set id(int value) => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
   String get fkUser => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
+  set fkUser(String value) => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
   String get text => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
+  set text(String value) => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
   String get date => throw _privateConstructorUsedError;
+  @JsonKey(defaultValue: "")
+  set date(String value) => throw _privateConstructorUsedError;
+  bool get isRead => throw _privateConstructorUsedError;
+  set isRead(bool value) => throw _privateConstructorUsedError;
+
+  /// Delivery channel on the server (`NotificationType`: FCM / Email / SMS),
+  /// not a deep-link kind — what to open comes from the ids below.
+  int get type => throw _privateConstructorUsedError;
+
+  /// Delivery channel on the server (`NotificationType`: FCM / Email / SMS),
+  /// not a deep-link kind — what to open comes from the ids below.
+  set type(int value) => throw _privateConstructorUsedError;
+
+  /// Set when the notification is about a marketplace listing.
+  String? get productId => throw _privateConstructorUsedError;
+
+  /// Set when the notification is about a marketplace listing.
+  set productId(String? value) => throw _privateConstructorUsedError;
+
+  /// Set when it is about a place.
+  int? get placeId => throw _privateConstructorUsedError;
+
+  /// Set when it is about a place.
+  set placeId(int? value) => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -37,7 +69,15 @@ abstract class $NotifyModelCopyWith<$Res> {
           NotifyModel value, $Res Function(NotifyModel) then) =
       _$NotifyModelCopyWithImpl<$Res, NotifyModel>;
   @useResult
-  $Res call({int id, String fkUser, String text, String date});
+  $Res call(
+      {int id,
+      @JsonKey(defaultValue: "") String fkUser,
+      @JsonKey(defaultValue: "") String text,
+      @JsonKey(defaultValue: "") String date,
+      bool isRead,
+      int type,
+      String? productId,
+      int? placeId});
 }
 
 /// @nodoc
@@ -57,6 +97,10 @@ class _$NotifyModelCopyWithImpl<$Res, $Val extends NotifyModel>
     Object? fkUser = null,
     Object? text = null,
     Object? date = null,
+    Object? isRead = null,
+    Object? type = null,
+    Object? productId = freezed,
+    Object? placeId = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -75,6 +119,22 @@ class _$NotifyModelCopyWithImpl<$Res, $Val extends NotifyModel>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String,
+      isRead: null == isRead
+          ? _value.isRead
+          : isRead // ignore: cast_nullable_to_non_nullable
+              as bool,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as int,
+      productId: freezed == productId
+          ? _value.productId
+          : productId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      placeId: freezed == placeId
+          ? _value.placeId
+          : placeId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 }
@@ -87,7 +147,15 @@ abstract class _$$NotifyModelImplCopyWith<$Res>
       __$$NotifyModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String fkUser, String text, String date});
+  $Res call(
+      {int id,
+      @JsonKey(defaultValue: "") String fkUser,
+      @JsonKey(defaultValue: "") String text,
+      @JsonKey(defaultValue: "") String date,
+      bool isRead,
+      int type,
+      String? productId,
+      int? placeId});
 }
 
 /// @nodoc
@@ -105,6 +173,10 @@ class __$$NotifyModelImplCopyWithImpl<$Res>
     Object? fkUser = null,
     Object? text = null,
     Object? date = null,
+    Object? isRead = null,
+    Object? type = null,
+    Object? productId = freezed,
+    Object? placeId = freezed,
   }) {
     return _then(_$NotifyModelImpl(
       id: null == id
@@ -123,6 +195,22 @@ class __$$NotifyModelImplCopyWithImpl<$Res>
           ? _value.date
           : date // ignore: cast_nullable_to_non_nullable
               as String,
+      isRead: null == isRead
+          ? _value.isRead
+          : isRead // ignore: cast_nullable_to_non_nullable
+              as bool,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as int,
+      productId: freezed == productId
+          ? _value.productId
+          : productId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      placeId: freezed == placeId
+          ? _value.placeId
+          : placeId // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -131,44 +219,53 @@ class __$$NotifyModelImplCopyWithImpl<$Res>
 
 @JsonSerializable(explicitToJson: true)
 class _$NotifyModelImpl extends _NotifyModel {
-  const _$NotifyModelImpl(
+  _$NotifyModelImpl(
       {required this.id,
-      required this.fkUser,
-      required this.text,
-      required this.date})
+      @JsonKey(defaultValue: "") required this.fkUser,
+      @JsonKey(defaultValue: "") required this.text,
+      @JsonKey(defaultValue: "") required this.date,
+      this.isRead = false,
+      this.type = 0,
+      this.productId,
+      this.placeId})
       : super._();
 
   factory _$NotifyModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$NotifyModelImplFromJson(json);
 
   @override
-  final int id;
+  int id;
   @override
-  final String fkUser;
+  @JsonKey(defaultValue: "")
+  String fkUser;
   @override
-  final String text;
+  @JsonKey(defaultValue: "")
+  String text;
   @override
-  final String date;
+  @JsonKey(defaultValue: "")
+  String date;
+  @override
+  @JsonKey()
+  bool isRead;
+
+  /// Delivery channel on the server (`NotificationType`: FCM / Email / SMS),
+  /// not a deep-link kind — what to open comes from the ids below.
+  @override
+  @JsonKey()
+  int type;
+
+  /// Set when the notification is about a marketplace listing.
+  @override
+  String? productId;
+
+  /// Set when it is about a place.
+  @override
+  int? placeId;
 
   @override
   String toString() {
-    return 'NotifyModel(id: $id, fkUser: $fkUser, text: $text, date: $date)';
+    return 'NotifyModel(id: $id, fkUser: $fkUser, text: $text, date: $date, isRead: $isRead, type: $type, productId: $productId, placeId: $placeId)';
   }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$NotifyModelImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.fkUser, fkUser) || other.fkUser == fkUser) &&
-            (identical(other.text, text) || other.text == text) &&
-            (identical(other.date, date) || other.date == date));
-  }
-
-  @JsonKey(ignore: true)
-  @override
-  int get hashCode => Object.hash(runtimeType, id, fkUser, text, date);
 
   @JsonKey(ignore: true)
   @override
@@ -185,24 +282,64 @@ class _$NotifyModelImpl extends _NotifyModel {
 }
 
 abstract class _NotifyModel extends NotifyModel {
-  const factory _NotifyModel(
-      {required final int id,
-      required final String fkUser,
-      required final String text,
-      required final String date}) = _$NotifyModelImpl;
-  const _NotifyModel._() : super._();
+  factory _NotifyModel(
+      {required int id,
+      @JsonKey(defaultValue: "") required String fkUser,
+      @JsonKey(defaultValue: "") required String text,
+      @JsonKey(defaultValue: "") required String date,
+      bool isRead,
+      int type,
+      String? productId,
+      int? placeId}) = _$NotifyModelImpl;
+  _NotifyModel._() : super._();
 
   factory _NotifyModel.fromJson(Map<String, dynamic> json) =
       _$NotifyModelImpl.fromJson;
 
   @override
   int get id;
+  set id(int value);
   @override
+  @JsonKey(defaultValue: "")
   String get fkUser;
+  @JsonKey(defaultValue: "")
+  set fkUser(String value);
   @override
+  @JsonKey(defaultValue: "")
   String get text;
+  @JsonKey(defaultValue: "")
+  set text(String value);
   @override
+  @JsonKey(defaultValue: "")
   String get date;
+  @JsonKey(defaultValue: "")
+  set date(String value);
+  @override
+  bool get isRead;
+  set isRead(bool value);
+  @override
+
+  /// Delivery channel on the server (`NotificationType`: FCM / Email / SMS),
+  /// not a deep-link kind — what to open comes from the ids below.
+  int get type;
+
+  /// Delivery channel on the server (`NotificationType`: FCM / Email / SMS),
+  /// not a deep-link kind — what to open comes from the ids below.
+  set type(int value);
+  @override
+
+  /// Set when the notification is about a marketplace listing.
+  String? get productId;
+
+  /// Set when the notification is about a marketplace listing.
+  set productId(String? value);
+  @override
+
+  /// Set when it is about a place.
+  int? get placeId;
+
+  /// Set when it is about a place.
+  set placeId(int? value);
   @override
   @JsonKey(ignore: true)
   _$$NotifyModelImplCopyWith<_$NotifyModelImpl> get copyWith =>

@@ -20,7 +20,9 @@ ForgetPassModel _$ForgetPassModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ForgetPassModel {
-  int get code => throw _privateConstructorUsedError;
+  /// Null in production: the server sends the code by SMS and never
+  /// returns it, so the app cannot (and must not) check it locally.
+  int? get code => throw _privateConstructorUsedError;
   String get userId => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -35,7 +37,7 @@ abstract class $ForgetPassModelCopyWith<$Res> {
           ForgetPassModel value, $Res Function(ForgetPassModel) then) =
       _$ForgetPassModelCopyWithImpl<$Res, ForgetPassModel>;
   @useResult
-  $Res call({int code, String userId});
+  $Res call({int? code, String userId});
 }
 
 /// @nodoc
@@ -51,14 +53,14 @@ class _$ForgetPassModelCopyWithImpl<$Res, $Val extends ForgetPassModel>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
+    Object? code = freezed,
     Object? userId = null,
   }) {
     return _then(_value.copyWith(
-      code: null == code
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       userId: null == userId
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -75,7 +77,7 @@ abstract class _$$ForgetPassModelImplCopyWith<$Res>
       __$$ForgetPassModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int code, String userId});
+  $Res call({int? code, String userId});
 }
 
 /// @nodoc
@@ -89,14 +91,14 @@ class __$$ForgetPassModelImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? code = null,
+    Object? code = freezed,
     Object? userId = null,
   }) {
     return _then(_$ForgetPassModelImpl(
-      code: null == code
+      code: freezed == code
           ? _value.code
           : code // ignore: cast_nullable_to_non_nullable
-              as int,
+              as int?,
       userId: null == userId
           ? _value.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -109,13 +111,15 @@ class __$$ForgetPassModelImplCopyWithImpl<$Res>
 
 @JsonSerializable(explicitToJson: true)
 class _$ForgetPassModelImpl extends _ForgetPassModel {
-  _$ForgetPassModelImpl({required this.code, required this.userId}) : super._();
+  _$ForgetPassModelImpl({this.code, required this.userId}) : super._();
 
   factory _$ForgetPassModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ForgetPassModelImplFromJson(json);
 
+  /// Null in production: the server sends the code by SMS and never
+  /// returns it, so the app cannot (and must not) check it locally.
   @override
-  final int code;
+  final int? code;
   @override
   final String userId;
 
@@ -153,16 +157,18 @@ class _$ForgetPassModelImpl extends _ForgetPassModel {
 }
 
 abstract class _ForgetPassModel extends ForgetPassModel {
-  factory _ForgetPassModel(
-      {required final int code,
-      required final String userId}) = _$ForgetPassModelImpl;
+  factory _ForgetPassModel({final int? code, required final String userId}) =
+      _$ForgetPassModelImpl;
   _ForgetPassModel._() : super._();
 
   factory _ForgetPassModel.fromJson(Map<String, dynamic> json) =
       _$ForgetPassModelImpl.fromJson;
 
   @override
-  int get code;
+
+  /// Null in production: the server sends the code by SMS and never
+  /// returns it, so the app cannot (and must not) check it locally.
+  int? get code;
   @override
   String get userId;
   @override

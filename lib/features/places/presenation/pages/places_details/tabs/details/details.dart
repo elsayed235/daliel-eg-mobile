@@ -33,7 +33,8 @@ class Details extends StatelessWidget {
 
     // The old check was always true (`description != null || description != ''`)
     // and crashed when phoneNumbers was null.
-    final hasAnything = description.isNotEmpty || time.isNotEmpty || phones.isNotEmpty || socialItems.isNotEmpty || _hasLocation;
+    final hasHours = model.workingHours.isNotEmpty;
+    final hasAnything = description.isNotEmpty || time.isNotEmpty || hasHours || phones.isNotEmpty || socialItems.isNotEmpty || _hasLocation;
 
     if (!hasAnything) {
       return Padding(
@@ -52,10 +53,20 @@ class Details extends StatelessWidget {
             _ExpandableText(text: description),
             const SizedBox(height: 20),
           ],
-          if (time.isNotEmpty || phones.isNotEmpty) ...[
+          // "Open now" goes above the schedule: it is the answer most people
+          // actually want, and the hours are the detail behind it.
+          if (model.isOpenNow != null) ...[
+            OpenNowBadge(isOpen: model.isOpenNow!),
+            const SizedBox(height: 12),
+          ],
+          if (time.isNotEmpty || hasHours || phones.isNotEmpty) ...[
             _Card(
               children: [
-                if (time.isNotEmpty)
+                // Structured hours when the dashboard has them, otherwise
+                // the old free-text line.
+                if (hasHours)
+                  WorkingHoursTile(hours: model.workingHours)
+                else if (time.isNotEmpty)
                   _InfoTile(
                     icon: AppIcons.clock,
                     title: Translate.of(context).working_hours,

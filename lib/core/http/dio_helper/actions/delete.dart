@@ -26,8 +26,10 @@ class Delete extends DioHelper {
       return getIt<HandleErrors>().statusError(response,params.errorFunc);
     } on DioException catch (e) {
       if (params.showLoader) getIt<LoadingHelper>().dismissDialog();
-      getIt<HandleErrors>().catchError(errorFunc: params.errorFunc, response: e.response);
-      return MyResult.isError(CustomError(msg: e.message.toString()));
+      getIt<HandleErrors>().catchError(
+          errorFunc: params.errorFunc, response: e.response, silent: params.silentErrors, type: e.type);
+      return MyResult.isError(CustomError(
+          msg: e.response == null ? HandleErrors.offlineMessage(e.type) : e.message.toString()));
     }
   }
 }

@@ -19,8 +19,10 @@ class Get extends DioHelper {
           options: getIt<DioOptions>()(forceRefresh: params.forceRefresh));
       return getIt<HandleErrors>().statusError(response, params.errorFunc);
     } on DioException catch (e) {
-      getIt<HandleErrors>().catchError(errorFunc: params.errorFunc, response: e.response);
-      return MyResult.isError(CustomError(msg: e.message.toString()));
+      getIt<HandleErrors>().catchError(
+          errorFunc: params.errorFunc, response: e.response, silent: params.silentErrors, type: e.type);
+      return MyResult.isError(CustomError(
+          msg: e.response == null ? HandleErrors.offlineMessage(e.type) : e.message.toString()));
     }
   }
 }

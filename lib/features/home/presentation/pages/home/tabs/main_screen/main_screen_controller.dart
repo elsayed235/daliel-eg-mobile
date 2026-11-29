@@ -17,17 +17,17 @@ class MainScreenController {
   final GetLatestPlacesRequester latestPlacesRequester = GetLatestPlacesRequester();
   final GetNearByPlacesRequester nearByPlacesRequester = GetNearByPlacesRequester();
   final GetOffersRequester offersRequester = GetOffersRequester();
-  final GetAdsRequester adsRequester = GetAdsRequester();
+  final GetAdSectionsRequester adSectionsRequester = GetAdSectionsRequester();
   final TextEditingController searchByLocation = TextEditingController();
   final PagingController<int, PlaceModel> pagingController = PagingController(firstPageKey: 1);
   String deviceId = "";
 
   Future<void> getAds() async {
-    adsRequester.setLoadingState();
+    adSectionsRequester.setLoadingState();
     // Sequential: running cache + remote in parallel let a slow cache read
     // overwrite fresh remote data.
-    await adsRequester.request(fromRemote: false);
-    await adsRequester.request(fromRemote: true);
+    await adSectionsRequester.request(fromRemote: false);
+    await adSectionsRequester.request(fromRemote: true);
   }
 
   /// Optimistic toggle: the heart flips instantly (with haptic feedback) and
@@ -80,11 +80,6 @@ class MainScreenController {
     if (!context.mounted) return data.when(isSuccess: (_) => true, isError: (_) => false);
     return data.when(
       isSuccess: (data) {
-        AppSnackBar.showSimpleToast(
-          msg: isFav
-              ? Translate.of(context).itemDeletedFromFav
-              : Translate.of(context).itemAddedToFav,
-          type: ToastType.success);
         return true;
       },
       isError: (error) {
@@ -158,7 +153,7 @@ class MainScreenController {
   Future<void> reCallData() async {
     await Future.wait([
       catsRequester.request(),
-      adsRequester.request(),
+      adSectionsRequester.request(),
       offersRequester.request(),
       specialPlacesRequester.request(),
       latestPlacesRequester.request(),

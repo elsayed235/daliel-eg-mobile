@@ -109,10 +109,10 @@ class AppDarkColors extends AppColors {
 
   // ---- Loading ----
   @override
-  Color get shimmerBase => const Color(0xFF232326);
+  Color get shimmerBase => const Color(0xFF2B211B);
 
   @override
-  Color get shimmerHighlight => const Color(0xFF2E2E32);
+  Color get shimmerHighlight => const Color(0xFF3C2C22);
 
   // ---- Inverse (selected chips, dark accents → light in dark mode) ----
   @override

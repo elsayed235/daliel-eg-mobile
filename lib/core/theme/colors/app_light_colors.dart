@@ -111,11 +111,15 @@ class AppLightColors extends AppColors {
   Color get star => const Color(0xFFFFA62B);
 
   // ---- Loading ----
+  // The page background is 0xFFF1F2F4, so the old base (0xFFEDEDF0) was a
+  // single step away from it and skeletons were invisible. The base is now
+  // clearly darker than the page and the highlight clearly lighter, so the
+  // sweep reads on both the background and white cards.
   @override
-  Color get shimmerBase => const Color(0xFFEDEDF0);
+  Color get shimmerBase => const Color(0xFFFBE7DC);
 
   @override
-  Color get shimmerHighlight => const Color(0xFFF8F8F9);
+  Color get shimmerHighlight => const Color(0xFFFFF7F2);
 
   // ---- Inverse ----
   @override

@@ -6,6 +6,12 @@ class AddJobController {
   final TextEditingController salaryFiledController = TextEditingController();
   final TextEditingController locationFiledController = TextEditingController();
   final TextEditingController dateFiledController = TextEditingController();
+
+  // How an applicant reaches the employer. Optional, but an ad with none
+  // can only be read, never acted on.
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController whatsappController = TextEditingController();
+  final TextEditingController companyController = TextEditingController();
   final ObsValue<DateTime?> expireDateObs = ObsValue<DateTime?>.withInit(null);
   final ObsValue<String> locationObs = ObsValue<String>.withInit("");
   final LocationCubit locationCubit = LocationCubit();
@@ -88,7 +94,10 @@ class AddJobController {
         description: descFiledController.text,
         location: locationFiledController.text,
         expireDate: dateWithFormat,
-        salary: salaryFiledController.text == "" ? 0 : int.parse(salaryFiledController.text));
+        salary: salaryFiledController.text == "" ? 0 : int.parse(salaryFiledController.text),
+        phone: phoneController.text.trim(),
+        whatsapp: whatsappController.text.trim(),
+        companyName: companyController.text.trim());
   }
 
   String formatDate(
@@ -126,8 +135,10 @@ class AddJobController {
         location: locationFiledController.text,
         expireDate: dateWithFormat,
         salary: int.parse(salaryFiledController.text),
+        phone: phoneController.text.trim(),
+        whatsapp: whatsappController.text.trim(),
+        companyName: companyController.text.trim(),
         id: id);
-    print("entity: ${entity.id} ${entity.title} ${entity.description} ${entity.salary} ${entity.expireDate}");
     return entity;
   }
 }

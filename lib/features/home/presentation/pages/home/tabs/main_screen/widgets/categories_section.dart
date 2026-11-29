@@ -27,6 +27,9 @@ class CategoriesSectionWidget extends StatelessWidget {
           SectionHeader(
             title: Translate.of(context).browse_categories,
             onSeeAll: () => _openAll(context),
+            // Sits right under the banner carousel, so it keeps less air above
+            // it than a section that follows ordinary content.
+            padding: const EdgeInsetsDirectional.fromSTEB(16, 2, 8, 8),
           ),
         SizedBox(
           height: _height,
@@ -49,14 +52,11 @@ class CategoriesSectionWidget extends StatelessWidget {
                     );
                   }
                   final cat = data[index - 1];
-                  final art = CategoryIcons.artFor(cat.name);
                   return _CategoryChip(
                     label: cat.name ?? "",
-                    discColor: CategoryIcons.tintFor(cat.name),
-                    // Colored category graphic when we have one, else the uploaded image.
-                    icon: art != null
-                        ? SvgPicture.asset(art, width: 19, height: 19)
-                        : CachedImage(
+                    // Image and tint both come from the dashboard.
+                    discColor: cat.tint,
+                    icon: CachedImage(
                       width: 19,
                       height: 19,
                       zoomImage: false,

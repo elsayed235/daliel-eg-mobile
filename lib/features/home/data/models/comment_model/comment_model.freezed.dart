@@ -29,6 +29,10 @@ mixin _$CommentModel {
   String? get img => throw _privateConstructorUsedError;
   int? get rate => throw _privateConstructorUsedError;
 
+  /// The place owner's answer to this review, when they replied.
+  String? get ownerReply => throw _privateConstructorUsedError;
+  String? get ownerReplyAt => throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $CommentModelCopyWith<CommentModel> get copyWith =>
@@ -49,7 +53,9 @@ abstract class $CommentModelCopyWith<$Res> {
       String? placeName,
       String? comment,
       String? img,
-      int? rate});
+      int? rate,
+      String? ownerReply,
+      String? ownerReplyAt});
 }
 
 /// @nodoc
@@ -73,6 +79,8 @@ class _$CommentModelCopyWithImpl<$Res, $Val extends CommentModel>
     Object? comment = freezed,
     Object? img = freezed,
     Object? rate = freezed,
+    Object? ownerReply = freezed,
+    Object? ownerReplyAt = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -107,6 +115,14 @@ class _$CommentModelCopyWithImpl<$Res, $Val extends CommentModel>
           ? _value.rate
           : rate // ignore: cast_nullable_to_non_nullable
               as int?,
+      ownerReply: freezed == ownerReply
+          ? _value.ownerReply
+          : ownerReply // ignore: cast_nullable_to_non_nullable
+              as String?,
+      ownerReplyAt: freezed == ownerReplyAt
+          ? _value.ownerReplyAt
+          : ownerReplyAt // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -127,7 +143,9 @@ abstract class _$$CommentModelImplCopyWith<$Res>
       String? placeName,
       String? comment,
       String? img,
-      int? rate});
+      int? rate,
+      String? ownerReply,
+      String? ownerReplyAt});
 }
 
 /// @nodoc
@@ -149,6 +167,8 @@ class __$$CommentModelImplCopyWithImpl<$Res>
     Object? comment = freezed,
     Object? img = freezed,
     Object? rate = freezed,
+    Object? ownerReply = freezed,
+    Object? ownerReplyAt = freezed,
   }) {
     return _then(_$CommentModelImpl(
       id: null == id
@@ -183,6 +203,14 @@ class __$$CommentModelImplCopyWithImpl<$Res>
           ? _value.rate
           : rate // ignore: cast_nullable_to_non_nullable
               as int?,
+      ownerReply: freezed == ownerReply
+          ? _value.ownerReply
+          : ownerReply // ignore: cast_nullable_to_non_nullable
+              as String?,
+      ownerReplyAt: freezed == ownerReplyAt
+          ? _value.ownerReplyAt
+          : ownerReplyAt // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -199,7 +227,9 @@ class _$CommentModelImpl extends _CommentModel {
       this.placeName,
       this.comment,
       this.img,
-      this.rate})
+      this.rate,
+      this.ownerReply,
+      this.ownerReplyAt})
       : super._();
 
   factory _$CommentModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -222,9 +252,15 @@ class _$CommentModelImpl extends _CommentModel {
   @override
   final int? rate;
 
+  /// The place owner's answer to this review, when they replied.
+  @override
+  final String? ownerReply;
+  @override
+  final String? ownerReplyAt;
+
   @override
   String toString() {
-    return 'CommentModel(id: $id, date: $date, userName: $userName, placeId: $placeId, placeName: $placeName, comment: $comment, img: $img, rate: $rate)';
+    return 'CommentModel(id: $id, date: $date, userName: $userName, placeId: $placeId, placeName: $placeName, comment: $comment, img: $img, rate: $rate, ownerReply: $ownerReply, ownerReplyAt: $ownerReplyAt)';
   }
 
   @override
@@ -241,13 +277,17 @@ class _$CommentModelImpl extends _CommentModel {
                 other.placeName == placeName) &&
             (identical(other.comment, comment) || other.comment == comment) &&
             (identical(other.img, img) || other.img == img) &&
-            (identical(other.rate, rate) || other.rate == rate));
+            (identical(other.rate, rate) || other.rate == rate) &&
+            (identical(other.ownerReply, ownerReply) ||
+                other.ownerReply == ownerReply) &&
+            (identical(other.ownerReplyAt, ownerReplyAt) ||
+                other.ownerReplyAt == ownerReplyAt));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, date, userName, placeId, placeName, comment, img, rate);
+  int get hashCode => Object.hash(runtimeType, id, date, userName, placeId,
+      placeName, comment, img, rate, ownerReply, ownerReplyAt);
 
   @JsonKey(ignore: true)
   @override
@@ -272,7 +312,9 @@ abstract class _CommentModel extends CommentModel {
       final String? placeName,
       final String? comment,
       final String? img,
-      final int? rate}) = _$CommentModelImpl;
+      final int? rate,
+      final String? ownerReply,
+      final String? ownerReplyAt}) = _$CommentModelImpl;
   const _CommentModel._() : super._();
 
   factory _CommentModel.fromJson(Map<String, dynamic> json) =
@@ -294,6 +336,12 @@ abstract class _CommentModel extends CommentModel {
   String? get img;
   @override
   int? get rate;
+  @override
+
+  /// The place owner's answer to this review, when they replied.
+  String? get ownerReply;
+  @override
+  String? get ownerReplyAt;
   @override
   @JsonKey(ignore: true)
   _$$CommentModelImplCopyWith<_$CommentModelImpl> get copyWith =>

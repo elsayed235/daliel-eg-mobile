@@ -22,17 +22,32 @@ import 'package:shared_preferences/shared_preferences.dart';
 class HandleErrors {
   static DateTime? _lastNetworkToast;
 
+  /// A request that never got a reply is not automatically "no internet":
+  /// a request that ran out of time had a connection, it was just too slow.
+  /// Saying the wrong one sends people to check their wifi for a server
+  /// problem, so the two are kept apart here and everywhere downstream.
+  static bool isTimeout(DioExceptionType? type) =>
+      type == DioExceptionType.connectionTimeout ||
+      type == DioExceptionType.sendTimeout ||
+      type == DioExceptionType.receiveTimeout;
+
+  static String offlineMessage(DioExceptionType? type) =>
+      isTimeout(type) ? Translate.s.connection_slow : Translate.s.no_internet_connection;
+
   void catchError(
       {Response? response,
+      bool silent = false,
+      DioExceptionType? type,
       required Function(dynamic) errorFunc}) {
+    if (silent) return;
     if (response == null) {
-      log("failed response: no response (offline / timeout)");
+      log("failed response: no response (${type ?? 'offline'})");
       // Home fires ~6 requests at once; show a single friendly toast instead
       // of a burst of "Check Server" messages.
       final now = DateTime.now();
       if (_lastNetworkToast == null || now.difference(_lastNetworkToast!) > const Duration(seconds: 6)) {
         _lastNetworkToast = now;
-        AppSnackBar.showSimpleToast(msg: Translate.s.no_internet_connection);
+        AppSnackBar.showSimpleToast(msg: offlineMessage(type));
       }
     } else {
       log("failed response ${response.statusCode}");

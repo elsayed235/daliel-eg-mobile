@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show ImageFilter;
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
 
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';

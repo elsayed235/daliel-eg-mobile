@@ -136,7 +136,24 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
           ),
         ),
         SliverToBoxAdapter(child: PlaceDetailsHeader(controller: controller)),
-        SliverToBoxAdapter(child: TabBarWidget(businessDetailsController: controller)),
+        // The products tab only exists once the place actually has listings,
+        // so a place that sells nothing does not get an empty tab.
+        SliverToBoxAdapter(
+          // The requester is created only once the place id is known, so
+          // until then the tab bar is drawn without the products tab. Passing
+          // a null bloc to BlocBuilder would send it looking up the tree and
+          // throw, since this one is not provided there.
+          child: controller.placeProductsRequester == null
+              ? TabBarWidget(businessDetailsController: controller)
+              : BlocBuilder<GetPlaceProductsRequester,
+                  RequesterState<List<ProductDetailsModel>>>(
+                  bloc: controller.placeProductsRequester,
+                  builder: (context, state) => TabBarWidget(
+                    businessDetailsController: controller,
+                    showProducts: _hasProducts,
+                  ),
+                ),
+        ),
         SliverToBoxAdapter(
           child: ObsValueConsumer<int>(
             observable: controller.tabObs,
@@ -152,7 +169,10 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
                     child: child,
                   ),
                 ),
-                child: KeyedSubtree(key: ValueKey(tab), child: _children()[tab.clamp(0, 2)]),
+                child: KeyedSubtree(
+                  key: ValueKey(tab),
+                  child: _children()[tab.clamp(0, _children().length - 1)],
+                ),
               ),
             ),
           ),
@@ -161,11 +181,14 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
     );
   }
 
+  bool get _hasProducts => (controller.placeProductsRequester?.data ?? const []).isNotEmpty;
+
   List<Widget> _children() {
     return [
       Details(model: model, controller: controller),
       Reviews(comments: model.listComment ?? [], controller: controller, placeId: id, model: model),
       Services(controller: controller),
+      if (_hasProducts) PlaceProductsTab(requester: controller.placeProductsRequester!),
     ];
   }
 }

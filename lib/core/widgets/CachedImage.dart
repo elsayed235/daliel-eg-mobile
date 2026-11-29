@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/material.dart';
@@ -114,15 +115,92 @@ class CachedImage extends StatelessWidget {
         alignment: alignment ?? Alignment.center,
         child: child,
       ),
-      // Calm, static placeholder (the old one ran a spinner per image on a
-      // 50% teal box, which looked busy and cost frames on long lists).
+      // While the photo downloads the box breathes with a slow shimmer, so a
+      // list that is still loading reads as "coming" rather than as a grid of
+      // grey holes. Deliberately quiet: one slow sweep, no spinner.
       placeholder: (context, url) => Container(
         width: width,
         height: height,
-        decoration: _decoration(context, color: bgColor ?? context.colors.shimmerBase),
-        child: child,
+        alignment: Alignment.center,
+        decoration: _decoration(context, color: bgColor ?? context.colors.primarySoft),
+        child: child ?? const _ImageLoadingDots(),
       ),
       errorWidget: (context, url, error) => _fallback(context),
     );
   }
+}
+
+/// What a photo shows while it downloads: the brand's soft tint with a ring
+/// of small dots turning slowly in the middle.
+///
+/// A ring of dots rather than a sweeping arc — it reads as "loading" at a
+/// glance, stays calm when ten of them are on screen at once, and uses only
+/// the brand colour that is already everywhere else in the app.
+class _ImageLoadingDots extends StatefulWidget {
+  const _ImageLoadingDots();
+
+  @override
+  State<_ImageLoadingDots> createState() => _ImageLoadingDotsState();
+}
+
+class _ImageLoadingDotsState extends State<_ImageLoadingDots>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final brand = context.colors.primary;
+    return SizedBox(
+      width: 26,
+      height: 26,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, __) => CustomPaint(
+          painter: _DottedRingPainter(progress: _c.value, color: brand),
+        ),
+      ),
+    );
+  }
+}
+
+class _DottedRingPainter extends CustomPainter {
+  final double progress;
+  final Color color;
+
+  static const int _count = 8;
+
+  _DottedRingPainter({required this.progress, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 3;
+    final paint = Paint()..isAntiAlias = true;
+
+    for (var i = 0; i < _count; i++) {
+      // Each dot trails the one before it, so the brightness travels round.
+      final phase = (progress - i / _count) % 1.0;
+      final t = 0.22 + 0.78 * (1 - phase);
+      final angle = (i / _count) * 2 * math.pi - math.pi / 2;
+      final offset = Offset(
+        center.dx + radius * math.cos(angle),
+        center.dy + radius * math.sin(angle),
+      );
+      paint.color = color.withValues(alpha: 0.12 + 0.68 * t);
+      canvas.drawCircle(offset, 1.6 + 0.9 * t, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DottedRingPainter old) =>
+      old.progress != progress || old.color != color;
 }

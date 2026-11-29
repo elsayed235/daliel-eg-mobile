@@ -47,10 +47,6 @@ class MyPlacesController {
     var data = await getIt<HomeRemoteDataSource>().favourite(AddToFavParams(placeId: placeId));
     return data.when(
       isSuccess: (_) {
-        AppSnackBar.showSimpleToast(
-          msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
-          type: ToastType.success,
-        );
         return true;
       },
       isError: (error) {

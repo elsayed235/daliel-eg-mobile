@@ -7,6 +7,14 @@ class HomeController {
   final ObsValue<int> homeTabsObs = ObsValue<int>.withInit(0);
   final ObsValue<MainScreenViews> mainScreenView = ObsValue<MainScreenViews>.withInit(MainScreenViews.main);
 
+  /// Whether the floating bar is on screen. It slides away while the user
+  /// scrolls down through content and comes back the moment they scroll up.
+  final ObsValue<bool> navVisibleObs = ObsValue<bool>.withInit(true);
+
+  void setNavVisible(bool visible) {
+    if (navVisibleObs.getValue() != visible) navVisibleObs.setValue(visible);
+  }
+
   /// Shared by the home tab and the map tab so places load once.
   final MainScreenController mainController = MainScreenController();
 
@@ -42,7 +50,21 @@ class HomeController {
     );
   }
 
+  /// Index of the favourites tab in [buildScreens].
+  static const int favouritesTab = 2;
+
+  /// Bumped every time the user opens the favourites tab, so the list reloads
+  /// instead of showing whatever it fetched the first time it was built.
+  /// Favourites are added from other screens, so going back to a tab that is
+  /// still alive used to show a stale (often empty) list until a pull to
+  /// refresh.
+  final ValueNotifier<int> favouritesTick = ValueNotifier<int>(0);
+
   void animateTabsPages(int index) {
+    // Every tab starts with the bar on screen: the user must always be able
+    // to leave the tab they just landed on.
+    setNavVisible(true);
+    if (index == favouritesTab) favouritesTick.value++;
     if (index != homeTabsObs.getValue()) {
       homeTabsObs.setValue(index);
       tabController.animateTo(index, duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
@@ -76,7 +98,7 @@ class HomeController {
     return [
       MainScreen(controller: this),
       MapTab(controller: this),
-      FavPlacesTab(onBrowse: () => animateTabsPages(0)),
+      FavPlacesTab(onBrowse: () => animateTabsPages(0), refreshTick: favouritesTick),
       const Offers(),
       const Profile(),
     ];

@@ -20,14 +20,28 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(seconds) => "Resend in ${seconds}s";
+  static String m0(count) => "${count} d ago";
 
-  static String m1(MB, files) =>
+  static String m1(count) => "${count} h ago";
+
+  static String m2(count) => "${count} min ago";
+
+  static String m3(count) => "${count} m²";
+
+  static String m4(count) => "${count} bath";
+
+  static String m5(count) => "Floor ${count}";
+
+  static String m6(count) => "${count} rooms";
+
+  static String m7(seconds) => "Resend in ${seconds}s";
+
+  static String m8(MB, files) =>
       "Files size must be less than ${MB} MB, ${files}";
 
-  static String m2(current, total) => "Step ${current} of ${total}";
+  static String m9(current, total) => "Step ${current} of ${total}";
 
-  static String m3(km) => "Within ${km} km";
+  static String m10(km) => "Within ${km} km";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -45,6 +59,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please accept the Terms & Conditions"),
         "access_denied": MessageLookupByLibrary.simpleMessage("Access denied"),
         "account_section": MessageLookupByLibrary.simpleMessage("My account"),
+        "ad_open_link": MessageLookupByLibrary.simpleMessage("Open link"),
         "add": MessageLookupByLibrary.simpleMessage("Add"),
         "addNewPlace": MessageLookupByLibrary.simpleMessage("Add New Place"),
         "addNewRealEState":
@@ -69,6 +84,9 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage(" Added successfully"),
         "address": MessageLookupByLibrary.simpleMessage("Address"),
         "agree_with": MessageLookupByLibrary.simpleMessage("Agree with"),
+        "alerts_jobs": MessageLookupByLibrary.simpleMessage("New job alerts"),
+        "alerts_real_estate":
+            MessageLookupByLibrary.simpleMessage("New property alerts"),
         "all_categories": MessageLookupByLibrary.simpleMessage("All"),
         "all_offers": MessageLookupByLibrary.simpleMessage("All Offers"),
         "all_places": MessageLookupByLibrary.simpleMessage("All Places"),
@@ -99,6 +117,11 @@ class MessageLookup extends MessageLookupByLibrary {
         "benefit_offers": MessageLookupByLibrary.simpleMessage(
             "Follow categories and never miss an offer"),
         "bigSalary": MessageLookupByLibrary.simpleMessage("Very Big Salary"),
+        "block_user": MessageLookupByLibrary.simpleMessage("Block seller"),
+        "block_user_confirm": MessageLookupByLibrary.simpleMessage(
+            "Block this user? You won\'t see their listings again."),
+        "block_user_done":
+            MessageLookupByLibrary.simpleMessage("User blocked."),
         "browse_categories":
             MessageLookupByLibrary.simpleMessage("Browse categories"),
         "businessHours": MessageLookupByLibrary.simpleMessage("Business Hours"),
@@ -119,6 +142,7 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Change password"),
         "clear": MessageLookupByLibrary.simpleMessage("Clear"),
         "clear_all": MessageLookupByLibrary.simpleMessage("Clear all"),
+        "closed": MessageLookupByLibrary.simpleMessage("Closed"),
         "comment": MessageLookupByLibrary.simpleMessage("Comment"),
         "commentAdded":
             MessageLookupByLibrary.simpleMessage("Comment added successfully"),
@@ -126,6 +150,8 @@ class MessageLookup extends MessageLookupByLibrary {
             "Please enter the password identical"),
         "confirm_new_password":
             MessageLookupByLibrary.simpleMessage("Confirm new password"),
+        "connection_slow": MessageLookupByLibrary.simpleMessage(
+            "The connection is slow — please try again"),
         "contact": MessageLookupByLibrary.simpleMessage("Contact"),
         "contact_intro_desc": MessageLookupByLibrary.simpleMessage(
             "Leave your message and we will get back to you soon."),
@@ -135,6 +161,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Continue with Facebook"),
         "continue_to": MessageLookupByLibrary.simpleMessage("Continue"),
         "copied": MessageLookupByLibrary.simpleMessage("Copied"),
+        "couldnt_load":
+            MessageLookupByLibrary.simpleMessage("We could not load this"),
         "createAccount": MessageLookupByLibrary.simpleMessage("Create Account"),
         "dataUpdatedSuccessfully":
             MessageLookupByLibrary.simpleMessage("Data Updated Successfully"),
@@ -277,8 +305,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "follow_hint": MessageLookupByLibrary.simpleMessage(
             "Follow to get notified about new places"),
         "following": MessageLookupByLibrary.simpleMessage("Following"),
+        "force_update_message": MessageLookupByLibrary.simpleMessage(
+            "Your version is out of date. Please update to continue."),
+        "force_update_title":
+            MessageLookupByLibrary.simpleMessage("A new version is available"),
         "forgetPass":
             MessageLookupByLibrary.simpleMessage("Forget your password ?"),
+        "friday": MessageLookupByLibrary.simpleMessage("Friday"),
         "from": MessageLookupByLibrary.simpleMessage("from"),
         "furnished": MessageLookupByLibrary.simpleMessage("Furnished"),
         "gender": MessageLookupByLibrary.simpleMessage("Gender"),
@@ -312,6 +345,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "itemDeletedFromFav":
             MessageLookupByLibrary.simpleMessage("Item deleted from favourite"),
         "job": MessageLookupByLibrary.simpleMessage("Job"),
+        "job_apply": MessageLookupByLibrary.simpleMessage("Apply"),
+        "job_company": MessageLookupByLibrary.simpleMessage("Employer"),
         "job_expire_date":
             MessageLookupByLibrary.simpleMessage("job Expire Date"),
         "job_removed": MessageLookupByLibrary.simpleMessage("Job Removed"),
@@ -349,12 +384,101 @@ class MessageLookup extends MessageLookupByLibrary {
         "logout": MessageLookupByLibrary.simpleMessage("Logout"),
         "mailValidation":
             MessageLookupByLibrary.simpleMessage("Please enter a valid email"),
+        "maintenance_message": MessageLookupByLibrary.simpleMessage(
+            "We\'re shipping a few quick updates. Please check back shortly."),
+        "maintenance_title":
+            MessageLookupByLibrary.simpleMessage("We\'re under maintenance"),
         "map": MessageLookupByLibrary.simpleMessage("Map"),
         "map_view_normal": MessageLookupByLibrary.simpleMessage("Standard map"),
         "map_view_satellite":
             MessageLookupByLibrary.simpleMessage("Satellite view"),
+        "market_add_product":
+            MessageLookupByLibrary.simpleMessage("Post a product"),
+        "market_all": MessageLookupByLibrary.simpleMessage("All"),
+        "market_allow_bids":
+            MessageLookupByLibrary.simpleMessage("Allow bidding"),
+        "market_allow_comments":
+            MessageLookupByLibrary.simpleMessage("Allow comments"),
+        "market_apply": MessageLookupByLibrary.simpleMessage("Apply"),
+        "market_ask_price":
+            MessageLookupByLibrary.simpleMessage("Ask for price"),
+        "market_auction": MessageLookupByLibrary.simpleMessage("Auction"),
+        "market_condition_new": MessageLookupByLibrary.simpleMessage("New"),
+        "market_condition_used": MessageLookupByLibrary.simpleMessage("Used"),
+        "market_contact_seller":
+            MessageLookupByLibrary.simpleMessage("Contact seller"),
+        "market_delete": MessageLookupByLibrary.simpleMessage("Delete"),
+        "market_delete_confirm": MessageLookupByLibrary.simpleMessage(
+            "Delete this listing? This cannot be undone."),
+        "market_edit": MessageLookupByLibrary.simpleMessage("Edit"),
+        "market_edit_product":
+            MessageLookupByLibrary.simpleMessage("Edit product"),
+        "market_egp": MessageLookupByLibrary.simpleMessage("EGP"),
+        "market_filters": MessageLookupByLibrary.simpleMessage("Filters"),
+        "market_for_sale": MessageLookupByLibrary.simpleMessage("For sale"),
+        "market_is_auction":
+            MessageLookupByLibrary.simpleMessage("List as an auction"),
+        "market_mark_sold":
+            MessageLookupByLibrary.simpleMessage("Mark as sold"),
+        "market_mark_sold_confirm": MessageLookupByLibrary.simpleMessage(
+            "Confirm this product has been sold?"),
+        "market_my_products":
+            MessageLookupByLibrary.simpleMessage("My products"),
+        "market_negotiable": MessageLookupByLibrary.simpleMessage("Negotiable"),
+        "market_no_my_products": MessageLookupByLibrary.simpleMessage(
+            "You haven\'t posted anything yet"),
+        "market_no_my_products_desc": MessageLookupByLibrary.simpleMessage(
+            "Tap Post a product and start selling in a minute."),
+        "market_no_products":
+            MessageLookupByLibrary.simpleMessage("No listings here"),
+        "market_no_products_desc": MessageLookupByLibrary.simpleMessage(
+            "Try another category or a different search."),
+        "market_pls_add_image": MessageLookupByLibrary.simpleMessage(
+            "Add at least one photo of the product"),
+        "market_pls_select_cat":
+            MessageLookupByLibrary.simpleMessage("Pick a product category"),
+        "market_posted": MessageLookupByLibrary.simpleMessage("Posted"),
+        "market_price_range":
+            MessageLookupByLibrary.simpleMessage("Price range"),
+        "market_product_added":
+            MessageLookupByLibrary.simpleMessage("Listing posted successfully"),
+        "market_product_cat": MessageLookupByLibrary.simpleMessage("Category"),
+        "market_product_condition":
+            MessageLookupByLibrary.simpleMessage("Condition"),
+        "market_product_desc":
+            MessageLookupByLibrary.simpleMessage("Product description"),
+        "market_product_images":
+            MessageLookupByLibrary.simpleMessage("Product photos"),
+        "market_product_price": MessageLookupByLibrary.simpleMessage("Price"),
+        "market_product_title":
+            MessageLookupByLibrary.simpleMessage("Listing title"),
+        "market_product_type":
+            MessageLookupByLibrary.simpleMessage("Listing type"),
+        "market_product_updated": MessageLookupByLibrary.simpleMessage(
+            "Listing updated successfully"),
+        "market_reset": MessageLookupByLibrary.simpleMessage("Reset"),
+        "market_search_hint":
+            MessageLookupByLibrary.simpleMessage("Search for a product…"),
+        "market_seller": MessageLookupByLibrary.simpleMessage("Seller"),
+        "market_sold": MessageLookupByLibrary.simpleMessage("Sold"),
+        "market_sort": MessageLookupByLibrary.simpleMessage("Sort"),
+        "market_sort_distance":
+            MessageLookupByLibrary.simpleMessage("Nearest to you"),
+        "market_sort_newest": MessageLookupByLibrary.simpleMessage("Newest"),
+        "market_sort_price_asc":
+            MessageLookupByLibrary.simpleMessage("Lowest price"),
+        "market_sort_price_desc":
+            MessageLookupByLibrary.simpleMessage("Highest price"),
+        "market_starting_bid":
+            MessageLookupByLibrary.simpleMessage("starting bid"),
+        "market_views": MessageLookupByLibrary.simpleMessage("views"),
+        "market_wanted": MessageLookupByLibrary.simpleMessage("Wanted"),
+        "marketplace": MessageLookupByLibrary.simpleMessage("Buy & Sell"),
+        "marketplace_desc": MessageLookupByLibrary.simpleMessage(
+            "Buy and sell anything in your city"),
         "meter_short": MessageLookupByLibrary.simpleMessage("m"),
         "mobile_number": MessageLookupByLibrary.simpleMessage("Mobile Number"),
+        "monday": MessageLookupByLibrary.simpleMessage("Monday"),
         "more_options": MessageLookupByLibrary.simpleMessage("More options"),
         "msg": MessageLookupByLibrary.simpleMessage("Message"),
         "myFavouritePlaces":
@@ -408,6 +532,14 @@ class MessageLookup extends MessageLookupByLibrary {
             "Follow the categories you care about and updates will show up here"),
         "notifications_guest_msg": MessageLookupByLibrary.simpleMessage(
             "Sign in to get new offers and updates from categories you follow"),
+        "notify_days_ago": m0,
+        "notify_hours_ago": m1,
+        "notify_just_now": MessageLookupByLibrary.simpleMessage("Just now"),
+        "notify_mark_all_read":
+            MessageLookupByLibrary.simpleMessage("Mark all as read"),
+        "notify_minutes_ago": m2,
+        "notify_push_enabled":
+            MessageLookupByLibrary.simpleMessage("Notifications"),
         "offerName": MessageLookupByLibrary.simpleMessage("Offer Name"),
         "offers": MessageLookupByLibrary.simpleMessage("Offers"),
         "officialTiming":
@@ -438,6 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "order_now": MessageLookupByLibrary.simpleMessage("Order now"),
         "order_now_short": MessageLookupByLibrary.simpleMessage("Order now"),
         "ownerShip": MessageLookupByLibrary.simpleMessage("Owner Ship"),
+        "owner_reply": MessageLookupByLibrary.simpleMessage("Owner\'s reply"),
         "passChanged": MessageLookupByLibrary.simpleMessage(
             "Password changed successfully"),
         "passValidation": MessageLookupByLibrary.simpleMessage(
@@ -458,16 +591,25 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Place edited successfully"),
         "placeImage": MessageLookupByLibrary.simpleMessage("PLace image"),
         "placeName": MessageLookupByLibrary.simpleMessage("Place Name"),
+        "place_closed_now": MessageLookupByLibrary.simpleMessage("Closed now"),
         "place_details_title":
             MessageLookupByLibrary.simpleMessage("Place details"),
         "place_load_error":
             MessageLookupByLibrary.simpleMessage("Couldn\'t load this place"),
+        "place_open_now": MessageLookupByLibrary.simpleMessage("Open now"),
         "places_couldnt_load":
             MessageLookupByLibrary.simpleMessage("Couldn\'t load places"),
         "plsAddRealEstateImage": MessageLookupByLibrary.simpleMessage(
             "Please add real estate image"),
         "popularCats": MessageLookupByLibrary.simpleMessage("Categories"),
         "previous": MessageLookupByLibrary.simpleMessage("Back"),
+        "product_comment_hint": MessageLookupByLibrary.simpleMessage(
+            "Write a comment or ask the seller…"),
+        "product_comments": MessageLookupByLibrary.simpleMessage("Comments"),
+        "product_comments_closed": MessageLookupByLibrary.simpleMessage(
+            "Comments are turned off for this listing"),
+        "product_no_comments": MessageLookupByLibrary.simpleMessage(
+            "No comments yet — be the first to ask"),
         "products": MessageLookupByLibrary.simpleMessage("Products"),
         "profile": MessageLookupByLibrary.simpleMessage("Profile"),
         "quit_app": MessageLookupByLibrary.simpleMessage(
@@ -480,6 +622,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "rates": MessageLookupByLibrary.simpleMessage("Rates"),
         "rating": MessageLookupByLibrary.simpleMessage("Rating"),
         "rating_4_plus": MessageLookupByLibrary.simpleMessage("Rated 4+"),
+        "re_area": m3,
+        "re_area_label": MessageLookupByLibrary.simpleMessage("Area (m²)"),
+        "re_bathrooms": m4,
+        "re_bathrooms_label": MessageLookupByLibrary.simpleMessage("Bathrooms"),
+        "re_details":
+            MessageLookupByLibrary.simpleMessage("Property details (optional)"),
+        "re_floor": m5,
+        "re_floor_label": MessageLookupByLibrary.simpleMessage("Floor"),
+        "re_rooms": m6,
+        "re_rooms_label": MessageLookupByLibrary.simpleMessage("Rooms"),
         "realEstate": MessageLookupByLibrary.simpleMessage("Real Estate"),
         "realEstateAdded": MessageLookupByLibrary.simpleMessage(
             "Real Estate Added successfully"),
@@ -502,16 +654,43 @@ class MessageLookup extends MessageLookupByLibrary {
         "rent": MessageLookupByLibrary.simpleMessage("Rent"),
         "repeatNewPass":
             MessageLookupByLibrary.simpleMessage("Repeat new password"),
+        "reply_hint": MessageLookupByLibrary.simpleMessage("Write your reply…"),
+        "reply_sent": MessageLookupByLibrary.simpleMessage("Reply saved"),
+        "reply_to_review":
+            MessageLookupByLibrary.simpleMessage("Reply to review"),
+        "report_content": MessageLookupByLibrary.simpleMessage("Report"),
+        "report_done": MessageLookupByLibrary.simpleMessage(
+            "Your report has been received and will be reviewed."),
+        "report_note_hint":
+            MessageLookupByLibrary.simpleMessage("More details (optional)"),
+        "report_reason_offensive":
+            MessageLookupByLibrary.simpleMessage("Offensive content"),
+        "report_reason_other":
+            MessageLookupByLibrary.simpleMessage("Another reason"),
+        "report_reason_scam":
+            MessageLookupByLibrary.simpleMessage("Scam or fraud"),
+        "report_reason_spam":
+            MessageLookupByLibrary.simpleMessage("Spam or advertising"),
+        "report_reason_wrong":
+            MessageLookupByLibrary.simpleMessage("Incorrect information"),
+        "report_send": MessageLookupByLibrary.simpleMessage("Send report"),
+        "report_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Pick a reason and we\'ll review it shortly."),
+        "report_title":
+            MessageLookupByLibrary.simpleMessage("Report this content"),
         "resend_code": MessageLookupByLibrary.simpleMessage("Resend code"),
-        "resend_in": m0,
+        "resend_in": m7,
         "reset": MessageLookupByLibrary.simpleMessage("Reset"),
         "reset_pass":
             MessageLookupByLibrary.simpleMessage("Reset your password"),
+        "reset_pass_subtitle": MessageLookupByLibrary.simpleMessage(
+            "Enter your mobile number and we\'ll text you a verification code"),
         "results_label": MessageLookupByLibrary.simpleMessage("results"),
         "retry": MessageLookupByLibrary.simpleMessage("Retry"),
         "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
         "salary": MessageLookupByLibrary.simpleMessage("salary"),
         "salary_values": MessageLookupByLibrary.simpleMessage("salary Range"),
+        "saturday": MessageLookupByLibrary.simpleMessage("Saturday"),
         "save": MessageLookupByLibrary.simpleMessage("Save"),
         "saveChanges": MessageLookupByLibrary.simpleMessage("Save Changes"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
@@ -553,7 +732,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "show_less": MessageLookupByLibrary.simpleMessage("Show less"),
         "show_more": MessageLookupByLibrary.simpleMessage("Show more"),
         "show_results": MessageLookupByLibrary.simpleMessage("Show results"),
-        "size_more_than_mg_error": m1,
+        "size_more_than_mg_error": m8,
         "skip": MessageLookupByLibrary.simpleMessage("Skip"),
         "social_links": MessageLookupByLibrary.simpleMessage("Follow them on"),
         "social_login_failed": MessageLookupByLibrary.simpleMessage(
@@ -574,7 +753,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "step_basic": MessageLookupByLibrary.simpleMessage("Basic info"),
         "step_contact": MessageLookupByLibrary.simpleMessage("Contact & hours"),
         "step_location": MessageLookupByLibrary.simpleMessage("Location"),
-        "step_of": m2,
+        "step_of": m9,
         "step_social":
             MessageLookupByLibrary.simpleMessage("Social accounts (optional)"),
         "subCat": MessageLookupByLibrary.simpleMessage("Sub Category"),
@@ -586,6 +765,7 @@ class MessageLookup extends MessageLookupByLibrary {
             "You will be contacted by the administration to pay the subscription fee"),
         "successfully_Logged_in":
             MessageLookupByLibrary.simpleMessage("Successfully Logged in"),
+        "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
         "support": MessageLookupByLibrary.simpleMessage("Support"),
         "support_section":
             MessageLookupByLibrary.simpleMessage("Support & security"),
@@ -624,11 +804,13 @@ class MessageLookup extends MessageLookupByLibrary {
         "theme_system": MessageLookupByLibrary.simpleMessage("Automatic"),
         "theme_system_hint":
             MessageLookupByLibrary.simpleMessage("Follows your phone"),
+        "thursday": MessageLookupByLibrary.simpleMessage("Thursday"),
         "to": MessageLookupByLibrary.simpleMessage("to"),
         "top_rating": MessageLookupByLibrary.simpleMessage("Top 20 Places"),
         "tryAgain": MessageLookupByLibrary.simpleMessage("TRY AGAIN"),
         "try_other_words": MessageLookupByLibrary.simpleMessage(
             "Try another word or browse categories"),
+        "tuesday": MessageLookupByLibrary.simpleMessage("Tuesday"),
         "twitterLink": MessageLookupByLibrary.simpleMessage("Twitter Link"),
         "unsubscribe": MessageLookupByLibrary.simpleMessage("Un subscribe"),
         "unsubscribeDone":
@@ -653,6 +835,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "views": MessageLookupByLibrary.simpleMessage("views"),
         "visLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
         "visit": MessageLookupByLibrary.simpleMessage("Visit"),
+        "wednesday": MessageLookupByLibrary.simpleMessage("Wednesday"),
         "welcome":
             MessageLookupByLibrary.simpleMessage("Welcome to Your city guide "),
         "welcome_back": MessageLookupByLibrary.simpleMessage("Welcome back"),
@@ -660,7 +843,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "whatsappNumber":
             MessageLookupByLibrary.simpleMessage("Whatsapp number"),
         "whoAreWe": MessageLookupByLibrary.simpleMessage("Who are we"),
-        "within_km": m3,
+        "within_km": m10,
         "workTimeFrom": MessageLookupByLibrary.simpleMessage("Work time from"),
         "workTimeTo": MessageLookupByLibrary.simpleMessage("Work time to"),
         "working_hours": MessageLookupByLibrary.simpleMessage("Working hours"),

@@ -7,10 +7,19 @@ import 'package:injectable/injectable.dart';
 
 @Injectable(as: NotificationsRepository)
 class ImplNotificationsRepository extends NotificationsRepository {
-  var dataSources = getIt<NotificationsDataSources>();
+  NotificationsDataSources get dataSources => getIt<NotificationsDataSources>();
 
   @override
-  Future<MyResult<List<NotifyModel>>> getNotifications(bool param) async {
-    return await dataSources.getNotifications(param);
-  }
+  Future<MyResult<List<NotifyModel>>> getNotifications(bool param) =>
+      dataSources.getNotifications(param);
+
+  @override
+  Future<MyResult<bool>> markAsRead(int notificationId) => dataSources.markAsRead(notificationId);
+
+  @override
+  Future<MyResult<bool>> markAllAsRead() => dataSources.markAllAsRead();
+
+  @override
+  Future<MyResult<bool>> changeNotify({required bool enabled, required String lang}) =>
+      dataSources.changeNotify(enabled: enabled, lang: lang);
 }

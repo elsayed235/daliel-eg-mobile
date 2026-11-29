@@ -6,7 +6,14 @@ Future<void> showSettingsSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     useSafeArea: true,
+    // The sheet grew (appearance, language, three switches) past the default
+    // half-screen, so it used to overflow at the bottom. It now sizes itself
+    // and scrolls instead of clipping.
+    isScrollControlled: true,
     backgroundColor: context.colors.surface,
+    constraints: BoxConstraints(
+      maxHeight: MediaQuery.sizeOf(context).height * 0.88,
+    ),
     builder: (_) => const _SettingsSheet(),
   );
 }
@@ -24,6 +31,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
   @override
   void initState() {
     controller.getInitialLang(context);
+    controller.getInitialNotify(context);
+    controller.getInitialAlerts(context);
     super.initState();
   }
 
@@ -39,7 +48,11 @@ class _SettingsSheetState extends State<_SettingsSheet> {
         theme.setSystem();
     }
     context.read<DeviceCubit>().updateThemeMode(mode);
-    setState(() {});
+    // The sheet lives in its own route built from the theme that was current
+    // when it opened, so switching to dark repainted the whole app behind it
+    // and left the sheet itself light. Closing it is both the honest fix and
+    // what you want anyway: you see the new theme immediately.
+    Navigator.of(context).maybePop();
   }
 
   @override
@@ -52,8 +65,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
       (AdaptiveThemeMode.dark, AppIcons.moon, t.theme_dark),
       (AdaptiveThemeMode.system, AppIcons.monitor, t.theme_system),
     ];
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +151,97 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               ],
             ),
           ),
+          // Push notifications. The ChangeNotify endpoint has always been
+          // there; the app simply never offered the switch.
+          if (context.read<DeviceCubit>().state.model.auth) ...[
+            const SizedBox(height: 10),
+            ObsValueConsumer<bool>(
+              observable: controller.notifyObs,
+              builder: (context, enabled) => Container(
+                padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(AppRadius.md),
+                  border: Border.all(color: colors.borderColor),
+                ),
+                child: Row(
+                  children: [
+                    AppIcon(AppIcons.bell, size: 18, color: colors.primary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        t.notify_push_enabled,
+                        style: AppTextStyle.s15_w500(color: colors.ink),
+                      ),
+                    ),
+                    Switch(
+                      value: enabled,
+                      activeColor: Colors.white,
+                      activeTrackColor: colors.primary,
+                      onChanged: (v) => controller.onToggleNotify(v, context),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            // What the user wants to hear about. Only when signed in:
+            // these are per-account subscriptions.
+            const SizedBox(height: 10),
+            _AlertSwitch(
+              label: t.alerts_jobs,
+              observable: controller.jobAlertsObs,
+              onChanged: (v) => controller.onToggleAlert(AlertKind.jobs, v),
+            ),
+            const SizedBox(height: 10),
+            _AlertSwitch(
+              label: t.alerts_real_estate,
+              observable: controller.realEstateAlertsObs,
+              onChanged: (v) => controller.onToggleAlert(AlertKind.realEstate, v),
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+/// A labelled switch row, same shape as the notifications one.
+class _AlertSwitch extends StatelessWidget {
+  final String label;
+  final ObsValue<bool> observable;
+  final ValueChanged<bool> onChanged;
+
+  const _AlertSwitch({
+    required this.label,
+    required this.observable,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ObsValueConsumer<bool>(
+      observable: observable,
+      builder: (context, enabled) => Container(
+        padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(color: colors.borderColor),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(label, style: AppTextStyle.s15_w500(color: colors.ink)),
+            ),
+            Switch(
+              value: enabled,
+              activeColor: Colors.white,
+              activeTrackColor: colors.primary,
+              onChanged: onChanged,
+            ),
+          ],
+        ),
       ),
     );
   }

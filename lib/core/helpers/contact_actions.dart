@@ -68,6 +68,23 @@ class ContactActions {
     await Share.share(lines.join('\n'));
   }
 
+  /// Shares a marketplace listing: title, price, and whatever contact detail
+  /// the listing carries, so the person receiving it can act on it.
+  static Future<void> shareProduct({
+    required String name,
+    required String price,
+    String? address,
+    String? phone,
+  }) async {
+    final lines = <String>[
+      name,
+      price,
+      if ((address ?? '').isNotEmpty) '📍 $address',
+      if (isValidPhone(phone)) '📞 $phone',
+    ];
+    await Share.share(lines.join('\n'));
+  }
+
   static Future<void> copy(String text) async {
     await Clipboard.setData(ClipboardData(text: text));
     HapticFeedback.selectionClick();

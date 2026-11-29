@@ -18,6 +18,9 @@ _$JobModelImpl _$$JobModelImplFromJson(Map<String, dynamic> json) =>
       distance: (json['distance'] as num).toInt(),
       salary: (json['salary'] as num).toInt(),
       isActive: json['isActive'] as bool,
+      phone: json['phone'] as String?,
+      whatsapp: json['whatsapp'] as String?,
+      companyName: json['companyName'] as String?,
     );
 
 Map<String, dynamic> _$$JobModelImplToJson(_$JobModelImpl instance) =>
@@ -32,4 +35,7 @@ Map<String, dynamic> _$$JobModelImplToJson(_$JobModelImpl instance) =>
       'distance': instance.distance,
       'salary': instance.salary,
       'isActive': instance.isActive,
+      'phone': instance.phone,
+      'whatsapp': instance.whatsapp,
+      'companyName': instance.companyName,
     };

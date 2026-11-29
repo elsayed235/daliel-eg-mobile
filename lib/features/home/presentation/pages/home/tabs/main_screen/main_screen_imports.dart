@@ -41,11 +41,12 @@ import 'package:flutter_tdd/features/home/domain/requesters/get_special_places_r
 import 'package:flutter_tdd/features/home/presentation/pages/home/home_imports.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/map/explore_map.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/widgets/home_w_imports.dart';
-import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/ads_slider_widget.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/home_promo_section.dart';
 import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/widgets/main_screen_w_imports.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:flutter_tdd/features/home/domain/requesters/get_ad_sections_requester.dart';
+import 'package:flutter_tdd/features/marketplace/presentation/widgets/buy_sell_entry_card.dart';
 import 'package:location/location.dart';
 
 import '../../../../../../../core/constants/gaps.dart';

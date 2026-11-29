@@ -1,63 +1,129 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_tdd/core/requester/consumer/requester_consumer.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/text/app_text_style.dart';
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 import 'package:flutter_tdd/core/widgets/CachedImage.dart';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
+import 'package:flutter_tdd/features/home/data/models/ad_section_model/ad_section_model.dart';
+import 'package:flutter_tdd/features/home/presentation/pages/home/tabs/main_screen/main_screen_imports.dart';
+import 'package:flutter_tdd/features/home/domain/ad_tracking.dart';
+import 'package:flutter_tdd/features/home/presentation/widgets/ad_actions.dart';
+import 'package:flutter_tdd/features/profile/data/models/ad-model/ad_model.dart';
 
-/// Marketing block under the search bar: a slim promo strip that rotates its
-/// message, a big image carousel of ads, and a seasonal event banner.
+/// The home banner block, entirely driven by the dashboard (`ListAdSections`).
 ///
-/// The content is static for now (there is no API for it yet); each list
-/// below is the single place to swap for server data later.
+/// The app does not decide which slots exist or in what order — it draws
+/// whatever sections the server sends, in the order it sends them, picking a
+/// layout from each section's type:
+///
+/// * `department` → the slim strip under the search bar
+/// * `main`       → the big poster carousel
+/// * `secondary`  → a wide banner row under the other two
+///
+/// A slot switched off in the dashboard simply is not in the response, so
+/// hiding, re-ordering or adding a slot never needs an app release. All of
+/// this used to be hardcoded, down to the image files.
 class HomePromoSection extends StatelessWidget {
-  final VoidCallback onOpenOffers;
+  final MainScreenController controller;
 
-  const HomePromoSection({super.key, required this.onOpenOffers});
+  const HomePromoSection({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
+    return RequesterConsumer<List<AdSectionModel>>(
+      requester: controller.adSectionsRequester,
+      successBuilder: (context, data, isLoading) {
+        // A slot that is on but has nothing scheduled draws nothing.
+        final sections = data.where((e) => e.hasAds).toList();
+        if (sections.isEmpty) return const SizedBox.shrink();
+        return Column(
+          children: [
+            for (final section in sections) _AdSection(section: section),
+          ],
+        );
+      },
+      // Ads are optional content: on failure the block disappears rather than
+      // printing an error on the home screen.
+      failureBuilder: (context, error, callback) => const SizedBox.shrink(),
+      // Banners are decoration, not content: a big placeholder block is the
+      // first thing you would see on opening the app, which looks heavier
+      // than the banners themselves. The strip simply appears when it loads.
+      loadingBuilder: (context) => const SizedBox.shrink(),
+    );
+  }
+}
+
+/// Picks the layout for one slot and puts its optional heading above it.
+class _AdSection extends StatelessWidget {
+  final AdSectionModel section;
+
+  const _AdSection({required this.section});
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget body = switch (section.type) {
+      AdPlacements.department => _AdStrip(ads: section.ads),
+      AdPlacements.secondary => _WideAdsRow(ads: section.ads),
+      // Anything else (including a slot type this build predates) gets the
+      // poster carousel, which is the safe general-purpose layout.
+      _ => _AdsCarousel(ads: section.ads),
+    };
+
+    final title = section.title.trim();
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 2),
-        _PromoStrip(onTap: onOpenOffers),
-        const SizedBox(height: 10),
-        const _AdsCarousel(),
-        const SizedBox(height: 2),
+        if (title.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            child: Text(
+              title,
+              style: AppTextStyle.s16_w700(color: context.colors.ink).copyWith(height: 1.2),
+            ),
+          ),
+        body,
+        const SizedBox(height: 4),
       ],
     );
   }
 }
 
-// ----------------------------------------------------------------- strip
+// ------------------------------------------------------------------- strip
 
-class _PromoStrip extends StatefulWidget {
-  final VoidCallback onTap;
+/// Full-width image strip that rotates through its banners.
+class _AdStrip extends StatefulWidget {
+  final List<AdModel> ads;
 
-  const _PromoStrip({required this.onTap});
+  const _AdStrip({required this.ads});
 
   @override
-  State<_PromoStrip> createState() => _PromoStripState();
+  State<_AdStrip> createState() => _AdStripState();
 }
 
-class _PromoStripState extends State<_PromoStrip> {
-  static const _count = 4;
+class _AdStripState extends State<_AdStrip> {
+  static const double height = 40;
 
-  // Starts far from 0 so it can loop forever in both directions.
-  final PageController _ticker = PageController(initialPage: _count * 1000 + 3);
+  late final PageController _ticker;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer.periodic(const Duration(seconds: 4), (_) {
-      if (!mounted || !_ticker.hasClients) return;
-      // One composited scroll step: no rebuilds, so no jank.
-      _ticker.nextPage(duration: const Duration(milliseconds: 650), curve: Curves.easeInOutCubicEmphasized);
-    });
+    // Starts far from 0 so it can loop forever in both directions.
+    _ticker = PageController(initialPage: widget.ads.length * 1000);
+    if (widget.ads.length > 1) {
+      _timer = Timer.periodic(const Duration(seconds: 4), (_) {
+        if (!mounted || !_ticker.hasClients) return;
+        // One composited scroll step: no rebuilds, so no jank.
+        _ticker.nextPage(
+          duration: const Duration(milliseconds: 650),
+          curve: Curves.easeInOutCubicEmphasized,
+        );
+      });
+    }
   }
 
   @override
@@ -67,131 +133,97 @@ class _PromoStripState extends State<_PromoStrip> {
     super.dispose();
   }
 
-  static const _red = Color(0xFFE5322D);
-
-  Widget _chip(Color bg, Widget child) => Container(
-        width: 26,
-        height: 26,
-        decoration: BoxDecoration(color: bg, shape: BoxShape.circle),
-        alignment: Alignment.center,
-        child: child,
-      );
-
-  /// Three different looks (not one style with different words).
-  Widget _slide(BuildContext context, int i) {
-    final colors = context.colors;
-    switch (i) {
-      case 3: // wide image banner
-        return Container(
-          key: const ValueKey(3),
-          height: 40,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppRadius.pill)),
-          // The banner is ~9.2:1, so filling a 40dp strip stretches it only ~6% and never crops.
-          child: Image.asset('assets/images/ads/ad_strip.webp', fit: BoxFit.fill, width: double.infinity, height: 40),
-        );
-      case 0: // offers: brand orange, red flame
-        return _shell(
-          key: const ValueKey(0),
-          bg: colors.primary,
-          children: [
-            _chip(Colors.white, const AppIcon(AppIcons.fire, size: 16, color: _red)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'خصومات حتى 50% على مطاعم مدينتك',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.s13_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
-        );
-      case 1: // discover: clean white with an orange "new" tag
-        return _shell(
-          key: const ValueKey(1),
-          bg: colors.surface,
-          border: colors.borderColor,
-          children: [
-            _chip(colors.primarySoft, AppIcon(AppIcons.location, size: 16, color: colors.primary)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'اكتشف أماكن جديدة بالقرب منك',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.s13_w500(color: colors.ink).copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(color: colors.primary, borderRadius: BorderRadius.circular(100)),
-              child: Text('جديد', style: AppTextStyle.s11_w500(color: Colors.white).copyWith(fontWeight: FontWeight.w700)),
-            ),
-          ],
-        );
-      default: // add business: soft cream with an action chip
-        return _shell(
-          key: const ValueKey(2),
-          bg: colors.primarySoft,
-          border: colors.primary.withOpacity(0.35),
-          children: [
-            _chip(colors.primary, const AppIcon(AppIcons.storeAdd, size: 15, color: Colors.white)),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'أضف نشاطك التجاري مجاناً',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyle.s13_w500(color: colors.primaryDeep).copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
-            AppIcon(AppIcons.chevronForward, size: 16, color: colors.primaryDeep),
-          ],
-        );
-    }
-  }
-
-  Widget _shell({required Key key, required Color bg, Color? border, required List<Widget> children}) => Container(
-        key: key,
-        height: 40,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: border == null ? null : Border.all(color: border),
-        ),
-        child: Row(children: children),
-      );
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: SizedBox(
-          height: 40,
-          child: PageView.builder(
-            scrollDirection: Axis.vertical,
-            controller: _ticker,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) => RepaintBoundary(
+      padding: const EdgeInsets.symmetric(horizontal: 22),
+      child: SizedBox(
+        height: height,
+        child: PageView.builder(
+          scrollDirection: Axis.vertical,
+          controller: _ticker,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            final ad = widget.ads[index % widget.ads.length];
+            return RepaintBoundary(
               child: AnimatedBuilder(
                 animation: _ticker,
                 builder: (context, child) {
                   // Fade + tiny scale as a slide leaves / arrives.
                   double page = index.toDouble();
-                  if (_ticker.hasClients && _ticker.position.haveDimensions) page = _ticker.page ?? page;
+                  if (_ticker.hasClients && _ticker.position.haveDimensions) {
+                    page = _ticker.page ?? page;
+                  }
                   final d = (page - index).abs().clamp(0.0, 1.0);
                   return Opacity(
                     opacity: 1 - d * 0.7,
                     child: Transform.scale(scale: 1 - d * 0.04, child: child),
                   );
                 },
-                child: _slide(context, index % _count),
+                child: _StripSlide(ad: ad),
               ),
-            ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _StripSlide extends StatelessWidget {
+  final AdModel ad;
+
+  const _StripSlide({required this.ad});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final title = (ad.title ?? '').trim();
+    return GestureDetector(
+      onTap: () {
+        AdTracking.click(ad.id);
+        AdActions.open(context, ad);
+      },
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        child: SizedBox(
+          height: _AdStripState.height,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(color: colors.primarySoft),
+              // Strips are wide artwork (~9:1); filling the 40dp bar stretches
+              // them only a few percent and never crops the message.
+              CachedImage(
+                url: ad.img ?? '',
+                fit: BoxFit.fill,
+                haveRadius: false,
+                zoomImage: false,
+                bgColor: Colors.transparent,
+                // No artwork yet: fall back to the banner's own title so the
+                // slot still says something useful.
+                placeHolder: title.isEmpty
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(
+                          children: [
+                            AppIcon(AppIcons.offer, size: 16, color: colors.primaryDeep),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyle.s13_w500(color: colors.primaryDeep)
+                                    .copyWith(fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+              ),
+            ],
           ),
         ),
       ),
@@ -199,54 +231,55 @@ class _PromoStripState extends State<_PromoStrip> {
   }
 }
 
-// -------------------------------------------------------------- carousel
+// ---------------------------------------------------------------- carousel
 
-/// An ad is just a picture (no text or buttons), bright and airy.
-class _Ad {
-  final String image;
-  final bool isAsset;
-
-  const _Ad(this.image) : isAsset = false;
-
-  const _Ad.asset(this.image) : isAsset = true;
-}
-
+/// Portrait poster carousel: picture only, with the neighbouring cards
+/// peeking in so it reads as a list.
 class _AdsCarousel extends StatefulWidget {
-  const _AdsCarousel();
+  final List<AdModel> ads;
+
+  const _AdsCarousel({required this.ads});
 
   @override
   State<_AdsCarousel> createState() => _AdsCarouselState();
 }
 
 class _AdsCarouselState extends State<_AdsCarousel> {
-  // Ads are about places (restaurant, cafe, gym, clinic, hotel); picture only.
-  static const _ads = [
-    _Ad.asset('assets/images/ads/ad_poster.webp'),
-    _Ad.asset('assets/images/ads/ad_poster_dark.webp'),
-    _Ad('https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=700&h=1050&q=70'),
-    _Ad.asset('assets/images/ads/ad_poster_color.webp'),
-    _Ad('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=700&h=1050&q=70'),
-    _Ad.asset('assets/images/ads/ad_poster_nfc.webp'),
-  ];
+  static const double viewport = 0.68;
 
-  // Starts in the middle of a huge range so it scrolls forever either way.
-  final PageController _pager = PageController(viewportFraction: 0.68, initialPage: _ads.length * 1000);
+  /// 2:3, like the posters the dashboard uploads.
+  static const double ratio = 1.5;
+
+  late final PageController _pager;
   double _page = 0;
   Timer? _timer;
+
+  bool get _loops => widget.ads.length > 1;
 
   @override
   void initState() {
     super.initState();
+    // Middle of a huge range so it scrolls forever either way.
+    _pager = PageController(
+      viewportFraction: viewport,
+      initialPage: _loops ? widget.ads.length * 1000 : 0,
+    );
+    _page = _pager.initialPage.toDouble();
     _pager.addListener(() {
       if (_pager.hasClients && _pager.position.haveDimensions) {
-        setState(() => _page = _pager.page ?? 0);
+        setState(() => _page = _pager.page ?? _page);
       }
     });
-    _timer = Timer.periodic(const Duration(seconds: 5), (_) {
-      if (!mounted || !_pager.hasClients) return;
-      final next = _page.round() + 1;
-      _pager.animateToPage(next, duration: const Duration(milliseconds: 600), curve: Curves.easeOutCubic);
-    });
+    if (_loops) {
+      _timer = Timer.periodic(const Duration(seconds: 5), (_) {
+        if (!mounted || !_pager.hasClients) return;
+        _pager.animateToPage(
+          _page.round() + 1,
+          duration: const Duration(milliseconds: 600),
+          curve: Curves.easeOutCubic,
+        );
+      });
+    }
   }
 
   @override
@@ -259,59 +292,127 @@ class _AdsCarouselState extends State<_AdsCarousel> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    // Portrait card (about 2:3, like the reference ad), narrower than before.
-    final height = (width * 0.68) * 1.5; // 2:3 like the poster
-    return Column(
-      children: [
-        SizedBox(
-          height: height + 6,
-          child: PageView.builder(
-            clipBehavior: Clip.none,
-            controller: _pager,
-            itemBuilder: (context, i) {
-              final d = (_page - i).abs().clamp(0.0, 1.0);
-              final scale = 1 - d * 0.1;
-              return Transform.scale(
-                scale: scale,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(1.5, 0, 1.5, 6),
-                  child: _AdCard(ad: _ads[i % _ads.length]),
-                ),
-              );
-            },
-          ),
-        ),
-      ],
+    final height = (width * viewport) * ratio;
+    return SizedBox(
+      height: height + 2,
+      child: PageView.builder(
+        clipBehavior: Clip.none,
+        controller: _pager,
+        // A single banner should not scroll away into empty space.
+        physics: _loops ? null : const NeverScrollableScrollPhysics(),
+        itemCount: _loops ? null : 1,
+        itemBuilder: (context, i) {
+          final d = (_page - i).abs().clamp(0.0, 1.0);
+          return Transform.scale(
+            scale: 1 - d * 0.1,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(1.5, 0, 1.5, 2),
+              child: _AdCard(
+                ad: widget.ads[i % widget.ads.length],
+                radius: AppRadius.lg,
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }
 
-class _AdCard extends StatelessWidget {
-  final _Ad ad;
+// --------------------------------------------------------------- wide row
 
-  const _AdCard({required this.ad});
+/// The bottom slot: wide landscape banners in a horizontal list. Deliberately
+/// a different shape from the tall posters above, so two active slots never
+/// look like the same block repeated.
+class _WideAdsRow extends StatelessWidget {
+  final List<AdModel> ads;
+
+  const _WideAdsRow({required this.ads});
+
+  /// 16:7 — wide enough to read as a strip, tall enough for artwork.
+  static const double ratio = 16 / 7;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final radius = BorderRadius.circular(AppRadius.lg);
-    // Hairline + soft shadow so an all-white poster still reads as a card.
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        border: Border.all(color: colors.borderColor, width: 1),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 20, offset: const Offset(0, 8))],
+    final screen = MediaQuery.sizeOf(context).width;
+    final single = ads.length == 1;
+    // One banner fills the width; several peek so the row reads as scrollable.
+    final cardWidth = single ? screen - 32 : screen * 0.82;
+    final height = cardWidth / ratio;
+    return SizedBox(
+      height: height + 12,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        physics: single ? const NeverScrollableScrollPhysics() : null,
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        itemCount: ads.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 12),
+        itemBuilder: (context, index) => SizedBox(
+          width: cardWidth,
+          child: _AdCard(ad: ads[index], radius: AppRadius.lg),
+        ),
       ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ColoredBox(color: colors.shimmerBase),
-            ad.isAsset
-                ? Image.asset(ad.image, fit: BoxFit.cover)
-                : CachedImage(url: ad.image, fit: BoxFit.cover, haveRadius: false, zoomImage: false),
+    );
+  }
+}
+
+class _AdCard extends StatefulWidget {
+  final AdModel ad;
+  final double radius;
+
+  const _AdCard({required this.ad, required this.radius});
+
+  @override
+  State<_AdCard> createState() => _AdCardState();
+}
+
+class _AdCardState extends State<_AdCard> {
+  @override
+  void initState() {
+    super.initState();
+    // Counted once per banner per session, not per rebuild.
+    AdTracking.impression(widget.ad.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ad = widget.ad;
+    final colors = context.colors;
+    final shape = BorderRadius.circular(widget.radius);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return GestureDetector(
+      onTap: () {
+        AdTracking.click(ad.id);
+        AdActions.open(context, ad);
+      },
+      child: Container(
+        // Hairline + soft shadow so an all-white poster still reads as a card.
+        decoration: BoxDecoration(
+          borderRadius: shape,
+          border: Border.all(color: colors.borderColor, width: 1),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.08),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
+            ),
           ],
+        ),
+        child: ClipRRect(
+          borderRadius: shape,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              ColoredBox(color: colors.shimmerBase),
+              CachedImage(
+                url: ad.imageFor(isDark: isDark),
+                fit: BoxFit.cover,
+                haveRadius: false,
+                zoomImage: false,
+                bgColor: Colors.transparent,
+              ),
+            ],
+          ),
         ),
       ),
     );

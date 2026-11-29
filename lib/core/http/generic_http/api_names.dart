@@ -23,17 +23,26 @@ class ApiNames{
   static String getCommentsByPlaceId (String params)=> "NewGetCommentListByPlaceId$params";
   static const String addPLaces = "AddPlace";
   static const String logout = "logout";
+  /// In-app account deletion (store requirement). Soft deletes the account
+  /// and hides everything the user published.
+  static const String deleteAccount = "DeleteAccount";
   static const String refreshToken = "auth";
-  static const String savePublicKey = "users/";
+  /// Registers or refreshes this install's push token.
+  static const String savePushToken = "SavePushToken";
   static const String updateUser = "users/";
   static const String activeAccount = "otp/verify";
   static const String resendCode = "ResendCode";
-  static const String switchNotify = "SwitchNotify";
+  // The server endpoint is ChangeNotify (api/v1/ChangeNotify), not SwitchNotify.
+  static const String changeNotify = "ChangeNotify";
+  static String markNotificationRead(int id) => "MarkAsRead?notificationId=$id";
+  static const String markAllNotificationsRead = "MarkAllAsRead";
   static const String forgetPassword = "cabaf46ee69d7b8445a5d791";
   static const String resetPassword = "A2q4mG84Z9rE2B38In4HALSWTwt9eQ5Slzq56Cod";
   static const String changePassword = "ChangePassward";
   static const String getPlaceById = "GetPlaceInfoById";
   static const String addComment = "AddComment";
+  /// The place owner answering a review on their own place.
+  static const String replyToComment = "ReplyToComment";
   static const String addRate = "AddRatePlaces";
   static const String addImages = "AddImgs";
   static  String getImagesByPlaceId(String id, String lang) => "NewListImagesByPlaceId?placeId=$id&lang=$lang";
@@ -52,7 +61,34 @@ class ApiNames{
   static const String getSubscriptions = "GetSubscribeCategory";
   static const String getSetting = "GetSetting";
   static const String setUnSubscribeCategory = "RemoveSubscribeCategory";
-  static const String listAds = "NewListAds";
+
+  // "Notify me about new jobs / properties" — one switch per user, no id.
+  static const String setSubscribeJob = "SetSubscribeJob";
+  static const String removeSubscribeJob = "RemoveSubscribeJob";
+  static const String getSubscribeJob = "GetSubscribeJob";
+  static const String setSubscribeRealState = "SetSubscribeRealState";
+  static const String removeSubscribeRealState = "RemoveSubscribeRealState";
+  static const String getSubscribeRealState = "GetSubscribeRealState";
+  /// All placements in one call; the home screen splits them by `type`.
+  static String listAds(String lang) => "NewListAds?lang=$lang";
+
+  /// The whole home banner layout in one call: which slots the dashboard has
+  /// switched on, in order, each with its scheduled banners.
+  static String listAdSections(String lang) => "ListAdSections?lang=$lang";
+
+  /// Banner tracking, so an advertiser can be shown what they got.
+  static const String adImpression = "AdImpression";
+  static const String adClick = "AdClick";
+
+  // Moderation: both app stores require these for user-generated content.
+  static const String reportContent = "ReportContent";
+  static const String blockUser = "BlockUser";
+  static const String unblockUser = "UnblockUser";
+
+  /// Favourites for products / jobs / properties. Places keep AddFavourite.
+  static const String toggleFavouriteItem = "ToggleFavouriteItem";
+  static String listFavouriteItems(String targetType) =>
+      "ListFavouriteItems?targetType=$targetType";
   static const String socialLogin = "SocialLogin";
   static const String getNotifications = "GetUserNotification";
   static const String aboutUs = "AboutUs";
@@ -69,6 +105,28 @@ class ApiNames{
   static const String getRealState = "GetRealState";
   static const String getMyRealEstates = "ListUserRealState";
   static String increaseView(int placeId)=> "IncreaseView?placeId=$placeId";
+
+  // ---------------------------------------------------------- marketplace
+  // Buy & sell. These are the Product endpoints the backend already exposes
+  // (AdminPanelWithApi/Controllers/Api/ProductController.cs); the product
+  // categories are the Departments tree.
+  static const String addProduct = "AddProductWithMedias";
+  static const String updateProduct = "UpdateProductWithMedias";
+  static String removeProduct(String id) => "DeleteProduct/$id";
+  static const String removeProductMedia = "DeleteProductMedia";
+  static const String addProductMedias = "AddMediasByProductId";
+  static String getProducts(String params) => "GetProductsByFilters$params";
+  static String getMyProducts(String params) => "GetProductsByUserId$params";
+  static String getProductsByPlace(int placeId, String params) =>
+      "GetProductsByPlaceId/$placeId$params";
+  static String getProduct(String id, String lang) => "GetProductDetails/$id?lang=$lang";
+  static const String getProductCats = "ListDepartmentWithTree";
+
+  // Comments on a listing.
+  static const String addProductComment = "AddProductComment";
+  static const String updateProductComment = "UpdateProductComment";
+  static const String removeProductComment = "RemoveProductComment";
+  static const String listProductComments = "ListProductComment";
 
 
 

@@ -1,5 +1,9 @@
 // ignore_for_file: avoid_dynamic_calls
 
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_tdd/core/bloc/device_cubit/device_cubit.dart';
+import 'package:flutter_tdd/core/helpers/di.dart';
+import 'package:flutter_tdd/core/helpers/global_context.dart';
 import 'package:flutter_tdd/core/http/generic_http/api_names.dart';
 import 'package:flutter_tdd/core/http/generic_http/generic_http.dart';
 import 'package:flutter_tdd/core/http/models/http_request_model.dart';
@@ -155,8 +159,15 @@ class ImplHomeRemoteDataSource extends HomeRemoteDataSource {
 
   @override
   Future<MyResult<List<AdModel>>> getAds(bool fromRemote) async {
+    final lang = getIt<GlobalContext>()
+        .context()
+        .read<DeviceCubit>()
+        .state
+        .model
+        .locale
+        .languageCode;
     HttpRequestModel model = HttpRequestModel(
-      url: ApiNames.listAds,
+      url: ApiNames.listAds(lang),
       requestMethod: RequestMethod.get,
       responseType: ResType.list,
       responseKey: (data) => data["data"],

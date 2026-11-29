@@ -37,7 +37,11 @@ class SplashController {
     // First launch: onboarding first (it goes to home when finished).
     if (await Onboarding.shouldShow()) {
       if (!context.mounted) return;
-      Navigator.of(context).pushReplacement(
+      // Pushed, not pushReplacement: the onboarding is an imperative route
+      // that sits above the router's own pages, and finishing it pops back to
+      // whatever the router points at by then. Replacing the splash left
+      // nothing underneath, so the finish button had nowhere to go.
+      Navigator.of(context).push(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 400),
           pageBuilder: (_, __, ___) => const Onboarding(),
@@ -74,5 +78,8 @@ class SplashController {
     updateLang(context, data.lang);
     await prefs.setString("token", data.token);
     GlobalState.instance.set('token', data.token);
+    // A restored session counts too: the token may have rotated while the
+    // app was closed.
+    PushTokenSync.start();
   }
 }

@@ -25,6 +25,11 @@ _$PlaceModelImpl _$$PlaceModelImplFromJson(Map<String, dynamic> json) =>
       location: json['location'] as String?,
       address: json['address'] as String?,
       time: json['time'] as String?,
+      workingHours: (json['workingHours'] as List<dynamic>?)
+              ?.map((e) => WorkingHourModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const <WorkingHourModel>[],
+      isOpenNow: json['isOpenNow'] as bool?,
       isRate: json['isRate'] as bool?,
       whatsUp: json['whatsUp'] as String?,
       email: json['email'] as String?,
@@ -33,6 +38,7 @@ _$PlaceModelImpl _$$PlaceModelImplFromJson(Map<String, dynamic> json) =>
       twitter: json['twitter'] as String?,
       instagram: json['instagram'] as String?,
       description: json['description'] as String?,
+      userId: json['userId'] as String?,
       phoneNumbers: (json['phoneNumbers'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList(),
@@ -77,6 +83,8 @@ Map<String, dynamic> _$$PlaceModelImplToJson(_$PlaceModelImpl instance) =>
       'location': instance.location,
       'address': instance.address,
       'time': instance.time,
+      'workingHours': instance.workingHours.map((e) => e.toJson()).toList(),
+      'isOpenNow': instance.isOpenNow,
       'isRate': instance.isRate,
       'whatsUp': instance.whatsUp,
       'email': instance.email,
@@ -85,6 +93,7 @@ Map<String, dynamic> _$$PlaceModelImplToJson(_$PlaceModelImpl instance) =>
       'twitter': instance.twitter,
       'instagram': instance.instagram,
       'description': instance.description,
+      'userId': instance.userId,
       'phoneNumbers': instance.phoneNumbers,
       'isFav': instance.isFav,
       'countView': instance.countView,

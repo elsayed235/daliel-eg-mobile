@@ -23,6 +23,16 @@ class RealStateModel with _$RealStateModel{
      String? location,
      String? phoneNumber,
     required bool isFurnishedApartment ,
+
+    /// Asking price. A property ad without one is not usable, so the server
+    /// now carries it; null means the seller left it blank.
+    num? price,
+
+    /// Area in square metres.
+    int? area,
+    int? rooms,
+    int? bathrooms,
+    int? floor,
     required List<ImageModel> images
   }) = _RealStateModel;
 

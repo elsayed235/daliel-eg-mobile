@@ -1,4 +1,5 @@
 import 'package:flutter_tdd/features/home/data/models/comment_model/comment_model.dart';
+import 'package:flutter_tdd/features/home/data/models/working_hour_model/working_hour_model.dart';
 import 'package:flutter_tdd/features/home/data/models/img_model/img_model.dart';
 import 'package:flutter_tdd/features/home/data/models/offer_model/offer_model.dart';
 import 'package:flutter_tdd/features/home/data/models/place_rating_model/place_rating_model.dart';
@@ -32,6 +33,13 @@ class PlaceModel with _$PlaceModel {
       String? location,
       String? address,
       String? time,
+
+      /// Structured opening hours from the dashboard. Empty when the place
+      /// has not filled them in, in which case [isOpenNow] is null.
+      @Default(<WorkingHourModel>[]) List<WorkingHourModel> workingHours,
+
+      /// null means "we do not know", not "closed".
+      bool? isOpenNow,
       bool? isRate,
       String? whatsUp,
       String? email,
@@ -40,6 +48,10 @@ class PlaceModel with _$PlaceModel {
       String? twitter,
       String? instagram,
       String? description,
+
+      /// Who owns the place. The API has always sent it; the model never
+      /// parsed it, so the app could not tell an owner from a visitor.
+      String? userId,
       List<String>? phoneNumbers,
       required bool isFav,
       required int countView,

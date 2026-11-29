@@ -12,11 +12,12 @@ class HotDealsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final header = SectionHeader(
-      title: Translate.of(context).hotDeals,
-      leading: AppIcon(AppIcons.fire, color: context.colors.primary, size: 22),
-      onSeeAll: onSeaAllPressed,
-    );
+    SectionHeader header({int count = 0}) => SectionHeader(
+          title: Translate.of(context).hotDeals,
+          leading: AppIcon(AppIcons.fire, color: context.colors.primary, size: 22),
+          // Same rule as the place rows: no "see all" for a short list.
+          onSeeAll: count > HomeSectionWidget.seeAllThreshold ? onSeaAllPressed : null,
+        );
 
     return RequesterConsumer<List<OfferModel>>(
       requester: controller.offersRequester,
@@ -28,7 +29,7 @@ class HotDealsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            header,
+            header(count: data.length),
             SizedBox(
               height: _height,
               child: ListView.separated(
@@ -51,7 +52,7 @@ class HotDealsSection extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          header,
+          header(),
           SizedBox(
             height: _height,
             child: ListView.separated(

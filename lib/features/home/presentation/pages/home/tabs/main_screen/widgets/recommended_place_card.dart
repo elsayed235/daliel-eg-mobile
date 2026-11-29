@@ -62,7 +62,8 @@ class RecommendedPlaceSection extends StatelessWidget {
           children: [
             SectionHeader(
               title: Translate.of(context).recommended_for_you,
-              onSeeAll: all.length > 1 ? () => _openAll(context, all) : null,
+              // Same rule as the other rows: nothing more to see at three.
+              onSeeAll: all.length > HomeSectionWidget.seeAllThreshold ? () => _openAll(context, all) : null,
             ),
             SizedBox(
               height: _cardHeight,

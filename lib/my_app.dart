@@ -1,6 +1,7 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/widgets/app_gate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -70,7 +71,9 @@ class _MyAppState extends State<MyApp> {
                     ScreenUtil.init(ctx);
                     return NetworkLayerWidget(
                       isNetworkConnected: state.model.isNetworkConnected,
-                      child: child!,
+                      // Maintenance mode and force-update take the whole
+                      // screen over when the dashboard asks for it.
+                      child: AppGate(child: child!),
                     );
                   }),
                 );

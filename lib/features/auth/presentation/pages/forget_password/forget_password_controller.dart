@@ -21,16 +21,11 @@ class ForgetPasswordController {
             msg: Translate.of(context).sentSuccessfully,
             type: ToastType.success,
           );
-          AutoRouter.of(context).push(
-            ActiveAccount(
-              userId: data!.userId,
-              code: data.code.toString(),
-            ),
-          );
+          AutoRouter.of(context).push(ActiveAccount(userId: data!.userId));
         },
-        isError: (message) {
-          return;
-        },
+        // The server refuses when it could not send the SMS, so say so
+        // instead of moving on to a code screen that will never fill.
+        isError: (error) => AppSnackBar.showSimpleToast(msg: error.message),
       );
     }
   }

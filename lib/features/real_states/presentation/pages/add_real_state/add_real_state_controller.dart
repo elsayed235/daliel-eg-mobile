@@ -11,6 +11,19 @@ class AddRealStateController {
   final TextEditingController descController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
 
+  // Optional property details. Blank stays blank: the params leave an empty
+  // field out of the body entirely.
+  final TextEditingController priceController = TextEditingController();
+  final TextEditingController areaController = TextEditingController();
+  final TextEditingController roomsController = TextEditingController();
+  final TextEditingController bathroomsController = TextEditingController();
+  final TextEditingController floorController = TextEditingController();
+
+  /// "12" -> 12, "" or rubbish -> null (so the field is not sent).
+  num? _num(TextEditingController c) => num.tryParse(c.text.trim());
+
+  int? _int(TextEditingController c) => int.tryParse(c.text.trim());
+
   Future<void> pickImage(BuildContext context) async {
     await getIt<Utilities>().getImages().then(
           (data) => imageObs.setValue(data),
@@ -83,5 +96,10 @@ class AddRealStateController {
         location: locationCubit.state.model?.address ?? "",
         phoneNumber: phoneController.text,
         isFurnishedApartment: isFurnishedApartment.getValue(),
+        price: _num(priceController),
+        area: _int(areaController),
+        rooms: _int(roomsController),
+        bathrooms: _int(bathroomsController),
+        floor: _int(floorController),
       );
 }

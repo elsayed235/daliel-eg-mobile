@@ -112,10 +112,6 @@ class CatPLacesController {
       var data = await getIt<HomeRemoteDataSource>().favourite(params);
       data.when(
         isSuccess: (data) {
-          AppSnackBar.showSimpleToast(
-            msg: isFav ? Translate.of(context).itemDeletedFromFav : Translate.of(context).itemAddedToFav,
-            type: ToastType.success,
-          );
           pagingController.refresh();
           isRefreshingObs.setValue(true);
           isRefreshingObs.refresh();

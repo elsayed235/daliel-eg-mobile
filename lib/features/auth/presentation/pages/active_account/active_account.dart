@@ -3,9 +3,8 @@ part of 'active_account_imports.dart';
 @RoutePage()
 class ActiveAccount extends StatefulWidget {
   final String userId;
-  final String code;
 
-  const ActiveAccount({super.key, required this.userId, required this.code});
+  const ActiveAccount({super.key, required this.userId});
 
   @override
   State<StatefulWidget> createState() => _ActiveAccountState();
@@ -17,7 +16,7 @@ class _ActiveAccountState extends State<ActiveAccount> {
   @override
   void initState() {
     super.initState();
-    controller.init(widget.code, widget.userId);
+    controller.init(widget.userId);
   }
 
   @override
@@ -73,11 +72,7 @@ class _ActiveAccountState extends State<ActiveAccount> {
               );
             },
           ),
-          BuildActiveButton(
-            controller: controller,
-            rightCode: controller.rightCode,
-            userId: controller.userId,
-          ),
+          BuildActiveButton(controller: controller),
         ],
       ),
     );

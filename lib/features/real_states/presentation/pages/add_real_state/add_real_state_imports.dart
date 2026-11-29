@@ -25,6 +25,7 @@ import 'package:flutter_tdd/features/general/presentation/pages/location_address
 import 'package:flutter_tdd/features/places/presenation/pages/add_place/widgets/add_place_w_imports.dart';
 import 'package:flutter_tdd/features/real_states/domain/repository/real_states_repositrory.dart';
 import 'package:flutter_tdd/features/real_states/presentation/widgets/real_e_state_image_widget.dart';
+import 'package:flutter_tdd/features/real_states/presentation/widgets/real_state_detail_fields.dart';
 import 'package:flutter_tdd/features/real_states/presentation/widgets/select_type_widget.dart';
 
 import '../../../../general/presentation/pages/location_address/LocationAddressImports.dart';

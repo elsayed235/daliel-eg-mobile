@@ -25,7 +25,18 @@ mixin _$CatModel {
   String? get name => throw _privateConstructorUsedError;
   String? get nameAr => throw _privateConstructorUsedError;
   String? get nameEn => throw _privateConstructorUsedError;
+
+  /// Category artwork, always sent by the server (it falls back to its own
+  /// default image when the admin uploaded nothing). This is what the UI
+  /// draws — there is no local icon table keyed on the category name any
+  /// more, so a new category looks right without an app release.
   String? get img => throw _privateConstructorUsedError;
+
+  /// Soft background tint behind [img], as "#RRGGBB".
+  String? get color => throw _privateConstructorUsedError;
+
+  /// Display order set in the dashboard; the server already sorts by it.
+  int get sortOrder => throw _privateConstructorUsedError;
   bool? get isFollow => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -46,6 +57,8 @@ abstract class $CatModelCopyWith<$Res> {
       String? nameAr,
       String? nameEn,
       String? img,
+      String? color,
+      int sortOrder,
       bool? isFollow});
 }
 
@@ -68,6 +81,8 @@ class _$CatModelCopyWithImpl<$Res, $Val extends CatModel>
     Object? nameAr = freezed,
     Object? nameEn = freezed,
     Object? img = freezed,
+    Object? color = freezed,
+    Object? sortOrder = null,
     Object? isFollow = freezed,
   }) {
     return _then(_value.copyWith(
@@ -95,6 +110,14 @@ class _$CatModelCopyWithImpl<$Res, $Val extends CatModel>
           ? _value.img
           : img // ignore: cast_nullable_to_non_nullable
               as String?,
+      color: freezed == color
+          ? _value.color
+          : color // ignore: cast_nullable_to_non_nullable
+              as String?,
+      sortOrder: null == sortOrder
+          ? _value.sortOrder
+          : sortOrder // ignore: cast_nullable_to_non_nullable
+              as int,
       isFollow: freezed == isFollow
           ? _value.isFollow
           : isFollow // ignore: cast_nullable_to_non_nullable
@@ -118,6 +141,8 @@ abstract class _$$CatModelImplCopyWith<$Res>
       String? nameAr,
       String? nameEn,
       String? img,
+      String? color,
+      int sortOrder,
       bool? isFollow});
 }
 
@@ -138,6 +163,8 @@ class __$$CatModelImplCopyWithImpl<$Res>
     Object? nameAr = freezed,
     Object? nameEn = freezed,
     Object? img = freezed,
+    Object? color = freezed,
+    Object? sortOrder = null,
     Object? isFollow = freezed,
   }) {
     return _then(_$CatModelImpl(
@@ -165,6 +192,14 @@ class __$$CatModelImplCopyWithImpl<$Res>
           ? _value.img
           : img // ignore: cast_nullable_to_non_nullable
               as String?,
+      color: freezed == color
+          ? _value.color
+          : color // ignore: cast_nullable_to_non_nullable
+              as String?,
+      sortOrder: null == sortOrder
+          ? _value.sortOrder
+          : sortOrder // ignore: cast_nullable_to_non_nullable
+              as int,
       isFollow: freezed == isFollow
           ? _value.isFollow
           : isFollow // ignore: cast_nullable_to_non_nullable
@@ -184,6 +219,8 @@ class _$CatModelImpl extends _CatModel {
       this.nameAr,
       this.nameEn,
       this.img,
+      this.color,
+      this.sortOrder = 0,
       this.isFollow})
       : super._();
 
@@ -200,14 +237,28 @@ class _$CatModelImpl extends _CatModel {
   final String? nameAr;
   @override
   final String? nameEn;
+
+  /// Category artwork, always sent by the server (it falls back to its own
+  /// default image when the admin uploaded nothing). This is what the UI
+  /// draws — there is no local icon table keyed on the category name any
+  /// more, so a new category looks right without an app release.
   @override
   final String? img;
+
+  /// Soft background tint behind [img], as "#RRGGBB".
+  @override
+  final String? color;
+
+  /// Display order set in the dashboard; the server already sorts by it.
+  @override
+  @JsonKey()
+  final int sortOrder;
   @override
   final bool? isFollow;
 
   @override
   String toString() {
-    return 'CatModel(id: $id, type: $type, name: $name, nameAr: $nameAr, nameEn: $nameEn, img: $img, isFollow: $isFollow)';
+    return 'CatModel(id: $id, type: $type, name: $name, nameAr: $nameAr, nameEn: $nameEn, img: $img, color: $color, sortOrder: $sortOrder, isFollow: $isFollow)';
   }
 
   @override
@@ -221,14 +272,17 @@ class _$CatModelImpl extends _CatModel {
             (identical(other.nameAr, nameAr) || other.nameAr == nameAr) &&
             (identical(other.nameEn, nameEn) || other.nameEn == nameEn) &&
             (identical(other.img, img) || other.img == img) &&
+            (identical(other.color, color) || other.color == color) &&
+            (identical(other.sortOrder, sortOrder) ||
+                other.sortOrder == sortOrder) &&
             (identical(other.isFollow, isFollow) ||
                 other.isFollow == isFollow));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, type, name, nameAr, nameEn, img, isFollow);
+  int get hashCode => Object.hash(runtimeType, id, type, name, nameAr, nameEn,
+      img, color, sortOrder, isFollow);
 
   @JsonKey(ignore: true)
   @override
@@ -252,6 +306,8 @@ abstract class _CatModel extends CatModel {
       final String? nameAr,
       final String? nameEn,
       final String? img,
+      final String? color,
+      final int sortOrder,
       final bool? isFollow}) = _$CatModelImpl;
   const _CatModel._() : super._();
 
@@ -269,7 +325,20 @@ abstract class _CatModel extends CatModel {
   @override
   String? get nameEn;
   @override
+
+  /// Category artwork, always sent by the server (it falls back to its own
+  /// default image when the admin uploaded nothing). This is what the UI
+  /// draws — there is no local icon table keyed on the category name any
+  /// more, so a new category looks right without an app release.
   String? get img;
+  @override
+
+  /// Soft background tint behind [img], as "#RRGGBB".
+  String? get color;
+  @override
+
+  /// Display order set in the dashboard; the server already sorts by it.
+  int get sortOrder;
   @override
   bool? get isFollow;
   @override

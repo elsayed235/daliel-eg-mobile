@@ -11,6 +11,10 @@ class AppRouter extends $AppRouter {
     ...placesRoutes,
     ...profileRoutes,
     ...realStatesRoutes,
+    ...marketplaceRoutes,
+    // The notifications screen had a route declared but never registered
+    // here, so every push of NotificationsRoute silently did nothing.
+    ...notifyRoute,
     ...jobRoutes,
     ...adsRoutes,
   ];

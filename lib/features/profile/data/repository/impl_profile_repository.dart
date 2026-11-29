@@ -19,6 +19,11 @@ class ImplProfileRepository extends ProfileRepository {
   }
 
   @override
+  Future<MyResult<String>> deleteAccount(LogoutParams params) async {
+    return getIt<ProfileDataSources>().deleteAccount(params);
+  }
+
+  @override
   Future<MyResult<String>> logout(LogoutParams params)async {
     return getIt<ProfileDataSources>().logout(params);
   }

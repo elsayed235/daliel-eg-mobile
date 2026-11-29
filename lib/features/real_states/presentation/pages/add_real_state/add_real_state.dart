@@ -98,6 +98,13 @@ class _AddRealStateState extends State<AddRealState> {
                         : const SizedBox(width: double.infinity),
                   ),
                 ),
+                RealStateDetailFields(
+                  price: controller.priceController,
+                  area: controller.areaController,
+                  rooms: controller.roomsController,
+                  bathrooms: controller.bathroomsController,
+                  floor: controller.floorController,
+                ),
                 PlacesHeaderWidget(
                   title: Translate.of(context).location_on_map,
                 ),

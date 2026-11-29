@@ -11,7 +11,7 @@ import 'package:injectable/injectable.dart';
 @Injectable(as: NotificationsDataSources)
 class ImplNotificationsDataSources extends NotificationsDataSources {
   @override
-  Future<MyResult< List<NotifyModel>>> getNotifications(bool param) async {
+  Future<MyResult<List<NotifyModel>>> getNotifications(bool param) async {
     HttpRequestModel model = HttpRequestModel(
       url: ApiNames.getNotifications,
       requestMethod: RequestMethod.get,
@@ -25,4 +25,39 @@ class ImplNotificationsDataSources extends NotificationsDataSources {
     return await GenericHttpImpl<List<NotifyModel>>().call(model);
   }
 
+  @override
+  Future<MyResult<bool>> markAsRead(int notificationId) async {
+    HttpRequestModel model = HttpRequestModel(
+      url: ApiNames.markNotificationRead(notificationId),
+      requestMethod: RequestMethod.post,
+      responseType: ResType.type,
+      // Silent: the row is already shown as read (optimistically).
+      showLoader: false,
+    );
+    return await GenericHttpImpl<bool>().call(model);
+  }
+
+  @override
+  Future<MyResult<bool>> markAllAsRead() async {
+    HttpRequestModel model = HttpRequestModel(
+      url: ApiNames.markAllNotificationsRead,
+      requestMethod: RequestMethod.post,
+      responseType: ResType.type,
+      showLoader: false,
+    );
+    return await GenericHttpImpl<bool>().call(model);
+  }
+
+  @override
+  Future<MyResult<bool>> changeNotify({required bool enabled, required String lang}) async {
+    HttpRequestModel model = HttpRequestModel(
+      url: ApiNames.changeNotify,
+      requestMethod: RequestMethod.post,
+      responseType: ResType.type,
+      isFormData: true,
+      requestBody: {"notify": enabled, "lang": lang},
+      showLoader: false,
+    );
+    return await GenericHttpImpl<bool>().call(model);
+  }
 }

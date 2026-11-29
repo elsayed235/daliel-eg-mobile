@@ -8,6 +8,8 @@ import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/routes/router_imports.gr.dart';
 import 'package:flutter_tdd/features/auth/domain/repository/auth_repository.dart';
 import 'package:flutter_tdd/features/auth/presentation/pages/forget_password/widgets/forget_password_widgets_imports.dart';
+import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
+import 'package:flutter_tdd/core/widgets/sections/auth_header.dart';
 import 'package:flutter_tdd/features/auth/presentation/widgets/auth_app_bar_widget.dart';
 import 'package:flutter_tdd/features/auth/presentation/widgets/auth_header_title_widget.dart';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_tdd/core/constants/gaps.dart';
+import 'package:flutter_tdd/core/errors/custom_error.dart';
 import 'package:flutter_tdd/core/errors/base_error.dart';
 import 'package:flutter_tdd/core/errors/unknown_error.dart';
 import 'package:flutter_tdd/core/helpers/di.dart';
@@ -75,18 +75,29 @@ abstract class AppSnackBar {
   }
 
 
+  /// Short feedback message.
+  ///
+  /// This used to be a grey `Fluttertoast` box floating in the middle of the
+  /// screen: it covered the content the message was about and matched nothing
+  /// else in the app. It now goes through the same floating snack bar as every
+  /// other message, so feedback looks the same everywhere.
   static void showSimpleToast(
       {required String msg,
         Color? color,
         Color? textColor,
         ToastType type = ToastType.error}) {
-    Fluttertoast.showToast(
-        msg: msg,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.CENTER,
-        backgroundColor: color ?? toastBgColors[type],
-        textColor: textColor ?? Colors.white,
-        fontSize: 16.0);
+    if (msg.trim().isEmpty) return;
+    switch (type) {
+      case ToastType.success:
+        showSuccessSnackBar(msg);
+        break;
+      case ToastType.info:
+        showWarningSnackBar(message: msg);
+        break;
+      case ToastType.error:
+        showErrorSnackBar(error: CustomError(msg: msg));
+        break;
+    }
   }
 }
 
@@ -104,10 +115,15 @@ class _CustomSnackBar extends SnackBar {
     this.callback,
     this.callbackMessage, Color? iconColor,
   }) : super(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            padding: EdgeInsets.zero,
             backgroundColor: Colors.transparent,
             elevation: 0,
-            behavior: SnackBarBehavior.fixed,
+            // Floating, so it sits above the bottom bar instead of being
+            // pinned edge-to-edge against it.
+            behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+            duration: const Duration(seconds: 3),
+            dismissDirection: DismissDirection.horizontal,
             content: _SnackBarWidget(
               color: color,
               message: message,
@@ -136,45 +152,82 @@ class _SnackBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final white = AppColors.fixedColors.white;
+    // A near-black card with a coloured icon chip and a thin accent rail,
+    // instead of a flat block of red/green/amber. The meaning still reads at a
+    // glance, but it sits with the rest of the app's surfaces.
+    const surface = Color(0xFF14161A);
     return Container(
-      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: color,
-      ),
-      child: Row(
-        children: [
-          SvgIconWrapper(size: 20, iconPath: icon, color: iconColor),
-          Gaps.hGap8,
-          Expanded(
-            child: Text(
-              message,
-              style: AppTextStyle.s12_w400(color: AppColors.fixedColors.white),
-              overflow: TextOverflow.visible,
-            ),
+        borderRadius: BorderRadius.circular(18),
+        color: surface,
+        border: Border.all(color: color.withValues(alpha: 0.45)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.28),
+            blurRadius: 22,
+            offset: const Offset(0, 8),
           ),
-          if (callback != null) Gaps.hGap4,
-          if (callback != null)
-            InkWell(
-              onTap: callback,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(callbackMessage ?? Translate.s.retry,
-                      style: AppTextStyle.s14_w400(color: AppColors.fixedColors.white)
-                  ),
-                  SizedBox(
-                    width: callbackMessage!.length * 10,
-                    child: Divider(
-                      color: AppColors.fixedColors.white,
-                      height: 0,
-                      thickness: 1,
-                    ),
-                  )
-                ],
-              ),
-            ),
         ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: IntrinsicHeight(
+          child: Row(
+            children: [
+              // Accent rail: the only place the status colour is solid.
+              Container(width: 4, color: color),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                child: Container(
+                  width: 30,
+                  height: 30,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: color.withValues(alpha: 0.18),
+                    shape: BoxShape.circle,
+                  ),
+                  child: SvgIconWrapper(size: 17, iconPath: icon, color: iconColor ?? color),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  child: Text(
+                    message,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.s13_w500(color: white).copyWith(height: 1.35),
+                  ),
+                ),
+              ),
+              if (callback != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8, end: 6),
+                  child: TextButton(
+                    onPressed: callback,
+                    style: TextButton.styleFrom(
+                      foregroundColor: color,
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      backgroundColor: color.withValues(alpha: 0.16),
+                    ),
+                    child: Text(
+                      callbackMessage ?? Translate.s.retry,
+                      style: AppTextStyle.s12_w500(color: color)
+                          .copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                )
+              else
+                const SizedBox(width: 6),
+            ],
+          ),
+        ),
       ),
     );
   }

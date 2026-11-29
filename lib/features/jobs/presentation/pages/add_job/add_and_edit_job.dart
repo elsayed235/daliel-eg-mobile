@@ -27,6 +27,9 @@ class _AddAndEditJobState extends State<AddAndEditJob> {
         ),
       );
       controller.locationFiledController.text = widget.model!.location ?? "";
+      controller.phoneController.text = widget.model!.phone ?? "";
+      controller.whatsappController.text = widget.model!.whatsapp ?? "";
+      controller.companyController.text = widget.model!.companyName ?? "";
     }
   }
 
@@ -73,6 +76,35 @@ class _AddAndEditJobState extends State<AddAndEditJob> {
               action: TextInputAction.done,
               margin: const EdgeInsets.only(bottom: 20),
               validate: (value) => value?.validateSalary(),
+            ),
+            // Contact details: without at least one of these the ad can be
+            // read but never acted on.
+            GenericTextField(
+              fieldTypes: FieldTypes.normal,
+              controller: controller.companyController,
+              type: TextInputType.text,
+              label: Translate.of(context).job_company,
+              action: TextInputAction.next,
+              margin: const EdgeInsets.only(bottom: 20),
+              validate: (value) => value!.noValidate(),
+            ),
+            GenericTextField(
+              fieldTypes: FieldTypes.normal,
+              controller: controller.phoneController,
+              type: TextInputType.phone,
+              label: Translate.of(context).mobile_number,
+              action: TextInputAction.next,
+              margin: const EdgeInsets.only(bottom: 20),
+              validate: (value) => value!.validatePhoneOrNull(),
+            ),
+            GenericTextField(
+              fieldTypes: FieldTypes.normal,
+              controller: controller.whatsappController,
+              type: TextInputType.phone,
+              label: Translate.of(context).whatsapp,
+              action: TextInputAction.done,
+              margin: const EdgeInsets.only(bottom: 20),
+              validate: (value) => value!.validatePhoneOrNull(),
             ),
             ObsValueConsumer(
                 observable: controller.expireDateObs,

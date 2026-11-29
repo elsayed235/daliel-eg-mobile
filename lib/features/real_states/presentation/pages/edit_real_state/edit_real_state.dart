@@ -122,6 +122,13 @@ class _EditRealStateState extends State<EditRealState> {
                     ),
                   ),
                 ),
+                RealStateDetailFields(
+                  price: controller.priceController,
+                  area: controller.areaController,
+                  rooms: controller.roomsController,
+                  bathrooms: controller.bathroomsController,
+                  floor: controller.floorController,
+                ),
                 PlacesHeaderWidget(
                     title: Translate.of(context).location_on_map),
                 BlocConsumer<LocationCubit, LocationState>(

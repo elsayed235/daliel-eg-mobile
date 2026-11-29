@@ -1,6 +1,7 @@
 import 'package:flutter_tdd/features/places/presenation/pages/fav_places/fav_profile_imports.dart';
 
 
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';
 import 'package:flutter/cupertino.dart';

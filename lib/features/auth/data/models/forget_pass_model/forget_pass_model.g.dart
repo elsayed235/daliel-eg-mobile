@@ -9,7 +9,7 @@ part of 'forget_pass_model.dart';
 _$ForgetPassModelImpl _$$ForgetPassModelImplFromJson(
         Map<String, dynamic> json) =>
     _$ForgetPassModelImpl(
-      code: (json['code'] as num).toInt(),
+      code: (json['code'] as num?)?.toInt(),
       userId: json['userId'] as String,
     );
 

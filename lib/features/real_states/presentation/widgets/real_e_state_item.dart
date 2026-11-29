@@ -20,6 +20,7 @@ import '../../../../core/constants/gaps.dart';
 import '../../../../core/theme/text/app_text_style.dart';
 import '../../../../core/widgets/CachedImage.dart';
 import '../../data/models/real_state_model/real_state_model.dart';
+import 'real_state_facts.dart';
 
 class RealEStateItemWidget extends StatelessWidget {
   final RealStateModel model;
@@ -153,20 +154,17 @@ class RealEStateItemWidget extends StatelessWidget {
                     ),
                   ),
                   Gaps.hGap8,
-                  // Text(
-                  //   "5",
-                  //   style: AppTextStyle.s13_w500(
-                  //     color: context.colors.gold,
-                  //   ),
-                  // ),
-                  // AppIcon(
-                  //   AppIcons.starFill,
-                  //   color: context.colors.gold,
-                  //   size: 20,
-                  // )
+                  // The price is the first thing anyone looks at on a
+                  // property ad; it simply was not there before.
+                  if ((model.price ?? 0) > 0)
+                    Text(
+                      RealStateFacts.price(model.price!, context),
+                      style: AppTextStyle.s14_w700(color: context.colors.primaryDeep),
+                    ),
                 ],
               ),
             ),
+            RealStateFacts(model: model),
             Container(
               margin: const EdgeInsets.symmetric(vertical: 7).r,
               width: MediaQuery.of(context).size.width - 20,

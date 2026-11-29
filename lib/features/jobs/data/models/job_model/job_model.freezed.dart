@@ -32,6 +32,11 @@ mixin _$JobModel {
   int get salary => throw _privateConstructorUsedError;
   bool get isActive => throw _privateConstructorUsedError;
 
+  /// How to reach the employer. There was no way to apply at all before.
+  String? get phone => throw _privateConstructorUsedError;
+  String? get whatsapp => throw _privateConstructorUsedError;
+  String? get companyName => throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $JobModelCopyWith<JobModel> get copyWith =>
@@ -53,7 +58,10 @@ abstract class $JobModelCopyWith<$Res> {
       String? location,
       int distance,
       int salary,
-      bool isActive});
+      bool isActive,
+      String? phone,
+      String? whatsapp,
+      String? companyName});
 }
 
 /// @nodoc
@@ -79,6 +87,9 @@ class _$JobModelCopyWithImpl<$Res, $Val extends JobModel>
     Object? distance = null,
     Object? salary = null,
     Object? isActive = null,
+    Object? phone = freezed,
+    Object? whatsapp = freezed,
+    Object? companyName = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -121,6 +132,18 @@ class _$JobModelCopyWithImpl<$Res, $Val extends JobModel>
           ? _value.isActive
           : isActive // ignore: cast_nullable_to_non_nullable
               as bool,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      whatsapp: freezed == whatsapp
+          ? _value.whatsapp
+          : whatsapp // ignore: cast_nullable_to_non_nullable
+              as String?,
+      companyName: freezed == companyName
+          ? _value.companyName
+          : companyName // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -143,7 +166,10 @@ abstract class _$$JobModelImplCopyWith<$Res>
       String? location,
       int distance,
       int salary,
-      bool isActive});
+      bool isActive,
+      String? phone,
+      String? whatsapp,
+      String? companyName});
 }
 
 /// @nodoc
@@ -167,6 +193,9 @@ class __$$JobModelImplCopyWithImpl<$Res>
     Object? distance = null,
     Object? salary = null,
     Object? isActive = null,
+    Object? phone = freezed,
+    Object? whatsapp = freezed,
+    Object? companyName = freezed,
   }) {
     return _then(_$JobModelImpl(
       id: null == id
@@ -209,6 +238,18 @@ class __$$JobModelImplCopyWithImpl<$Res>
           ? _value.isActive
           : isActive // ignore: cast_nullable_to_non_nullable
               as bool,
+      phone: freezed == phone
+          ? _value.phone
+          : phone // ignore: cast_nullable_to_non_nullable
+              as String?,
+      whatsapp: freezed == whatsapp
+          ? _value.whatsapp
+          : whatsapp // ignore: cast_nullable_to_non_nullable
+              as String?,
+      companyName: freezed == companyName
+          ? _value.companyName
+          : companyName // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -227,7 +268,10 @@ class _$JobModelImpl extends _JobModel {
       this.location,
       required this.distance,
       required this.salary,
-      required this.isActive})
+      required this.isActive,
+      this.phone,
+      this.whatsapp,
+      this.companyName})
       : super._();
 
   factory _$JobModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -255,9 +299,17 @@ class _$JobModelImpl extends _JobModel {
   @override
   final bool isActive;
 
+  /// How to reach the employer. There was no way to apply at all before.
+  @override
+  final String? phone;
+  @override
+  final String? whatsapp;
+  @override
+  final String? companyName;
+
   @override
   String toString() {
-    return 'JobModel(id: $id, userId: $userId, title: $title, description: $description, expireDate: $expireDate, date: $date, location: $location, distance: $distance, salary: $salary, isActive: $isActive)';
+    return 'JobModel(id: $id, userId: $userId, title: $title, description: $description, expireDate: $expireDate, date: $date, location: $location, distance: $distance, salary: $salary, isActive: $isActive, phone: $phone, whatsapp: $whatsapp, companyName: $companyName)';
   }
 
   @override
@@ -279,13 +331,31 @@ class _$JobModelImpl extends _JobModel {
                 other.distance == distance) &&
             (identical(other.salary, salary) || other.salary == salary) &&
             (identical(other.isActive, isActive) ||
-                other.isActive == isActive));
+                other.isActive == isActive) &&
+            (identical(other.phone, phone) || other.phone == phone) &&
+            (identical(other.whatsapp, whatsapp) ||
+                other.whatsapp == whatsapp) &&
+            (identical(other.companyName, companyName) ||
+                other.companyName == companyName));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, id, userId, title, description,
-      expireDate, date, location, distance, salary, isActive);
+  int get hashCode => Object.hash(
+      runtimeType,
+      id,
+      userId,
+      title,
+      description,
+      expireDate,
+      date,
+      location,
+      distance,
+      salary,
+      isActive,
+      phone,
+      whatsapp,
+      companyName);
 
   @JsonKey(ignore: true)
   @override
@@ -312,7 +382,10 @@ abstract class _JobModel extends JobModel {
       final String? location,
       required final int distance,
       required final int salary,
-      required final bool isActive}) = _$JobModelImpl;
+      required final bool isActive,
+      final String? phone,
+      final String? whatsapp,
+      final String? companyName}) = _$JobModelImpl;
   const _JobModel._() : super._();
 
   factory _JobModel.fromJson(Map<String, dynamic> json) =
@@ -339,6 +412,14 @@ abstract class _JobModel extends JobModel {
   int get salary;
   @override
   bool get isActive;
+  @override
+
+  /// How to reach the employer. There was no way to apply at all before.
+  String? get phone;
+  @override
+  String? get whatsapp;
+  @override
+  String? get companyName;
   @override
   @JsonKey(ignore: true)
   _$$JobModelImplCopyWith<_$JobModelImpl> get copyWith =>

@@ -1,4 +1,5 @@
 import 'package:flutter_tdd/features/auth/presentation/pages/onboarding/onboarding.dart';
+import 'package:flutter_tdd/core/helpers/push_token_sync.dart';
 
 import 'dart:convert';
 import 'package:flutter_tdd/core/widgets/app_icon.dart';

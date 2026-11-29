@@ -25,5 +25,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tdd/core/helpers/contact_actions.dart';
 import 'package:flutter_tdd/core/theme/themes/app_theme.dart';
 import 'package:flutter_tdd/core/widgets/sections/empty_state_view.dart';
+import 'package:flutter_tdd/features/places/presenation/widgets/working_hours_widgets.dart';
 
 part 'details.dart';

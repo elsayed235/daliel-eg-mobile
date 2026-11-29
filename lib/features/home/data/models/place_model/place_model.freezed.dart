@@ -56,6 +56,21 @@ mixin _$PlaceModel {
   set address(String? value) => throw _privateConstructorUsedError;
   String? get time => throw _privateConstructorUsedError;
   set time(String? value) => throw _privateConstructorUsedError;
+
+  /// Structured opening hours from the dashboard. Empty when the place
+  /// has not filled them in, in which case [isOpenNow] is null.
+  List<WorkingHourModel> get workingHours => throw _privateConstructorUsedError;
+
+  /// Structured opening hours from the dashboard. Empty when the place
+  /// has not filled them in, in which case [isOpenNow] is null.
+  set workingHours(List<WorkingHourModel> value) =>
+      throw _privateConstructorUsedError;
+
+  /// null means "we do not know", not "closed".
+  bool? get isOpenNow => throw _privateConstructorUsedError;
+
+  /// null means "we do not know", not "closed".
+  set isOpenNow(bool? value) => throw _privateConstructorUsedError;
   bool? get isRate => throw _privateConstructorUsedError;
   set isRate(bool? value) => throw _privateConstructorUsedError;
   String? get whatsUp => throw _privateConstructorUsedError;
@@ -72,6 +87,14 @@ mixin _$PlaceModel {
   set instagram(String? value) => throw _privateConstructorUsedError;
   String? get description => throw _privateConstructorUsedError;
   set description(String? value) => throw _privateConstructorUsedError;
+
+  /// Who owns the place. The API has always sent it; the model never
+  /// parsed it, so the app could not tell an owner from a visitor.
+  String? get userId => throw _privateConstructorUsedError;
+
+  /// Who owns the place. The API has always sent it; the model never
+  /// parsed it, so the app could not tell an owner from a visitor.
+  set userId(String? value) => throw _privateConstructorUsedError;
   List<String>? get phoneNumbers => throw _privateConstructorUsedError;
   set phoneNumbers(List<String>? value) => throw _privateConstructorUsedError;
   bool get isFav => throw _privateConstructorUsedError;
@@ -128,6 +151,8 @@ abstract class $PlaceModelCopyWith<$Res> {
       String? location,
       String? address,
       String? time,
+      List<WorkingHourModel> workingHours,
+      bool? isOpenNow,
       bool? isRate,
       String? whatsUp,
       String? email,
@@ -136,6 +161,7 @@ abstract class $PlaceModelCopyWith<$Res> {
       String? twitter,
       String? instagram,
       String? description,
+      String? userId,
       List<String>? phoneNumbers,
       bool isFav,
       int countView,
@@ -182,6 +208,8 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
     Object? location = freezed,
     Object? address = freezed,
     Object? time = freezed,
+    Object? workingHours = null,
+    Object? isOpenNow = freezed,
     Object? isRate = freezed,
     Object? whatsUp = freezed,
     Object? email = freezed,
@@ -190,6 +218,7 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
     Object? twitter = freezed,
     Object? instagram = freezed,
     Object? description = freezed,
+    Object? userId = freezed,
     Object? phoneNumbers = freezed,
     Object? isFav = null,
     Object? countView = null,
@@ -272,6 +301,14 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
           ? _value.time
           : time // ignore: cast_nullable_to_non_nullable
               as String?,
+      workingHours: null == workingHours
+          ? _value.workingHours
+          : workingHours // ignore: cast_nullable_to_non_nullable
+              as List<WorkingHourModel>,
+      isOpenNow: freezed == isOpenNow
+          ? _value.isOpenNow
+          : isOpenNow // ignore: cast_nullable_to_non_nullable
+              as bool?,
       isRate: freezed == isRate
           ? _value.isRate
           : isRate // ignore: cast_nullable_to_non_nullable
@@ -303,6 +340,10 @@ class _$PlaceModelCopyWithImpl<$Res, $Val extends PlaceModel>
       description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      userId: freezed == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
               as String?,
       phoneNumbers: freezed == phoneNumbers
           ? _value.phoneNumbers
@@ -394,6 +435,8 @@ abstract class _$$PlaceModelImplCopyWith<$Res>
       String? location,
       String? address,
       String? time,
+      List<WorkingHourModel> workingHours,
+      bool? isOpenNow,
       bool? isRate,
       String? whatsUp,
       String? email,
@@ -402,6 +445,7 @@ abstract class _$$PlaceModelImplCopyWith<$Res>
       String? twitter,
       String? instagram,
       String? description,
+      String? userId,
       List<String>? phoneNumbers,
       bool isFav,
       int countView,
@@ -447,6 +491,8 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
     Object? location = freezed,
     Object? address = freezed,
     Object? time = freezed,
+    Object? workingHours = null,
+    Object? isOpenNow = freezed,
     Object? isRate = freezed,
     Object? whatsUp = freezed,
     Object? email = freezed,
@@ -455,6 +501,7 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
     Object? twitter = freezed,
     Object? instagram = freezed,
     Object? description = freezed,
+    Object? userId = freezed,
     Object? phoneNumbers = freezed,
     Object? isFav = null,
     Object? countView = null,
@@ -537,6 +584,14 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
           ? _value.time
           : time // ignore: cast_nullable_to_non_nullable
               as String?,
+      workingHours: null == workingHours
+          ? _value.workingHours
+          : workingHours // ignore: cast_nullable_to_non_nullable
+              as List<WorkingHourModel>,
+      isOpenNow: freezed == isOpenNow
+          ? _value.isOpenNow
+          : isOpenNow // ignore: cast_nullable_to_non_nullable
+              as bool?,
       isRate: freezed == isRate
           ? _value.isRate
           : isRate // ignore: cast_nullable_to_non_nullable
@@ -568,6 +623,10 @@ class __$$PlaceModelImplCopyWithImpl<$Res>
       description: freezed == description
           ? _value.description
           : description // ignore: cast_nullable_to_non_nullable
+              as String?,
+      userId: freezed == userId
+          ? _value.userId
+          : userId // ignore: cast_nullable_to_non_nullable
               as String?,
       phoneNumbers: freezed == phoneNumbers
           ? _value.phoneNumbers
@@ -643,6 +702,8 @@ class _$PlaceModelImpl extends _PlaceModel {
       this.location,
       this.address,
       this.time,
+      this.workingHours = const <WorkingHourModel>[],
+      this.isOpenNow,
       this.isRate,
       this.whatsUp,
       this.email,
@@ -651,6 +712,7 @@ class _$PlaceModelImpl extends _PlaceModel {
       this.twitter,
       this.instagram,
       this.description,
+      this.userId,
       this.phoneNumbers,
       required this.isFav,
       required this.countView,
@@ -703,6 +765,16 @@ class _$PlaceModelImpl extends _PlaceModel {
   String? address;
   @override
   String? time;
+
+  /// Structured opening hours from the dashboard. Empty when the place
+  /// has not filled them in, in which case [isOpenNow] is null.
+  @override
+  @JsonKey()
+  List<WorkingHourModel> workingHours;
+
+  /// null means "we do not know", not "closed".
+  @override
+  bool? isOpenNow;
   @override
   bool? isRate;
   @override
@@ -719,6 +791,11 @@ class _$PlaceModelImpl extends _PlaceModel {
   String? instagram;
   @override
   String? description;
+
+  /// Who owns the place. The API has always sent it; the model never
+  /// parsed it, so the app could not tell an owner from a visitor.
+  @override
+  String? userId;
   @override
   List<String>? phoneNumbers;
   @override
@@ -747,7 +824,7 @@ class _$PlaceModelImpl extends _PlaceModel {
 
   @override
   String toString() {
-    return 'PlaceModel(id: $id, subCatId: $subCatId, subCatName: $subCatName, catId: $catId, catName: $catName, shapChat: $shapChat, youtupe: $youtupe, governorateId: $governorateId, governorateName: $governorateName, name: $name, phone: $phone, img: $img, lat: $lat, lng: $lng, location: $location, address: $address, time: $time, isRate: $isRate, whatsUp: $whatsUp, email: $email, facebook: $facebook, rate: $rate, twitter: $twitter, instagram: $instagram, description: $description, phoneNumbers: $phoneNumbers, isFav: $isFav, countView: $countView, totalRatings: $totalRatings, starCounts: $starCounts, distance: $distance, isSpecial: $isSpecial, price: $price, listImg: $listImg, listComment: $listComment, hasOrder: $hasOrder, listOffer: $listOffer)';
+    return 'PlaceModel(id: $id, subCatId: $subCatId, subCatName: $subCatName, catId: $catId, catName: $catName, shapChat: $shapChat, youtupe: $youtupe, governorateId: $governorateId, governorateName: $governorateName, name: $name, phone: $phone, img: $img, lat: $lat, lng: $lng, location: $location, address: $address, time: $time, workingHours: $workingHours, isOpenNow: $isOpenNow, isRate: $isRate, whatsUp: $whatsUp, email: $email, facebook: $facebook, rate: $rate, twitter: $twitter, instagram: $instagram, description: $description, userId: $userId, phoneNumbers: $phoneNumbers, isFav: $isFav, countView: $countView, totalRatings: $totalRatings, starCounts: $starCounts, distance: $distance, isSpecial: $isSpecial, price: $price, listImg: $listImg, listComment: $listComment, hasOrder: $hasOrder, listOffer: $listOffer)';
   }
 
   @JsonKey(ignore: true)
@@ -783,6 +860,8 @@ abstract class _PlaceModel extends PlaceModel {
       String? location,
       String? address,
       String? time,
+      List<WorkingHourModel> workingHours,
+      bool? isOpenNow,
       bool? isRate,
       String? whatsUp,
       String? email,
@@ -791,6 +870,7 @@ abstract class _PlaceModel extends PlaceModel {
       String? twitter,
       String? instagram,
       String? description,
+      String? userId,
       List<String>? phoneNumbers,
       required bool isFav,
       required int countView,
@@ -862,6 +942,22 @@ abstract class _PlaceModel extends PlaceModel {
   String? get time;
   set time(String? value);
   @override
+
+  /// Structured opening hours from the dashboard. Empty when the place
+  /// has not filled them in, in which case [isOpenNow] is null.
+  List<WorkingHourModel> get workingHours;
+
+  /// Structured opening hours from the dashboard. Empty when the place
+  /// has not filled them in, in which case [isOpenNow] is null.
+  set workingHours(List<WorkingHourModel> value);
+  @override
+
+  /// null means "we do not know", not "closed".
+  bool? get isOpenNow;
+
+  /// null means "we do not know", not "closed".
+  set isOpenNow(bool? value);
+  @override
   bool? get isRate;
   set isRate(bool? value);
   @override
@@ -885,6 +981,15 @@ abstract class _PlaceModel extends PlaceModel {
   @override
   String? get description;
   set description(String? value);
+  @override
+
+  /// Who owns the place. The API has always sent it; the model never
+  /// parsed it, so the app could not tell an owner from a visitor.
+  String? get userId;
+
+  /// Who owns the place. The API has always sent it; the model never
+  /// parsed it, so the app could not tell an owner from a visitor.
+  set userId(String? value);
   @override
   List<String>? get phoneNumbers;
   set phoneNumbers(List<String>? value);

@@ -1,0 +1,9 @@
+{
+  "APP_ID": "ta.daleel.masr.eg",
+  "APP_BASE_URL": "http://tarekfouda-002-site2.atempurl.com",
+  "APP_ENV_NAME": "dev",
+  "APP_API": "/api/v1/",
+  "APP_APP_NAME_EN": "مدينتك",
+  "APP_APP_NAME_AR": "مدينتك",
+  "APP_LOCAL_LOGO": "assets/images/icon.png"
+}

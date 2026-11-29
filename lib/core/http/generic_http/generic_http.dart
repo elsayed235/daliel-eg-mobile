@@ -34,6 +34,7 @@ class GenericHttpImpl<T> extends GenericHttp<T> {
       errorFunc: model.errorFunc ?? (data) => data,
       body: model.requestBody ?? {},
       isFormData: model.isFormData,
+      silentErrors: model.silentErrors,
     );
 
     // Cache reads must never wait on the network: offline users should still

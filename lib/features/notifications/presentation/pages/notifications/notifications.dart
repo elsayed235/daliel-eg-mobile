@@ -39,6 +39,24 @@ class _NotificationsState extends State<Notifications> {
       appBar: AppBar(
         centerTitle: false,
         title: Text(Translate.of(context).notifications, style: AppTextStyle.s24_w700(color: colors.ink)),
+        actions: [
+          if (auth)
+            // Rebuilds with the list, so the action appears and disappears
+            // with the unread count instead of going stale.
+            BlocBuilder<GetNotifications, RequesterState<List<NotifyModel>>>(
+              bloc: controller.userNotificationsRequester,
+              builder: (context, state) {
+                if (controller.unreadCount == 0) return const SizedBox.shrink();
+                return TextButton(
+                  onPressed: () => controller.markAllAsRead(context),
+                  child: Text(
+                    Translate.of(context).notify_mark_all_read,
+                    style: AppTextStyle.s12_w500(color: colors.primaryDeep),
+                  ),
+                );
+              },
+            ),
+        ],
       ),
       body: !auth
           ? EmptyStateView(
@@ -82,7 +100,10 @@ class _NotificationsState extends State<Notifications> {
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
                     itemCount: data.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 10),
-                    itemBuilder: (context, index) => NotificationsItem(model: data[index]),
+                    itemBuilder: (context, index) => NotificationsItem(
+                      model: data[index],
+                      onTap: () => controller.onTap(context, data[index]),
+                    ),
                   );
                 },
               ),

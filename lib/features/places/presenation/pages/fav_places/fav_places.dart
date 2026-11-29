@@ -33,7 +33,12 @@ class _FavPlacesState extends State<FavPlaces> {
 class FavPlacesTab extends StatefulWidget {
   final VoidCallback onBrowse;
 
-  const FavPlacesTab({super.key, required this.onBrowse});
+  /// Ticks every time the tab is opened from the bottom bar. Favourites are
+  /// added on other screens, and this tab stays alive, so without a signal
+  /// it kept showing the list it loaded the first time — usually empty.
+  final ValueNotifier<int>? refreshTick;
+
+  const FavPlacesTab({super.key, required this.onBrowse, this.refreshTick});
 
   @override
   State<FavPlacesTab> createState() => _FavPlacesTabState();
@@ -42,6 +47,20 @@ class FavPlacesTab extends StatefulWidget {
 class _FavPlacesTabState extends State<FavPlacesTab> {
   FavouritePLacesController? _controller;
   bool _wasVisible = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.refreshTick?.addListener(_reload);
+  }
+
+  @override
+  void dispose() {
+    widget.refreshTick?.removeListener(_reload);
+    super.dispose();
+  }
+
+  void _reload() => _controller?.getFavouritePlaces();
 
   @override
   void didChangeDependencies() {
@@ -114,6 +133,7 @@ class _FavBody extends StatelessWidget {
                   title: Translate.of(context).noFavouritePlaces,
                   actionLabel: Translate.of(context).browse_categories,
                   onAction: onBrowse,
+                  actionIsText: true,
                 ),
               ],
             );

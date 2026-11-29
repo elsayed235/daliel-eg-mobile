@@ -2,10 +2,8 @@ part of 'active_account_widgets_imports.dart';
 
 class BuildActiveButton extends StatelessWidget {
   final ActiveAccountController controller;
-  final String rightCode ;
-  final String userId ;
 
-  const BuildActiveButton({super.key, required this.controller, required this.rightCode, required this.userId});
+  const BuildActiveButton({super.key, required this.controller});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +14,7 @@ class BuildActiveButton extends StatelessWidget {
           absorbing: !data,
           child: LoadingButton(
               title: Translate.of(context).verify,
-              onTap: ()=> controller.validateCode(rightCode,userId, context),
+              onTap: () => controller.verify(context),
               color: !data ? context.colors.greyWhite : context.colors.primary,
               textColor: !data ? context.colors.black : context.colors.white,
               btnKey: controller.btnKey,

@@ -560,6 +560,26 @@ class S {
     );
   }
 
+  /// `The connection is slow — please try again`
+  String get connection_slow {
+    return Intl.message(
+      'The connection is slow — please try again',
+      name: 'connection_slow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We could not load this`
+  String get couldnt_load {
+    return Intl.message(
+      'We could not load this',
+      name: 'couldnt_load',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Internet connected`
   String get internet_connected {
     return Intl.message(
@@ -4425,6 +4445,1106 @@ class S {
     return Intl.message(
       'From Profile choose Contact us and send your message, or reach us directly on WhatsApp.',
       name: 'faq_a8',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy & Sell`
+  String get marketplace {
+    return Intl.message(
+      'Buy & Sell',
+      name: 'marketplace',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Buy and sell anything in your city`
+  String get marketplace_desc {
+    return Intl.message(
+      'Buy and sell anything in your city',
+      name: 'marketplace_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All`
+  String get market_all {
+    return Intl.message(
+      'All',
+      name: 'market_all',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For sale`
+  String get market_for_sale {
+    return Intl.message(
+      'For sale',
+      name: 'market_for_sale',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wanted`
+  String get market_wanted {
+    return Intl.message(
+      'Wanted',
+      name: 'market_wanted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New`
+  String get market_condition_new {
+    return Intl.message(
+      'New',
+      name: 'market_condition_new',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Used`
+  String get market_condition_used {
+    return Intl.message(
+      'Used',
+      name: 'market_condition_used',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Negotiable`
+  String get market_negotiable {
+    return Intl.message(
+      'Negotiable',
+      name: 'market_negotiable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sold`
+  String get market_sold {
+    return Intl.message(
+      'Sold',
+      name: 'market_sold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Posted`
+  String get market_posted {
+    return Intl.message(
+      'Posted',
+      name: 'market_posted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Search for a product…`
+  String get market_search_hint {
+    return Intl.message(
+      'Search for a product…',
+      name: 'market_search_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Post a product`
+  String get market_add_product {
+    return Intl.message(
+      'Post a product',
+      name: 'market_add_product',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit product`
+  String get market_edit_product {
+    return Intl.message(
+      'Edit product',
+      name: 'market_edit_product',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `My products`
+  String get market_my_products {
+    return Intl.message(
+      'My products',
+      name: 'market_my_products',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listing title`
+  String get market_product_title {
+    return Intl.message(
+      'Listing title',
+      name: 'market_product_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product description`
+  String get market_product_desc {
+    return Intl.message(
+      'Product description',
+      name: 'market_product_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price`
+  String get market_product_price {
+    return Intl.message(
+      'Price',
+      name: 'market_product_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product photos`
+  String get market_product_images {
+    return Intl.message(
+      'Product photos',
+      name: 'market_product_images',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Category`
+  String get market_product_cat {
+    return Intl.message(
+      'Category',
+      name: 'market_product_cat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Condition`
+  String get market_product_condition {
+    return Intl.message(
+      'Condition',
+      name: 'market_product_condition',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listing type`
+  String get market_product_type {
+    return Intl.message(
+      'Listing type',
+      name: 'market_product_type',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add at least one photo of the product`
+  String get market_pls_add_image {
+    return Intl.message(
+      'Add at least one photo of the product',
+      name: 'market_pls_add_image',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a product category`
+  String get market_pls_select_cat {
+    return Intl.message(
+      'Pick a product category',
+      name: 'market_pls_select_cat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listing posted successfully`
+  String get market_product_added {
+    return Intl.message(
+      'Listing posted successfully',
+      name: 'market_product_added',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Listing updated successfully`
+  String get market_product_updated {
+    return Intl.message(
+      'Listing updated successfully',
+      name: 'market_product_updated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No listings here`
+  String get market_no_products {
+    return Intl.message(
+      'No listings here',
+      name: 'market_no_products',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Try another category or a different search.`
+  String get market_no_products_desc {
+    return Intl.message(
+      'Try another category or a different search.',
+      name: 'market_no_products_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You haven't posted anything yet`
+  String get market_no_my_products {
+    return Intl.message(
+      'You haven\'t posted anything yet',
+      name: 'market_no_my_products',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap Post a product and start selling in a minute.`
+  String get market_no_my_products_desc {
+    return Intl.message(
+      'Tap Post a product and start selling in a minute.',
+      name: 'market_no_my_products_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Seller`
+  String get market_seller {
+    return Intl.message(
+      'Seller',
+      name: 'market_seller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `views`
+  String get market_views {
+    return Intl.message(
+      'views',
+      name: 'market_views',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mark as sold`
+  String get market_mark_sold {
+    return Intl.message(
+      'Mark as sold',
+      name: 'market_mark_sold',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confirm this product has been sold?`
+  String get market_mark_sold_confirm {
+    return Intl.message(
+      'Confirm this product has been sold?',
+      name: 'market_mark_sold_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sort`
+  String get market_sort {
+    return Intl.message(
+      'Sort',
+      name: 'market_sort',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Newest`
+  String get market_sort_newest {
+    return Intl.message(
+      'Newest',
+      name: 'market_sort_newest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lowest price`
+  String get market_sort_price_asc {
+    return Intl.message(
+      'Lowest price',
+      name: 'market_sort_price_asc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Highest price`
+  String get market_sort_price_desc {
+    return Intl.message(
+      'Highest price',
+      name: 'market_sort_price_desc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nearest to you`
+  String get market_sort_distance {
+    return Intl.message(
+      'Nearest to you',
+      name: 'market_sort_distance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Price range`
+  String get market_price_range {
+    return Intl.message(
+      'Price range',
+      name: 'market_price_range',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply`
+  String get market_apply {
+    return Intl.message(
+      'Apply',
+      name: 'market_apply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset`
+  String get market_reset {
+    return Intl.message(
+      'Reset',
+      name: 'market_reset',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Contact seller`
+  String get market_contact_seller {
+    return Intl.message(
+      'Contact seller',
+      name: 'market_contact_seller',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `EGP`
+  String get market_egp {
+    return Intl.message(
+      'EGP',
+      name: 'market_egp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ask for price`
+  String get market_ask_price {
+    return Intl.message(
+      'Ask for price',
+      name: 'market_ask_price',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Filters`
+  String get market_filters {
+    return Intl.message(
+      'Filters',
+      name: 'market_filters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Edit`
+  String get market_edit {
+    return Intl.message(
+      'Edit',
+      name: 'market_edit',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete`
+  String get market_delete {
+    return Intl.message(
+      'Delete',
+      name: 'market_delete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this listing? This cannot be undone.`
+  String get market_delete_confirm {
+    return Intl.message(
+      'Delete this listing? This cannot be undone.',
+      name: 'market_delete_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open link`
+  String get ad_open_link {
+    return Intl.message(
+      'Open link',
+      name: 'ad_open_link',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `starting bid`
+  String get market_starting_bid {
+    return Intl.message(
+      'starting bid',
+      name: 'market_starting_bid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Auction`
+  String get market_auction {
+    return Intl.message(
+      'Auction',
+      name: 'market_auction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow comments`
+  String get market_allow_comments {
+    return Intl.message(
+      'Allow comments',
+      name: 'market_allow_comments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow bidding`
+  String get market_allow_bids {
+    return Intl.message(
+      'Allow bidding',
+      name: 'market_allow_bids',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `List as an auction`
+  String get market_is_auction {
+    return Intl.message(
+      'List as an auction',
+      name: 'market_is_auction',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Just now`
+  String get notify_just_now {
+    return Intl.message(
+      'Just now',
+      name: 'notify_just_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} min ago`
+  String notify_minutes_ago(Object count) {
+    return Intl.message(
+      '$count min ago',
+      name: 'notify_minutes_ago',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} h ago`
+  String notify_hours_ago(Object count) {
+    return Intl.message(
+      '$count h ago',
+      name: 'notify_hours_ago',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} d ago`
+  String notify_days_ago(Object count) {
+    return Intl.message(
+      '$count d ago',
+      name: 'notify_days_ago',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Mark all as read`
+  String get notify_mark_all_read {
+    return Intl.message(
+      'Mark all as read',
+      name: 'notify_mark_all_read',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notifications`
+  String get notify_push_enabled {
+    return Intl.message(
+      'Notifications',
+      name: 'notify_push_enabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your mobile number and we'll text you a verification code`
+  String get reset_pass_subtitle {
+    return Intl.message(
+      'Enter your mobile number and we\'ll text you a verification code',
+      name: 'reset_pass_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report`
+  String get report_content {
+    return Intl.message(
+      'Report',
+      name: 'report_content',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report this content`
+  String get report_title {
+    return Intl.message(
+      'Report this content',
+      name: 'report_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a reason and we'll review it shortly.`
+  String get report_subtitle {
+    return Intl.message(
+      'Pick a reason and we\'ll review it shortly.',
+      name: 'report_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spam or advertising`
+  String get report_reason_spam {
+    return Intl.message(
+      'Spam or advertising',
+      name: 'report_reason_spam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scam or fraud`
+  String get report_reason_scam {
+    return Intl.message(
+      'Scam or fraud',
+      name: 'report_reason_scam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offensive content`
+  String get report_reason_offensive {
+    return Intl.message(
+      'Offensive content',
+      name: 'report_reason_offensive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Incorrect information`
+  String get report_reason_wrong {
+    return Intl.message(
+      'Incorrect information',
+      name: 'report_reason_wrong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Another reason`
+  String get report_reason_other {
+    return Intl.message(
+      'Another reason',
+      name: 'report_reason_other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More details (optional)`
+  String get report_note_hint {
+    return Intl.message(
+      'More details (optional)',
+      name: 'report_note_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send report`
+  String get report_send {
+    return Intl.message(
+      'Send report',
+      name: 'report_send',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your report has been received and will be reviewed.`
+  String get report_done {
+    return Intl.message(
+      'Your report has been received and will be reviewed.',
+      name: 'report_done',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block seller`
+  String get block_user {
+    return Intl.message(
+      'Block seller',
+      name: 'block_user',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block this user? You won't see their listings again.`
+  String get block_user_confirm {
+    return Intl.message(
+      'Block this user? You won\'t see their listings again.',
+      name: 'block_user_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `User blocked.`
+  String get block_user_done {
+    return Intl.message(
+      'User blocked.',
+      name: 'block_user_done',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We're under maintenance`
+  String get maintenance_title {
+    return Intl.message(
+      'We\'re under maintenance',
+      name: 'maintenance_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We're shipping a few quick updates. Please check back shortly.`
+  String get maintenance_message {
+    return Intl.message(
+      'We\'re shipping a few quick updates. Please check back shortly.',
+      name: 'maintenance_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A new version is available`
+  String get force_update_title {
+    return Intl.message(
+      'A new version is available',
+      name: 'force_update_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your version is out of date. Please update to continue.`
+  String get force_update_message {
+    return Intl.message(
+      'Your version is out of date. Please update to continue.',
+      name: 'force_update_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} m²`
+  String re_area(Object count) {
+    return Intl.message(
+      '$count m²',
+      name: 're_area',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} rooms`
+  String re_rooms(Object count) {
+    return Intl.message(
+      '$count rooms',
+      name: 're_rooms',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count} bath`
+  String re_bathrooms(Object count) {
+    return Intl.message(
+      '$count bath',
+      name: 're_bathrooms',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Floor {count}`
+  String re_floor(Object count) {
+    return Intl.message(
+      'Floor $count',
+      name: 're_floor',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Employer`
+  String get job_company {
+    return Intl.message(
+      'Employer',
+      name: 'job_company',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apply`
+  String get job_apply {
+    return Intl.message(
+      'Apply',
+      name: 'job_apply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open now`
+  String get place_open_now {
+    return Intl.message(
+      'Open now',
+      name: 'place_open_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closed now`
+  String get place_closed_now {
+    return Intl.message(
+      'Closed now',
+      name: 'place_closed_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sunday`
+  String get sunday {
+    return Intl.message(
+      'Sunday',
+      name: 'sunday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Monday`
+  String get monday {
+    return Intl.message(
+      'Monday',
+      name: 'monday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tuesday`
+  String get tuesday {
+    return Intl.message(
+      'Tuesday',
+      name: 'tuesday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Wednesday`
+  String get wednesday {
+    return Intl.message(
+      'Wednesday',
+      name: 'wednesday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Thursday`
+  String get thursday {
+    return Intl.message(
+      'Thursday',
+      name: 'thursday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Friday`
+  String get friday {
+    return Intl.message(
+      'Friday',
+      name: 'friday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Saturday`
+  String get saturday {
+    return Intl.message(
+      'Saturday',
+      name: 'saturday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closed`
+  String get closed {
+    return Intl.message(
+      'Closed',
+      name: 'closed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Property details (optional)`
+  String get re_details {
+    return Intl.message(
+      'Property details (optional)',
+      name: 're_details',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Area (m²)`
+  String get re_area_label {
+    return Intl.message(
+      'Area (m²)',
+      name: 're_area_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rooms`
+  String get re_rooms_label {
+    return Intl.message(
+      'Rooms',
+      name: 're_rooms_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bathrooms`
+  String get re_bathrooms_label {
+    return Intl.message(
+      'Bathrooms',
+      name: 're_bathrooms_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Floor`
+  String get re_floor_label {
+    return Intl.message(
+      'Floor',
+      name: 're_floor_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Owner's reply`
+  String get owner_reply {
+    return Intl.message(
+      'Owner\'s reply',
+      name: 'owner_reply',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reply to review`
+  String get reply_to_review {
+    return Intl.message(
+      'Reply to review',
+      name: 'reply_to_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write your reply…`
+  String get reply_hint {
+    return Intl.message(
+      'Write your reply…',
+      name: 'reply_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reply saved`
+  String get reply_sent {
+    return Intl.message(
+      'Reply saved',
+      name: 'reply_sent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comments`
+  String get product_comments {
+    return Intl.message(
+      'Comments',
+      name: 'product_comments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write a comment or ask the seller…`
+  String get product_comment_hint {
+    return Intl.message(
+      'Write a comment or ask the seller…',
+      name: 'product_comment_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Comments are turned off for this listing`
+  String get product_comments_closed {
+    return Intl.message(
+      'Comments are turned off for this listing',
+      name: 'product_comments_closed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No comments yet — be the first to ask`
+  String get product_no_comments {
+    return Intl.message(
+      'No comments yet — be the first to ask',
+      name: 'product_no_comments',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New job alerts`
+  String get alerts_jobs {
+    return Intl.message(
+      'New job alerts',
+      name: 'alerts_jobs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `New property alerts`
+  String get alerts_real_estate {
+    return Intl.message(
+      'New property alerts',
+      name: 'alerts_real_estate',
       desc: '',
       args: [],
     );

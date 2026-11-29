@@ -21,9 +21,15 @@ class HomeSectionWidget extends StatelessWidget {
     return w > 300 ? 300 : w;
   }
 
-  SectionHeader _header(BuildContext context) => SectionHeader(
+  /// "See all" only earns its place once the row holds more than it can
+  /// show at a glance; with three or fewer there is nothing more to see.
+  static const int seeAllThreshold = 3;
+
+  SectionHeader _header(BuildContext context, {int count = 0}) => SectionHeader(
         title: controller.getPlacesTitle(type, context),
-        onSeeAll: haveSeeAll == false ? null : () => AutoRouter.of(context).push(AllPlacesRoute(type: type)),
+        onSeeAll: (haveSeeAll == false || count <= seeAllThreshold)
+            ? null
+            : () => AutoRouter.of(context).push(AllPlacesRoute(type: type)),
       );
 
   @override
@@ -41,7 +47,7 @@ class HomeSectionWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _header(context),
+            _header(context, count: data.length),
             SizedBox(
               height: _listHeight,
               child: ListView.separated(

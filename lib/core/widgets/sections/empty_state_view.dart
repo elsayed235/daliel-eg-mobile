@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_tdd/core/errors/base_error.dart';
 import 'package:flutter_tdd/core/localization/translate.dart';
 import 'package:flutter_tdd/core/theme/colors/colors_extension.dart';
 import 'package:flutter_tdd/core/theme/motion.dart';
@@ -23,6 +24,11 @@ class EmptyStateView extends StatelessWidget {
   final VoidCallback? onAction;
   final EmptyKind? kind;
 
+  /// Draw the action as plain text instead of a solid button. For a gentle
+  /// nudge ("browse the categories") a filled button shouts louder than the
+  /// empty state it sits in.
+  final bool actionIsText;
+
   const EmptyStateView({
     super.key,
     required this.icon,
@@ -31,16 +37,36 @@ class EmptyStateView extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.kind,
+    this.actionIsText = false,
   });
 
-  /// Connection / loading error with a "Try again" button.
-  EmptyStateView.error({super.key, required VoidCallback onRetry, String? message})
+  /// Loading error with a "Try again" button.
+  ///
+  /// It used to say "no internet" for every failure, so a slow endpoint or a
+  /// server error sent people off to check their wifi. Pass [error] and the
+  /// view reports what actually went wrong; with nothing to go on it says
+  /// only that the data would not load.
+  EmptyStateView.error({super.key, required VoidCallback onRetry, String? message, Object? error})
       : icon = AppIcons.wifiOff,
         title = Translate.s.something_wrong,
-        message = message ?? Translate.s.no_internet_connection,
+        message = message ?? _reason(error),
         actionLabel = Translate.s.tryAgain,
         onAction = onRetry,
+        actionIsText = false,
         kind = EmptyKind.error;
+
+  /// The failure's own message when it has one worth showing, otherwise a
+  /// plain "couldn't load". Raw Dio text (English, with URLs in it) is never
+  /// shown to the user.
+  static String _reason(Object? error) {
+    final raw = error is BaseError ? error.message : null;
+    if (raw == null || raw.trim().isEmpty || raw == 'null') return Translate.s.couldnt_load;
+    final looksInternal = raw.contains('http') ||
+        raw.contains('DioException') ||
+        raw.contains('Exception') ||
+        RegExp(r'^[\x00-\x7F]+$').hasMatch(raw) && raw.length > 60;
+    return looksInternal ? Translate.s.couldnt_load : raw;
+  }
 
   static EmptyKind _fromIcon(String icon) {
     if (icon == AppIcons.searchOff || icon == AppIcons.search) return EmptyKind.search;
@@ -80,15 +106,38 @@ class EmptyStateView extends StatelessWidget {
                 ),
               ],
               if (actionLabel != null && onAction != null) ...[
-                const SizedBox(height: 22),
-                SizedBox(
-                  height: 48,
-                  child: FilledButton(
+                SizedBox(height: actionIsText ? 10 : 22),
+                if (actionIsText)
+                  // The app's TextButton theme paints a SOLID primary button
+                  // with white label, so a plain text action needs its own
+                  // style: tinting the foreground alone left orange text on
+                  // an orange block, i.e. a button with no readable label.
+                  TextButton(
                     onPressed: onAction,
-                    style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 28)),
-                    child: Text(actionLabel!),
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.all(Colors.transparent),
+                      foregroundColor: WidgetStateProperty.all(colors.primary),
+                      overlayColor: WidgetStateProperty.all(colors.primary.withOpacity(0.08)),
+                      elevation: WidgetStateProperty.all(0),
+                      shadowColor: WidgetStateProperty.all(Colors.transparent),
+                      padding: WidgetStateProperty.all(
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      ),
+                      textStyle: WidgetStateProperty.all(
+                        const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                      ),
+                    ),
+                    child: Text(actionLabel!, style: TextStyle(color: colors.primary)),
+                  )
+                else
+                  SizedBox(
+                    height: 48,
+                    child: FilledButton(
+                      onPressed: onAction,
+                      style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 28)),
+                      child: Text(actionLabel!),
+                    ),
                   ),
-                ),
               ],
             ],
           ),

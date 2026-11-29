@@ -26,6 +26,7 @@ class MoreItemList extends StatelessWidget {
               item(AppIcons.tag, t.mySubscriptions, MoreTabs.subscriptions),
               item(AppIcons.building, t.myRealEstate, MoreTabs.myRealEstate),
               item(AppIcons.briefcase, t.my_jobs, MoreTabs.userJob),
+              item(AppIcons.tag, t.market_my_products, MoreTabs.myProducts),
               item(AppIcons.bell, t.notifications, MoreTabs.settings,
                   onTap: () => AutoRouter.of(context).push(const NotificationsRoute())),
             ],

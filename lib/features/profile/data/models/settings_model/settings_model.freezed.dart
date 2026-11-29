@@ -22,7 +22,21 @@ SettingsModel _$SettingsModelFromJson(Map<String, dynamic> json) {
 mixin _$SettingsModel {
   String get phone => throw _privateConstructorUsedError;
   String get aboutUs => throw _privateConstructorUsedError;
-  String get condtions => throw _privateConstructorUsedError;
+  String get condtions =>
+      throw _privateConstructorUsedError; // ------------------------------------------------- app control
+// Set in the dashboard, read on launch. They let a release be required,
+// or a whole section switched off, without shipping a new build.
+  String? get minAppVersionAndroid => throw _privateConstructorUsedError;
+  String? get minAppVersionIos => throw _privateConstructorUsedError;
+  bool get forceUpdate => throw _privateConstructorUsedError;
+  bool get maintenanceMode => throw _privateConstructorUsedError;
+  String? get maintenanceMessage => throw _privateConstructorUsedError;
+
+  /// Kill switches. Default true so a server that predates these fields
+  /// (or a failed settings call) never hides a working feature.
+  bool get marketplaceEnabled => throw _privateConstructorUsedError;
+  bool get chatEnabled => throw _privateConstructorUsedError;
+  bool get walletEnabled => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -36,7 +50,18 @@ abstract class $SettingsModelCopyWith<$Res> {
           SettingsModel value, $Res Function(SettingsModel) then) =
       _$SettingsModelCopyWithImpl<$Res, SettingsModel>;
   @useResult
-  $Res call({String phone, String aboutUs, String condtions});
+  $Res call(
+      {String phone,
+      String aboutUs,
+      String condtions,
+      String? minAppVersionAndroid,
+      String? minAppVersionIos,
+      bool forceUpdate,
+      bool maintenanceMode,
+      String? maintenanceMessage,
+      bool marketplaceEnabled,
+      bool chatEnabled,
+      bool walletEnabled});
 }
 
 /// @nodoc
@@ -55,6 +80,14 @@ class _$SettingsModelCopyWithImpl<$Res, $Val extends SettingsModel>
     Object? phone = null,
     Object? aboutUs = null,
     Object? condtions = null,
+    Object? minAppVersionAndroid = freezed,
+    Object? minAppVersionIos = freezed,
+    Object? forceUpdate = null,
+    Object? maintenanceMode = null,
+    Object? maintenanceMessage = freezed,
+    Object? marketplaceEnabled = null,
+    Object? chatEnabled = null,
+    Object? walletEnabled = null,
   }) {
     return _then(_value.copyWith(
       phone: null == phone
@@ -69,6 +102,38 @@ class _$SettingsModelCopyWithImpl<$Res, $Val extends SettingsModel>
           ? _value.condtions
           : condtions // ignore: cast_nullable_to_non_nullable
               as String,
+      minAppVersionAndroid: freezed == minAppVersionAndroid
+          ? _value.minAppVersionAndroid
+          : minAppVersionAndroid // ignore: cast_nullable_to_non_nullable
+              as String?,
+      minAppVersionIos: freezed == minAppVersionIos
+          ? _value.minAppVersionIos
+          : minAppVersionIos // ignore: cast_nullable_to_non_nullable
+              as String?,
+      forceUpdate: null == forceUpdate
+          ? _value.forceUpdate
+          : forceUpdate // ignore: cast_nullable_to_non_nullable
+              as bool,
+      maintenanceMode: null == maintenanceMode
+          ? _value.maintenanceMode
+          : maintenanceMode // ignore: cast_nullable_to_non_nullable
+              as bool,
+      maintenanceMessage: freezed == maintenanceMessage
+          ? _value.maintenanceMessage
+          : maintenanceMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      marketplaceEnabled: null == marketplaceEnabled
+          ? _value.marketplaceEnabled
+          : marketplaceEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      chatEnabled: null == chatEnabled
+          ? _value.chatEnabled
+          : chatEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      walletEnabled: null == walletEnabled
+          ? _value.walletEnabled
+          : walletEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -81,7 +146,18 @@ abstract class _$$SettingsModelImplCopyWith<$Res>
       __$$SettingsModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String phone, String aboutUs, String condtions});
+  $Res call(
+      {String phone,
+      String aboutUs,
+      String condtions,
+      String? minAppVersionAndroid,
+      String? minAppVersionIos,
+      bool forceUpdate,
+      bool maintenanceMode,
+      String? maintenanceMessage,
+      bool marketplaceEnabled,
+      bool chatEnabled,
+      bool walletEnabled});
 }
 
 /// @nodoc
@@ -98,6 +174,14 @@ class __$$SettingsModelImplCopyWithImpl<$Res>
     Object? phone = null,
     Object? aboutUs = null,
     Object? condtions = null,
+    Object? minAppVersionAndroid = freezed,
+    Object? minAppVersionIos = freezed,
+    Object? forceUpdate = null,
+    Object? maintenanceMode = null,
+    Object? maintenanceMessage = freezed,
+    Object? marketplaceEnabled = null,
+    Object? chatEnabled = null,
+    Object? walletEnabled = null,
   }) {
     return _then(_$SettingsModelImpl(
       phone: null == phone
@@ -112,6 +196,38 @@ class __$$SettingsModelImplCopyWithImpl<$Res>
           ? _value.condtions
           : condtions // ignore: cast_nullable_to_non_nullable
               as String,
+      minAppVersionAndroid: freezed == minAppVersionAndroid
+          ? _value.minAppVersionAndroid
+          : minAppVersionAndroid // ignore: cast_nullable_to_non_nullable
+              as String?,
+      minAppVersionIos: freezed == minAppVersionIos
+          ? _value.minAppVersionIos
+          : minAppVersionIos // ignore: cast_nullable_to_non_nullable
+              as String?,
+      forceUpdate: null == forceUpdate
+          ? _value.forceUpdate
+          : forceUpdate // ignore: cast_nullable_to_non_nullable
+              as bool,
+      maintenanceMode: null == maintenanceMode
+          ? _value.maintenanceMode
+          : maintenanceMode // ignore: cast_nullable_to_non_nullable
+              as bool,
+      maintenanceMessage: freezed == maintenanceMessage
+          ? _value.maintenanceMessage
+          : maintenanceMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
+      marketplaceEnabled: null == marketplaceEnabled
+          ? _value.marketplaceEnabled
+          : marketplaceEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      chatEnabled: null == chatEnabled
+          ? _value.chatEnabled
+          : chatEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      walletEnabled: null == walletEnabled
+          ? _value.walletEnabled
+          : walletEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -121,7 +237,17 @@ class __$$SettingsModelImplCopyWithImpl<$Res>
 @JsonSerializable(explicitToJson: true)
 class _$SettingsModelImpl extends _SettingsModel {
   _$SettingsModelImpl(
-      {required this.phone, required this.aboutUs, required this.condtions})
+      {required this.phone,
+      required this.aboutUs,
+      required this.condtions,
+      this.minAppVersionAndroid,
+      this.minAppVersionIos,
+      this.forceUpdate = false,
+      this.maintenanceMode = false,
+      this.maintenanceMessage,
+      this.marketplaceEnabled = true,
+      this.chatEnabled = true,
+      this.walletEnabled = true})
       : super._();
 
   factory _$SettingsModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -133,10 +259,37 @@ class _$SettingsModelImpl extends _SettingsModel {
   final String aboutUs;
   @override
   final String condtions;
+// ------------------------------------------------- app control
+// Set in the dashboard, read on launch. They let a release be required,
+// or a whole section switched off, without shipping a new build.
+  @override
+  final String? minAppVersionAndroid;
+  @override
+  final String? minAppVersionIos;
+  @override
+  @JsonKey()
+  final bool forceUpdate;
+  @override
+  @JsonKey()
+  final bool maintenanceMode;
+  @override
+  final String? maintenanceMessage;
+
+  /// Kill switches. Default true so a server that predates these fields
+  /// (or a failed settings call) never hides a working feature.
+  @override
+  @JsonKey()
+  final bool marketplaceEnabled;
+  @override
+  @JsonKey()
+  final bool chatEnabled;
+  @override
+  @JsonKey()
+  final bool walletEnabled;
 
   @override
   String toString() {
-    return 'SettingsModel(phone: $phone, aboutUs: $aboutUs, condtions: $condtions)';
+    return 'SettingsModel(phone: $phone, aboutUs: $aboutUs, condtions: $condtions, minAppVersionAndroid: $minAppVersionAndroid, minAppVersionIos: $minAppVersionIos, forceUpdate: $forceUpdate, maintenanceMode: $maintenanceMode, maintenanceMessage: $maintenanceMessage, marketplaceEnabled: $marketplaceEnabled, chatEnabled: $chatEnabled, walletEnabled: $walletEnabled)';
   }
 
   @override
@@ -147,12 +300,40 @@ class _$SettingsModelImpl extends _SettingsModel {
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.aboutUs, aboutUs) || other.aboutUs == aboutUs) &&
             (identical(other.condtions, condtions) ||
-                other.condtions == condtions));
+                other.condtions == condtions) &&
+            (identical(other.minAppVersionAndroid, minAppVersionAndroid) ||
+                other.minAppVersionAndroid == minAppVersionAndroid) &&
+            (identical(other.minAppVersionIos, minAppVersionIos) ||
+                other.minAppVersionIos == minAppVersionIos) &&
+            (identical(other.forceUpdate, forceUpdate) ||
+                other.forceUpdate == forceUpdate) &&
+            (identical(other.maintenanceMode, maintenanceMode) ||
+                other.maintenanceMode == maintenanceMode) &&
+            (identical(other.maintenanceMessage, maintenanceMessage) ||
+                other.maintenanceMessage == maintenanceMessage) &&
+            (identical(other.marketplaceEnabled, marketplaceEnabled) ||
+                other.marketplaceEnabled == marketplaceEnabled) &&
+            (identical(other.chatEnabled, chatEnabled) ||
+                other.chatEnabled == chatEnabled) &&
+            (identical(other.walletEnabled, walletEnabled) ||
+                other.walletEnabled == walletEnabled));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(runtimeType, phone, aboutUs, condtions);
+  int get hashCode => Object.hash(
+      runtimeType,
+      phone,
+      aboutUs,
+      condtions,
+      minAppVersionAndroid,
+      minAppVersionIos,
+      forceUpdate,
+      maintenanceMode,
+      maintenanceMessage,
+      marketplaceEnabled,
+      chatEnabled,
+      walletEnabled);
 
   @JsonKey(ignore: true)
   @override
@@ -172,7 +353,15 @@ abstract class _SettingsModel extends SettingsModel {
   factory _SettingsModel(
       {required final String phone,
       required final String aboutUs,
-      required final String condtions}) = _$SettingsModelImpl;
+      required final String condtions,
+      final String? minAppVersionAndroid,
+      final String? minAppVersionIos,
+      final bool forceUpdate,
+      final bool maintenanceMode,
+      final String? maintenanceMessage,
+      final bool marketplaceEnabled,
+      final bool chatEnabled,
+      final bool walletEnabled}) = _$SettingsModelImpl;
   _SettingsModel._() : super._();
 
   factory _SettingsModel.fromJson(Map<String, dynamic> json) =
@@ -184,6 +373,27 @@ abstract class _SettingsModel extends SettingsModel {
   String get aboutUs;
   @override
   String get condtions;
+  @override // ------------------------------------------------- app control
+// Set in the dashboard, read on launch. They let a release be required,
+// or a whole section switched off, without shipping a new build.
+  String? get minAppVersionAndroid;
+  @override
+  String? get minAppVersionIos;
+  @override
+  bool get forceUpdate;
+  @override
+  bool get maintenanceMode;
+  @override
+  String? get maintenanceMessage;
+  @override
+
+  /// Kill switches. Default true so a server that predates these fields
+  /// (or a failed settings call) never hides a working feature.
+  bool get marketplaceEnabled;
+  @override
+  bool get chatEnabled;
+  @override
+  bool get walletEnabled;
   @override
   @JsonKey(ignore: true)
   _$$SettingsModelImplCopyWith<_$SettingsModelImpl> get copyWith =>

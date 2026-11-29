@@ -13,6 +13,19 @@ class EditRealStateController {
   final TextEditingController descController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
 
+  // Optional property details. Blank stays blank: the params leave an empty
+  // field out of the body entirely.
+  final TextEditingController priceController = TextEditingController();
+  final TextEditingController areaController = TextEditingController();
+  final TextEditingController roomsController = TextEditingController();
+  final TextEditingController bathroomsController = TextEditingController();
+  final TextEditingController floorController = TextEditingController();
+
+  /// "12" -> 12, "" or rubbish -> null (so the field is not sent).
+  num? _num(TextEditingController c) => num.tryParse(c.text.trim());
+
+  int? _int(TextEditingController c) => int.tryParse(c.text.trim());
+
   Future<void> removeExitedImage(ImageModel image) async {
     var result =
         await getIt<RealStateRepository>().removeRealStateImage(image.id);
@@ -51,6 +64,12 @@ class EditRealStateController {
     titleController.text = model.title??"";
     descController.text = model.desc??"";
     phoneController.text = model.phoneNumber??"";
+    // Blank when the server has no value, so saving does not write a 0.
+    priceController.text = (model.price ?? 0) > 0 ? model.price.toString() : "";
+    areaController.text = (model.area ?? 0) > 0 ? model.area.toString() : "";
+    roomsController.text = (model.rooms ?? 0) > 0 ? model.rooms.toString() : "";
+    bathroomsController.text = (model.bathrooms ?? 0) > 0 ? model.bathrooms.toString() : "";
+    floorController.text = (model.floor ?? 0) > 0 ? model.floor.toString() : "";
   }
 
   Future<void> pickImage(BuildContext context) async {
@@ -125,5 +144,10 @@ class EditRealStateController {
         location: locationCubit.state.model?.address ?? "",
         phoneNumber: phoneController.text,
         isFurnishedApartment: isFurnishedApartment.getValue(),
+        price: _num(priceController),
+        area: _int(areaController),
+        rooms: _int(roomsController),
+        bathrooms: _int(bathroomsController),
+        floor: _int(floorController),
       );
 }
