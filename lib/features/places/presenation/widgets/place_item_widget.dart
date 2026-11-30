@@ -77,9 +77,14 @@ class PlaceItemWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Image sits inside the card with a small inset (reference style).
+                // Image sits inside the card with a small inset (reference
+                // style). A place with no photo shows no image area at all —
+                // just its badges — rather than a stand-in that reads as a
+                // picture of the place.
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                  padding: place.hasImage
+                      ? const EdgeInsets.fromLTRB(8, 8, 8, 0)
+                      : const EdgeInsets.fromLTRB(14, 12, 14, 0),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(AppRadius.lg),
                     child: PlaceItemImgWidget(

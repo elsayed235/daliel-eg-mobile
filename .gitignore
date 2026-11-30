@@ -47,3 +47,7 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/.run/json/prod_http.json
+
+# One-off data samples pulled for review; the import tooling lives in the
+# backend repo and regenerates them.
+docs/places-import/

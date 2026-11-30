@@ -67,6 +67,20 @@ class PlaceModel with _$PlaceModel {
 
   factory PlaceModel.fromJson(Map<String, dynamic> json) => _$PlaceModelFromJson(json);
 
+  /// Whether this place has a real photo.
+  ///
+  /// Places imported from open map data arrive without one, and a made-up
+  /// placeholder would read as a photo of the place. The cards and the
+  /// details screen drop the image area entirely instead, and the dashboard
+  /// can add a real photo later.
+  bool get hasImage {
+    final url = (img ?? '').trim();
+    if (url.isEmpty) return false;
+    final lower = url.toLowerCase();
+    // The API sends these when a place has nothing uploaded.
+    return !(lower.endsWith('/null') || lower.endsWith('/0') || lower == 'null');
+  }
+
   double ratingSummaryPresent(int normalValue) {
     if (normalValue != 0) {
       var value = normalValue / 100;

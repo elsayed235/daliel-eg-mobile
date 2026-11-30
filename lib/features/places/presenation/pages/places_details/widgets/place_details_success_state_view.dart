@@ -30,7 +30,9 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
           builder: (context, collapsed) => SliverAppBar(
             pinned: true,
             stretch: true,
-            expandedHeight: _expanded,
+            // No photo: the header shrinks to a plain bar instead of a tall
+            // empty frame. The dashboard can add a real photo later.
+            expandedHeight: model.hasImage ? _expanded : kToolbarHeight + 8,
             backgroundColor: colors.surface,
             surfaceTintColor: Colors.transparent,
             automaticallyImplyLeading: false,
@@ -88,7 +90,9 @@ class PlaceDetailsSuccessStateView extends StatelessWidget {
               ),
               const SizedBox(width: 8),
             ],
-            flexibleSpace: FlexibleSpaceBar(
+            flexibleSpace: !model.hasImage
+                ? null
+                : FlexibleSpaceBar(
               stretchModes: const [StretchMode.zoomBackground],
               background: GestureDetector(
                 onTap: () {

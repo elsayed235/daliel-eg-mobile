@@ -25,6 +25,11 @@ class PlaceItemImgWidget extends StatelessWidget {
     final colors = context.colors;
     final hasRating = (place.rate ?? 0) > 0 && place.totalRatings > 0;
 
+    // No photo: show the badges on their own line instead of an empty frame.
+    // Imported places have no picture until someone adds one, and an invented
+    // placeholder would look like a photo of the place.
+    if (!place.hasImage) return _BadgesOnly(place: place, onTap: onTap, isMyPlace: isMyPlace);
+
     return SizedBox(
       height: height,
       child: Stack(
@@ -37,7 +42,6 @@ class PlaceItemImgWidget extends StatelessWidget {
             height: height,
             url: place.img ?? '',
             fit: BoxFit.cover,
-            // Branded placeholder instead of a flat grey box when there is no photo.
             bgColor: colors.primarySoft,
             placeHolder: AppIcon(AppIcons.store, size: 40, color: colors.primary.withOpacity(0.45)),
           ),
@@ -99,6 +103,67 @@ class PlaceItemImgWidget extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// The badges a card would normally lay over its photo, on one line, for a
+/// place that has no photo yet. Keeps the rating, the "featured" mark and the
+/// favourite button reachable without pretending there is a picture.
+class _BadgesOnly extends StatelessWidget {
+  final PlaceModel place;
+  final VoidCallback? onTap;
+  final bool isMyPlace;
+
+  const _BadgesOnly({required this.place, required this.onTap, required this.isMyPlace});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final hasRating = (place.rate ?? 0) > 0 && place.totalRatings > 0;
+
+    return Row(
+      children: [
+        if (hasRating)
+          _Badge(
+            background: colors.primarySoft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppIcon(AppIcons.starFill, size: 14, color: colors.star),
+                const SizedBox(width: 3),
+                Text(
+                  (place.rate ?? 0).toStringAsFixed(1),
+                  style: AppTextStyle.s12_w700(color: colors.ink).copyWith(height: 1.2),
+                ),
+                const SizedBox(width: 3),
+                Text(
+                  "(${place.totalRatings})",
+                  style: AppTextStyle.s11_w400(color: colors.textColor).copyWith(height: 1.2),
+                ),
+              ],
+            ),
+          ),
+        if (place.isSpecial) ...[
+          if (hasRating) const SizedBox(width: 6),
+          _Badge(
+            background: colors.inverseSurface,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppIcon(AppIcons.medal, size: 13, color: colors.secondary),
+                const SizedBox(width: 3),
+                Text(
+                  Translate.of(context).special,
+                  style: AppTextStyle.s11_w700(color: colors.onInverseSurface).copyWith(height: 1.2),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const Spacer(),
+        if (onTap != null) _FavButton(isFav: place.isFav, onTap: onTap!),
+      ],
     );
   }
 }
