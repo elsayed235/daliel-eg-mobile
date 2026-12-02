@@ -96,6 +96,24 @@ node extract.mjs --governorate <الاسم> --bbox <s,w,n,e> --duckdb <مسار 
 
 ---
 
+## ٤-ب. فيديو الأونبوردنج (٢ ديسمبر)
+
+أول فتح للتطبيق بيشغّل فيلم ٣١ ثانية بصوت مسجّل بدل صفحات الأونبوردنج القديمة.
+
+- **مشروع الفيديو:** `onboarding-video/` (Remotion). المشاهد في `src/scenes.tsx`،
+  والتوقيتات في `src/Composition.tsx` متظبطة على `public/voice.mp3`.
+- **الريندر:** لازم Chrome المتنصّب و`--concurrency=2`:
+  `npx remotion render Onboarding out/onboarding-1080.mp4 --concurrency=2 --browser-executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --chrome-mode=chrome-for-testing`
+  وبعدها نسخة التطبيق 720p بـffmpeg (crf 26، faststart) → `assets/videos/onboarding.mp4` (1.3 ميجا).
+- **في التطبيق:** `lib/features/auth/presentation/pages/onboarding/onboarding_video.dart`.
+  زرار تخطّي من أول ثانية، زرار كتم، شريط تقدّم، وزرار "يلا نبدأ" لما يخلص.
+  السبلاش بيجهّز الفيديو قبل ما الصفحة تفتح (`OnboardingVideo.warmUp`).
+  لو الجهاز معرفش يشغّله بيرجع لصفحات `Onboarding` القديمة.
+- **لسه:** مفيش موسيقى. الخصومات في مشهد العروض توضيحية مش حقيقية.
+  متجرّبش على iOS.
+
+---
+
 ## ٥. شغل لسه مكمّلش
 
 ### في الباك إند

@@ -161,6 +161,19 @@ class MainScreenController {
     ]);
   }
 
+  /// Language changed: every section was fetched in the old language, so show
+  /// the skeletons and pull fresh data straight from the network (the cache
+  /// has nothing for the new language yet).
+  Future<void> reloadForLanguage() async {
+    catsRequester.setLoadingState();
+    adSectionsRequester.setLoadingState();
+    offersRequester.setLoadingState();
+    specialPlacesRequester.setLoadingState();
+    latestPlacesRequester.setLoadingState();
+    nearByPlacesRequester.setLoadingState();
+    await reCallData();
+  }
+
   /// Only the location-dependent sections.
   Future<void> refreshPlaces() async {
     await Future.wait([

@@ -19,6 +19,11 @@ class SplashController {
     await locCubit.restoreLastKnown();
     _refreshLocationInBackground(locCubit);
 
+    // First launch plays the onboarding film: open it now, while the splash
+    // is still up, so its first frame is ready when the page appears.
+    final firstLaunch = await Onboarding.shouldShow();
+    if (firstLaunch) OnboardingVideo.warmUp();
+
     SharedPreferences preferences = await SharedPreferences.getInstance();
     var cachedUserData = preferences.getString("user");
     if (cachedUserData != null) {
@@ -35,7 +40,10 @@ class SplashController {
     if (elapsed < _minSplash) await Future.delayed(_minSplash - elapsed);
     if (!context.mounted) return;
     // First launch: onboarding first (it goes to home when finished).
-    if (await Onboarding.shouldShow()) {
+    if (firstLaunch) {
+      // Never longer than a beat: the film is local, this only covers a slow
+      // decoder start.
+      await OnboardingVideo.warmUp().timeout(const Duration(milliseconds: 1200), onTimeout: () {});
       if (!context.mounted) return;
       // Pushed, not pushReplacement: the onboarding is an imperative route
       // that sits above the router's own pages, and finishing it pops back to
@@ -44,7 +52,7 @@ class SplashController {
       Navigator.of(context).push(
         PageRouteBuilder(
           transitionDuration: const Duration(milliseconds: 400),
-          pageBuilder: (_, __, ___) => const Onboarding(),
+          pageBuilder: (_, __, ___) => const OnboardingVideo(),
           transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
         ),
       );

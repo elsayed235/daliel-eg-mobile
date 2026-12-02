@@ -15,11 +15,29 @@ class _MainScreenState extends State<MainScreen> with AutomaticKeepAliveClientMi
   /// Location the place sections were last loaded for.
   CurrentLocState? _loadedFor;
 
+  StreamSubscription<DeviceState>? _langSub;
+
   @override
   void initState() {
     controller = widget.controller.mainController;
     _loadedFor = context.read<CurrentLocCubit>().state;
+    final device = context.read<DeviceCubit>();
+    var lang = device.state.model.locale.languageCode;
+    // Home stays alive across tabs, so it must reload itself when the
+    // language changes instead of keeping the old-language data.
+    _langSub = device.stream.listen((state) {
+      final newLang = state.model.locale.languageCode;
+      if (newLang == lang) return;
+      lang = newLang;
+      controller.reloadForLanguage();
+    });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _langSub?.cancel();
+    super.dispose();
   }
 
   // Keep home alive when switching bottom tabs (no reload / scroll reset).

@@ -10,10 +10,26 @@ class Offers extends StatefulWidget {
 class _OffersState extends State<Offers> {
   late OffersController controller;
 
+  StreamSubscription<DeviceState>? _langSub;
+
   @override
   void initState() {
     controller = OffersController();
+    final device = context.read<DeviceCubit>();
+    var lang = device.state.model.locale.languageCode;
+    _langSub = device.stream.listen((state) {
+      final newLang = state.model.locale.languageCode;
+      if (newLang == lang) return;
+      lang = newLang;
+      controller.reloadForLanguage();
+    });
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _langSub?.cancel();
+    super.dispose();
   }
 
   @override

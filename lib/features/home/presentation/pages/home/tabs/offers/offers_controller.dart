@@ -15,6 +15,12 @@ class OffersController {
     await _offersRequester.request();
   }
 
+  /// Language changed: drop the old-language offers and reload.
+  Future<void> reloadForLanguage() async {
+    _offersRequester.setLoadingState();
+    await _offersRequester.request();
+  }
+
   /// Pull-to-refresh: keeps current offers on screen (no skeleton flash) and
   /// completes when the network call finishes.
   Future<void> getOffers() => _offersRequester.request();

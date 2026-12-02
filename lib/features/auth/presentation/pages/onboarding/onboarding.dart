@@ -29,6 +29,11 @@ class Onboarding extends StatefulWidget {
     return !(prefs.getBool(_kSeen) ?? false);
   }
 
+  static Future<void> markSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_kSeen, true);
+  }
+
   @override
   State<Onboarding> createState() => _OnboardingState();
 }
